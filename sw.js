@@ -1,16 +1,22 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-estudio-v1';
+var CACHE = 'ovo-estudio-v2';
 var CORE = [
   './',
   './index.html',
   './app.css',
   './app.js',
+  './pixel.js',
   './content/curso.js',
   './content/unidad1.js',
+  './content/unidad2.js',
+  './content/unidad3.js',
+  './content/unidad4.js',
   './manifest.webmanifest',
   './fonts/literata-latin-400-normal.woff2',
   './fonts/literata-latin-400-italic.woff2',
   './fonts/literata-latin-600-normal.woff2',
+  './fonts/pixelify-sans-latin-400-normal.woff2',
+  './fonts/pixelify-sans-latin-600-normal.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

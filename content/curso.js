@@ -2,7 +2,7 @@
    Cada unidad se carga desde su propio archivo (content/unidadN.js).
    Si el archivo no existe todavía, la unidad aparece como "Próximamente". */
 var OVO = window.OVO = {
-  version: '1.0.0',
+  version: '2.0.0',
   data: {},
   addUnit: function (d) { this.data[d.id] = d; },
   units: [
@@ -10,7 +10,7 @@ var OVO = window.OVO = {
       id: 'u0', num: 0, intro: true,
       title: 'Antes de empezar',
       short: 'Qué tener en cuenta para rendir',
-      text: 'Cuatro tarjetas para ubicarte: la idea que atraviesa la materia, las cuatro unidades, qué priorizar y cómo responder.'
+      text: 'Unas tarjetas para ubicarte: la idea que atraviesa la materia, las cuatro unidades, qué priorizar y cómo responder.'
     },
     {
       id: 'u1', num: 1, file: 'content/unidad1.js',
@@ -94,15 +94,15 @@ OVO.addUnit({
             ['¿Con qué técnicas y recursos trabajamos?', 'Con la entrevista y la escucha; técnicas e información son auxiliares']
           ],
           x: 'Cada unidad responde una pregunta. Tener las cuatro respuestas cortas a mano te ordena cualquier desarrollo.' },
-        { id: 'u0-2.2', ty: 'mc', tr: 1, k: 'who', c: 0,
-          q: '¿Qué autores forman la Unidad 3?',
+        { id: 'u0-2.3', ty: 'mc', tr: 1, c: 0,
+          q: 'Según la respuesta corta de la Unidad 4, ¿cuál es la herramienta central del orientador?',
           o: [
-            '*Bohoslavsky y Rocha',
-            ['Cerrizuela, Müller y Bohoslavsky', 'Esa es la Unidad 4.'],
-            ['Raposo de Mensch, Mercado, Ferrari, Puzzi y Ciano', 'Esa es la Unidad 2.'],
-            ['Cibeira, López Bonelli y Rascovan', 'Son de la Unidad 1.']
+            '*La entrevista y la escucha',
+            ['Los tests de aptitudes', 'Son auxiliares, como el resto de las técnicas.'],
+            ['La información sobre carreras', 'También es auxiliar.'],
+            ['Las técnicas proyectivas', 'Son auxiliares.']
           ],
-          x: 'La Unidad 3 (qué posición jugamos los profesionales) se arma con Bohoslavsky y Rocha. Ojo: los dos aparecen también en otras unidades.' }
+          x: 'Con la entrevista y la escucha; técnicas e información son auxiliares. Tener las cuatro respuestas cortas a mano ordena cualquier desarrollo.' }
       ]
     },
     {
@@ -155,6 +155,15 @@ OVO.addUnit({
       cards: [
         [
           'El parcial es integrador: ==cruzá autores, atribuí bien cada concepto e ilustralo con un caso==. Cada unidad cierra con un recuadro de preguntas probables y su clave.'
+        ],
+        [
+          '**Qué priorizar al estudiar:**',
+          { ol: [
+            'La idea de cada unidad: la pregunta que responde y su respuesta corta.',
+            'Los conceptos principales de la unidad.',
+            'Los autores principales, cuando están unidos a esos conceptos.'
+          ] },
+          'Cruzar autores suma cuando aclara un concepto: no hace falta memorizar quién cita a quién.'
         ]
       ],
       qs: [
@@ -165,7 +174,11 @@ OVO.addUnit({
             ['Repetir el resumen de memoria', 'Se piden las ideas bien atribuidas, no la repetición textual.'],
             ['Responder cada pregunta con un solo autor', 'Es al revés: hay que cruzar autores.']
           ],
-          x: 'Cruzá autores, atribuí bien cada concepto e ilustralo con un caso. En la app, cada unidad cierra con su jefe: las preguntas probables con su clave.' }
+          x: 'Cruzá autores, atribuí bien cada concepto e ilustralo con un caso. En la app, cada unidad cierra con su jefe: las preguntas probables con su clave.' },
+        { id: 'u0-4.2', ty: 'order', tr: 1, c: 1,
+          q: 'Ordená qué priorizar al estudiar.',
+          items: ['La idea de cada unidad', 'Sus conceptos principales', 'Los autores principales ligados a esos conceptos'],
+          x: 'Primero la idea de la unidad, después sus conceptos y, por último, los autores que los sostienen. Las preguntas de la app siguen ese orden.' }
       ]
     }
   ]

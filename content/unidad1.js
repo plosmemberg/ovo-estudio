@@ -8,7 +8,7 @@ OVO.addUnit({
     /* ───────────────────────── CIBEIRA ───────────────────────── */
     {
       id: 'cibeira', name: 'Alicia S. Cibeira', short: 'Cibeira', ini: 'AC',
-      emb: '<circle cx="12" cy="8.6" r="4.6"/><circle cx="8.4" cy="14.8" r="4.6"/><circle cx="15.6" cy="14.8" r="4.6"/>',
+      theme: 'La OVO, campo de intervención', emb: 'signpost',
       src: '“Definiciones e incertidumbre” (cap. 1)', note: 'Uno de los textos con más preguntas', star: true,
       pre: {
         q: 'Antes de leer, apostá: frente a un sistema que excluye, ¿la orientación puede ser neutral?',
@@ -27,9 +27,9 @@ OVO.addUnit({
               q: 'Para Cibeira, ¿qué es la OVO?',
               o: [
                 '*Un campo especializado de intervención cuyo objetivo es generar las mejores condiciones para realizar una elección',
-                ['Un campo y no un objeto, donde se cruzan variables sociales, políticas y psicológicas', 'Eso es de Rascovan: “lo vocacional es un campo y no un objeto”.'],
-                ['Un proceso direccional que se orienta al logro de una identidad vocacional-ocupacional', 'Es la definición de elección de López Bonelli.'],
-                ['Una técnica para descubrir la vocación oculta de cada sujeto', 'La vocación oculta que hay que descubrir es la idea que critica Rascovan. Y el orientador no elige por el otro.']
+                ['Un campo y no un objeto, donde se cruzan variables sociales, políticas y psicológicas', 'Eso describe lo vocacional como campo, no a la OVO como intervención.'],
+                ['Un proceso direccional que se orienta al logro de una identidad vocacional-ocupacional', 'Eso define la elección, no la OVO.'],
+                ['Una técnica para descubrir la vocación oculta de cada sujeto', 'La idea de una vocación oculta es justo la que la materia descarta. Y el orientador no elige por el otro.']
               ],
               x: 'Cibeira define la OVO como un campo especializado de intervención: el orientador no elige por el otro, sino que facilita el despliegue subjetivo para que el sujeto pueda elegir.' },
             { id: 'cib-1.2', ty: 'mc', tr: 1, c: 1,
@@ -37,8 +37,8 @@ OVO.addUnit({
               o: [
                 '*Lo subjetivo (deseos, expectativas e intereses) y la información (oferta y demanda del sistema educativo y del mundo laboral)',
                 ['El sujeto, el sistema educativo y el mundo del trabajo', 'Esos son los tres campos que atraviesan la OVO, no los dos niveles de su clínica.'],
-                ['La estrategia y la táctica', 'López Bonelli distingue estrategia, táctica y técnica: es otro tema.'],
-                ['Lo individual y lo comunitario', 'Son niveles de intervención que nombra Rascovan.']
+                ['La estrategia y la táctica', 'Son términos del método clínico: otro tema.'],
+                ['Lo individual y lo comunitario', 'Son niveles de intervención, no los niveles de la clínica de la OVO.']
               ],
               x: 'Dos niveles: lo subjetivo y la información. No los mezcles con los tres campos (sujeto, escuela, trabajo).' },
             { id: 'cib-1.3', ty: 'cloze', tr: 2, c: 0, def: true,
@@ -78,7 +78,7 @@ OVO.addUnit({
               o: [
                 '*Porque la OV se ubica en el cruce entre el sujeto, el sistema educativo y el mundo del trabajo',
                 ['Porque elegir una carrera garantiza un lugar en el mundo laboral', 'Cibeira dice lo contrario: la certeza que daba elegir una carrera se volvió incertidumbre.'],
-                ['Porque la vocación es hereditaria y se transmite socialmente', 'La vocación hereditaria es la concepción científica que critica Rascovan.'],
+                ['Porque la vocación es hereditaria y se transmite socialmente', 'Esa idea de vocación es la que la materia descarta.'],
                 ['Porque la sociedad decide qué carrera le corresponde a cada uno']
               ],
               x: 'La OV está en el cruce de tres campos (sujeto, sistema educativo, mundo del trabajo), enmarcados por el contexto socioeconómico y cultural.' },
@@ -87,19 +87,19 @@ OVO.addUnit({
               o: [
                 '*Porque se le exige al joven “elegir libremente” mientras el aparato productivo ofrece opciones escasas o devaluadas',
                 ['Porque se le pide que elija sin haber terminado la secundaria'],
-                ['Porque la familia le pide obedecer y diferenciarse a la vez', 'Ese tipo de paradoja familiar es de Raposo de Mensch (Unidad 2).'],
+                ['Porque nadie le explica cómo funciona la universidad'],
                 ['Porque los tests le dan resultados que no coinciden con sus gustos']
               ],
               x: 'Ironía: “elegí libremente”, pero entre opciones escasas o devaluadas.' },
-            { id: 'cib-2.3', ty: 'mc', tr: 1, k: 'who', c: 2,
-              q: '¿Qué distingue Dolto, según Cibeira?',
+            { id: 'cib-2.3', ty: 'mc', tr: 1, c: 2,
+              q: 'Si los padres están debilitados (desempleo, pobreza), ¿qué pasa con los jóvenes?',
               o: [
-                '*A los jóvenes que asumen que no hay futuro de los que crean respuestas nuevas',
-                ['A los que eligen desde una identidad negativa de los que tienen seudoidentidad', 'Las patologías de la identidad son de López Bonelli.'],
-                ['A los que piden garantías de los que piden ayuda', 'Eso es de Ferrari (Unidad 2).'],
-                ['El llamado externo (vocatio) del llamado interno (vocare)', 'Es de Rascovan.']
+                '*Se complica el duelo por su autoridad: algunos asumen que no hay futuro y otros crean respuestas nuevas',
+                ['Eligen sin conflicto, porque nadie les exige nada'],
+                ['Siguen sin dudar el oficio de la familia'],
+                ['Necesitan un test que los ubique']
               ],
-              x: 'Con padres debilitados (desempleo, pobreza), Dolto distingue a quienes asumen que no hay futuro de quienes crean respuestas nuevas.' },
+              x: 'Con padres debilitados se complica el duelo por su autoridad. Y la elección debe constituir un acto en el que el sujeto pueda jugar un deseo propio.' },
             { id: 'cib-2.4', ty: 'spot', tr: 2, c: 1,
               q: 'Una parte está mal. Tocala.',
               s: ['El adolescente elige en pleno reordenamiento narcisista:', 'oscila entre omnipotencia e impotencia', '*y puede pensar el futuro midiendo riesgos,', 'aunque decidir implica una pérdida.'],
@@ -118,7 +118,7 @@ OVO.addUnit({
               q: '¿Qué es la “crisis de transmisión” (Kaës) que retoma Cibeira?',
               o: [
                 '*La escuela media no genera competencias para la universidad ni sostiene la ley simbólica que anuda el deseo a la ley social',
-                ['La familia no logra transmitir sus capitales a la generación siguiente', 'La transmisión de capitales es la lectura de Mercado con Bourdieu (Unidad 2).'],
+                ['La familia no logra transmitir sus capitales a la generación siguiente', 'No habla de la familia: la crisis está en la escuela.'],
                 ['El orientador no logra transmitir información objetiva sobre las carreras'],
                 ['Los padres desempleados no pueden enseñarles un oficio a sus hijos']
               ],
@@ -127,20 +127,16 @@ OVO.addUnit({
               q: '¿Qué pasó con el mundo del trabajo, según Cibeira?',
               o: [
                 '*La globalización y el neocapitalismo instalaron el desempleo estructural, y la certeza de elegir una carrera se volvió incertidumbre',
-                ['La oferta académica casi se duplicó y se volvió un “mercado académico”', 'Es un argumento de Rascovan.'],
-                ['Se derrumbó la sociedad salarial: la “metamorfosis de la cuestión social”', 'Es Castel, citado por Rascovan. La idea es parecida, pero Cibeira habla de desempleo estructural.'],
+                ['La oferta académica casi se duplicó y se volvió un “mercado académico”', 'Es otro motivo por el que hoy cuesta elegir, no lo que plantea sobre el trabajo.'],
+                ['Los jóvenes ya no quieren trabajar'],
                 ['Cada familia asegura el lugar de sus hijos en el negocio familiar']
               ],
               x: 'Tercer campo: el mundo del trabajo. Desempleo estructural, que golpea también a los jóvenes; la certeza se volvió incertidumbre.' },
-            { id: 'cib-3.3', ty: 'match', tr: 2, c: 0,
-              q: 'Uní cada autor con lo que aporta en el texto de Cibeira.',
-              pairs: [
-                ['Kaës', 'Crisis de transmisión'],
-                ['Ulloa', 'Síntomas: cambios de carrera, inhibición o apatía'],
-                ['Aulagnier', 'En la adolescencia se revisa el contrato narcisista'],
-                ['Freud', 'La educación manda a los jóvenes al polo con ropa de verano']
-              ],
-              x: 'Todos están en el segundo campo, las instituciones educativas.' }
+            { id: 'cib-3.4', ty: 'spot', tr: 2, c: 0,
+              q: 'Una parte está mal. Tocala.',
+              s: ['La escuela media', 'no genera las competencias para la universidad', '*pero sí sostiene la ley simbólica que anuda el deseo a la ley social,', 'y eso se ve en cambios de carrera, inhibición o apatía.'],
+              fix: 'Tampoco sostiene la ley simbólica: por eso se habla de crisis de transmisión.',
+              x: 'Crisis de transmisión: la escuela no da competencias ni sostiene la ley simbólica, y aparece como síntoma.' }
           ]
         },
         {
@@ -155,21 +151,21 @@ OVO.addUnit({
           ],
           qs: [
             { id: 'cib-4.1', ty: 'mc', tr: 1, c: 0,
-              q: '¿Qué opone Morin, según Cibeira?',
+              q: '¿Qué paradigma toma Cibeira para pensar la OV?',
               o: [
-                '*El paradigma de la fragmentación (dividir el todo, superespecializar) al de la complejidad (ver la multidimensionalidad de lo real)',
-                ['La lógica de la diferencia a la lógica de la multiplicidad', 'Esa oposición es de Gullco.'],
-                ['La orientación examen a la orientación proceso', 'Es la tesis de López Bonelli.'],
-                ['La modalidad actuarial a la modalidad clínica', 'Es de Bohoslavsky.']
+                '*El de la complejidad, que ve la multidimensionalidad de lo real, frente al de la fragmentación',
+                ['El de la fragmentación: dividir el todo y superespecializar', 'Es el paradigma que se opone al de la complejidad.'],
+                ['El de la medición: lo que no se mide no existe'],
+                ['El de la vocación innata', 'La materia lo descarta.']
               ],
-              x: 'Morin: fragmentación frente a complejidad. Prigogine: los sistemas complejos siguen rumbos imprevisibles (“principio de incertidumbre”).' },
+              x: 'Complejidad frente a fragmentación; y los sistemas complejos siguen rumbos imprevisibles: el “principio de incertidumbre”.' },
             { id: 'cib-4.2', ty: 'mc', tr: 1, c: 1,
               q: 'Según Cibeira, en la OV la elección expresa…',
               o: [
                 '*Posibilidades, no certidumbres: hay que darle “estatuto y fuerza a lo azaroso”',
                 ['Certezas, si se cuenta con la información adecuada'],
-                ['El resultado de una deliberación razonada', 'Ferrari critica esa idea de la deliberación (Unidad 2).'],
-                ['Una verdad oculta que el orientador ayuda a descubrir', 'Es el paradigma que critica Rascovan.']
+                ['El resultado de una deliberación razonada'],
+                ['Una verdad oculta que el orientador ayuda a descubrir', 'Es la idea de vocación que la materia descarta.']
               ],
               x: 'Un encuentro casual con alguien, una actividad o un trabajo puede anclar al sujeto y facilitar la elección.' },
             { id: 'cib-4.3', ty: 'mc', tr: 1, c: 2,
@@ -177,15 +173,24 @@ OVO.addUnit({
               o: [
                 '*No ser neutral: dejar de reproducir un sistema que excluye y “hacer una apuesta por el sujeto”',
                 ['Mantenerse neutral para no influir en la elección'],
-                ['“Esclarecer, reflejar, señalar, pero no aconsejar”', 'Es la fórmula de la modalidad clínica (Bohoslavsky), no la posición ética de Cibeira.'],
-                ['Garantizarle al joven la mejor carrera posible', 'Ferrari (Unidad 2) muestra que el orientador no puede dar garantías.']
+                ['“Esclarecer, reflejar, señalar, pero no aconsejar”', 'Describe al orientador clínico, no su posición frente a un sistema que excluye.'],
+                ['Garantizarle al joven la mejor carrera posible', 'Nadie puede garantizar eso.']
               ],
               x: 'La OV no puede ser neutral: apuesta por el sujeto y dialoga con la incertidumbre, lo inesperado y lo no pensado.' },
             { id: 'cib-4.4', ty: 'spot', tr: 2, c: 2,
               q: 'Una parte está mal. Tocala.',
               s: ['La OV busca que el sujeto pueda', '*conservar el lugar que le fue asignado,', 'dejando caer unas identificaciones', 'para asumir otras.'],
               fix: 'Busca que pueda cambiar el lugar que le fue asignado.',
-              x: 'La apuesta por el sujeto apunta a que cambie el lugar asignado, dejando caer unas identificaciones para asumir otras.' }
+              x: 'La apuesta por el sujeto apunta a que cambie el lugar asignado, dejando caer unas identificaciones para asumir otras.' },
+            { id: 'cib-4.5', ty: 'mc', tr: 2, k: 'idea', c: 2,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que elegir es insertarse en lo social, cruzado por el sujeto, la escuela y el trabajo: hace falta un campo especializado que no elija por el otro',
+                ['Que solo un psicólogo sabe aplicar tests de aptitudes', 'Es justo la lógica de medir y aconsejar que la OVO deja atrás.'],
+                ['Que la vocación está escondida y el psicólogo la encuentra'],
+                ['Que la elección depende solo de la información sobre carreras', 'La información es uno de los dos niveles, no todo.']
+              ],
+              x: 'La OVO es un campo especializado de intervención porque elegir pone en juego al sujeto y su inserción en lo social.' }
           ]
         }
       ],
@@ -213,7 +218,7 @@ OVO.addUnit({
     /* ───────────────────────── LÓPEZ BONELLI ───────────────────────── */
     {
       id: 'lopezbonelli', name: 'A. López Bonelli', short: 'López Bonelli', ini: 'LB',
-      emb: '<path d="M3.5 19.5H8v-4h4.5v-4H17V7h3.5"/><path d="m18 4.5 2.5 2.5-2.5 2.5"/>',
+      theme: 'La elección como proceso', emb: 'stairs',
       src: 'Cap. 1 (historia de la OV) y cap. 2 (la elección como proceso)',
       pre: {
         q: 'Antes de leer, apostá: ¿la elección vocacional ocurre en un momento puntual, al terminar la secundaria?',
@@ -235,18 +240,15 @@ OVO.addUnit({
               o: [
                 '*Hay un pasaje mundial de la orientación examen a la orientación proceso, centrada en la identidad vocacional',
                 ['La OV nace con los tests y ahí debe quedarse'],
-                ['Lo vocacional es un campo y no un objeto', 'Es de Rascovan.'],
-                ['La OV es un “invento” de la modernidad', 'Es de Rascovan.']
+                ['Lo vocacional es un campo y no un objeto', 'Es otra idea de la unidad, no una tesis sobre la historia de la OV.'],
+                ['La OV es un “invento” de la modernidad', 'Es otra idea de la unidad.']
               ],
               x: 'Del examen al proceso: la orientación pasa a centrarse en la elaboración de la identidad vocacional.' },
-            { id: 'lb-1.2', ty: 'match', tr: 2, c: 0,
-              q: 'Uní cada antecedente con lo que aporta.',
-              pairs: [
-                ['Platón', 'El mito de las razas: oro, plata, bronce y hierro según la función social'],
-                ['Huarte de San Juan', 'El Examen de ingenios'],
-                ['Fines del siglo XIX y Primera Guerra Mundial', 'Crece la orientación profesional']
-              ],
-              x: 'Antecedentes: Platón y Huarte de San Juan; la orientación profesional crece a fines del siglo XIX y con la Primera Guerra Mundial.' }
+            { id: 'lb-1.3', ty: 'spot', tr: 2, c: 0,
+              q: 'Una parte está mal. Tocala.',
+              s: ['Hay un pasaje mundial', '*de la orientación proceso a la orientación examen,', 'centrada en la elaboración', 'de la identidad vocacional.'],
+              fix: 'Es al revés: de la orientación examen a la orientación proceso.',
+              x: 'Del examen al proceso: el centro pasa a ser la identidad vocacional.' }
           ]
         },
         {
@@ -325,23 +327,23 @@ OVO.addUnit({
                 '*Dónde se “parapeta” cada una: en los puntajes o en la pregunta por quién elige y cómo',
                 ['Los instrumentos: la actuarial usa tests y la clínica nunca', 'La clínica puede usar tests, y la actuarial, proyectivos.'],
                 ['La duración del proceso'],
-                ['Que la clínica toma el contexto como texto y la actuarial como escenografía', 'Para Rascovan, las dos tratan el contexto como escenografía.']
+                ['Que la clínica toma el contexto como texto y la actuarial como escenografía', 'A las dos se les critica tratar el contexto como escenografía.']
               ],
               x: 'No las separan los instrumentos, sino dónde se “parapetan”: en los puntajes o en la pregunta por quién elige y cómo.' },
-            { id: 'lb-3.3', ty: 'mc', tr: 1, k: 'who', c: 0,
-              q: '¿De quién es la distinción entre modalidad actuarial y modalidad clínica?',
-              o: [
-                '*Bohoslavsky',
-                ['Germain', 'Germain ordena la historia de la OV en cuatro períodos.'],
-                ['López Bonelli', 'La presenta en su texto, pero la distinción es de Bohoslavsky.'],
-                ['Rascovan', 'Rascovan la critica.']
-              ],
-              x: 'Es de Bohoslavsky. López Bonelli la retoma y Rascovan critica a las dos.' },
             { id: 'lb-3.4', ty: 'spot', tr: 2, c: 0,
               q: 'Una parte está mal. Tocala.',
               s: ['En la modalidad clínica', 'el orientado es sujeto protagonista de su historia', '*y el orientador aconseja la mejor opción', 'a partir de la entrevista.'],
               fix: 'El orientador clínico “esclarece, refleja, señala, pero no aconseja”.',
-              x: 'Aconsejar y dictaminar es lo propio de la actuarial.' }
+              x: 'Aconsejar y dictaminar es lo propio de la actuarial.' },
+            { id: 'lb-3.5', ty: 'mc', tr: 2, c: 1,
+              q: '¿Por qué se dice que el esquema actuarial y clínica es “extremo”?',
+              o: [
+                '*Porque en la práctica la actuarial puede usar proyectivos y la clínica, tests',
+                ['Porque ninguna de las dos se usa hoy'],
+                ['Porque las dos dan el mismo resultado'],
+                ['Porque la clínica no usa entrevistas']
+              ],
+              x: 'Lo que las diferencia no son los instrumentos, sino dónde se “parapeta” cada una: en los puntajes o en quién elige y cómo.' }
           ]
         },
         {
@@ -362,7 +364,7 @@ OVO.addUnit({
             ]
           ],
           qs: [
-            { id: 'lb-4.1', ty: 'mc', tr: 1, c: 0,
+            { id: 'lb-4.1', ty: 'mc', tr: 2, c: 0,
               q: '¿Dónde y cuándo nace la modalidad clínica en Argentina?',
               o: [
                 '*En los años sesenta, en el DOV de la UBA; Bohoslavsky es el primero en sistematizarla',
@@ -371,7 +373,7 @@ OVO.addUnit({
                 ['En la asociación de profesionales de la orientación', 'Se crea después.']
               ],
               x: 'Años sesenta, DOV de la UBA. Bohoslavsky la sistematiza en Orientación vocacional: la estrategia clínica.' },
-            { id: 'lb-4.2', ty: 'cls', tr: 2, c: 1,
+            { id: 'lb-4.2', ty: 'cls', tr: 1, c: 1,
               q: '¿A qué rasgo del enfoque de López Bonelli corresponde cada idea?',
               cats: ['Evolutivo', 'Psicodinámico', 'Interactivo'],
               items: [
@@ -395,7 +397,7 @@ OVO.addUnit({
                 ['Estrategia', 'Para qué'],
                 ['Táctica', 'Reglas concretas'],
                 ['Técnica', 'Procedimientos'],
-                ['Hipótesis proyectiva (Rapaport)', 'Cada uno lleva a la prueba su mundo propio']
+                ['Hipótesis proyectiva', 'Cada uno lleva a la prueba su mundo propio']
               ],
               x: 'Estrategia, táctica y técnica; y los tests se usan desde la hipótesis proyectiva.' }
           ]
@@ -408,31 +410,23 @@ OVO.addUnit({
           ],
           qs: [
             { id: 'lb-5.1', ty: 'mc', tr: 1, c: 0,
-              q: '¿A quién se opone López Bonelli al pensar la elección como proceso?',
+              q: 'Al pensar la elección como proceso, ¿qué idea discute López Bonelli?',
               o: [
-                '*A quienes la veían como un hecho instantáneo al terminar la secundaria (Parsons)',
-                ['A Super, porque niega el concepto de sí mismo', 'De Super acepta el concepto de sí mismo; lo critica por depender de la psicología diferencial.'],
-                ['A O’Hara y Tiedeman, por ligar la elección a la identidad', 'Se apoya en ellos.'],
-                ['A Ginzberg, por dividir la elección en períodos', 'Usa los períodos de Ginzberg.']
+                '*Que la elección sea un hecho instantáneo al terminar la secundaria',
+                ['Que la elección se ligue a la identidad', 'Eso lo sostiene.'],
+                ['Que la elección pueda acelerarse, detenerse o prolongarse', 'Eso también lo sostiene: es un proceso direccional.'],
+                ['Que la elección empiece en la infancia', 'Lo sostiene su enfoque evolutivo.']
               ],
-              x: 'La elección es un proceso direccional: puede acelerarse, detenerse o prolongarse. No es un hecho instantáneo.' },
+              x: 'La elección es un proceso direccional, con tiempos propios, que se dirige a una identidad vocacional-ocupacional.' },
             { id: 'lb-5.2', ty: 'mc', tr: 1, c: 1,
-              q: '¿Qué le critica López Bonelli a Super?',
+              q: '¿A qué liga López Bonelli la elección?',
               o: [
-                '*Que el “concepto de sí mismo” dependa de la psicología diferencial',
-                ['Que ligue el concepto de sí mismo a la elección', 'Eso lo acepta.'],
-                ['Que piense la elección como un hecho instantáneo', 'Esa es la postura de Parsons.'],
-                ['Que use el método clínico']
+                '*A la identidad: elegir es desarrollar una identidad profesional',
+                ['A las diferencias individuales que miden los tests', 'Justamente critica que el “concepto de sí mismo” dependa de la psicología diferencial.'],
+                ['Al azar de la oferta'],
+                ['Al mandato familiar']
               ],
-              x: 'Acepta el concepto de sí mismo, pero no su dependencia de la psicología diferencial: ella lo liga a la identidad.' },
-            { id: 'lb-5.3', ty: 'match', tr: 2, c: 1,
-              q: '¿Qué hace López Bonelli con cada autor?',
-              pairs: [
-                ['Parsons', 'Se opone: la elección no es un hecho instantáneo'],
-                ['Super', 'Acepta el concepto de sí mismo, pero critica su base diferencial'],
-                ['O’Hara y Tiedeman', 'Elegir es desarrollar una identidad profesional']
-              ],
-              x: 'Tres autores en una frase: muy útil para cruzar en el examen.' },
+              x: 'Acepta que el “concepto de sí mismo” se liga a la elección, pero lo liga a la identidad y no a la psicología diferencial.' },
             { id: 'lb-5.4', ty: 'spot', tr: 2, c: 0,
               q: 'Una parte está mal. Tocala.',
               s: ['La elección es un proceso direccional', 'que puede acelerarse, detenerse o prolongarse,', 'y se dirige al logro de una identidad vocacional-ocupacional,', '*por eso se completa al terminar la secundaria.'],
@@ -479,16 +473,7 @@ OVO.addUnit({
                 ['Es un hecho instantáneo al terminar la secundaria', 'Es la postura de Parsons, que López Bonelli discute.'],
                 ['Los chicos conocen las raíces de sus intereses', 'Es al revés: conocen sus intereses, pero no sus raíces.']
               ],
-              x: 'Además: pone en juego la identidad y supone pérdida y soledad ante la decisión (Cibeira).' },
-            { id: 'lb-6.3', ty: 'mc', tr: 2, k: 'link', c: 1,
-              q: 'En las características de la elección aparece Cibeira. ¿Qué aporta?',
-              o: [
-                '*Que la elección supone pérdida y soledad ante la decisión',
-                ['Que es proceso y acto', 'Es de Rascovan.'],
-                ['Que está situada: sujeto, oferta y contexto', 'Es de Rascovan.'],
-                ['Que se orienta a una identidad vocacional-ocupacional', 'Es de López Bonelli.']
-              ],
-              x: 'Cruce de autores: Cibeira (pérdida y soledad), Rascovan (proceso y acto; sujeto, oferta y contexto) y López Bonelli (identidad vocacional).' }
+              x: 'Además: pone en juego la identidad y supone pérdida y soledad ante la decisión (Cibeira).' }
           ]
         },
         {
@@ -553,9 +538,9 @@ OVO.addUnit({
               q: '¿De dónde sale la fantasía de hacer varias carreras?',
               o: [
                 '*De que en lo vocacional se duela todo lo que no se elige, incluida la omnipotencia',
-                ['De que la oferta académica casi se duplicó', 'Es un argumento de Rascovan sobre por qué hoy es más difícil elegir.'],
+                ['De que la oferta académica casi se duplicó', 'Es otro motivo por el que hoy cuesta elegir.'],
                 ['De un mandato familiar que exige más de una carrera'],
-                ['De que la decisión siempre es prematura', 'Es una idea de Ferrari (Unidad 2).']
+                ['De que la decisión siempre es prematura']
               ],
               x: 'Se duela la escuela, los compañeros, las carreras no elegidas y la omnipotencia: de ahí la fantasía de hacer varias carreras.' },
             { id: 'lb-8.2', ty: 'mc', tr: 1, c: 2,
@@ -563,21 +548,21 @@ OVO.addUnit({
               o: [
                 '*La autopercepción a lo largo del tiempo en términos de roles ocupacionales: responde al por qué y al para qué de un rol',
                 ['El puntaje en un test de intereses'],
-                ['La vocación innata que hay que descubrir', 'Es la concepción que critica Rascovan.'],
+                ['La vocación innata que hay que descubrir', 'Es la idea de vocación que la materia descarta.'],
                 ['Unidad, coherencia, continuidad y mismidad', 'Esos son los sentimientos de identidad.']
               ],
               x: 'Integra las identificaciones. El riesgo: “funcionar como algo al precio de dejar de ser alguien”.' },
             { id: 'lb-8.3', ty: 'multi', tr: 2, c: 2,
               q: '¿Cuáles son los sentimientos de identidad?',
-              o: ['*Unidad', '*Coherencia', '*Continuidad', '*Mismidad', ['Omnipotencia', 'Es algo que se duela en la adolescencia.'], ['Moratoria', 'Es de Erikson, en el período tentativo.']],
+              o: ['*Unidad', '*Coherencia', '*Continuidad', '*Mismidad', ['Omnipotencia', 'Es algo que se duela en la adolescencia.'], ['Moratoria', 'Es un concepto del período tentativo, no un sentimiento de identidad.']],
               x: 'Unidad, coherencia, continuidad y mismidad: reconocerse y ser reconocido.' },
             { id: 'lb-8.4', ty: 'mc', tr: 2, c: 0,
-              q: 'Con Fernández Mouján, el duelo adolescente…',
+              q: '¿Cómo es el duelo adolescente en lo vocacional?',
               o: [
                 '*No es un duelo puro: se mezcla con un renacer',
                 ['Es un duelo melancólico'],
-                ['Solo se refiere a la escuela'],
-                ['Se evita sometiéndose al mandato familiar', 'Esa idea es de Raposo de Mensch (Unidad 2).']
+                ['Solo se duela la escuela'],
+                ['No hay duelo si se elige bien', 'Siempre se duela todo lo que no se elige.']
               ],
               x: 'La crisis adolescente es ruptura y mutación; el duelo se mezcla con un renacer.' },
             { id: 'lb-8.5', ty: 'spot', tr: 2, c: 1,
@@ -647,15 +632,15 @@ OVO.addUnit({
             ['La [[ov_sistematica|OV sistemática]] usa el método clínico; ==tiene su centro en la entrevista==, en el “aquí, ahora, conmigo”; usa instrumentos psicométricos, proyectivos y dramáticos planificados caso por caso; maneja recursos de información, y entiende la vocación como un llamado (vocare) no mágico. Es una tarea psicohigiénica que, si aparece patología, permite detectarla y derivar.']
           ],
           qs: [
-            { id: 'lb-10.1', ty: 'mc', tr: 1, k: 'who', c: 0,
-              q: 'En la OV sistemática, ¿qué es el psicólogo según Bleger?',
+            { id: 'lb-10.1', ty: 'mc', tr: 1, c: 0,
+              q: 'En el proceso sistemático, ¿qué es el psicólogo?',
               o: [
                 '*Un especialista en el vínculo',
                 ['Un especialista en tests'],
-                ['Un sujeto supuesto saber', 'Cerrizuela (Unidad 4) advierte que el orientador no debe quedar en ese lugar.'],
+                ['Alguien que sabe qué carrera le conviene a cada uno', 'Ayuda a elaborar conflictos e imágenes: no elige por el otro.'],
                 ['Un garante del futuro del joven']
               ],
-              x: 'Elabora conflictos, interpreta la realidad, corrige imágenes profesionales distorsionadas y ayuda a elaborar la identidad vocacional.' },
+              x: 'Ayuda a elaborar los conflictos que impiden elegir, a interpretar la realidad, a corregir imágenes profesionales distorsionadas y a elaborar la identidad vocacional.' },
             { id: 'lb-10.2', ty: 'mc', tr: 1, c: 0,
               q: '¿Por qué aumenta la consulta, según López Bonelli?',
               o: [
@@ -675,7 +660,16 @@ OVO.addUnit({
                 ['Aplica la misma batería de tests a todos', 'Los instrumentos se planifican caso por caso.'],
                 ['Trata la patología que aparece', 'La detecta y deriva: es una tarea psicohigiénica.']
               ],
-              x: 'También maneja recursos de información y es una tarea psicohigiénica.' }
+              x: 'También maneja recursos de información y es una tarea psicohigiénica.' },
+            { id: 'lb-10.4', ty: 'mc', tr: 2, k: 'idea', c: 1,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que elegir es un proceso ligado a la identidad: hace falta un especialista en el vínculo que ayude a elaborarlo',
+                ['Que elegir es un hecho puntual que se resuelve con un buen test', 'Es la visión que este tema discute.'],
+                ['Que la información alcanza para elegir'],
+                ['Que el psicólogo sabe qué identidad le conviene a cada uno']
+              ],
+              x: 'De la orientación examen a la orientación proceso: la elección pone en juego la identidad, y por eso la acompaña un psicólogo.' }
           ]
         }
       ],
@@ -688,7 +682,7 @@ OVO.addUnit({
           'Patologías: identidad negativa, seudoidentidad y desorientados crónicos.'
         ],
         frase: 'El riesgo: “funcionar como algo al precio de dejar de ser alguien”.',
-        ojo: 'Germain ordena la historia de la OV; Ginzberg, los períodos de la elección. Y la distinción actuarial y clínica es de Bohoslavsky, aunque ella la presente.'
+        ojo: 'Los períodos de la OV (Germain) no son los períodos de la elección (Ginzberg).'
       },
       flash: [
         'Hay un pasaje de la orientación examen a la orientación proceso.',
@@ -703,7 +697,7 @@ OVO.addUnit({
     /* ───────────────────────── RASCOVAN ───────────────────────── */
     {
       id: 'rascovan', name: 'Sergio Rascovan', short: 'Rascovan', ini: 'SR',
-      emb: '<path d="M3 15.5h18M6.5 19h11"/><path d="M7.5 15.5a4.5 4.5 0 0 1 9 0"/><path d="M12 5v2.2M5.6 8.3 7 9.7M18.4 8.3 17 9.7"/>',
+      theme: 'Vocación y lo vocacional', emb: 'horizon',
       src: '“Conceptos generales en OV” y “Las elecciones vocacionales en tiempos de incertidumbre”',
       pre: {
         q: 'Antes de leer, apostá: la vocación, ¿se descubre o se construye?',
@@ -719,11 +713,15 @@ OVO.addUnit({
             ['Va un paso más allá: “descubrirla” y “construirla” comparten un paradigma lineal y certero que supone la vocación como verdad. Propone la [[horizonte|metáfora del horizonte]]: siempre presente, observable y escurridizo, moviliza al sujeto aunque nunca lo alcance. La vocación ==“no es, es un ser siendo”==: un proceso de construcción-deconstrucción-reconstrucción de la subjetividad ligada al hacer, implicada en el deseo. La cátedra lo resume como un ejercicio de la libertad.']
           ],
           qs: [
-            { id: 'ras-1.1', ty: 'cls', tr: 1, c: 0,
-              q: '¿Vocatio o vocare?',
-              cats: ['Vocatio', 'Vocare'],
-              items: [['El llamado que viene de afuera', 0], ['El llamado interno', 1], ['El llamado no mágico de la OV sistemática (López Bonelli)', 1]],
-              x: 'Vocatio: llamado externo. Vocare: llamado interno. López Bonelli entiende la vocación como un llamado (vocare) no mágico.' },
+            { id: 'ras-1.1', ty: 'mc', tr: 1, c: 0,
+              q: '¿Qué son vocatio y vocare?',
+              o: [
+                '*Vocatio, el llamado que viene de afuera; vocare, el llamado interno',
+                ['Vocatio, el llamado interno; vocare, el que viene de afuera', 'Es al revés.'],
+                ['Dos tests de intereses'],
+                ['Dos etapas de la elección']
+              ],
+              x: 'El discurso religioso y el científico pensaron la vocación como algo oculto para descubrir. Hoy eso es insostenible.' },
             { id: 'ras-1.2', ty: 'mc', tr: 1, c: 0,
               q: '¿Por qué hoy es insostenible pensar la vocación como algo oculto que hay que descubrir?',
               o: [
@@ -770,8 +768,8 @@ OVO.addUnit({
               o: [
                 '*Un proceso y un acto',
                 ['Solo un acto puntual al terminar la secundaria'],
-                ['Un ajuste entre posiciones y disposiciones', 'Es la noción de vocación de Bourdieu que usa Mercado (Unidad 2).'],
-                ['La conclusión lógica de una deliberación razonada', 'Ferrari critica esa idea (Unidad 2).']
+                ['Un hecho que pasa solo al terminar la secundaria'],
+                ['La conclusión lógica de una deliberación razonada']
               ],
               x: 'Proceso (ligado a la historia, experiencias y modelos) y acto (la decisión en un momento y lugar).' },
             { id: 'ras-2.2', ty: 'multi', tr: 1, c: 1,
@@ -779,15 +777,15 @@ OVO.addUnit({
               o: [
                 '*El sujeto', '*La oferta de estudios', '*El contexto sociohistórico',
                 ['El puntaje en los tests'],
-                ['El mandato familiar', 'Pesa, pero es el eje de Raposo de Mensch y Mercado (Unidad 2).']
+                ['El mandato familiar', 'Influye, pero no es uno de los tres aspectos que nombra.']
               ],
               x: 'Para clarificarlos hay que conocer la oferta y conocerse; cuando no se puede solo, entra el orientador.' },
             { id: 'ras-2.3', ty: 'mc', tr: 2, c: 1,
               q: '¿Por qué hoy elegir es más difícil, según Rascovan?',
               o: [
                 '*Porque la oferta casi se duplicó (un “mercado académico”) y el trabajo cambia y excluye',
-                ['Porque la escuela media no da competencias', 'Es la crisis de transmisión de Cibeira.'],
-                ['Porque la decisión siempre es prematura', 'Es de Ferrari (Unidad 2).'],
+                ['Porque la escuela media no da competencias', 'Es un problema de la escuela, no el motivo que se da acá.'],
+                ['Porque la decisión siempre es prematura'],
                 ['Porque ya no existen los gabinetes de orientación']
               ],
               x: 'Más oferta (“mercado académico”) y un trabajo que cambia y excluye.' }
@@ -813,17 +811,17 @@ OVO.addUnit({
                 '*Porque en él se cruzan variables sociales, políticas, económicas, culturales y psicológicas, irreductibles a una sola disciplina',
                 ['Porque la vocación es un objeto oculto que hay que descubrir'],
                 ['Porque lo estudia una sola disciplina, la psicología'],
-                ['Porque la elección es un proceso direccional', 'Es la idea de elección de López Bonelli.']
+                ['Porque la elección es un proceso direccional', 'Eso describe la elección, no por qué lo vocacional es un campo.']
               ],
               x: 'Un nudo o una encrucijada. Es de lo más preguntado.' },
             { id: 'ras-3.2', ty: 'match', tr: 1, c: 1,
               q: 'Uní cada exigencia con su contenido.',
               pairs: [
-                ['Caja de herramientas', 'Transdisciplina (Ana María Fernández)'],
-                ['Perspectiva social', 'Objetividad de primer orden (Bourdieu)'],
+                ['Caja de herramientas', 'Atravesar el tema con distintos saberes, sin unificarlos'],
+                ['Perspectiva social', 'El contexto organiza el trabajo en cada época'],
                 ['Perspectiva subjetiva', 'No hay un objeto necesario para un sujeto']
               ],
-              x: 'Tres exigencias para abordar el campo: caja de herramientas, perspectiva social y perspectiva subjetiva.' },
+              x: 'Tres exigencias para abordar el campo: una caja de herramientas (transdisciplina), una perspectiva social y una subjetiva.' },
             { id: 'ras-3.3', ty: 'mc', tr: 2, c: 1,
               q: '“No hay un objeto necesario para un sujeto”. ¿Qué implica para lo vocacional?',
               o: [
@@ -835,7 +833,7 @@ OVO.addUnit({
               x: 'Lo vocacional se liga a la dialéctica del deseo.' },
             { id: 'ras-3.4', ty: 'spot', tr: 2, c: 1,
               q: 'Una parte está mal. Tocala.',
-              s: ['La transdisciplina', 'es atravesar un tema con distintos saberes', '*unificándolos en una teoría total', '(noción de Ana María Fernández).'],
+              s: ['La transdisciplina', 'es atravesar un tema con distintos saberes', '*unificándolos en una teoría total', '(la “caja de herramientas”).'],
               fix: 'Es atravesar un tema con distintos saberes sin unificarlos en una teoría total.',
               x: 'Por eso se habla de una “caja de herramientas” de saberes.' }
           ]
@@ -864,11 +862,7 @@ OVO.addUnit({
               q: '¿Es un sector, un tipo o un nivel de intervención?',
               cats: ['Sector', 'Tipo', 'Nivel'],
               items: [['Salud', 0], ['Pedagógica', 1], ['Comunitario', 2], ['Trabajo', 0], ['Psicológica', 1], ['Grupal', 2]],
-              x: 'Sectores: salud, educación, trabajo. Tipos: psicológica, pedagógica, social. Niveles: individual, grupal, institucional, comunitario.' },
-            { id: 'ras-4.4', ty: 'mc', tr: 2, k: 'who', c: 1,
-              q: '“Pensar lo que hacemos y saber lo que pensamos”. ¿De quién toma Rascovan esta consigna?',
-              o: ['*Castoriadis', ['Bourdieu', 'De Bourdieu toma la “objetividad de primer orden”.'], ['Castel', 'De Castel, la “metamorfosis de la cuestión social”.'], ['Ana María Fernández', 'De ella, la transdisciplina.']],
-              x: 'Rascovan cita a varios autores: conviene tener claro qué toma de cada uno.' }
+              x: 'Sectores: salud, educación, trabajo. Tipos: psicológica, pedagógica, social. Niveles: individual, grupal, institucional, comunitario.' }
           ]
         },
         {
@@ -890,12 +884,12 @@ OVO.addUnit({
           ],
           qs: [
             { id: 'ras-5.1', ty: 'mc', tr: 1, c: 0,
-              q: '¿Qué es la “metamorfosis de la cuestión social” (Castel)?',
+              q: '¿Qué es la “metamorfosis de la cuestión social”?',
               o: [
                 '*El derrumbe de la sociedad salarial que organizaba la vida alrededor del trabajo',
-                ['El pasaje de la orientación examen a la orientación proceso', 'Es la tesis de López Bonelli.'],
-                ['La crisis de transmisión de la escuela media', 'Es Kaës, en Cibeira.'],
-                ['El aumento de la oferta académica', 'Es otro argumento de Rascovan.']
+                ['El pasaje de la orientación examen a la orientación proceso', 'Es otra idea: un cambio en la historia de la OV.'],
+                ['La crisis de la escuela media'],
+                ['El aumento de la oferta académica']
               ],
               x: 'Incertidumbre, fragmentación, desocupación y precarización atraviesan los problemas vocacionales.' },
             { id: 'ras-5.2', ty: 'mc', tr: 1, c: 1,
@@ -911,7 +905,7 @@ OVO.addUnit({
               q: 'Decimos “soy ingeniero” y no “hago ingeniería”. ¿Qué ilustra?',
               o: [
                 '*Que la elección es un hacer que va construyendo el ser',
-                ['Que la profesión es una máscara', 'Eso se acerca a la seudoidentidad de López Bonelli.'],
+                ['Que la profesión es una máscara', 'Eso se parece a la seudoidentidad, otro concepto.'],
                 ['Que la vocación es hereditaria'],
                 ['Que la identidad vocacional termina con el título']
               ],
@@ -924,7 +918,16 @@ OVO.addUnit({
                 ['Informa la oferta educativa'],
                 ['Mide aptitudes e intereses']
               ],
-              x: 'La OV es un “invento” de la modernidad: en sentido estricto facilita la elección de objetos; en sentido amplio, el reconocimiento de la posición deseante.' }
+              x: 'La OV es un “invento” de la modernidad: en sentido estricto facilita la elección de objetos; en sentido amplio, el reconocimiento de la posición deseante.' },
+            { id: 'ras-5.5', ty: 'mc', tr: 2, k: 'idea', c: 1,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que lo vocacional es un campo donde se cruzan lo subjetivo y lo social: la OV ayuda a reconocer la posición deseante, no a descubrir una vocación oculta',
+                ['Que la vocación es innata y el psicólogo la descubre', 'Es la idea que se descarta.'],
+                ['Que la libre elección está garantizada', 'Hay que des-mistificarla.'],
+                ['Que la OV es un trámite informativo']
+              ],
+              x: 'Vocación como horizonte, lo vocacional como campo y un paradigma crítico que articula lo singular con lo colectivo.' }
           ]
         }
       ],
@@ -937,7 +940,7 @@ OVO.addUnit({
           'Elegir es proceso y acto; hay que des-mistificar la “libre elección”.'
         ],
         frase: 'La vocación “no es, es un ser siendo”.',
-        ojo: 'Proceso y acto (Rascovan) no es lo mismo que proceso direccional (López Bonelli). Y él critica a las dos modalidades, también a la clínica.'
+        ojo: 'La crítica es a las dos modalidades, también a la clínica: las dos tratan el contexto como escenografía.'
       },
       flash: [
         'La vocación “no es, es un ser siendo”.',
@@ -953,7 +956,7 @@ OVO.addUnit({
     /* ───────────────────────── ROCHA ───────────────────────── */
     {
       id: 'rocha', name: 'Marcelo Rocha', short: 'Rocha', ini: 'MR',
-      emb: '<path d="M4 5.5h16V16H10l-6 4.5z"/><path d="M8.5 10.75h.01M12 10.75h.01M15.5 10.75h.01"/>',
+      theme: 'OV y discapacidad', emb: 'bubble',
       src: 'Capítulos sobre OV y discapacidad', note: 'Entra todo', star: true,
       pre: {
         q: 'Antes de leer, apostá: una persona con discapacidad intelectual, ¿puede elegir quién ser?',
@@ -993,7 +996,7 @@ OVO.addUnit({
               o: [
                 '*Que al nacer, el hijo real reemplaza al soñado',
                 ['El duelo del propio sujeto cuando adquiere la discapacidad', 'Eso pasa en la discapacidad adquirida.'],
-                ['El duelo por las carreras no elegidas', 'Es el duelo vocacional de López Bonelli.'],
+                ['El duelo por las carreras no elegidas', 'Es el duelo vocacional, otro tema.'],
                 ['El duelo de los padres cuando el hijo se va de casa']
               ],
               x: 'La madre es el agente de intermediación simbólica: si no habilita la metáfora paterna, el niño queda en un lugar “de puro real”.' },
@@ -1022,27 +1025,27 @@ OVO.addUnit({
           ],
           qs: [
             { id: 'roc-2.1', ty: 'mc', tr: 1, c: 0,
-              q: '¿Qué es el narcisismo trasvasante (Bleichmar, vía Silberkasten)?',
+              q: '¿Qué es el narcisismo trasvasante?',
               o: [
-                '*Para que el cuerpo se vuelva propio, la madre debe ceder algo de sí',
-                ['El reordenamiento narcisista del adolescente que elige', 'Es Cibeira, hablando del sujeto que elige.'],
+                '*Que para que el cuerpo se vuelva propio, la madre debe ceder algo de sí',
+                ['El reordenamiento narcisista del adolescente que elige'],
                 ['La omnipotencia que se duela al elegir'],
-                ['La identificación con el agresor', 'Es la identidad negativa de López Bonelli.']
+                ['La identificación con el agresor']
               ],
               x: 'De eso depende que el sujeto quede como objeto a cuidar o pueda advenir como objeto de deseo.' },
             { id: 'roc-2.2', ty: 'mc', tr: 1, c: 1,
               q: '¿Cuál es el heredero de los obstáculos para salir del Edipo?',
-              o: ['*El negativismo (“no quiere”, “no puede”)', ['La seudoidentidad'], ['La identidad negativa', 'Es una patología de la identidad vocacional (López Bonelli).'], ['El furor sanandi', 'Es un riesgo del orientador (Suárez).']],
+              o: ['*El negativismo (“no quiere”, “no puede”)', ['La seudoidentidad'], ['La identidad negativa'], ['El furor sanandi']],
               x: 'El negativismo: “no quiere”, “no puede”.' },
             { id: 'roc-2.3', ty: 'multi', tr: 2, c: 1,
-              q: '¿Cuáles son obstáculos para salir del Edipo (Silberkasten)?',
+              q: '¿Cuáles son obstáculos para salir del Edipo?',
               o: [
                 '*Dificultad para un proyecto identificatorio a futuro (el “No” como corsé del yo)',
                 '*Necesidades autoconservativas que impiden abandonar el objeto',
-                '*Imposibilidad del “asesinato” del padre (Winnicott)',
+                '*Imposibilidad del “asesinato” del padre',
                 '*Falta de grupo de pertenencia',
                 ['Exceso de información sobre carreras'],
-                ['Desempleo estructural', 'Es el mundo del trabajo en Cibeira.']
+                ['Desempleo estructural']
               ],
               x: 'Cuatro obstáculos; su heredero es el negativismo.' },
             { id: 'roc-2.4', ty: 'mc', tr: 1, c: 2,
@@ -1100,7 +1103,7 @@ OVO.addUnit({
               x: 'El deseo queda obturado porque el sujeto ocupa el lugar de objeto a cuidar: se le compra ropa o se lo anota en talleres sin consultarle.' },
             { id: 'roc-3.4', ty: 'multi', tr: 2, c: 1,
               q: 'En el pasaje a la adultez, ¿qué pesa?',
-              o: ['*Sobreprotección', '*Infantilización', '*Caridad', '*Lástima', ['Omnipotencia'], ['Meritocracia', 'El discurso meritocrático aparece en Suárez.']],
+              o: ['*Sobreprotección', '*Infantilización', '*Caridad', '*Lástima', ['Omnipotencia'], ['Meritocracia']],
               x: 'No hay rito ni espacio instituido: pesan la sobreprotección y los imaginarios de infantilización, caridad y lástima.' }
           ]
         },
@@ -1141,7 +1144,7 @@ OVO.addUnit({
               ],
               x: 'La OV funciona como un corte que habilita cambiar de posición.' },
             { id: 'roc-4.3', ty: 'mc', tr: 2, c: 2,
-              q: 'Según Rocha (con Mannoni), ¿de qué depende el proyecto autónomo?',
+              q: 'Según Rocha, ¿de qué depende el proyecto autónomo?',
               o: [
                 '*Menos del cociente intelectual que del lugar en el discurso materno, en la familia y en el otro social',
                 ['Sobre todo del cociente intelectual'],
@@ -1222,10 +1225,6 @@ OVO.addUnit({
                 ['El diagnóstico médico']
               ],
               x: 'Fantasmática familiar, trayectos y el papel del Estado y la sociedad.' },
-            { id: 'roc-6.3', ty: 'mc', tr: 2, k: 'link', c: 0,
-              q: 'En Rocha aparecen Bauman y Rascovan. ¿Qué prefiere Rascovan?',
-              o: ['*Hablar de subjetividad, que se conforma con otros', ['Hablar de identidad como algo no cerrado', 'Esa es la idea de Bauman.'], ['Hablar de identidades selladas'], ['Hablar de vocación como llamado interno']],
-              x: 'Bauman: identidad no cerrada. Rascovan: subjetividad, que se conforma con otros.' },
             { id: 'roc-6.4', ty: 'mc', tr: 1, k: 'case', c: 1,
               q: 'En el caso de Daniel, ¿qué le permite descubrir Técnico en sonido?',
               o: ['*Un dispositivo de grupo pequeño (“cartel”)', ['Un test de aptitudes'], ['La orientación virtual', 'Eso es en el caso de Emilia.'], ['El veredicto médico']],
@@ -1247,7 +1246,16 @@ OVO.addUnit({
                 ['Los dos terminaron en una carrera universitaria'],
                 ['En los dos la familia reconoce bien los límites']
               ],
-              x: 'Para el examen: aplicalo a Daniel o a Emilia. Deseo propio frente al familiar, límites sin destino prefijado.' }
+              x: 'Para el examen: aplicalo a Daniel o a Emilia. Deseo propio frente al familiar, límites sin destino prefijado.' },
+            { id: 'roc-6.7', ty: 'mc', tr: 2, k: 'idea', c: 2,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que hace falta escuchar a un sujeto deseante, más allá del veredicto médico y del mandato familiar',
+                ['Que la OV con discapacidad es una tarea de rehabilitación', 'Eso es la Terapia Ocupacional.'],
+                ['Que el diagnóstico define qué puede elegir cada persona'],
+                ['Que la familia es quien elige']
+              ],
+              x: 'La discapacidad no impide desear ni elegir: el psicólogo despatologiza y produce subjetividad.' }
           ]
         }
       ],
@@ -1260,7 +1268,7 @@ OVO.addUnit({
           'La OV produce cortes simbólicos y desmantela la discapacidad a través del grupo.'
         ],
         frase: 'La discapacidad no impide que una persona pueda desear ni tampoco elegir quién ser en la vida.',
-        ojo: 'La OV no es Terapia Ocupacional: no trabaja en el eje rehabilitativo, sino en la producción de subjetividad. Rocha vuelve en la Unidad 3, con el rol del orientador.'
+        ojo: 'La OV no es Terapia Ocupacional: no trabaja en el eje rehabilitativo, sino en la producción de subjetividad.'
       },
       flash: [
         'La discapacidad no impide desear ni elegir quién ser en la vida.',
@@ -1276,7 +1284,7 @@ OVO.addUnit({
     /* ───────────────────────── SUÁREZ ───────────────────────── */
     {
       id: 'suarez', name: 'Gabriela Suárez', short: 'Suárez', ini: 'GS',
-      emb: '<rect x="2.5" y="9" width="11" height="6" rx="3"/><rect x="10.5" y="9" width="11" height="6" rx="3"/>',
+      theme: 'Jóvenes de sectores populares', emb: 'links',
       src: 'OV con jóvenes de sectores populares que quedaron afuera del sistema',
       pre: {
         q: 'Antes de leer, apostá: con jóvenes que quedaron afuera del sistema, ¿orientar empieza por elegir una carrera?',
@@ -1300,15 +1308,15 @@ OVO.addUnit({
                 ['Los hijos de familias con negocio propio']
               ],
               x: 'Viven la escuela como un lugar ajeno y cargan con un discurso meritocrático.' },
-            { id: 'sua-1.2', ty: 'mc', tr: 1, k: 'link', c: 0,
-              q: 'Suárez usa un concepto de Castel. ¿Cuál es, y dónde apareció Castel antes?',
+            { id: 'sua-1.5', ty: 'mc', tr: 1, c: 0,
+              q: '¿Qué daño dejaron las políticas neoliberales, según Suárez?',
               o: [
-                '*Desafiliación; antes, en Rascovan, con la “metamorfosis de la cuestión social”',
-                ['Crisis de transmisión; antes, en Cibeira', 'La crisis de transmisión es de Kaës.'],
-                ['Objetividad de primer orden; antes, en Rascovan', 'Es de Bourdieu.'],
-                ['Transdisciplina; antes, en Rascovan', 'Es de Ana María Fernández.']
+                '*Desocupación, ruptura del lazo social y desafiliación',
+                ['Más oferta de carreras'],
+                ['Una escuela más exigente'],
+                ['Más moratoria para los adolescentes']
               ],
-              x: 'Castel aparece dos veces en la unidad: metamorfosis de la cuestión social (Rascovan) y desafiliación (Suárez).' },
+              x: 'Los jóvenes más vulnerables son la tercera generación de desempleados.' },
             { id: 'sua-1.3', ty: 'mc', tr: 2, c: 0,
               q: '¿Qué hace el discurso meritocrático con estos jóvenes?',
               o: ['*Convierte sus derechos no cumplidos en fracasos personales', ['Les garantiza movilidad social'], ['Les da la moratoria social'], ['Los reconoce como sujetos de derechos']],
@@ -1337,7 +1345,7 @@ OVO.addUnit({
               ],
               x: 'También hay que trabajar las representaciones que le cierran caminos.' },
             { id: 'sua-2.2', ty: 'mc', tr: 1, c: 0,
-              q: '¿Qué es la “posición fraterna” (Duschatzky)?',
+              q: '¿Qué es la “posición fraterna”?',
               o: [
                 '*Una posición hecha de confianza, responsabilidad y afecto, desde la que se arman estrategias de ligadura',
                 ['Una posición neutral'],
@@ -1357,7 +1365,16 @@ OVO.addUnit({
             { id: 'sua-2.4', ty: 'multi', tr: 2, c: 1,
               q: 'En el Envión, ¿qué puede ser “elegir”?',
               o: ['*Volver a la escuela', '*Armar un currículum', '*Animarse a un estudio superior', ['Aceptar el trabajo precario del entorno'], ['Esperar a tener certezas']],
-              x: 'Se trata de abrir caminos que el joven creía vedados.' }
+              x: 'Se trata de abrir caminos que el joven creía vedados.' },
+            { id: 'sua-2.5', ty: 'mc', tr: 2, k: 'idea', c: 1,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que orientar es reconocer a un sujeto de derechos y abrir caminos que creía vedados, no solo elegir una carrera',
+                ['Que con jóvenes vulnerables alcanza con informar la oferta'],
+                ['Que el orientador tiene que dar respuestas rápidas', 'Al revés: saber esperar, sin furor sanandi.'],
+                ['Que la meritocracia explica sus resultados', 'Es el discurso que convierte derechos no cumplidos en fracasos personales.']
+              ],
+              x: 'Con sujetos vulnerabilizados, la OV empieza por el reconocimiento y la ligadura.' }
           ]
         }
       ],
@@ -1370,7 +1387,7 @@ OVO.addUnit({
           'Saber esperar, sin furor sanandi; abrir caminos que el joven creía vedados.'
         ],
         frase: 'Orientar no empieza por elegir una carrera.',
-        ojo: 'Castel aparece dos veces: en Rascovan, con la “metamorfosis de la cuestión social”; en Suárez, con la desafiliación.'
+        ojo: 'Los derechos no cumplidos no son fracasos personales: eso es lo que hace creer el discurso meritocrático.'
       },
       flash: [
         'Los jóvenes más vulnerables son la tercera generación de desempleados.',
@@ -1384,7 +1401,7 @@ OVO.addUnit({
     /* ───────────────────────── GULLCO ───────────────────────── */
     {
       id: 'gullco', name: 'Adriana Gullco', short: 'Gullco', ini: 'AG',
-      emb: '<circle cx="7.2" cy="7.5" r="3.4"/><path d="M16.8 4.2 20.6 11h-7.6z"/><rect x="3.8" y="14.2" width="6.6" height="6.6" rx="1.2"/><path d="M13.6 17.5c1.6-3.2 5.4-3.2 7 0-1.6 3.2-5.4 3.2-7 0z"/>',
+      theme: 'OV y sujetos trans', emb: 'shapes',
       src: '“Orientación vocacional y sujetos trans”',
       pre: {
         q: 'Antes de leer, apostá: “lo diverso”, ¿es lo que se aparta de la norma?',
@@ -1412,20 +1429,11 @@ OVO.addUnit({
               q: '¿Qué propone Gullco frente a la lógica de la diferencia?',
               o: [
                 '*La lógica de la multiplicidad: lo diverso como abundancia de formas de ser y no como patología',
-                ['El paradigma de la complejidad', 'Es de Morin, en Cibeira.'],
-                ['Una lógica binaria más inclusiva'],
-                ['La transdisciplina', 'Es de Ana María Fernández, en Rascovan.']
+                ['El paradigma de la complejidad', 'Es otra idea de la unidad, sobre cómo pensar la elección.'],
+                ['Una lógica binaria más inclusiva', 'Lo binario es justo lo que critica.'],
+                ['La transdisciplina']
               ],
               x: 'La lógica de la diferencia produce una “diferencia desigualada”.' },
-            { id: 'gul-1.3', ty: 'mc', tr: 1, k: 'link', c: 1,
-              q: 'La “diferencia desigualada” es de Ana María Fernández. ¿En qué otro autor de la unidad apareció ella?',
-              o: [
-                '*En Rascovan, con la noción de transdisciplina',
-                ['En Cibeira, con el paradigma de la complejidad', 'La complejidad es de Morin; la incertidumbre, de Prigogine.'],
-                ['En Rocha, con el narcisismo trasvasante', 'Es de Bleichmar, vía Silberkasten.'],
-                ['En Suárez, con la desafiliación', 'Es de Castel.']
-              ],
-              x: 'Ana María Fernández: transdisciplina (en Rascovan) y diferencia desigualada (en Gullco).' },
             { id: 'gul-1.4', ty: 'multi', tr: 2, c: 1,
               q: '¿Cómo es la lógica de la diferencia?',
               o: ['*Binaria', '*Atributiva', '*Jerárquica', ['Múltiple', 'Es la lógica que propone Gullco en su lugar.'], ['Transdisciplinaria']],
@@ -1463,10 +1471,6 @@ OVO.addUnit({
                 ['Los resultados inesperados de un test']
               ],
               x: 'Como decía Bourdieu, para dominar el futuro hay que controlar el presente.' },
-            { id: 'gul-2.3', ty: 'mc', tr: 2, k: 'who', c: 1,
-              q: '“Para dominar el futuro hay que controlar el presente”. ¿De quién es la idea que retoma Gullco?',
-              o: ['*Bourdieu', ['Castel'], ['Ana María Fernández'], ['Castoriadis', 'De Castoriadis, Rascovan toma “pensar lo que hacemos y saber lo que pensamos”.']],
-              x: 'Bourdieu aparece varias veces: objetividad de primer orden (Rascovan) y esta idea (Gullco).' },
             { id: 'gul-2.4', ty: 'mc', tr: 1, c: 2,
               q: '¿Cuál es la tarea del orientador según Gullco?',
               o: [
@@ -1480,7 +1484,16 @@ OVO.addUnit({
               q: 'Una parte está mal. Tocala.',
               s: ['La existencia del bachillerato', '*confirma', 'que el único destino de las personas trans', 'está por fuera del saber y del reconocimiento social.'],
               fix: 'Lo discute: entre el 40 y el 50 % de quienes egresan son personas trans con inserción universitaria.',
-              x: 'Deconstruir lo que parece inevitable.' }
+              x: 'Deconstruir lo que parece inevitable.' },
+            { id: 'gul-2.6', ty: 'mc', tr: 2, k: 'idea', c: 2,
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta este tema?',
+              o: [
+                '*Que quien elige es el sujeto, y el orientador deconstruye prejuicios sobre lo que parece inevitable',
+                ['Que hay que evaluar qué trayectorias son posibles para cada grupo', 'La práctica puede esconder justamente esos prejuicios.'],
+                ['Que un test puede elegir por la persona'],
+                ['Que lo diverso es una patología a tratar']
+              ],
+              x: 'Lógica de la multiplicidad, “impensables” y repreguntar por los sentidos.' }
           ]
         }
       ],
@@ -1493,7 +1506,7 @@ OVO.addUnit({
           'La tarea: repreguntar por los sentidos y deconstruir lo que parece inevitable.'
         ],
         frase: 'Para dominar el futuro hay que controlar el presente (Bourdieu).',
-        ojo: 'La lógica de la multiplicidad (Gullco) no es el paradigma de la complejidad (Cibeira, con Morin).'
+        ojo: 'Lo diverso no es lo que se aparta de una norma: es abundancia de formas de ser.'
       },
       flash: [
         'Propone la lógica de la multiplicidad.',
@@ -1507,117 +1520,57 @@ OVO.addUnit({
 
   /* ───────────────────────── JEFE DE LA UNIDAD ───────────────────────── */
   boss: {
-    need: 7,
+    name: 'El Oráculo del Test',
+    taunt: 'Contestá mis 200 preguntas y te digo qué carrera seguir. Sin vueltas.',
+    defeat: '¿Sin puntajes… quién elige, entonces?',
     qs: [
-      { id: 'u1-jefe.1', ty: 'multi', star: false,
-        q: '¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo? Elegí las ideas que van en tu respuesta.',
+      { id: 'u1-boss.1', ty: 'mc', star: false,
+        q: '¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo?',
         o: [
-          '*Elegir pone en juego a un sujeto deseante atravesado por su contexto',
-          '*La definición de Cibeira: generar las mejores condiciones para realizar una elección',
-          '*El contraste entre la modalidad actuarial y la clínica',
-          '*Un cierre con el paradigma crítico de Rascovan',
-          ['Solo un psicólogo puede administrar tests de aptitudes', 'Es un argumento actuarial: justo lo que la materia discute.'],
-          ['La vocación está oculta y el profesional sabe descubrirla', 'Es la concepción que critica Rascovan.'],
-          ['El orientador sabe qué carrera conviene y la aconseja', 'El orientador no elige por el otro (Cibeira) ni aconseja (clínica).']
+          '*Porque elegir pone en juego a un sujeto deseante atravesado por su contexto, y hace falta alguien formado para escucharlo',
+          ['Porque solo un psicólogo puede aplicar tests de aptitudes', 'Es el argumento actuarial que la materia discute.'],
+          ['Porque el psicólogo sabe qué carrera le conviene a cada uno', 'El orientador no elige por el otro.'],
+          ['Porque la vocación está oculta y hay que descubrirla con técnicas', 'Es la idea de vocación que la materia descarta.']
         ],
         x: 'Clave: elegir pone en juego a un sujeto deseante atravesado por su contexto. Definí la OVO con Cibeira, contrastá actuarial y clínica, y cerrá con el paradigma crítico de Rascovan.' },
-      { id: 'u1-jefe.2', ty: 'multi', star: true,
-        q: '“Lo vocacional es un campo y no un objeto”. ¿Qué ideas van?',
-        o: [
-          '*El cruce de variables sociales, políticas, económicas, culturales y psicológicas',
-          '*La “caja de herramientas” de saberes (transdisciplina)',
-          '*La perspectiva social: objetividad de primer orden (Bourdieu)',
-          '*La perspectiva subjetiva: no hay un objeto necesario para un sujeto',
-          '*Las tres categorías: subjetividad, educación y trabajo',
-          ['Lo aborda una sola disciplina, la psicología', 'Al revés: es irreductible a una sola disciplina.'],
-          ['Los cuatro períodos de Germain', 'Es otro tema (López Bonelli).']
-        ],
-        x: 'Clave: cruce de variables, caja de herramientas, perspectiva social (Bourdieu) y subjetiva (no hay un objeto necesario); subjetividad, educación y trabajo.' },
-      { id: 'u1-jefe.3', ty: 'multi', star: true,
-        q: 'Actuarial vs. clínica. ¿Qué crítica les hace Rascovan a las dos? ¿Qué ideas van?',
-        o: [
-          '*Del “cuánto puntaje tiene y qué elige” al “quién es y cómo elige”',
-          '*Las dos recortan el problema en lo individual',
-          '*Las dos tratan el contexto como escenografía',
-          ['Para Rascovan, la clínica sí trata el contexto como texto', 'No: les critica lo mismo a las dos.'],
-          ['La diferencia es que la clínica nunca usa tests', 'El esquema es extremo: la clínica puede usar tests.'],
-          ['Rascovan propone volver a la modalidad actuarial', 'Propone un paradigma crítico.']
-        ],
-        x: 'Clave: del “cuánto puntaje tiene” al “quién es y cómo elige”; las dos recortan lo individual y tratan el contexto como escenografía.' },
-      { id: 'u1-jefe.4', ty: 'multi', star: true,
-        q: '¿Qué es la vocación para Rascovan? ¿Qué ideas van?',
-        o: [
-          '*Vocatio y vocare',
-          '*Descubrirla y construirla comparten un paradigma lineal',
-          '*La vocación como búsqueda',
-          '*La metáfora del horizonte',
-          '*“Un ser siendo”',
-          ['Es hereditaria: hay que descubrirla', 'Es la concepción científica que critica.'],
-          ['Un llamado innato hacia una única actividad', 'Así entendida, para Rascovan no existe.']
-        ],
+      { id: 'u1-boss.2', ty: 'cls',
+        q: '¿Modalidad actuarial o clínica?',
+        cats: ['Actuarial', 'Clínica'],
+        items: [['“Cuánto puntaje tiene y qué elige”', 0], ['“Quién es y cómo elige”', 1], ['El orientado como objeto de medición', 0], ['El esclarecimiento a través de la entrevista', 1], ['Aconseja, dictamina', 0], ['Esclarece, refleja, señala, pero no aconseja', 1]],
+        x: 'Clave: del “cuánto puntaje tiene” al “quién es y cómo elige”.' },
+      { id: 'u1-boss.3', ty: 'mc',
+        q: '¿Qué crítica se les hace a las dos modalidades, la actuarial y la clínica?',
+        o: ['*Que las dos recortan el problema en lo individual y tratan el contexto como escenografía', ['Que la clínica no usa tests'], ['Que la actuarial escucha demasiado'], ['Que ninguna de las dos usa entrevistas']],
+        x: 'Clave: las dos recortan lo individual y tratan el contexto como escenografía, no como “un contexto que se hace texto”.' },
+      { id: 'u1-boss.4', ty: 'mc',
+        q: '“Lo vocacional es un campo y no un objeto”. ¿Por qué?',
+        o: ['*Porque en él se cruzan variables sociales, políticas, económicas, culturales y psicológicas que ninguna disciplina agota sola', ['Porque la vocación es un objeto que hay que medir'], ['Porque lo estudia solo la psicología'], ['Porque no tiene relación con el trabajo']],
+        x: 'Clave: cruce de variables, caja de herramientas, perspectiva social y subjetiva (no hay un objeto necesario); subjetividad, educación y trabajo.' },
+      { id: 'u1-boss.5', ty: 'cloze', def: true,
+        q: 'Completá la idea de vocación.',
+        text: 'Vocatio es el llamado {0}; vocare, el {1}. Descubrirla y construirla comparten un paradigma {2}. La vocación es un {3}: “no es, es un ser siendo”.',
+        b: [['*externo', 'interno', 'heredado'], ['*interno', 'externo', 'familiar'], ['*lineal', 'crítico', 'complejo'], ['*horizonte', 'destino', 'puntaje']],
         x: 'Clave: vocatio y vocare; descubrir y construir comparten un paradigma lineal; búsqueda, horizonte, “un ser siendo”.' },
-      { id: 'u1-jefe.5', ty: 'multi', star: true,
-        q: 'Cibeira: campos, paradigma y trabajo. ¿Qué ideas van?',
-        o: [
-          '*Los tres campos: sujeto, instituciones educativas y mundo del trabajo',
-          '*La complejidad (Morin y Prigogine)',
-          '*El desempleo estructural',
-          '*La posición ética del orientador',
-          ['La lógica de la multiplicidad', 'Es de Gullco.'],
-          ['La OV como “invento” de la modernidad', 'Es de Rascovan.'],
-          ['Lo vocacional como campo y no como objeto', 'Es de Rascovan.']
-        ],
-        x: 'Clave: los tres campos, la complejidad (Morin y Prigogine), el desempleo estructural y la posición ética.' },
-      { id: 'u1-jefe.6', ty: 'multi', star: true,
-        q: 'Los cuatro períodos de Germain. ¿Dónde se ubica López Bonelli? ¿Qué ideas van?',
-        o: [
-          '*Van del examen psicotécnico a lo sociológico',
-          '*Examen psicotécnico, inclusión de la historia personal, dinámico y sociológico',
-          '*López Bonelli se ubica en los dos últimos',
-          '*En Argentina los períodos coexisten',
-          ['Fantaseado, tentativo y realista', 'Son los períodos de la elección (Ginzberg).'],
-          ['López Bonelli se ubica en el examen psicotécnico', 'Se ubica en los dos últimos.'],
-          ['El sociológico reemplaza al dinámico', 'Es compatible con el 3.º.']
-        ],
-        x: 'Clave: del examen psicotécnico a lo sociológico; ella, en los dos últimos.' },
-      { id: 'u1-jefe.7', ty: 'multi', star: true,
-        q: '¿Por qué la elección es un proceso? ¿Qué ideas van?',
-        o: [
-          '*Los períodos de Ginzberg',
-          '*El duelo: “elegir es renunciar”',
-          '*La identidad vocacional',
-          '*Seudoidentidad e identidad negativa',
-          '*Para Rascovan, proceso y acto',
-          ['Es un hecho instantáneo al terminar la secundaria', 'Es la postura (Parsons) que discute López Bonelli.'],
-          ['Termina al ingresar a la carrera', 'No termina con el ingreso.']
-        ],
-        x: 'Clave: Ginzberg, duelo (“elegir es renunciar”), identidad vocacional, seudoidentidad e identidad negativa; para Rascovan, proceso y acto.' },
-      { id: 'u1-jefe.8', ty: 'multi', star: true,
-        q: 'OVO y discapacidad. ¿Qué ideas van?',
-        o: [
-          '*El sujeto con discapacidad es un sujeto deseante',
-          '*Los veredictos y la tarea de despatologizar',
-          '*Los seis puntos',
-          '*La pregunta que formula la familia',
-          '*Los cortes simbólicos',
-          '*Aplicarlo a Daniel o a Emilia: deseo propio frente al familiar',
-          ['La OV con discapacidad trabaja en el eje rehabilitativo', 'Eso es la Terapia Ocupacional.'],
-          ['El proyecto autónomo depende sobre todo del cociente intelectual', 'Depende menos del CI que del lugar en el discurso materno.']
-        ],
-        x: 'Clave: sujeto deseante, veredictos, despatologizar, los seis puntos, la pregunta que formula la familia, cortes simbólicos. Aplicalo a Daniel o a Emilia: deseo propio frente al familiar, límites sin destino prefijado.' },
-      { id: 'u1-jefe.9', ty: 'multi', star: false,
-        q: 'OVO con sujetos vulnerabilizados. ¿Qué ideas van?',
-        o: [
-          '*Suárez: el joven como sujeto de derechos',
-          '*Suárez: estrategias de ligadura',
-          '*Suárez: saber esperar',
-          '*Gullco: la lógica de la multiplicidad',
-          '*Gullco: los “impensables”',
-          '*Gullco: deconstruir lo que parece inevitable',
-          ['Suárez: el joven como beneficiario de un plan', 'Es justo lo que Suárez discute.'],
-          ['Gullco: la lógica de la diferencia como forma de inclusión', 'Gullco la critica: produce una diferencia desigualada.']
-        ],
-        x: 'Clave: Suárez: sujeto de derechos, ligadura, espera. Gullco: lógica de la multiplicidad, “impensables”, deconstruir lo que parece inevitable.' }
+      { id: 'u1-boss.6', ty: 'order',
+        q: 'Ordená los cuatro períodos de la OV.',
+        items: ['Examen psicotécnico', 'Inclusión de la historia personal', 'Dinámico', 'Sociológico'],
+        x: 'Clave: del examen psicotécnico a lo sociológico; López Bonelli se ubica en los dos últimos.' },
+      { id: 'u1-boss.7', ty: 'mc',
+        q: '¿Por qué la elección es un proceso?',
+        o: ['*Porque es una serie de decisiones ligadas a la historia y a las identificaciones, que se orienta a una identidad vocacional y culmina en un acto que implica renunciar', ['Porque lleva varios años de tests'], ['Porque depende de la oferta de cada año'], ['Porque se decide al terminar la secundaria', 'Esa es la idea de hecho instantáneo que se discute.']],
+        x: 'Clave: períodos de la elección, duelo (“elegir es renunciar”), identidad vocacional, seudoidentidad e identidad negativa; proceso y acto.' },
+      { id: 'u1-boss.8', ty: 'match',
+        q: 'La OVO como campo: uní cada idea con su contenido.',
+        pairs: [['Tres campos', 'Sujeto, instituciones educativas y mundo del trabajo'], ['Complejidad', 'La elección expresa posibilidades, no certidumbres'], ['Mundo del trabajo', 'Desempleo estructural'], ['Posición ética', 'Hacer una apuesta por el sujeto']],
+        x: 'Clave: los tres campos, la complejidad, el desempleo estructural y la posición ética.' },
+      { id: 'u1-boss.9', ty: 'mc', k: 'case',
+        q: 'Emilia estudia una carrera que responde al deseo materno, y la madre “habla por ella”. Desde OV y discapacidad, ¿qué hace el orientador?',
+        o: ['*Escucha el deseo de Emilia y no el veredicto ni el mandato familiar, sin fijarle un destino', ['Confirma la carrera que eligió la madre'], ['La deriva a Terapia Ocupacional'], ['Le toma un test de aptitudes para decidir']],
+        x: 'Clave: sujeto deseante, veredictos, despatologizar, los seis puntos, la pregunta que formula la familia, cortes simbólicos. Deseo propio frente al familiar, límites sin destino prefijado.' },
+      { id: 'u1-boss.10', ty: 'mc', star: false,
+        q: 'Con sujetos vulnerabilizados, ¿qué posición toma el orientador?',
+        o: ['*Reconoce al sujeto de derechos, sabe esperar y deconstruye lo que parece inevitable', ['Lo trata como beneficiario de un plan y le informa la oferta', 'Es justo lo que se discute.'], ['Le aplica un test para ver qué trayectorias le son posibles'], ['Le garantiza una inserción universitaria']],
+        x: 'Clave: sujeto de derechos, ligadura y espera; lógica de la multiplicidad, “impensables” y deconstruir lo que parece inevitable.' }
     ],
     box: [
       { ul: [
