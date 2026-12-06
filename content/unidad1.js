@@ -622,7 +622,16 @@ OVO.addUnit({
                 ['Se arma más rápido'],
                 ['No incluye identificaciones']
               ],
-              x: 'La identidad negativa y la seudoidentidad pueden ser transitorias; la identidad propia es síntesis, elaboración y sublimación.' }
+              x: 'La identidad negativa y la seudoidentidad pueden ser transitorias; la identidad propia es síntesis, elaboración y sublimación.' },
+            { id: 'lb-9.5', ty: 'mc', tr: 2, k: 'idea', c: [0, 1],
+              q: 'La Unidad 1 pregunta por qué la OVO es una práctica propia del psicólogo. ¿Qué aporta pensar cómo se elige?',
+              o: [
+                '*Que elegir es un proceso que pone en juego la identidad y supone duelos: hace falta alguien formado para acompañarlo',
+                ['Que elegir es un hecho puntual que se resuelve con información', 'Es la idea de elección que se discute: no es un hecho instantáneo.'],
+                ['Que la identidad vocacional viene dada desde la infancia'],
+                ['Que el psicólogo elige la identidad que mejor le conviene al joven']
+              ],
+              x: 'Proceso, identidad y duelo: por eso la elección necesita una escucha especializada.' }
           ]
         },
         {
@@ -1520,9 +1529,9 @@ OVO.addUnit({
 
   /* ───────────────────────── JEFE DE LA UNIDAD ───────────────────────── */
   boss: {
-    name: 'El Oráculo del Test',
-    taunt: 'Contestá mis 200 preguntas y te digo qué carrera seguir. Sin vueltas.',
-    defeat: '¿Sin puntajes… quién elige, entonces?',
+    name: 'El Oráculo de los Baremos',
+    taunt: 'Doscientas preguntas, un puntaje, una carrera. Yo no escucho: yo mido.',
+    defeat: '¿Quién elige… y cómo? Eso no entra en mis baremos.',
     qs: [
       { id: 'u1-boss.1', ty: 'mc', star: false,
         q: '¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo?',

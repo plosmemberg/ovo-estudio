@@ -1,30 +1,47 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-estudio-v2';
+var CACHE = 'ovo-estudio-v3';
 var CORE = [
   './',
   './index.html',
   './app.css',
   './app.js',
+  './arte.js',
   './pixel.js',
   './content/curso.js',
+  './content/mapa.js',
   './content/unidad1.js',
   './content/unidad2.js',
   './content/unidad3.js',
   './content/unidad4.js',
   './manifest.webmanifest',
-  './fonts/literata-latin-400-normal.woff2',
-  './fonts/literata-latin-400-italic.woff2',
-  './fonts/literata-latin-600-normal.woff2',
+  './fonts/jacquard-12-latin-400-normal.woff2',
+  './fonts/eb-garamond-latin-400-normal.woff2',
+  './fonts/eb-garamond-latin-400-italic.woff2',
+  './fonts/eb-garamond-latin-600-normal.woff2',
   './fonts/pixelify-sans-latin-400-normal.woff2',
   './fonts/pixelify-sans-latin-600-normal.woff2',
+  './img/cartas.png',
+  './img/reliquias.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-64.png'
 ];
+/* Las ilustraciones de los jefes pesan más: se guardan aparte para no frenar la instalación. */
+var ART = [
+  './img/jefes/oraculo.webp',
+  './img/jefes/verdugo.webp',
+  './img/jefes/doble.webp',
+  './img/jefes/talisman.webp',
+  './img/jefes/destino.webp'
+];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(CORE).then(function () {
+      return Promise.all(ART.map(function (u) { return c.add(u).catch(function () { /* se guarda cuando se vea */ }); }));
+    });
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {

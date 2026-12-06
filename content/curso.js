@@ -2,7 +2,7 @@
    Cada unidad se carga desde su propio archivo (content/unidadN.js).
    Si el archivo no existe todavía, la unidad aparece como "Próximamente". */
 var OVO = window.OVO = {
-  version: '2.0.0',
+  version: '3.0.0',
   data: {},
   addUnit: function (d) { this.data[d.id] = d; },
   units: [

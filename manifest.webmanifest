@@ -1,17 +1,32 @@
 {
   "name": "OVO · Estudio",
   "short_name": "OVO",
-  "description": "Estudiá Orientación Vocacional y Ocupacional: lectura por bloques, preguntas de seguimiento y repaso.",
+  "description": "Estudiá Orientación Vocacional y Ocupacional: cada unidad es una red de conceptos con medallas, cartas de autor, jefes y reliquias.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#DCE6F7",
-  "theme_color": "#DCE6F7",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

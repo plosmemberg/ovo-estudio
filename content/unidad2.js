@@ -1305,9 +1305,9 @@ OVO.addUnit({
 
   /* ───────────────────────── JEFE ───────────────────────── */
   boss: {
-    name: 'El Reloj del Apuro',
-    taunt: '¡Decidí YA! Y garantizame que es la mejor carrera. Tic, tac.',
-    defeat: '¿Un tiempo necesario… para estar perdido? Se me paran las agujas.',
+    name: 'El Verdugo de la Hora',
+    taunt: 'Elegí ahora. Y que sea seguro. La hora no espera.',
+    defeat: 'Un tiempo necesario… para estar perdido. Se detiene mi reloj.',
     qs: [
       { id: 'u2-boss.1', ty: 'mc', star: false,
         q: '¿Cómo eligen los orientados?',

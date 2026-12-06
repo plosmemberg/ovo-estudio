@@ -691,16 +691,7 @@ OVO.addUnit({
         {
           id: 'eti-1', title: 'Para integrar: la dimensión ética', p: 21,
           cards: [
-            ['La cátedra cierra la unidad con Guichard: el objetivo del orientador ==“ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde”==; su tarea exige ==“un compromiso y una actitud a favor de la superación de las injusticias sociales”== y ayudar a ver que las representaciones que los jóvenes tienen de sí mismos muchas veces responden a la ideología dominante.'],
-            [
-              'Se conecta con ideas de toda la materia:',
-              { ul: [
-                'La OV no es neutral: apuesta por el sujeto (Cibeira).',
-                'Hay que des-mistificar la “libre elección” (Rascovan).',
-                'No dar garantías (Ferrari).',
-                'La clínica “esclarece, refleja, señala, pero no aconseja”, y el orientador debe conocer su propia ideología (Bohoslavsky).'
-              ] }
-            ]
+            ['La cátedra cierra la unidad con Guichard: el objetivo del orientador ==“ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde”==; su tarea exige ==“un compromiso y una actitud a favor de la superación de las injusticias sociales”== y ayudar a ver que las representaciones que los jóvenes tienen de sí mismos muchas veces responden a la ideología dominante.']
           ],
           qs: [
             { id: 'eti-1.1', ty: 'mc', tr: 1, c: 0,
@@ -721,15 +712,6 @@ OVO.addUnit({
                 ['Elegir por el joven']
               ],
               x: 'Una posición comprometida, no neutral.' },
-            { id: 'eti-1.3', ty: 'mc', tr: 1, c: 1,
-              q: '¿Qué ideas de la materia convergen en esta posición ética?',
-              o: [
-                '*La OV no es neutral, la “libre elección” se des-mistifica, no se dan garantías y se esclarece sin aconsejar',
-                ['La OV es neutral y técnica'],
-                ['El orientador garantiza la mejor carrera'],
-                ['El test decide y el orientador informa']
-              ],
-              x: 'No neutral, sin garantías, sin consejos y conociendo la propia ideología.' },
             { id: 'eti-1.4', ty: 'mc', tr: 2, c: 0,
               q: '¿Qué hay que ayudar a ver sobre las representaciones que los jóvenes tienen de sí mismos?',
               o: [
@@ -738,8 +720,33 @@ OVO.addUnit({
                 ['Que son innatas'],
                 ['Que dependen de sus aptitudes']
               ],
-              x: 'Lo que uno cree de sí también viene de la época.' },
-            { id: 'eti-1.5', ty: 'mc', tr: 2, c: 1,
+              x: 'Lo que uno cree de sí también viene de la época.' }
+          ]
+        },
+        {
+          id: 'eti-2', title: 'Lo que converge en la posición ética', p: 21,
+          cards: [
+            [
+              'Se conecta con ideas de toda la materia:',
+              { ul: [
+                'La OV no es neutral: apuesta por el sujeto (Cibeira).',
+                'Hay que des-mistificar la “libre elección” (Rascovan).',
+                'No dar garantías (Ferrari).',
+                'La clínica “esclarece, refleja, señala, pero no aconseja”, y el orientador debe conocer su propia ideología (Bohoslavsky).'
+              ] }
+            ]
+          ],
+          qs: [
+            { id: 'eti-1.3', ty: 'mc', tr: 1, c: 0,
+              q: '¿Qué ideas de la materia convergen en esta posición ética?',
+              o: [
+                '*La OV no es neutral, la “libre elección” se des-mistifica, no se dan garantías y se esclarece sin aconsejar',
+                ['La OV es neutral y técnica'],
+                ['El orientador garantiza la mejor carrera'],
+                ['El test decide y el orientador informa']
+              ],
+              x: 'No neutral, sin garantías, sin consejos y conociendo la propia ideología.' },
+            { id: 'eti-1.5', ty: 'mc', tr: 2, c: 0,
               q: 'Además de esclarecer sin aconsejar, ¿qué debe conocer el orientador?',
               o: [
                 '*Su propia ideología',
@@ -748,7 +755,7 @@ OVO.addUnit({
                 ['Nada más']
               ],
               x: 'Si no la conoce, la transmite sin saberlo.' },
-            { id: 'eti-1.6', ty: 'mc', tr: 2, k: 'idea', c: [0, 1],
+            { id: 'eti-1.6', ty: 'mc', tr: 2, k: 'idea', c: 0,
               q: 'La Unidad 3 pregunta qué posición jugamos los profesionales en la OVO. ¿Qué aporta este cierre?',
               o: [
                 '*Que la posición del orientador es ética: no neutral, comprometida con superar las injusticias, sin garantías ni consejos',
@@ -782,9 +789,9 @@ OVO.addUnit({
 
   /* ───────────────────────── JEFE ───────────────────────── */
   boss: {
-    name: 'El Espejo Simbiótico',
-    taunt: 'Mirate en mí: ese chico sos vos. Elegí por él lo que vos no pudiste.',
-    defeat: '¿Entrar y salir… sin quedarte adentro? Me hiciste añicos.',
+    name: 'El Doble del Espejo',
+    taunt: 'Mirame: soy vos. Elegí por él lo que vos no pudiste.',
+    defeat: 'Entrás… y salís. Ya no puedo retenerte en el reflejo.',
     qs: [
       { id: 'u3-boss.1', ty: 'mc', star: false,
         q: '¿Qué posición jugamos los profesionales en la OVO?',

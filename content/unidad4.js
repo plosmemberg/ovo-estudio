@@ -992,9 +992,9 @@ OVO.addUnit({
 
   /* ───────────────────────── JEFE ───────────────────────── */
   boss: {
-    name: 'El Talismán',
-    taunt: 'Tomame y la elección se resuelve sola. ¿Para qué hablar?',
-    defeat: '¿Una invitación a la palabra…? Era solo una herramienta.',
+    name: 'El Talismán de Hierro',
+    taunt: 'Ponete mi coraza: con la técnica correcta, no hace falta escuchar.',
+    defeat: 'Solo era una herramienta… y vos elegiste hablar.',
     qs: [
       { id: 'u4-boss.1', ty: 'mc', star: false,
         q: '¿Qué rol ocupan las técnicas dentro del proceso de OVO?',
