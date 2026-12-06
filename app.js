@@ -1,6 +1,7 @@
-/* OVO · Estudio — app de estudio sin conexión, gótica y en pixel art.
-   Cada mundo es una red conceptual: idea central → zonas → conceptos. Medallas por concepto,
-   cartas por autor, reliquias por jefe. Contenido en content/*.js; el progreso queda en este dispositivo. */
+/* OVO · Estudio — v4: el mapa es la pantalla.
+   Arriba está siempre el mundo: el mapa de unidades o la red de una unidad (idea central → zonas → conceptos).
+   Abajo, un cuadro de diálogo con la lectura y las preguntas. La profundidad se elige tocando:
+   el centro (lo general), una zona (lo intermedio) o un concepto (lo particular). Explorar y repasar es lo mismo. */
 (function () {
   'use strict';
 
@@ -9,9 +10,7 @@
   var DAY = 86400000;
   var SES_GAP = 30 * 60 * 1000;
   var app = document.getElementById('app');
-  var layer = document.getElementById('layer');
   var MEDAL_N = ['Sin medalla', 'Bronce', 'Plata', 'Oro'];
-  var MEDAL_C = ['none', 'bronze', 'silver', 'gold'];
 
   /* ───────────────────────── utilidades ───────────────────────── */
   function esc(s) {
@@ -38,7 +37,6 @@
   function days(t) { return t ? (now() - t) / DAY : 999; }
   function $(s, el) { return (el || document).querySelector(s); }
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function nf(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
   function pic(n, c) { return PIX.icon(n, c); }
   function gt(s) { return esc(s); }
   /* En la letra gótica la O parece una D y la I una J: esas mayúsculas, los números romanos
@@ -68,266 +66,6 @@
   function elName(n) { return n.replace(/^El /, 'el ').replace(/^La /, 'la '); }
   function aName(n) { return /^El /.test(n) ? 'al ' + n.slice(3) : 'a ' + elName(n); }
 
-  /* ───────────────────────── progreso guardado ───────────────────────── */
-  function fresh() {
-    return {
-      v: 1, created: now(), ses: { n: 0, last: 0 }, pos: null,
-      seen: {}, bd: {}, ud: {}, zc: {}, boss: {}, rel: {}, med: {}, cr: {}, cg: {}, q: {}, pre: {}, warm: -1,
-      lt: { best: 0, plays: 0 }, set: { size: 'm', snd: false }, tips: {}
-    };
-  }
-  function fixState(s) {
-    var f = fresh();
-    if (!s || typeof s !== 'object') return f;
-    Object.keys(f).forEach(function (k) {
-      if (k === 'pos') { if (typeof s.pos !== 'string') s.pos = null; return; }
-      if (s[k] == null || typeof s[k] !== typeof f[k]) s[k] = f[k];
-    });
-    if (typeof s.ses.n !== 'number') s.ses = f.ses;
-    Object.keys(f.set).forEach(function (k) { if (s.set[k] == null) s.set[k] = f.set[k]; });
-    // progreso de versiones anteriores: días de acierto y reliquias de jefes ya vencidos
-    Object.keys(s.q).forEach(function (id) {
-      var e = s.q[id];
-      if (!e || e.okd) return;
-      var n = e.ok ? e.ok.length : 0;
-      e.okd = (e.res === 'ok' || e.res === 'doubt') ? (n >= 2 ? ['antes', dayKey(e.last)] : [dayKey(e.last)]) : [];
-    });
-    Object.keys(s.boss).forEach(function (u) { if (s.boss[u] && s.boss[u].beaten && !s.rel[u]) s.rel[u] = s.boss[u].at || now(); });
-    return s;
-  }
-  var S = (function () {
-    try { var raw = localStorage.getItem(KEY); if (raw) return fixState(JSON.parse(raw)); } catch (e) { /* sin acceso */ }
-    return fresh();
-  })();
-  var saveFailed = false;
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; }
-    catch (e) { if (!saveFailed) toast('No se pudo guardar el progreso en este dispositivo.'); saveFailed = true; }
-  }
-  function touchSession() {
-    var t = now();
-    if (!S.ses.last || t - S.ses.last > SES_GAP) S.ses.n++;
-    S.ses.last = t;
-  }
-
-  /* ───────────────────────── índice del contenido ───────────────────────── */
-  var IDX;
-  function build() {
-    IDX = { units: [], unit: {}, author: {}, authors: [], block: {}, card: {}, q: {}, qs: [], terms: {}, seq: [], seqAt: {},
-      zones: [], zone: {}, concepts: [], concept: {}, cards: [], cardById: {} };
-    OVO.units.forEach(function (meta) {
-      var d = OVO.data[meta.id];
-      var mp = OVO.map && OVO.map[meta.id];
-      var u = { id: meta.id, num: meta.num, meta: meta, intro: !!meta.intro, ok: !!d, authors: [], blocks: [], qs: [], boss: null, zones: [],
-        roman: mp ? mp.roman : '', idea: mp ? mp.idea : meta.short };
-      IDX.units.push(u); IDX.unit[u.id] = u;
-      if (!d) return;
-      var terms = d.terms || {};
-      for (var k in terms) IDX.terms[k] = terms[k];
-      var addBlock = function (b, a) {
-        var bl = { id: b.id, title: b.title, star: !!b.star, p: b.p, unit: u, author: a, cards: [], qs: [], concept: null };
-        b.cards.forEach(function (els, i) {
-          var c = { id: b.id + '#' + i, i: i, els: els, block: bl };
-          bl.cards.push(c); IDX.card[c.id] = c;
-        });
-        (b.qs || []).forEach(function (q0) {
-          var q = Object.assign({}, q0, { block: bl, unit: u, author: a, star: !!b.star });
-          bl.qs.push(q); u.qs.push(q); IDX.q[q.id] = q; IDX.qs.push(q);
-        });
-        u.blocks.push(bl); if (a) a.blocks.push(bl);
-        IDX.block[bl.id] = bl;
-      };
-      (d.blocks || []).forEach(function (b) { addBlock(b, null); });
-      (d.authors || []).forEach(function (a0) {
-        var a = Object.assign({}, a0);
-        a.blocks = []; a.unit = u;
-        u.authors.push(a); IDX.author[a.id] = a; IDX.authors.push(a);
-        a0.blocks.forEach(function (b) { addBlock(b, a); });
-      });
-      if (mp) {
-        mp.zones.forEach(function (z0, zi) {
-          var z = { id: z0.id, name: z0.name, emb: z0.emb, color: z0.color, idea: z0.idea, unit: u, i: zi, concepts: [] };
-          z0.concepts.forEach(function (c0) {
-            var c = { id: c0.id, name: c0.name, short: c0.short, zone: z, unit: u, blocks: [], qs: [], cards: [] };
-            c0.blocks.forEach(function (bid) { var b = IDX.block[bid]; if (!b) return; b.concept = c; c.blocks.push(b); c.qs = c.qs.concat(b.qs); });
-            z.concepts.push(c); IDX.concepts.push(c); IDX.concept[c.id] = c;
-          });
-          u.zones.push(z); IDX.zones.push(z); IDX.zone[z.id] = z;
-        });
-      }
-      if (d.boss) {
-        u.boss = {
-          id: u.id, name: d.boss.name, taunt: d.boss.taunt, defeat: d.boss.defeat, box: d.boss.box, art: OVO.bossArt[u.id],
-          qs: d.boss.qs.map(function (q0) {
-            var q = Object.assign({}, q0, { boss: true, unit: u, block: null, author: null, star: q0.star !== false });
-            IDX.q[q.id] = q; u.qs.push(q);
-            return q;
-          })
-        };
-      }
-    });
-    (OVO.cards || []).forEach(function (c0) {
-      var cd = { id: c0.id, name: c0.name, art: c0.art, concepts: [], author: IDX.author[c0.id] || null };
-      cd.short = cd.author && cd.author.short ? cd.author.short : c0.name.split(' ').pop();
-      c0.concepts.forEach(function (cid) { var c = IDX.concept[cid]; if (c) { cd.concepts.push(c); c.cards.push(cd); } });
-      IDX.cards.push(cd); IDX.cardById[cd.id] = cd;
-    });
-    IDX.final = { id: 'final', name: OVO.finalBoss.name, taunt: OVO.finalBoss.taunt, defeat: OVO.finalBoss.defeat, art: OVO.bossArt.final, qs: [], box: null };
-    // secuencia lineal de la primera pasada: mundo → zonas → conceptos → jefe
-    var push = function (key, stp) { stp.key = key; IDX.seqAt[key] = IDX.seq.length; IDX.seq.push(stp); };
-    var addB = function (b) { b.cards.forEach(function (c) { push('C:' + c.id, { t: 'C', c: c }); }); push('K:' + b.id, { t: 'K', b: b }); };
-    var firstSeen = {};
-    IDX.units.forEach(function (u) {
-      if (!u.ok) return;
-      push('U:' + u.id, { t: 'U', u: u });
-      if (!u.zones.length) { u.blocks.forEach(addB); push('E:' + u.id, { t: 'E', u: u }); return; }
-      u.zones.forEach(function (z) {
-        z.pre = [];
-        z.concepts.forEach(function (c) { c.blocks.forEach(function (b) { if (b.author && !firstSeen[b.author.id]) { firstSeen[b.author.id] = 1; z.pre.push(b.author); } }); });
-        push('ZI:' + z.id, { t: 'ZI', z: z });
-        z.concepts.forEach(function (c) { c.blocks.forEach(addB); });
-        push('ZC:' + z.id, { t: 'ZC', z: z });
-      });
-      if (u.boss) push('B:' + u.id, { t: 'B', u: u });
-      push('E:' + u.id, { t: 'E', u: u });
-    });
-    push('F:final', { t: 'F' });
-  }
-
-  /* ───────────────────────── medallas ───────────────────────── */
-  function st(q) { return S.q[q.id]; }
-  function isRight(q) { var s = st(q); return !!s && (s.res === 'ok' || s.res === 'doubt'); }
-  function dayCount(q) { var s = st(q); return s && s.okd ? s.okd.length : 0; }
-  function rightToday(q) { var s = st(q); return !!s && !!s.okd && s.okd.indexOf(dayKey()) >= 0; }
-  function cExplored(c) { return c.blocks.length > 0 && c.blocks.every(function (b) { return S.bd[b.id]; }); }
-  function cStarted(c) { return c.blocks.some(function (b) { return S.bd[b.id] || b.cards.some(function (cd) { return S.seen[cd.id]; }); }); }
-  function liveMedal(c) {
-    if (!cExplored(c)) return 0;
-    if (!c.qs.every(isRight)) return 1;
-    if (!c.qs.every(function (q) { return dayCount(q) >= 2; })) return 2;
-    return 3;
-  }
-  function medal(c) { return Math.max(S.med[c.id] || 0, liveMedal(c)); }
-  function toSilver(c) { return c.qs.filter(function (q) { return !isRight(q); }).length; }
-  function toGold(c) { return c.qs.filter(function (q) { return dayCount(q) < 2; }); }
-  function zoneMedal(z) { return z.concepts.reduce(function (m, c) { return Math.min(m, medal(c)); }, 3); }
-  function zoneCounts(z) {
-    var n = [0, 0, 0, 0];
-    z.concepts.forEach(function (c) { var m = medal(c); for (var k = 1; k <= m; k++) n[k]++; });
-    return n;
-  }
-  function unitCounts(u) {
-    var n = [0, 0, 0, 0], t = 0;
-    u.zones.forEach(function (z) { var k = zoneCounts(z); n[1] += k[1]; n[2] += k[2]; n[3] += k[3]; t += z.concepts.length; });
-    n[0] = t;
-    return n;
-  }
-  function allCounts() {
-    var n = [0, 0, 0, 0];
-    IDX.units.forEach(function (u) { if (!u.zones.length) return; var k = unitCounts(u); for (var i = 0; i < 4; i++) n[i] += k[i]; });
-    return n;
-  }
-  function zoneExplored(z) { return z.concepts.every(cExplored); }
-  function unitExplored(u) { return u.zones.length && u.zones.every(zoneExplored); }
-  function cardState(cd) {
-    var ms = cd.concepts.map(medal);
-    return { ms: ms, n: ms.filter(function (m) { return m >= 2; }).length, revealed: ms.every(function (m) { return m >= 2; }), gold: ms.every(function (m) { return m >= 3; }) };
-  }
-  function relicsOwned() { return ['u1', 'u2', 'u3', 'u4'].filter(function (u) { return S.rel[u]; }).length; }
-  // Revisa si un concepto subió de medalla y si eso revela una carta. Devuelve los avisos.
-  function checkMedal(c) {
-    var ev = [];
-    if (!c) return ev;
-    var before = S.med[c.id] || 0, m = liveMedal(c);
-    if (m > before) {
-      S.med[c.id] = m;
-      ev.push({ medal: m, c: c });
-      c.cards.forEach(function (cd) {
-        var cs = cardState(cd);
-        if (cs.revealed && !S.cr[cd.id]) { S.cr[cd.id] = now(); ev.push({ card: cd }); }
-        if (cs.gold && !S.cg[cd.id]) { S.cg[cd.id] = now(); ev.push({ card: cd, gold: true }); }
-      });
-    }
-    return ev;
-  }
-  function evHtml(evs) {
-    return (evs || []).map(function (e) {
-      if (e.card) return '<div class="ev ev-card">' + pic('cards') + '<span>' + (e.gold ? 'La carta de <b>' + esc(e.card.name) + '</b> se doró.' : 'Se reveló la carta de <b>' + esc(e.card.name) + '</b>. Está en la Colección.') + '</span></div>';
-      return '<div class="ev ev-m' + e.medal + '">' + ART.gem(e.c.zone.color, e.medal, '', 2) + '<span><b>' + MEDAL_N[e.medal] + '</b> en «' + esc(e.c.name) + '»</span></div>';
-    }).join('');
-  }
-
-  /* ───────────────────────── respuestas y repaso ───────────────────────── */
-  function record(q, res) {
-    var s = S.q[q.id] || (S.q[q.id] = { n: 0, ok: [], okd: [], last: 0, ls: 0, res: null });
-    if (!s.okd) s.okd = [];
-    s.n++; s.last = now(); s.ls = S.ses.n; s.res = res;
-    if (res === 'ok' || res === 'doubt') {
-      var dk = dayKey();
-      if (s.okd.indexOf(dk) < 0) s.okd.push(dk);
-      if (s.okd.length > 6) s.okd = s.okd.slice(-6);
-    }
-    if (res === 'ok') {
-      if (s.ok.indexOf(S.ses.n) < 0) s.ok.push(S.ses.n);
-      if (s.ok.length > 3) s.ok = s.ok.slice(-3);
-      if (s.trap) s.fixed = 1;
-    } else if (res === 'wrong' || res === 'trap') {
-      s.ok = [];
-      if (res === 'trap') { s.trap = 1; s.fixed = 0; }
-    }
-  }
-  function isRead(q) { return q.block && !!S.bd[q.block.id]; }
-  function prio(q) {
-    var s = st(q);
-    if (!s || !s.n) return 2.2 + (q.star ? 0.4 : 0);
-    var p = 0;
-    if (s.res === 'trap') p += 4; else if (s.res === 'wrong') p += 3; else if (s.res === 'almost') p += 2.5; else if (s.res === 'doubt') p += 1.5;
-    if (dayCount(q) < 2 && !rightToday(q)) p += 1.2;
-    p += Math.min(days(s.last), 10) * 0.25;
-    if (q.star) p += 0.4;
-    if (s.trap && !s.fixed) p += 1;
-    return p + Math.random() * 0.3;
-  }
-  function byPrio(a, b) { return prio(b) - prio(a); }
-  // Lo que mueve medallas: errores, dudas y lo que espera su segundo día de acierto.
-  function dueAnswered() {
-    return IDX.qs.filter(function (q) {
-      var s = st(q);
-      if (!s || !s.n || !isRead(q) || s.ls === S.ses.n) return false;
-      if (!isRight(q)) return true;
-      return dayCount(q) < 2 && !rightToday(q);
-    });
-  }
-  function interleave(qs) {
-    var a = shuffle(qs);
-    for (var i = 1; i < a.length; i++) {
-      var ca = a[i].block && a[i].block.concept, cb = a[i - 1].block && a[i - 1].block.concept;
-      if (ca && cb && ca === cb) {
-        for (var j = i + 1; j < a.length; j++) {
-          if (!a[j].block || a[j].block.concept !== cb) { var t = a[i]; a[i] = a[j]; a[j] = t; break; }
-        }
-      }
-    }
-    return a;
-  }
-  function bossQs() { var r = []; IDX.units.forEach(function (u) { if (u.boss) r = r.concat(u.boss.qs); }); return r; }
-  function trapsOpen() { return IDX.qs.concat(bossQs()).filter(function (q) { var s = st(q); return s && s.trap && !s.fixed; }); }
-  // Preguntas para subir de medalla en un conjunto de conceptos: primero las que faltan para plata, después las del oro.
-  function medalQs(cs, cap) {
-    var silver = [], gold = [], rest = [];
-    cs.forEach(function (c) {
-      if (!cExplored(c)) return;
-      c.qs.forEach(function (q) {
-        if (!isRight(q)) silver.push(q);
-        else if (dayCount(q) < 2 && !rightToday(q)) gold.push(q);
-        else rest.push(q);
-      });
-    });
-    var pick = interleave(silver).concat(interleave(gold));
-    if (pick.length < cap) pick = pick.concat(shuffle(rest).sort(byPrio).slice(0, cap - pick.length));
-    return pick.slice(0, cap);
-  }
-
   /* ───────────────────────── sonidos (opcionales) ───────────────────────── */
   var AC = null;
   function sfx(type) {
@@ -351,223 +89,352 @@
     } catch (e) { /* sin audio */ }
   }
 
-  /* ───────────────────────── armado de sesiones ───────────────────────── */
-  var R = null;
-  var INTRO = { U: 1, ZI: 1 };
 
-  function stepDone(s) {
-    switch (s.t) {
-      case 'C': return !!S.seen[s.c.id];
-      case 'K': return !!S.bd[s.b.id];
-      case 'ZC': return !!S.zc[s.z.id];
-      case 'B': return !!S.boss[s.u.id];
-      case 'E': return !!S.ud[s.u.id];
-      case 'F': return !!S.boss.final;
-    }
-    return false;
+  /* ───────────────────────── progreso guardado ───────────────────────── */
+  function fresh() {
+    return {
+      v: 1, created: now(), ses: { n: 0, last: 0 },
+      seen: {}, bd: {}, ud: {}, nv: {}, boss: {}, rel: {}, med: {}, cr: {}, cg: {}, q: {}, pre: {},
+      at: null, lt: { best: 0, plays: 0 }, set: { size: 'm', snd: false }, tips: {}
+    };
   }
-  function skipDone(i, allowed) {
-    var ok = function (k) { return !allowed || allowed.indexOf(k) >= 0; };
-    while (i < IDX.seq.length && ok(i)) {
-      var s = IDX.seq[i];
-      if (INTRO[s.t]) {
-        var j = i;
-        while (j < IDX.seq.length && INTRO[IDX.seq[j].t] && ok(j)) j++;
-        if (j < IDX.seq.length && ok(j) && stepDone(IDX.seq[j])) { i = j; continue; }
-        return i;
-      }
-      if (!stepDone(s)) return i;
-      i++;
-    }
-    return allowed ? -1 : i;
-  }
-  function seqIndex() {
-    if (S.pos && S.pos !== 'END' && IDX.seqAt[S.pos] != null) return skipDone(IDX.seqAt[S.pos]);
-    for (var i = 0; i < IDX.seq.length; i++) {
-      var s = IDX.seq[i];
-      if (INTRO[s.t]) continue;
-      if (!stepDone(s)) {
-        var j = i;
-        while (j > 0 && INTRO[IDX.seq[j - 1].t]) j--;
-        return j;
-      }
-    }
-    return IDX.seq.length;
-  }
-  function zoneSteps(z) {
-    var a = IDX.seqAt['ZI:' + z.id], b = IDX.seqAt['ZC:' + z.id];
-    return range(b - a + 1).map(function (k) { return a + k; });
-  }
-  function takeRetries() {
-    var r = R.retry.map(function (id) { return { t: 'q', q: id, ctx: 'retry' }; });
-    R.retry = [];
-    return r;
-  }
-  function ideaQs(z) {
-    var r = [];
-    z.concepts.forEach(function (c) { c.qs.forEach(function (q) { if (q.k === 'idea') r.push(q); }); });
-    return r;
-  }
-  function bossOf(uid) { return uid === 'final' ? IDX.final : IDX.unit[uid].boss; }
-  function finalPick() {
-    var per = OVO.finalBoss.perUnit || 3, r = [];
-    IDX.units.forEach(function (u) {
-      if (!u.boss) return;
-      r = r.concat(shuffle(u.boss.qs).slice(0, per));
-      var idea = shuffle(u.qs.filter(function (q) { return q.k === 'idea'; }))[0];
-      if (idea) r.push(idea);
+  function fixState(s) {
+    var f = fresh();
+    if (!s || typeof s !== 'object') return f;
+    Object.keys(f).forEach(function (k) {
+      if (k === 'at') { if (!s.at || typeof s.at !== 'object') s.at = null; return; }
+      if (s[k] == null || typeof s[k] !== typeof f[k]) s[k] = f[k];
     });
-    return shuffle(r);
+    if (typeof s.ses.n !== 'number') s.ses = f.ses;
+    Object.keys(f.set).forEach(function (k) { if (s.set[k] == null) s.set[k] = f.set[k]; });
+    Object.keys(s.q).forEach(function (id) {
+      var e = s.q[id];
+      if (!e || e.okd) return;
+      var n = e.ok ? e.ok.length : 0;
+      e.okd = (e.res === 'ok' || e.res === 'doubt') ? (n >= 2 ? ['antes', dayKey(e.last)] : [dayKey(e.last)]) : [];
+    });
+    Object.keys(s.boss).forEach(function (u) { if (s.boss[u] && s.boss[u].beaten && !s.rel[u]) s.rel[u] = s.boss[u].at || now(); });
+    return s;
   }
-  function bossItems(uid) {
-    var b = bossOf(uid), qs = uid === 'final' ? finalPick() : shuffle(b.qs), n = qs.length;
-    R.boss = { u: uid, hp: 100, max: 100, hearts: 3, n: 0, total: n, full: Math.ceil(100 / Math.ceil(n * 0.7)), fx: null };
-    return [{ t: 'bossIntro', u: uid }]
-      .concat(qs.map(function (q) { return { t: 'q', q: q.id, ctx: 'boss', bu: uid }; }))
-      .concat([{ t: 'bossEnd', u: uid }]);
+  var S = (function () {
+    try { var raw = localStorage.getItem(KEY); if (raw) return fixState(JSON.parse(raw)); } catch (e) { /* sin acceso */ }
+    return fresh();
+  })();
+  var saveFailed = false;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; }
+    catch (e) { if (!saveFailed) toast('No se pudo guardar el progreso en este dispositivo.'); saveFailed = true; }
   }
-  function expand(s) {
-    switch (s.t) {
-      case 'U': return [{ t: 'unit', u: s.u.id }];
-      case 'ZI': {
-        var it = [{ t: 'zoneIntro', z: s.z.id }];
-        s.z.pre.forEach(function (a) { if (a.pre && S.pre[a.id] == null) it.push({ t: 'pre', a: a.id }); });
-        return it;
-      }
-      case 'C': return [{ t: 'card', c: s.c.id, fam: true }];
-      case 'K': {
-        var items = s.b.qs.filter(function (q) { return q.tr === 1; }).slice(0, 3).map(function (q) { return { t: 'q', q: q.id, ctx: 'check' }; });
-        items = items.concat(takeRetries());
-        return items.length ? items : [{ t: 'noop' }];
-      }
-      case 'ZC':
-        return ideaQs(s.z).map(function (q) { return { t: 'q', q: q.id, ctx: 'closure' }; })
-          .concat(takeRetries()).concat([{ t: 'zoneEnd', z: s.z.id }]);
-      case 'B': return bossItems(s.u.id);
-      case 'E': return [{ t: 'unitEnd', u: s.u.id }];
-      case 'F': return relicsOwned() >= 4 ? bossItems('final') : [{ t: 'end' }];
-    }
-    return [{ t: 'noop' }];
+  function touchSession() {
+    var t = now();
+    if (!S.ses.last || t - S.ses.last > SES_GAP) S.ses.n++;
+    S.ses.last = t;
   }
-  function famFill() {
-    var i;
-    if (R.mode === 'zonefam') {
-      i = skipDone(R.steps[0], R.steps);
-      if (i < 0) { if (!R.queue.length) R.queue.push({ t: 'zoneDone', z: R.o.z }); return; }
-    } else {
-      i = seqIndex();
-      if (i >= IDX.seq.length) { R.queue.push({ t: 'end' }); return; }
-      S.pos = IDX.seq[i].key;
-    }
-    var s = IDX.seq[i];
-    var items = expand(s);
-    items.forEach(function (x) { x.seq = s.key; });
-    items[items.length - 1].last = true;
-    R.queue = R.queue.concat(items);
-  }
-  function completeSeq(key) {
-    var i = IDX.seqAt[key];
-    var s = IDX.seq[i];
-    if (!s) return;
-    if (s.t === 'C') S.seen[s.c.id] = 1;
-    if (s.t === 'K') {
-      S.bd[s.b.id] = now();
-      var ev = checkMedal(s.b.concept);
-      if (ev.length && R) { R.ev = R.ev.concat(ev); sfx('medal'); }
-    }
-    if (s.t === 'ZC') S.zc[s.z.id] = now();
-    if (s.t === 'E') S.ud[s.u.id] = now();
-    if (!R || R.mode === 'fam') { var nx = IDX.seq[i + 1]; S.pos = nx ? nx.key : 'END'; }
-    save();
-  }
-  function qItems(qs, ctx) { return qs.map(function (q) { return { t: 'q', q: q.id, ctx: ctx }; }); }
+  function wtitle(u) { return u.intro ? 'Prólogo' : 'Mundo ' + u.roman; }
 
-  function buildMode(mode, o) {
-    var read = IDX.qs.filter(isRead);
-    switch (mode) {
-      case 'rev': {
-        var due = dueAnswered().sort(byPrio).slice(0, 15);
-        if (due.length < 12) {
-          var news = shuffle(read.filter(function (q) { var s = st(q); return !s || !s.n; }));
-          due = due.concat(news.slice(0, 12 - due.length));
-        }
-        if (!due.length) due = shuffle(read).sort(byPrio).slice(0, 12);
-        return qItems(interleave(due), 'rev');
+  /* ───────────────────────── índice del contenido y red ───────────────────────── */
+  var IDX;
+  // ángulos de las zonas alrededor de la idea central (en grados; 0 = derecha, 90 = abajo)
+  var ANG = { 1: [90], 2: [180, 0], 3: [-150, -30, 90], 4: [-135, -45, 45, 135] };
+  function build() {
+    IDX = { units: [], unit: {}, author: {}, authors: [], block: {}, card: {}, q: {}, qs: [], terms: {},
+      zones: [], zone: {}, concepts: [], concept: {}, cards: [], cardById: {}, node: {} };
+    OVO.units.forEach(function (meta) {
+      var d = OVO.data[meta.id], mp = OVO.map && OVO.map[meta.id];
+      var u = { id: meta.id, num: meta.num, meta: meta, intro: !!meta.intro, ok: !!d, authors: [], blocks: [], qs: [], boss: null, zones: [],
+        roman: mp ? mp.roman : '', idea: mp ? mp.idea : meta.short, center: null };
+      IDX.units.push(u); IDX.unit[u.id] = u;
+      if (!d) return;
+      var terms = d.terms || {};
+      for (var k in terms) IDX.terms[k] = terms[k];
+      var addBlock = function (b, a) {
+        var bl = { id: b.id, title: b.title, star: !!b.star, p: b.p, unit: u, author: a, cards: [], qs: [], concept: null };
+        b.cards.forEach(function (els, i) { var c = { id: b.id + '#' + i, i: i, els: els, block: bl }; bl.cards.push(c); IDX.card[c.id] = c; });
+        (b.qs || []).forEach(function (q0) {
+          var q = Object.assign({}, q0, { block: bl, unit: u, author: a, star: !!b.star, node: null });
+          bl.qs.push(q); u.qs.push(q); IDX.q[q.id] = q; IDX.qs.push(q);
+        });
+        u.blocks.push(bl); if (a) a.blocks.push(bl);
+        IDX.block[bl.id] = bl;
+      };
+      (d.blocks || []).forEach(function (b) { addBlock(b, null); });
+      (d.authors || []).forEach(function (a0) {
+        var a = Object.assign({}, a0);
+        a.blocks = []; a.unit = u;
+        u.authors.push(a); IDX.author[a.id] = a; IDX.authors.push(a);
+        a0.blocks.forEach(function (b) { addBlock(b, a); });
+      });
+      if (mp) {
+        var ctr = { id: 'U:' + u.id, kind: 'center', unit: u, name: 'La idea central', qs: [], x: 0, y: 0, cards: [] };
+        u.center = ctr; IDX.node[ctr.id] = ctr;
+        var angs = ANG[mp.zones.length] || mp.zones.map(function (z, i) { return -90 + i * 360 / mp.zones.length; });
+        mp.zones.forEach(function (z0, zi) {
+          var a = angs[zi] * Math.PI / 180, R1 = 212;
+          var z = { id: z0.id, kind: 'zone', name: z0.name, emb: z0.emb, color: z0.color, idea: z0.idea, unit: u, i: zi, concepts: [], qs: [], links: [],
+            x: R1 * Math.cos(a), y: R1 * Math.sin(a), a: a, cards: [] };
+          var n = z0.concepts.length, spread = Math.min(156, 26 * (n - 1)) * Math.PI / 180, R2 = 124 + Math.max(0, n - 5) * 9;
+          z0.concepts.forEach(function (c0, k) {
+            var t = n > 1 ? k / (n - 1) - 0.5 : 0, ca = a + t * spread;
+            var c = { id: c0.id, kind: 'concept', name: c0.name, short: c0.short, zone: z, unit: u, blocks: [], qs: [], cards: [],
+              x: z.x + R2 * Math.cos(ca), y: z.y + R2 * Math.sin(ca), a: ca };
+            c0.blocks.forEach(function (bid) {
+              var b = IDX.block[bid]; if (!b) return;
+              b.concept = c; c.blocks.push(b);
+              b.qs.forEach(function (q) { if (q.k === 'idea') { q.node = ctr; ctr.qs.push(q); } else { q.node = c; c.qs.push(q); } });
+            });
+            z.concepts.push(c); IDX.concepts.push(c); IDX.concept[c.id] = c; IDX.node[c.id] = c;
+          });
+          u.zones.push(z); IDX.zones.push(z); IDX.zone[z.id] = z; IDX.node[z.id] = z;
+        });
       }
-      case 'zone': return qItems(medalQs(IDX.zone[o.z].concepts, 12), 'zone');
-      case 'concept': return qItems(medalQs([IDX.concept[o.c]], 10), 'zone');
-      case 'card': return qItems(medalQs(IDX.cardById[o.card].concepts, 12), 'zone');
-      case 'trap': return qItems(interleave(trapsOpen()), 'trap');
-      case 'sim': {
-        var bq = [];
-        IDX.units.forEach(function (u) { if (u.boss && u.zones.some(function (z) { return z.concepts.some(cExplored); })) bq = bq.concat(u.boss.qs); });
-        var defs = read.filter(function (q) { return q.def || q.k === 'idea'; });
-        return qItems(shuffle(bq.concat(defs)).slice(0, 14), 'sim');
+      if (d.boss) {
+        u.boss = {
+          id: u.id, name: d.boss.name, taunt: d.boss.taunt, defeat: d.boss.defeat, box: d.boss.box, art: OVO.bossArt[u.id],
+          qs: d.boss.qs.map(function (q0) {
+            var q = Object.assign({}, q0, { boss: true, unit: u, block: null, author: null, node: null, star: q0.star !== false });
+            IDX.q[q.id] = q; u.qs.push(q);
+            return q;
+          })
+        };
       }
-      case 'read': {
-        var items = [], cs = o.c ? [IDX.concept[o.c]] : IDX.zone[o.z].concepts;
-        cs.forEach(function (c) { c.blocks.forEach(function (b) { if (S.bd[b.id]) b.cards.forEach(function (cd) { items.push({ t: 'card', c: cd.id, rd: true }); }); }); });
-        return items;
-      }
-      case 'boss': return bossItems(o.u);
-    }
-    return [];
-  }
-
-  function newRun(mode, o) {
-    return { mode: mode, o: o || {}, queue: [], i: 0, retry: [], again: {}, shown: {}, log: [], ev: [], gained: [], boss: null, cur: null, anim: true };
-  }
-  function startFam() {
-    touchSession();
-    R = newRun('fam');
-    var due = dueAnswered().sort(byPrio).slice(0, 4);
-    if (S.warm !== S.ses.n && due.length) {
-      S.warm = S.ses.n;
-      R.queue.push({ t: 'warm', n: due.length });
-      R.queue = R.queue.concat(qItems(due, 'warm').map(function (x) { x.seq = 'warm'; return x; }));
-    }
-    famFill();
-    save();
-    renderRun();
-  }
-  function startZone(zid) {
-    touchSession();
-    R = newRun('zonefam', { z: zid });
-    R.steps = zoneSteps(IDX.zone[zid]);
-    famFill();
-    save();
-    renderRun();
-  }
-  function startMode(mode, o) {
-    touchSession();
-    R = newRun(mode, o);
-    var items = buildMode(mode, o || {});
-    if (!items.length) { R = null; toast(mode === 'trap' ? 'No tenés trampas abiertas.' : 'Todavía no hay preguntas para esto: primero explorá.'); return; }
-    R.queue = items;
-    if (mode !== 'boss') R.queue.push({ t: 'summary' });
-    renderRun();
-  }
-  function next() {
-    var it = R.queue[R.i];
-    if (it && it.ctx === 'boss' && R.boss && (R.boss.hp <= 0 || R.boss.hearts <= 0)) {
-      for (var j = R.i + 1; j < R.queue.length; j++) if (R.queue[j].t === 'bossEnd') { R.i = j - 1; break; }
-    }
-    if (it && it.last) completeSeq(it.seq);
-    R.i++;
-    R.cur = null; R.anim = true;
-    if (R.boss) R.boss.fx = null;
-    if ((R.mode === 'fam' || R.mode === 'zonefam') && R.i >= R.queue.length) famFill();
-    if (R.i >= R.queue.length) { closeRun(); return; }
-    renderRun();
-  }
-  function closeRun(msg) {
-    R = null;
-    layer.innerHTML = '';
-    document.body.classList.remove('run-open');
-    renderTab();
-    if (msg) toast(msg);
+    });
+    (OVO.cards || []).forEach(function (c0) {
+      var cd = { id: c0.id, name: c0.name, art: c0.art, concepts: [], author: IDX.author[c0.id] || null };
+      cd.short = cd.author && cd.author.short ? cd.author.short : c0.name.split(' ').pop();
+      c0.concepts.forEach(function (cid) { var c = IDX.concept[cid]; if (c) { cd.concepts.push(c); c.cards.push(cd); } });
+      IDX.cards.push(cd); IDX.cardById[cd.id] = cd;
+    });
+    IDX.final = { id: 'final', name: OVO.finalBoss.name, taunt: OVO.finalBoss.taunt, defeat: OVO.finalBoss.defeat, art: OVO.bossArt.final, qs: [], box: null };
+    genQuestions();
   }
 
+  /* Preguntas que salen de la red: la idea de cada zona, ubicar conceptos, las conexiones,
+     la idea central de la unidad y unir cada zona con su idea. */
+  function addQ(q) { IDX.q[q.id] = q; IDX.qs.push(q); q.unit.qs.push(q); return q; }
+  function listNames(arr) {
+    var a = arr.map(function (c) { return '«' + c.short + '»'; });
+    return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0];
+  }
+  function genQuestions() {
+    IDX.units.forEach(function (u) {
+      if (!u.zones.length) return;
+      u.zones.forEach(function (z) {
+        var others = u.zones.filter(function (o) { return o !== z; }).concat(IDX.zones.filter(function (o) { return o.unit !== u; }));
+        z.qs.push(addQ({ id: 'zi-' + z.id, ty: 'mc', q: '¿Qué idea une a ' + listNames(z.concepts.slice(0, 3)) + '?',
+          o: ['*' + z.idea].concat(others.slice(0, 3).map(function (o) { return o.idea; })),
+          x: 'Son conceptos de «' + z.name + '»: ' + z.idea, node: z, unit: u, block: null, gen: 'zi', star: true }));
+        var sib = [];
+        u.zones.forEach(function (o) { if (o !== z) sib = sib.concat(o.concepts.slice(0, 2)); });
+        var theirs = sib.filter(function (c, i) { return i % 2 === 0; }).slice(0, 2);
+        z.qs.push(addQ({ id: 'zc-' + z.id, ty: 'cls', q: '¿Cuáles de estos conceptos son de «' + z.name + '»?', cats: ['De esta zona', 'De otra'],
+          items: z.concepts.slice(0, 4).map(function (c) { return [c.name, 0]; }).concat(theirs.map(function (c) { return [c.name, 1]; })),
+          x: 'En «' + z.name + '» están: ' + z.concepts.map(function (c) { return c.name; }).join(', ') + '.', node: z, unit: u, block: null, gen: 'zc' }));
+      });
+      (OVO.links || []).forEach(function (l) {
+        var z = IDX.zone[l.z];
+        if (!z || z.unit !== u || !IDX.concept[l.a] || !IDX.concept[l.b]) return;
+        var q = addQ(Object.assign({}, l, { ty: 'mc', node: z, unit: u, block: null, link: true, ca: IDX.concept[l.a], cb: IDX.concept[l.b] }));
+        z.qs.push(q); z.links.push(q);
+      });
+      var c = u.center, ou = IDX.units.filter(function (o) { return o !== u && o.zones.length; });
+      c.qs.unshift(addQ({ id: 'um-' + u.id, ty: 'match', q: 'Uní cada zona con su idea.', pairs: u.zones.map(function (z) { return [z.name, z.idea]; }),
+        x: u.zones.map(function (z) { return z.name + ': ' + z.idea; }).join(' '), node: c, unit: u, block: null, gen: 'um' }));
+      c.qs.unshift(addQ({ id: 'ui-' + u.id, ty: 'mc', q: '¿Cuál es la idea central del ' + wtitle(u) + '?',
+        o: ['*' + u.idea].concat(ou.slice(0, 3).map(function (o) { return o.idea; })), x: u.meta.text, node: c, unit: u, block: null, gen: 'ui', star: true }));
+    });
+  }
+
+  /* ───────────────────────── medallas por nodo ───────────────────────── */
+  function st(q) { return S.q[q.id]; }
+  function isRight(q) { var s = st(q); return !!s && (s.res === 'ok' || s.res === 'doubt'); }
+  function dayCount(q) { var s = st(q); return s && s.okd ? s.okd.length : 0; }
+  function rightToday(q) { var s = st(q); return !!s && !!s.okd && s.okd.indexOf(dayKey()) >= 0; }
+  function cExplored(c) { return c.blocks.length > 0 && c.blocks.every(function (b) { return S.bd[b.id]; }); }
+  function cStarted(c) { return c.blocks.some(function (b) { return S.bd[b.id] || b.cards.some(function (cd) { return S.seen[cd.id]; }); }); }
+  // un nodo está abierto (bronce) cuando se exploró: un concepto, al leer sus tarjetas; una zona o el centro, al leer su idea
+  function nodeOpen(n) { return n.kind === 'concept' ? cExplored(n) : !!S.nv[n.id]; }
+  function nodeLit(n) {
+    if (n.kind === 'concept') return cStarted(n) || medal(n) > 0;
+    if (n.kind === 'zone') return !!S.nv[n.id] || n.concepts.some(cStarted);
+    return true;
+  }
+  // la pregunta ya se puede hacer: su lectura está hecha (y, si es una conexión, sus dos conceptos)
+  function avail(q) {
+    if (q.boss) return true;
+    if (q.link) return !!S.nv[q.node.id] && cExplored(q.ca) && cExplored(q.cb);
+    if (q.block) return !!S.bd[q.block.id];
+    return !!(q.node && S.nv[q.node.id]);
+  }
+  function liveMedal(n) {
+    if (!nodeOpen(n)) return 0;
+    if (!n.qs.length || !n.qs.every(isRight)) return 1;
+    if (!n.qs.every(function (q) { return dayCount(q) >= 2; })) return 2;
+    return 3;
+  }
+  function medal(n) { return Math.max(S.med[n.id] || 0, liveMedal(n)); }
+  function toSilver(n) { return n.qs.filter(function (q) { return !isRight(q); }).length; }
+  function toGold(n) { return n.qs.filter(function (q) { return dayCount(q) < 2; }); }
+  function unitCounts(u) {
+    var n = [0, 0, 0, 0];
+    u.zones.forEach(function (z) { z.concepts.forEach(function (c) { n[0]++; var m = medal(c); for (var k = 1; k <= m; k++) n[k]++; }); });
+    return n;
+  }
+  function allCounts() {
+    var n = [0, 0, 0, 0];
+    IDX.units.forEach(function (u) { if (!u.zones.length) return; var k = unitCounts(u); for (var i = 0; i < 4; i++) n[i] += k[i]; });
+    return n;
+  }
+  function unitExplored(u) { return u.zones.length > 0 && u.zones.every(function (z) { return z.concepts.every(cExplored); }); }
+  function cardState(cd) {
+    var ms = cd.concepts.map(medal);
+    return { ms: ms, n: ms.filter(function (m) { return m >= 2; }).length, revealed: ms.every(function (m) { return m >= 2; }), gold: ms.every(function (m) { return m >= 3; }) };
+  }
+  function relicsOwned() { return ['u1', 'u2', 'u3', 'u4'].filter(function (u) { return S.rel[u]; }).length; }
+  function checkMedal(n) {
+    var ev = [];
+    if (!n) return ev;
+    var before = S.med[n.id] || 0, m = liveMedal(n);
+    if (m > before) {
+      S.med[n.id] = m;
+      ev.push({ medal: m, n: n });
+      (n.cards || []).forEach(function (cd) {
+        var cs = cardState(cd);
+        if (cs.revealed && !S.cr[cd.id]) { S.cr[cd.id] = now(); ev.push({ card: cd }); }
+        if (cs.gold && !S.cg[cd.id]) { S.cg[cd.id] = now(); ev.push({ card: cd, gold: true }); }
+      });
+    }
+    return ev;
+  }
+  function nodeIcon(n, scale, kind) {
+    if (!n) return ART.emblem('book', scale || 1);
+    if (n.kind === 'concept') return ART.gem(n.zone.color, medal(n), kind || '', scale || 2);
+    if (n.kind === 'zone') return ART.zone(n.emb, n.color, medal(n), false, scale || 1);
+    return ART.rose(n.unit.zones.map(function (z) { return z.color; }), !!S.rel[n.unit.id], scale || 1);
+  }
+  function evHtml(evs) {
+    return (evs || []).map(function (e) {
+      if (e.card) return '<div class="ev ev-card">' + pic('cards') + '<span>' + (e.gold ? 'La carta de <b>' + esc(e.card.name) + '</b> se doró.' : 'Se reveló la carta de <b>' + esc(e.card.name) + '</b>. Está en la Colección.') + '</span></div>';
+      var n = e.n, label = n.kind === 'center' ? 'lo general del ' + wtitle(n.unit) : '«' + n.name + '»';
+      return '<div class="ev ev-m' + e.medal + '">' + (n.kind === 'concept' ? ART.gem(n.zone.color, e.medal, '', 2) : nodeIcon(n, 1)) + '<span><b>' + MEDAL_N[e.medal] + '</b> en ' + esc(label) + '</span></div>';
+    }).join('');
+  }
+
+  /* ───────────────────────── respuestas, repaso y camino sugerido ───────────────────────── */
+  function record(q, res) {
+    var s = S.q[q.id] || (S.q[q.id] = { n: 0, ok: [], okd: [], last: 0, ls: 0, res: null });
+    if (!s.okd) s.okd = [];
+    s.n++; s.last = now(); s.ls = S.ses.n; s.res = res;
+    if (res === 'ok' || res === 'doubt') {
+      var dk = dayKey();
+      if (s.okd.indexOf(dk) < 0) s.okd.push(dk);
+      if (s.okd.length > 6) s.okd = s.okd.slice(-6);
+    }
+    if (res === 'ok') {
+      if (s.ok.indexOf(S.ses.n) < 0) s.ok.push(S.ses.n);
+      if (s.ok.length > 3) s.ok = s.ok.slice(-3);
+      if (s.trap) s.fixed = 1;
+    } else if (res === 'wrong' || res === 'trap') {
+      s.ok = [];
+      if (res === 'trap') { s.trap = 1; s.fixed = 0; }
+    }
+  }
+  function prio(q) {
+    var s = st(q);
+    if (!s || !s.n) return 2.2 + (q.star ? 0.4 : 0);
+    var p = 0;
+    if (s.res === 'trap') p += 4; else if (s.res === 'wrong') p += 3; else if (s.res === 'almost') p += 2.5; else if (s.res === 'doubt') p += 1.5;
+    if (dayCount(q) < 2 && !rightToday(q)) p += 1.2;
+    p += Math.min(days(s.last), 10) * 0.25;
+    if (q.star) p += 0.4;
+    if (s.trap && !s.fixed) p += 1;
+    return p + Math.random() * 0.3;
+  }
+  function byPrio(a, b) { return prio(b) - prio(a); }
+  // lo que te espera: errores y lo que espera su segundo día de acierto para el oro
+  function isDue(q) {
+    var s = st(q);
+    if (!s || !s.n || !avail(q) || s.ls === S.ses.n) return false;
+    if (!isRight(q)) return true;
+    return dayCount(q) < 2 && !rightToday(q);
+  }
+  function nodeDue(n) { return n.qs.filter(isDue).length; }
+  function dueAll() { return IDX.qs.filter(isDue); }
+  function interleave(qs) {
+    var a = shuffle(qs);
+    for (var i = 1; i < a.length; i++) {
+      if (a[i].node && a[i].node === a[i - 1].node) {
+        for (var j = i + 1; j < a.length; j++) if (a[j].node !== a[i - 1].node) { var t = a[i]; a[i] = a[j]; a[j] = t; break; }
+      }
+    }
+    return a;
+  }
+  function bossQs() { var r = []; IDX.units.forEach(function (u) { if (u.boss) r = r.concat(u.boss.qs); }); return r; }
+  function trapsOpen() { return IDX.qs.concat(bossQs()).filter(function (q) { var s = st(q); return s && s.trap && !s.fixed; }); }
+  // preguntas para una visita: primero las que faltan para la plata, después las del oro
+  function pickQs(n, cap) {
+    var silver = [], gold = [], rest = [];
+    n.qs.forEach(function (q) {
+      if (!avail(q)) return;
+      if (!isRight(q)) silver.push(q);
+      else if (dayCount(q) < 2 && !rightToday(q)) gold.push(q);
+      else rest.push(q);
+    });
+    var pick = silver.sort(byPrio).concat(gold.sort(byPrio));
+    if (pick.length < cap) pick = pick.concat(shuffle(rest).slice(0, cap - pick.length));
+    return pick.slice(0, cap);
+  }
+  function hasOpenQs(n) { return n.qs.some(function (q) { return avail(q) && !isRight(q); }); }
+  // el siguiente paso sugerido dentro de una unidad: explorar (lo general, cada zona y sus conceptos),
+  // el jefe, después lo que falta para la plata, la revancha y lo que espera su repaso
+  function mostDue(u) {
+    var best = null, bn = 0;
+    [u.center].concat(u.zones).concat(IDX.concepts.filter(function (c) { return c.unit === u; })).forEach(function (n) {
+      var k = nodeDue(n); if (k > bn) { bn = k; best = n; }
+    });
+    return best;
+  }
+  function nextFor(u, exploreOnly) {
+    if (!u || !u.zones.length) return null;
+    if (!S.nv[u.center.id]) return { u: u, n: u.center, type: 'new', why: 'Empezá por la idea central' };
+    var i, k, z;
+    for (i = 0; i < u.zones.length; i++) {
+      z = u.zones[i];
+      if (!S.nv[z.id]) return { u: u, n: z, type: 'new', why: 'Una zona nueva' };
+      for (k = 0; k < z.concepts.length; k++) if (!cExplored(z.concepts[k])) return { u: u, n: z.concepts[k], type: 'new', why: 'Un concepto sin explorar' };
+      if (hasOpenQs(z)) return { u: u, n: z, type: 'new', why: 'Lo que une a la zona' };
+    }
+    if (hasOpenQs(u.center)) return { u: u, n: u.center, type: 'new', why: 'Lo general de la unidad' };
+    var B = S.boss[u.id];
+    if (u.boss && !B) return { u: u, boss: true, type: 'boss', why: 'El jefe te espera' };
+    if (exploreOnly) return null;
+    for (i = 0; i < u.zones.length; i++) {
+      z = u.zones[i];
+      for (k = 0; k < z.concepts.length; k++) if (hasOpenQs(z.concepts[k])) return { u: u, n: z.concepts[k], type: 'silver', why: 'Lo que falta para la plata' };
+    }
+    if (u.boss && !B.beaten) return { u: u, boss: true, type: 'boss', why: 'La revancha' };
+    var best = mostDue(u);
+    if (best) return { u: u, n: best, type: 'due', why: plural(nodeDue(best), 'pregunta te espera', 'preguntas te esperan') };
+    return null;
+  }
+  function globalNext() {
+    var u0 = IDX.unit.u0;
+    if (u0 && u0.ok && !S.ud.u0) return { prologue: true, type: 'new', why: 'Antes de empezar' };
+    var units = IDX.units.filter(function (u) { return u.zones.length; });
+    var cur = S.at && IDX.unit[S.at.u];
+    if (cur && cur.zones.length) units = [cur].concat(units.filter(function (u) { return u !== cur; }));
+    var r = null, i;
+    for (i = 0; !r && i < units.length; i++) r = nextFor(units[i], true);
+    if (!r && relicsOwned() >= 4 && !(S.boss.final && S.boss.final.beaten)) r = { final: true, type: 'boss', why: 'La torre final está abierta' };
+    for (i = 0; !r && i < units.length; i++) r = nextFor(units[i]);
+    return r;
+  }
+  function nextLabel(r) {
+    if (!r) return '';
+    if (r.prologue) return 'Prólogo';
+    if (r.final) return IDX.final.name;
+    if (r.boss) return r.u.boss.name;
+    return r.n.kind === 'center' ? 'La idea central del ' + wtitle(r.u) : r.n.name;
+  }
   /* ───────────────────────── tarjetas ───────────────────────── */
   function renderEls(els) {
     return els.map(function (el) {
@@ -652,6 +519,11 @@
   var KIND = { mc: 'Concepto', multi: 'Elegí las que van', spot: 'Cazá el error', order: 'Ordená', match: 'Uní', cloze: 'Completá', cls: 'Clasificá' };
   function kindLabel(q) {
     if (q.boss) return 'Pregunta de examen';
+    if (q.link) return 'Conexión';
+    if (q.gen === 'zi') return 'La idea de la zona';
+    if (q.gen === 'zc') return 'Ubicá los conceptos';
+    if (q.gen === 'ui') return 'La idea central';
+    if (q.gen === 'um') return 'Zonas e ideas';
     if (q.k === 'idea') return 'La idea de la unidad';
     if (q.k === 'case') return 'Caso';
     if (q.def) return 'Definición';
@@ -769,7 +641,8 @@
     return h;
   }
 
-  function fbHtml(q, c, it) {
+
+  function fbHtml(q, c, step) {
     var T = {
       ok: ['Correcta', 'check', 'fb-ok'],
       doubt: ['Correcta, pero dudaste', 'q', 'fb-doubt'],
@@ -778,10 +651,10 @@
       trap: ['Trampa: estabas seguro y no era', 'skull', 'fb-trap']
     }[c.res];
     var h = '<div class="fb ' + T[2] + '" role="status"><div class="fb-t">' + pic(T[1]) + '<span>' + esc(T[0]) + '</span></div>';
-    if (it && it.ctx === 'boss' && R.boss && c.fx) {
-      var f = c.fx, bname0 = bossOf(R.boss.u).name, bn = esc(bname0);
-      if (f.dmg) h += '<p class="battle-line">' + (f.crit ? 'Golpe crítico: ' : f.dmg < R.boss.full / 2 ? 'Apenas lo rozaste: ' : 'Golpe: ') + 'le sacaste ' + f.dmg + ' de vida ' + esc(aName(bname0)) + '.</p>';
-      if (f.lost) h += '<p class="battle-line bad">' + bn + ' te hiere: perdiste ' + plural(f.lost, 'corazón', 'corazones') + '.</p>';
+    if (step && step.ctx === 'boss' && V && V.boss && c.fx) {
+      var f = c.fx, bn = V.boss.b.name;
+      if (f.dmg) h += '<p class="battle-line">' + (f.crit ? 'Golpe crítico: ' : f.dmg < V.boss.full / 2 ? 'Apenas lo rozaste: ' : 'Golpe: ') + 'le sacaste ' + f.dmg + ' de vida ' + esc(aName(bn)) + '.</p>';
+      if (f.lost) h += '<p class="battle-line bad">' + esc(bn) + ' te ataca: perdiste ' + plural(f.lost, 'corazón', 'corazones') + '.</p>';
     }
     if (q.ty === 'multi' && c.res !== 'ok' && c.res !== 'doubt') {
       var whys = [];
@@ -797,327 +670,18 @@
     h += evHtml(c.ev);
     return h + '</div>';
   }
-
-  /* ───────────────────────── jefes: escenario y batalla ───────────────────────── */
-  function hearts(n) {
+  function hearts(n, size) {
     var h = '';
-    for (var i = 0; i < 3; i++) h += ART.heart(i < n, 3);
+    for (var i = 0; i < 3; i++) h += ART.heart(i < n, size || 3);
     return h;
-  }
-  function bossView(uid) { var art = bossOf(uid).art; return { art: art, v: (OVO.bossView && OVO.bossView[art]) || { focus: '50% 40%', face: '50% 40%' } }; }
-  function arenaHtml(uid, B, mood) {
-    var bv = bossView(uid), f = B && B.fx;
-    mood = mood || '';
-    var ko = mood.indexOf('ko') >= 0;
-    var cls = 'arena' + (mood.indexOf('band') >= 0 ? ' band' : '') + (f && f.dmg ? ' hit' : '') + (f && f.lost ? ' hurt' : '') + (ko ? ' ko' : '');
-    return '<div class="' + cls + '" style="--focus:' + bv.v.focus + '"><img class="bimg" src="img/jefes/' + bv.art + '.webp" alt="" draggable="false">' +
-      (ko ? '<canvas class="kocanvas" data-src="img/jefes/' + bv.art + '.webp" aria-hidden="true"></canvas>' : '') +
-      (f && f.dmg ? '<div class="dmg' + (f.crit ? ' crit' : '') + '">−' + f.dmg + '</div>' : '') + '</div>';
-  }
-  function battleHtml(uid, B) {
-    var f = B.fx, to = Math.max(0, B.hp) / B.max * 100, from = f && f.dmg ? Math.min(100, (B.hp + f.dmg) / B.max * 100) : to;
-    return arenaHtml(uid, B, 'band') +
-      '<div class="hpbox' + (f && f.lost ? ' hurt' : '') + '"><div class="hp-l"><b class="bname">' + esc(bossOf(uid).name) + '</b>' +
-      '<div class="hpbar"><i style="width:' + from + '%" data-to="' + to + '"></i></div></div>' +
-      '<div class="hearts" aria-label="Te quedan ' + B.hearts + ' corazones">' + hearts(B.hearts) + '</div></div>';
-  }
-  function freezeKO() {
-    var kc = $('.kocanvas', layer);
-    if (!kc) return;
-    var ar = kc.parentNode, band = ar.classList.contains('band');
-    var fy = parseFloat(((ar.style.getPropertyValue('--focus') || '50% 40%').split(' ')[1]) || '40') / 100;
-    var im = new Image();
-    im.onload = function () {
-      try {
-        var S = im.naturalWidth, h = band ? Math.round(S * 2 / 3) : S, y0 = band ? Math.round(fy * (S - h)) : 0;
-        kc.width = S; kc.height = h;
-        kc.getContext('2d').drawImage(im, 0, y0, S, h, 0, 0, S, h);
-        kc.classList.add('on');
-      } catch (e) { /* queda la imagen apagada */ }
-    };
-    im.src = kc.getAttribute('data-src');
   }
   function relicImg(rel, scale, cls) {
     return '<span class="relic-art ' + (cls || '') + '" style="--s:' + scale + ';background-position:' + (-rel.art * 36 * scale) + 'px 0;background-size:' + 180 * scale + 'px ' + 48 * scale + 'px"></span>';
   }
-  function bossThumb(uid) {
-    var bv = bossView(uid);
-    return '<span class="bthumb" style="--face:' + bv.v.face + '"><img src="img/jefes/' + bv.art + '.webp" alt="" draggable="false" loading="lazy"></span>';
+  function bossArtView(art) { return (OVO.bossView && OVO.bossView[art]) || { focus: '50% 40%', face: '50% 40%' }; }
+  function bossThumb(art, cls) {
+    return '<span class="bthumb ' + (cls || '') + '" style="--face:' + bossArtView(art).face + '"><img src="img/jefes/' + art + '.webp" alt="" draggable="false" loading="lazy"></span>';
   }
-
-  /* ───────────────────────── vista de cada paso ───────────────────────── */
-  function unitOf(it) {
-    if (it.q) return IDX.q[it.q].unit;
-    if (it.c) return IDX.card[it.c].block.unit;
-    if (it.z) return IDX.zone[it.z].unit;
-    if (it.a) return IDX.author[it.a].unit;
-    if (it.u && it.u !== 'final') return IDX.unit[it.u];
-    return null;
-  }
-  function segs(n, on, qon) {
-    var h = '<div class="segs" aria-hidden="true">';
-    for (var i = 0; i < n; i++) h += '<i class="' + (i < on ? 'on' : '') + '"></i>';
-    return h + '<i class="q ' + (qon ? 'on' : '') + '">?</i></div>';
-  }
-  function qPos(it) {
-    var n = 0, k = 0;
-    R.queue.forEach(function (x, i) {
-      if (x.t !== 'q' || (it.seq && x.seq !== it.seq)) return;
-      n++; if (i <= R.i) k = n;
-    });
-    return k + ' de ' + n;
-  }
-  var MODE_T = { rev: 'Repaso del día', zone: 'Repaso de zona', concept: 'Repaso del concepto', card: 'Repaso del autor', trap: 'Trampas', sim: 'Simulacro', read: 'Relectura', boss: 'Jefe' };
-  function btn(label, act, cls, extra) { return '<button type="button" class="btn ' + (cls || 'btn-pri') + ' btn-block" data-act="' + act + '" ' + (extra || '') + '>' + label + '</button>'; }
-  function wtitle(u) { return u.intro ? 'Prólogo' : 'Mundo ' + u.roman; }
-
-  function view(it) {
-    var v = { tb: '', ts: '', segs: '', body: '', actions: '', cls: '' };
-    var u = unitOf(it);
-    if (!it.ev && R.ev.length) { it.ev = R.ev; R.ev = []; }
-    var evs = it.t === 'q' ? '' : evHtml(it.ev);
-
-    if (it.t === 'warm') {
-      v.tb = 'Calentamiento';
-      v.body = '<div class="milestone center"><div class="big-ic">' + pic('bolt') + '</div><h2 class="goth">Calentamiento</h2><p>' + plural(it.n, 'pregunta', 'preguntas') +
-        ' de lo que ya viste, para fijarlo. Después seguís donde dejaste.</p></div>';
-      v.actions = '<div class="btn-row">' + btn('Saltar', 'warm-skip', 'btn-sec') + btn('Empezar', 'next') + '</div>';
-    }
-    else if (it.t === 'unit') {
-      var m = u.meta;
-      v.tb = wtitle(u); v.ts = u.intro ? 'Antes de empezar' : 'La idea central';
-      if (u.intro) {
-        v.body = '<div class="milestone center">' + ART.emblem('book', 4) + '<h1 class="goth hero">Antes de empezar</h1><p class="lead">' + esc(m.text) + '</p></div>';
-      } else {
-        v.body = '<div class="center">' + ART.rose(u.zones.map(function (z) { return z.color; }), !!S.rel[u.id], 3) + '</div>' +
-          '<h1 class="goth hero center">' + wtitle(u) + '</h1><p class="hero-q center">' + esc(m.title) + '</p>' +
-          '<div class="idea-box frame"><small>La idea central</small><div>' + esc(u.idea) + '</div></div>' +
-          '<p class="lead">' + esc(m.text) + '</p><h4 class="sec-h">Sus zonas</h4><div class="zlist">' +
-          u.zones.map(function (z) { return '<div class="zli">' + ART.zone(z.emb, z.color, 0, false, 2) + '<span><b>' + gt(z.name) + '</b><em>' + esc(z.idea) + '</em></span></div>'; }).join('') + '</div>' +
-          (u.boss ? '<div class="boss-peek frame">' + bossThumb(u.id) + '<span>Al final del mundo espera <b>' + esc(elName(u.boss.name)) + '</b>.</span></div>' : '');
-      }
-      v.actions = btn(u.intro ? 'Empezar' : 'Entrar al ' + wtitle(u), 'next');
-    }
-    else if (it.t === 'zoneIntro' || it.t === 'zoneDone') {
-      var z = IDX.zone[it.z];
-      v.tb = z.name; v.ts = wtitle(z.unit);
-      if (it.t === 'zoneDone') {
-        v.body = '<div class="milestone center">' + ART.zone(z.emb, z.color, zoneMedal(z), false, 3) + '<h2 class="goth">' + gt(z.name) + '</h2><p>Ya exploraste toda la zona. Para subir sus medallas, repasala desde el mapa.</p></div>';
-        v.actions = btn('Volver al mapa', 'exit');
-      } else {
-        v.body = '<div class="center">' + ART.zone(z.emb, z.color, zoneMedal(z), true, 4) + '</div><h1 class="goth hero center">' + gt(z.name) + '</h1>' +
-          '<div class="idea-box frame"><small>La idea de esta zona</small><div>' + esc(z.idea) + '</div></div>' +
-          '<h4 class="sec-h">Sus conceptos</h4><div class="clist">' + z.concepts.map(function (c) {
-            return '<div class="cli">' + ART.gem(z.color, medal(c), '', 2) + '<span>' + esc(c.name) + '</span></div>';
-          }).join('') + '</div>';
-        v.actions = btn('Explorar la zona', 'next');
-      }
-    }
-    else if (it.t === 'pre') {
-      var a = IDX.author[it.a], cp = R.cur || (R.cur = { pre: S.pre[a.id] != null ? S.pre[a.id] : -1 });
-      v.tb = 'Antes de leer'; v.ts = a.theme;
-      var pre = a.pre, picked = cp.pre >= 0;
-      var ph = '<div class="opts" role="group">' + pre.o.map(function (o, i) {
-        var ok = o.charAt(0) === '*', cls = 'opt', mark = false;
-        if (picked) { if (ok) { cls += ' good'; mark = true; } else if (cp.pre === i) { cls += ' bad'; mark = true; } else cls += ' dim'; }
-        return '<button type="button" class="' + cls + '" data-act="pre" data-i="' + i + '" ' + (picked ? 'disabled' : '') + '>' + mk(mark) + '<span>' + esc(o.replace(/^\*/, '')) + '</span></button>';
-      }).join('') + '</div>';
-      v.body = '<div class="kicker"><span class="pill">Apuesta</span></div><p class="q-prompt">' + esc(pre.q) + '</p>' + ph +
-        (picked ? '<div class="fb fb-plain"><p class="x">' + esc(pre.x) + '</p></div>' : '<p class="q-sub">No cuenta para las medallas: intentar responder antes de leer ayuda a retener.</p>');
-      v.actions = btn('Seguir', 'next', picked ? 'btn-pri' : 'btn-sec');
-    }
-    else if (it.t === 'card') {
-      var cd = IDX.card[it.c], b = cd.block, n = b.cards.length;
-      v.tb = b.concept ? b.concept.name : b.title; v.ts = b.concept ? b.concept.zone.name : where(b);
-      if (it.fam) v.segs = segs(n, cd.i + 1, false);
-      var last = cd.i === n - 1;
-      v.body = evs + '<div class="kicker">' + (b.star ? '<span class="pill star">' + pic('star') + 'Prioridad</span>' : '') +
-        (it.reread ? '<span class="pill neutral">' + (it.first ? 'Releé antes de responder' : 'Releé esta tarjeta') + '</span>' : '') +
-        (b.concept && b.title !== b.concept.name ? '<span class="pill neutral">' + esc(b.title) + '</span>' : '') + '</div>' +
-        '<article class="read">' + renderEls(cd.els) + '</article>' +
-        '<div class="card-meta"><span>Resumen, pág. ' + b.p + '</span><span>' + (it.fam && last ? 'Después: preguntas' : 'Tarjeta ' + (cd.i + 1) + ' de ' + n) + '</span></div>';
-      v.actions = btn(it.fam ? 'Siguiente' : 'Seguir', 'next');
-    }
-    else if (it.t === 'q') {
-      var q = IDX.q[it.q];
-      if (!R.cur || R.cur.qid !== q.id) R.cur = initCur(q);
-      var cc = R.cur;
-      var ctxT = { check: 'Control', retry: 'Otra vez', warm: 'Calentamiento', closure: 'La idea de la unidad', boss: bossOf(it.bu || (q.boss ? q.unit.id : 'final')).name };
-      v.tb = ctxT[it.ctx] || MODE_T[R.mode] || 'Pregunta';
-      v.ts = it.ctx === 'boss' ? 'Pregunta ' + qPos(it) : q.block && q.block.concept ? q.block.concept.name + (it.ctx === 'check' || it.ctx === 'retry' ? '' : ' · ' + qPos(it)) : qPos(it);
-      if ((it.ctx === 'check' || it.ctx === 'retry') && q.block) v.segs = segs(q.block.cards.length, q.block.cards.length, true);
-      v.body = (it.ctx === 'boss' && R.boss ? battleHtml(R.boss.u, R.boss) : '') +
-        '<div class="kicker"><span class="pill">' + esc(kindLabel(q)) + '</span>' + (q.star && !q.boss ? '<span class="pill star">' + pic('star') + '</span>' : '') +
-        (it.again ? '<span class="pill neutral">Otra vez</span>' : '') + '</div>' +
-        '<p class="q-prompt">' + esc(q.q) + '</p>' + qBody(q, cc) + (cc.done ? fbHtml(q, cc, it) : '');
-      if (!cc.done) {
-        var okc = complete(q, cc);
-        v.actions = '<p class="hint">' + (it.ctx === 'boss' ? 'Con «Seguro» pegás más fuerte; un error seguro cuesta 2 corazones.' : '¿Qué tan seguro estás?') + '</p><div class="btn-row">' +
-          '<button type="button" class="btn btn-sec" data-act="conf" data-v="doubt" ' + (okc ? '' : 'disabled') + '>Dudando</button>' +
-          '<button type="button" class="btn btn-pri" data-act="conf" data-v="sure" ' + (okc ? '' : 'disabled') + '>Seguro</button></div>';
-      } else {
-        v.actions = '<div class="btn-row">' + (q.block ? '<button type="button" class="btn btn-sec" data-act="see-card">Ver tarjeta</button>' : '') + btn('Seguir', 'next') + '</div>';
-      }
-    }
-    else if (it.t === 'zoneEnd') {
-      var ze = IDX.zone[it.z], zm = zoneMedal(ze);
-      if (!it.saved) { it.saved = true; sfx('medal'); }
-      v.tb = ze.name; v.ts = 'Zona explorada';
-      v.body = evs + '<div class="milestone center">' + ART.zone(ze.emb, ze.color, zm, false, 4) + '<h2 class="goth">' + gt(ze.name) + '</h2>' +
-        '<p>Exploraste la zona: sus conceptos ya tienen bronce.</p></div><div class="clist">' + ze.concepts.map(function (c) {
-          var mm = medal(c);
-          return '<div class="cli">' + ART.gem(ze.color, mm, '', 2) + '<span>' + esc(c.name) + '</span><em class="m' + mm + '">' + MEDAL_N[mm] + '</em></div>';
-        }).join('') + '</div>' + zoneCardsHtml(ze) +
-        '<p class="rule">Para la plata, acertá todas las preguntas de cada concepto (están en «Repasar zona»). Para el oro, volvé a acertarlas otro día.</p>';
-      v.actions = btn('Seguir', 'next');
-    }
-    else if (it.t === 'bossIntro') {
-      var bi = bossOf(it.u);
-      v.tb = bi.name; v.ts = it.u === 'final' ? 'Jefe final' : 'Jefe del ' + wtitle(IDX.unit[it.u]);
-      v.body = arenaHtml(it.u, null) + '<div class="center"><h2 class="goth battle-intro-name">' + esc(bi.name) + '</h2></div>' +
-        '<div class="speech frame">“' + esc(bi.taunt) + '”</div>' +
-        '<div class="rules"><div class="hearts">' + hearts(3) + '</div><p>' + (it.u === 'final' ? 'Preguntas de las cuatro unidades, mezcladas.' : plural(bi.qs.length, 'pregunta', 'preguntas') + ' de examen.') +
-        ' Cada acierto le saca vida: con «Seguro», golpe crítico; con «Dudando», la mitad.</p><p>Si fallás con «Dudando» perdés 1 corazón; si fallás con «Seguro», 2. Sin corazones, gana el jefe.</p></div>';
-      v.actions = (R.mode === 'fam' ? '<div class="btn-row">' + btn('Más tarde', 'boss-skip', 'btn-sec') + btn('A pelear', 'next') + '</div>' : btn('A pelear', 'next'));
-    }
-    else if (it.t === 'bossEnd') {
-      var be = bossOf(it.u), B = R.boss || { hp: 100, hearts: 0 };
-      var out = B.hp <= 0 ? 'win' : B.hearts <= 0 ? 'lose' : 'escape';
-      var rel = OVO.relics[it.u];
-      if (!it.saved) {
-        it.saved = true;
-        var prev = S.boss[it.u] || { best: 0, beaten: 0, tries: 0 };
-        S.boss[it.u] = { best: Math.max(prev.best || 0, 100 - Math.max(0, B.hp)), beaten: prev.beaten || (out === 'win' ? 1 : 0), tries: (prev.tries || 0) + 1, hearts: out === 'win' ? Math.max(prev.hearts || 0, B.hearts) : (prev.hearts || 0), at: prev.at || (out === 'win' ? now() : 0) };
-        it.newRelic = out === 'win' && !S.rel[it.u];
-        if (it.newRelic) S.rel[it.u] = now();
-        save();
-        sfx(out === 'win' ? 'win' : 'lose');
-      }
-      v.tb = be.name;
-      if (out === 'win') {
-        v.body = arenaHtml(it.u, null, 'ko band') + '<h2 class="goth center battle-intro-name">' + esc(be.name) + ' cayó</h2>' +
-          '<div class="relic-drop' + (it.newRelic ? ' new' : '') + '"><div class="relic-glow">' + relicImg(rel, 4) + '</div>' +
-          '<small>' + (it.newRelic ? 'Reliquia obtenida' : 'Su reliquia ya es tuya') + '</small><h3 class="goth">' + esc(rel.name) + '</h3>' +
-          '<p>' + esc(rel.text) + '</p><p class="relic-key">' + esc(rel.key) + '</p></div>' +
-          '<div class="speech frame">“' + esc(be.defeat) + '”</div>' +
-          (be.box ? '<details class="box"><summary>Recuadro «Para el examen»</summary><article class="read">' + renderEls(be.box) + '</article></details>' : '');
-      } else {
-        v.body = arenaHtml(it.u, null) + '<h2 class="goth center battle-intro-name">' + (out === 'lose' ? 'Esta vez ganó ' + esc(elName(be.name)) : 'Se escapó ' + esc(elName(be.name))) + '</h2>' +
-          '<div class="speech frame">“' + esc(be.taunt) + '”</div><p class="lead">' + (out === 'lose' ? 'Le sacaste ' + (100 - Math.max(0, B.hp)) + ' de vida. Repasá el recuadro y volvé cuando quieras: espera en el mapa.' :
-            'Le quedaron ' + B.hp + ' de vida. Se gana con más aciertos marcados «Seguro».') + '</p>' +
-          (be.box ? '<details class="box" open><summary>Recuadro «Para el examen»</summary><article class="read">' + renderEls(be.box) + '</article></details>' : '');
-      }
-      v.actions = R.mode === 'boss' && out !== 'win' ? '<div class="btn-row">' + btn('Salir', 'exit', 'btn-sec') + btn('Revancha', 'boss-again', 'btn-pri', 'data-u="' + it.u + '"') + '</div>' : btn('Seguir', 'next');
-    }
-    else if (it.t === 'unitEnd') {
-      var uu = IDX.unit[it.u];
-      v.tb = wtitle(uu);
-      v.body = '<div class="milestone center">' + (uu.intro ? ART.emblem('book', 4) + '<h2 class="goth">Prólogo terminado</h2><p>Ya sabés qué priorizar. Sigue el Mundo I.</p>'
-        : ART.rose(uu.zones.map(function (z) { return z.color; }), !!S.rel[uu.id], 3) + '<h2 class="goth">' + wtitle(uu) + ' explorado</h2><p>Desde el mapa podés repasar cada zona para llevar sus conceptos a plata y a oro.</p>') + '</div>';
-      v.actions = '<div class="btn-row">' + btn('Ir al mapa', 'exit', 'btn-sec') + btn('Seguir', 'next') + '</div>';
-    }
-    else if (it.t === 'end') {
-      var nr = relicsOwned();
-      v.tb = 'Primera pasada';
-      v.body = '<div class="milestone center"><div class="big-ic gold">' + pic('trophy') + '</div><h2 class="goth">Recorriste toda la materia</h2><p>' +
-        (nr < 4 ? 'Te faltan ' + plural(4 - nr, 'reliquia', 'reliquias') + ' para abrir la torre del jefe final: vencé a los jefes que esperan en el mapa.' : 'Ahora toca llevar los conceptos a plata y a oro, zona por zona.') + '</p></div>';
-      v.actions = btn('Ir al mapa', 'exit');
-    }
-    else if (it.t === 'summary') {
-      var L = R.log, right = 0, newTraps = 0, sc = 0;
-      L.forEach(function (e) {
-        if (e.res === 'ok' || e.res === 'doubt') right++;
-        if (e.res === 'trap') newTraps++;
-        sc += e.res === 'ok' || e.res === 'doubt' ? 1 : e.res === 'almost' ? 0.5 : 0;
-      });
-      v.tb = MODE_T[R.mode] || 'Listo';
-      if (!L.length) {
-        v.body = '<div class="milestone center"><div class="big-ic">' + pic('open') + '</div><h2 class="goth">Relectura terminada</h2><p>Para subir medallas, después pasá por «Repasar zona».</p></div>';
-      } else {
-        v.body = '<div class="milestone center"><div class="big-ic gold">' + pic(R.mode === 'sim' ? 'target' : 'trophy') + '</div><h2 class="goth">' + (R.mode === 'sim' ? 'Simulacro terminado' : 'Ronda terminada') + '</h2>' +
-          (R.mode === 'sim' ? '<div class="score">' + nf(sc) + ' <small>de ' + L.length + '</small></div>' : '') +
-          '<div class="stats"><div class="stat frame-s"><b>' + right + '/' + L.length + '</b><span>correctas</span></div><div class="stat frame-s"><b>' + R.gained.filter(function (e) { return e.medal; }).length + '</b><span>medallas</span></div><div class="stat frame-s"><b>' + newTraps + '</b><span>trampas nuevas</span></div></div></div>' +
-          evHtml(R.gained) +
-          '<p class="rule">Lo que acertaste hoy vuelve a contar otro día: así se gana el oro.</p>';
-      }
-      v.actions = btn('Volver', 'exit');
-    }
-    var zc = null;
-    if (it.c) { var cb = IDX.card[it.c].block; zc = cb.concept && cb.concept.zone.color; }
-    else if (it.q) { var qb = IDX.q[it.q].block; zc = qb && qb.concept && qb.concept.zone.color; }
-    else if (it.z) zc = IDX.zone[it.z].color;
-    v.cls = zc ? 'zc-' + zc : '';
-    return v;
-  }
-
-  function renderRun(keep) {
-    if (!R) return;
-    var it = R.queue[R.i];
-    if (!it) { closeRun(); return; }
-    if (it.t === 'noop') { next(); return; }
-    var body = $('.run-body', layer);
-    var top = keep && body ? body.scrollTop : 0;
-    var v = view(it);
-    layer.innerHTML = '<div class="run ' + v.cls + '" role="dialog" aria-modal="true" aria-label="Estudio">' +
-      '<div class="run-top"><div class="run-top-in"><button type="button" class="icon-btn plain" data-act="exit" aria-label="Salir">' + pic('x') + '</button>' +
-      '<div class="run-ttl"><b>' + esc(v.tb) + '</b><span>' + esc(v.ts) + '</span></div><span></span></div>' + v.segs + '</div>' +
-      '<div class="run-body"><div class="run-in ' + (R.anim ? 'step-anim' : '') + '">' + v.body + '</div></div>' +
-      '<div class="run-actions"><div class="run-actions-in">' + v.actions + '</div></div></div>';
-    R.anim = false;
-    document.body.classList.add('run-open');
-    freezeKO();
-    goth(layer);
-    var nb = $('.run-body', layer);
-    if (nb) nb.scrollTop = top;
-    var hb = $('.hpbar i', layer);
-    if (hb && hb.getAttribute('data-to') !== null) {
-      var to = hb.getAttribute('data-to');
-      requestAnimationFrame(function () { requestAnimationFrame(function () { hb.style.width = to + '%'; }); });
-    }
-  }
-
-  /* respuesta confirmada */
-  function confirmAnswer(sure) {
-    var it = R.queue[R.i], q = IDX.q[it.q], c = R.cur;
-    if (!c || c.done || !complete(q, c)) return;
-    var g = grade(q, c);
-    var res = g === 'right' ? (sure ? 'ok' : 'doubt') : g === 'almost' ? 'almost' : (sure ? 'trap' : 'wrong');
-    touchSession();
-    record(q, res);
-    c.done = true; c.res = res;
-    c.ev = q.block ? checkMedal(q.block.concept) : [];
-    if (c.ev.length) { R.gained = R.gained.concat(c.ev); sfx('medal'); }
-    R.log.push({ q: q.id, res: res });
-    if (it.ctx === 'boss' && R.boss) {
-      var B = R.boss, dmg = 0, lost = 0;
-      if (res === 'ok') dmg = B.full; else if (res === 'doubt') dmg = Math.round(B.full / 2); else if (res === 'almost') dmg = Math.round(B.full / 4);
-      else lost = res === 'trap' ? 2 : 1;
-      B.hp = Math.max(0, B.hp - dmg); B.hearts = Math.max(0, B.hearts - lost); B.n++;
-      B.fx = { dmg: dmg, lost: lost, crit: res === 'ok' };
-      c.fx = B.fx;
-      sfx(lost ? 'bad' : res === 'ok' ? 'crit' : 'hit');
-    } else if (!c.ev.length) sfx(res === 'ok' || res === 'doubt' ? 'ok' : res === 'almost' ? 'hit' : 'bad');
-    if (res !== 'ok') {
-      if (it.ctx === 'check' && R.retry.indexOf(q.id) < 0 && !R.again[q.id]) { R.retry.push(q.id); R.again[q.id] = 1; }
-      var rereadCtx = { rev: 1, zone: 1, trap: 1 };
-      if (rereadCtx[it.ctx] && q.block) {
-        var ins = [];
-        if (!R.shown[q.block.id]) { ins = cardIds(q).map(function (id) { return { t: 'card', c: id, reread: true }; }); R.shown[q.block.id] = 1; }
-        R.queue.splice.apply(R.queue, [R.i + 1, 0].concat(ins));
-        if (!R.again[q.id]) {
-          R.again[q.id] = 1;
-          var endAt = R.queue.length && R.queue[R.queue.length - 1].t === 'summary' ? R.queue.length - 1 : R.queue.length;
-          R.queue.splice(endAt, 0, { t: 'q', q: q.id, ctx: it.ctx, again: true });
-        }
-      }
-    }
-    save();
-    renderRun(true);
-    var fb = $('.fb', layer);
-    if (fb && fb.scrollIntoView) setTimeout(function () { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
-  }
-
-  /* ───────────────────────── cartas y reliquias ───────────────────────── */
   function cardHtml(cd, scale, interactive) {
     var cs = cardState(cd), state = cs.gold ? 'gold' : cs.revealed ? 'open' : cs.n ? 'partial' : 'sealed';
     var k = scale, row = cs.revealed ? 0 : 1;
@@ -1144,235 +708,1101 @@
     return '<' + tag + ' class="tcard ' + state + '" style="width:' + px(64) + ';height:' + px(100) + '" aria-label="' + (cs.revealed ? 'Carta de ' + esc(cd.name) : 'Carta sin revelar') + '">' +
       '<span class="tc-frame" style="background-image:url(' + ART.frame(state === 'sealed' ? 'sealed' : cs.gold ? 'gold' : 'open') + ')"></span>' + art + name + list + '</' + end + '>';
   }
-  function zoneCardsHtml(z) {
-    var cds = IDX.cards.filter(function (cd) { return cd.concepts.some(function (c) { return c.zone === z; }); });
-    if (!cds.length) return '';
-    return '<div class="zcards"><h4 class="sec-h">' + (cds.length === 1 ? 'Su carta' : 'Sus cartas') + '</h4><div class="zcards-row">' + cds.map(function (cd) {
-      var cs = cardState(cd);
-      return '<div class="zcard">' + cardHtml(cd, 1, true) + '<span><b>' + (cs.revealed ? esc(cd.name) : 'Carta sin revelar') + '</b><em>' + cs.n + ' de ' + cd.concepts.length + ' conceptos en plata</em></span></div>';
-    }).join('') + '</div></div>';
-  }
 
-  /* ───────────────────────── pantallas principales ───────────────────────── */
-  var TAB = 'map';
-  var NAV = { world: null, zone: null };
-  var deferredInstall = null;
+  /* ───────────────────────── estado de la pantalla ───────────────────────── */
+  var MODE = 'units';      // units: mapa de unidades · unit: red de una unidad · boss: batalla · page: colección o grimorio
+  var TAB = 'coll';
+  var CUR_U = null;        // unidad abierta
+  var SEL = null;          // nodo elegido
+  var LV = 1;              // 1 general · 2 intermedio · 3 particular
+  var CAM = { x: 0, y: 0, s: 0.6 };
+  var CAM_T = null;
+  var V = null;            // visita o batalla en el cuadro de diálogo
+  var HOT = null;          // conexión encendida: { a, b }
   var glQuery = '';
+  var deferredInstall = null;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function posInfo() {
-    var i = seqIndex();
-    if (i >= IDX.seq.length) return { end: true };
-    var s = IDX.seq[i];
-    if (s.t === 'F' && relicsOwned() < 4) return { end: true };
-    var info = { s: s };
-    if (s.t === 'C' || s.t === 'K') {
-      var b = s.c ? s.c.block : s.b;
-      info.unit = b.unit; info.concept = b.concept;
-      info.t = b.concept ? b.concept.name : b.title; info.sub = b.concept ? b.concept.zone.name + ' · ' + wtitle(b.unit) : wtitle(b.unit);
-    }
-    else if (s.t === 'ZI' || s.t === 'ZC') { info.unit = s.z.unit; info.t = s.z.name; info.sub = (s.t === 'ZI' ? 'Nueva zona · ' : 'Cierre de zona · ') + wtitle(s.z.unit); }
-    else if (s.t === 'U') { info.unit = s.u; info.t = wtitle(s.u); info.sub = s.u.intro ? 'Antes de empezar' : s.u.idea; }
-    else if (s.t === 'B') { info.unit = s.u; info.t = s.u.boss.name; info.sub = 'Jefe del ' + wtitle(s.u); }
-    else if (s.t === 'E') { info.unit = s.u; info.t = wtitle(s.u); info.sub = 'Fin del mundo'; }
-    else if (s.t === 'F') { info.t = IDX.final.name; info.sub = relicsOwned() >= 4 ? 'Jefe final' : 'Primera pasada completa'; }
-    return info;
+  function stageEl() { return document.getElementById('stage'); }
+  function fitSky(el, seed) {
+    if (!el) return;
+    var w = el.clientWidth || 390, h = el.clientHeight || 400;
+    var hh = Math.max(60, Math.round(130 * h / w / 8) * 8);
+    var sky = el.querySelector('.sky');
+    if (sky) sky.style.backgroundImage = 'url(' + ART.sky(130, hh, seed || 7) + ')';
   }
+  function scrSize() { var s = document.getElementById('scr'); return s ? s.getAttribute('data-size') : 'compact'; }
+
+  /* ───────────────────────── mapa de unidades: un camino de mundos ───────────────────────── */
+  function unitsStageHtml() {
+    var el = stageEl(), W = el ? el.clientWidth : 390;
+    var tight = scrSize() === 'full';
+    var list = [], u0 = IDX.unit.u0;
+    if (u0 && u0.ok) list.push({ kind: 'pro', u: u0 });
+    IDX.units.forEach(function (u) { if (u.zones.length) list.push({ kind: 'unit', u: u }); });
+    list.push({ kind: 'final' });
+    var n = list.length, gap = tight ? 50 : 88, top = tight ? 30 : 50, Hc = top * 2 + (n - 1) * gap - (tight ? 4 : 10);
+    var X = tight ? [40, 62] : [58, 92], hotU = null;
+    if (V && V.mode === 'mix') { var s0 = curStep(); if (s0 && s0.t === 'q') hotU = IDX.q[s0.q].unit; }
+    var nxt = globalNext(), path = '', nodes = '', labels = '';
+    var reached = function (it) {
+      if (it.kind === 'pro') return true;
+      if (it.kind === 'final') return relicsOwned() >= 4;
+      return !!S.nv[it.u.center.id] || it.u.zones.some(function (z) { return S.nv[z.id] || z.concepts.some(cStarted); });
+    };
+    var pts = list.map(function (it, i) { return [X[i % 2], top + i * gap]; });
+    for (var i = 0; i < n - 1; i++) {
+      var a = pts[i], b = pts[i + 1], my = (a[1] + b[1]) / 2;
+      var d = 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + my + ' ' + b[0] + ' ' + my + ' ' + b[0] + ' ' + b[1];
+      path += '<path class="up-s" d="' + d + '"/><path class="up ' + (reached(list[i + 1]) ? '' : 'fog') + '" d="' + d + '"/>';
+    }
+    list.forEach(function (it, i) {
+      var x = pts[i][0], y = pts[i][1], html, title, sub, note = '', cls = '', act;
+      if (it.kind === 'pro') {
+        html = ART.emblem('book', tight ? 2 : 3); title = 'Prólogo'; sub = 'Antes de empezar'; act = 'data-act="prologue"';
+        note = S.ud.u0 ? 'Hecho' : 'Empezá acá';
+        if (nxt && nxt.prologue) cls = ' cur';
+      } else if (it.kind === 'unit') {
+        var u = it.u, k = unitCounts(u);
+        html = ART.rose(u.zones.map(function (z) { return z.color; }), !!S.rel[u.id], tight ? 1 : 2);
+        title = wtitle(u); sub = u.idea; act = 'data-act="unit" data-u="' + u.id + '"';
+        note = k[1] ? k[1] + '/' + k[0] + (S.rel[u.id] ? ' · reliquia' : ' con medalla') : (reached(it) ? 'Empezado' : 'Sin explorar');
+        if (!reached(it)) cls = ' fogn';
+        if ((nxt && nxt.u === u && !hotU) || hotU === u) cls += ' cur';
+      } else {
+        var open = relicsOwned() >= 4;
+        html = bossThumb(OVO.bossArt.final, open ? '' : 'dark'); title = 'La torre final'; act = 'data-act="final"';
+        sub = open ? IDX.final.name : 'Se abre con las cuatro reliquias';
+        note = S.boss.final && S.boss.final.beaten ? 'Vencido' : open ? 'Abierta' : relicsOwned() + ' de 4 reliquias';
+        if (!open) cls = ' fogn'; else if (nxt && nxt.final) cls += ' cur';
+      }
+      if (LT) cls = cls.replace(' cur', '');
+      nodes += '<button type="button" class="un' + cls + '" ' + act + ' style="left:' + x + 'px;top:' + y + 'px" aria-label="' + esc(title) + '">' + html + '</button>';
+      labels += '<div class="unl' + (cls.indexOf('fogn') >= 0 ? ' fog' : '') + '" style="left:' + (x + (tight ? 34 : 54)) + 'px;top:' + (y - (tight ? 11 : 24)) + 'px">' +
+        '<b class="goth">' + esc(title) + '<em>' + esc(note) + '</em></b>' + (tight ? '' : '<i>' + esc(sub) + '</i>') + '</div>';
+    });
+    return '<div class="sky"></div><div class="wscroll"><div class="wmap' + (tight ? ' tight' : '') + '" style="height:' + Hc + 'px">' +
+      '<svg class="upath" width="' + W + '" height="' + Hc + '" aria-hidden="true">' + path + '</svg>' + nodes + labels + '</div></div>';
+  }
+
+  /* ───────────────────────── la red de una unidad ───────────────────────── */
+  // tres tamaños de dibujo según el zoom de la cámara: lejos, medio y cerca
+  var TIER_SZ = { center: [41, 82, 123], zone: [29, 58, 87], concept: [11, 11, 22] };
+  function tierFor(s) { return s < 0.45 ? 0 : s < 0.9 ? 1 : 2; }
+  function suggested() { var r = CUR_U && nextFor(CUR_U); return r && r.n ? r.n : null; }
+  function nodeEl(n, sprites) {
+    var cls = 'nd nd-' + n.kind + (SEL === n ? ' sel' : '') + (HOT && (HOT.a === n.id || HOT.b === n.id) ? ' hot' : '');
+    return '<button type="button" class="' + cls + '" data-act="node" data-id="' + n.id + '" aria-label="' + esc(n.kind === 'center' ? 'La idea central' : n.name) + '">' +
+      sprites + (nodeDue(n) ? '<i class="due" aria-hidden="true"></i>' : '') + '</button>';
+  }
+  function netStageHtml(u) {
+    var colors = u.zones.map(function (z) { return z.color; }), lit = !!S.rel[u.id], sug = suggested();
+    var c = u.center, nodes = '', labels = '', edges = '', links = '', dueN = 0;
+    nodes += nodeEl(c, ART.rose(colors, lit, 1, 't0') + ART.rose(colors, lit, 2, 't1') + ART.rose(colors, lit, 3, 't2'));
+    labels += '<div class="nl nl-u' + (S.nv[c.id] ? '' : ' dim') + '" data-for="' + c.id + '">' + (S.nv[c.id] ? esc(u.idea) : 'La idea central') + '</div>';
+    dueN += nodeDue(c);
+    u.zones.forEach(function (z) {
+      var zl = nodeLit(z), zm = medal(z), path = SEL && (SEL === z || SEL.zone === z), zc = zl ? z.color : 'fog';
+      dueN += nodeDue(z);
+      edges += '<line class="ed-s" data-a="' + c.id + '" data-b="' + z.id + '"/><line class="ed ' + (path ? 'hot' : zl ? 'c0' : 'fog') + '" data-a="' + c.id + '" data-b="' + z.id + '"/>';
+      nodes += nodeEl(z, ART.zone(z.emb, zc, zm, sug === z, 1, 't0') + ART.zone(z.emb, zc, zm, sug === z, 2, 't1') + ART.zone(z.emb, zc, zm, sug === z, 3, 't2'));
+      labels += '<div class="nl nl-z goth' + (zl ? '' : ' fog') + '" data-for="' + z.id + '">' + gt(z.name) + '</div>';
+      z.concepts.forEach(function (cc) {
+        var m = medal(cc), started = cStarted(cc), kind = sug === cc ? 'cur' : (!m && !started ? 'lock' : '');
+        var a0 = cc.blocks[0] && cc.blocks[0].author;
+        dueN += nodeDue(cc);
+        edges += '<line class="ed-s" data-a="' + z.id + '" data-b="' + cc.id + '"/><line class="ed ' + (SEL === cc ? 'hot' : zl ? 'c1' : 'fog') + '" data-a="' + z.id + '" data-b="' + cc.id + '"/>';
+        nodes += nodeEl(cc, ART.gem(zc, m, kind, 1, 't0 t1') + ART.gem(zc, m, kind, 2, 't2'));
+        labels += '<div class="nl nl-c' + (m || started || sug === cc ? '' : ' dim') + (sug === cc ? ' cur' : '') + '" data-for="' + cc.id + '"><span class="s">' + esc(cc.short) + '</span>' +
+          '<span class="f">' + esc(cc.name) + '<small>' + (a0 ? esc(a0.short || a0.name) + ' · ' : '') + MEDAL_N[m].toLowerCase() + '</small></span></div>';
+      });
+      z.links.forEach(function (q) { if (isRight(q)) links += '<path class="lk" data-a="' + q.ca.id + '" data-b="' + q.cb.id + '"/>'; });
+    });
+    if (HOT) links += '<path class="lk-s" data-a="' + HOT.a + '" data-b="' + HOT.b + '"/><path class="lk hot" data-a="' + HOT.a + '" data-b="' + HOT.b + '"/>';
+    var chips = '<div class="depth" role="group" aria-label="Profundidad">' + [[1, 'General'], [2, 'Intermedio'], [3, 'Particular']].map(function (x) {
+      return '<button type="button" data-act="lvl" data-l="' + x[0] + '" class="' + (LV === x[0] ? 'on' : '') + '" aria-pressed="' + (LV === x[0]) + '">' + x[1] + '</button>';
+    }).join('') + '</div>';
+    var corner = '';
+    if (LV === 3 && SEL && SEL.kind === 'concept' && SEL.cards.length) {
+      var cd = SEL.cards[0], cs = cardState(cd);
+      corner = '<button type="button" class="cardbadge" data-act="card" data-id="' + cd.id + '">' + cardHtml(cd, 1, false) + '<span>' + (cs.revealed ? esc(cd.name) : 'Carta de autor') + '<br><b>' + cs.n + ' de ' + cd.concepts.length + '</b> en plata</span></button>';
+    } else if (u.boss) {
+      var B = S.boss[u.id], ready = unitExplored(u) || !!B, beaten = B && B.beaten;
+      corner = '<button type="button" class="bossbadge' + (ready ? ' on' : '') + (beaten ? ' done' : '') + '" data-act="boss" data-u="' + u.id + '" aria-label="Jefe: ' + esc(u.boss.name) + '">' +
+        bossThumb(u.boss.art, ready ? '' : 'dark') + '<span>' + (beaten ? 'Vencido' : ready ? 'Te espera' : 'Jefe') + '</span></button>';
+    }
+    var hud = dueN ? '<button type="button" class="hud" data-act="go-due"><i></i>' + plural(dueN, 'pregunta te espera', 'preguntas te esperan') + '</button>' : '';
+    return '<div class="sky"></div><svg class="edges" aria-hidden="true">' + edges + links + '</svg><div class="nodes">' + nodes + '</div><div class="labels">' + labels + '</div>' + chips + hud + corner;
+  }
+  function estW(t) { return Math.min(122, t.length * 6.9); }
+  function labelSide(c) {
+    var s = Math.sin(c.a), co = Math.cos(c.a);
+    if (s < -0.8 && co > -0.1) return 'up';
+    if (s > 0.8 && co < 0.1) return 'down';
+    return co > 0.25 ? 'right' : 'left';
+  }
+  var TOP_RES = 52, BOT_RES = 12;
+  function camFor(lv, n, W, H) {
+    var u = CUR_U, top = TOP_RES, bot = BOT_RES + (lv === 1 && u.boss && scrSize() !== 'full' ? 56 : 0), Ha = H - top - bot, cyOff = (top - bot) / 2;
+    var pts;
+    if (lv === 1 || !n) {
+      pts = [u.center].concat(u.zones);
+      u.zones.forEach(function (z) { pts = pts.concat(z.concepts); });
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      pts.forEach(function (p) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+      var s1 = Math.min((W - 36) / (x1 - x0 + 24), (Ha - 30) / (y1 - y0 + 24), 0.95);
+      return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - cyOff / s1, s: s1 };
+    }
+    if (lv === 2) {
+      var z = n.kind === 'zone' ? n : n.zone;
+      pts = [z].concat(z.concepts);
+      var ax0 = Infinity, ax1 = -Infinity, ay0 = Infinity, ay1 = -Infinity;
+      pts.forEach(function (p) { ax0 = Math.min(ax0, p.x); ax1 = Math.max(ax1, p.x); ay0 = Math.min(ay0, p.y); ay1 = Math.max(ay1, p.y); });
+      var cx = (ax0 + ax1) / 2, cy = (ay0 + ay1) / 2, s = 1.35;
+      for (var it = 0; it < 3; it++) {
+        var lo = Infinity, hi = -Infinity;
+        pts.forEach(function (p) {
+          var sx = (p.x - cx) * s, half = p.kind === 'zone' ? 46 : 14, l = sx - half, r = sx + half;
+          if (p.kind === 'concept') {
+            var side = labelSide(p), w = estW(p.short) + 16;
+            if (side === 'left') l = sx - w; else if (side === 'right') r = sx + w; else { l = Math.min(l, sx - w / 2); r = Math.max(r, sx + w / 2); }
+          }
+          lo = Math.min(lo, l); hi = Math.max(hi, r);
+        });
+        var span = hi - lo, need = W - 16;
+        if (span > need) s *= need / span * 0.98;
+        cx += ((lo + hi) / 2) / s;
+      }
+      var vs = (Ha - 56) / Math.max(1, (ay1 - ay0));
+      s = Math.min(s, vs);
+      return { x: cx, y: cy - cyOff / s, s: s };
+    }
+    var ss = 1.6;
+    return { x: n.x - (W * 0.27 - W / 2) / ss, y: n.y - ((top + Ha * 0.4) - H / 2) / ss, s: ss };
+  }
+
+  var FIXED_OBS = null;   // las cajas fijas del escenario (profundidad, avisos), para no taparlas
+  /* arrastrar el mapa para recorrerlo */
+  var DRAG = null, JUST_DRAGGED = false;
+  function netBounds() {
+    var u = CUR_U, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    [u.center].concat(u.zones).concat(IDX.concepts.filter(function (c) { return c.unit === u; })).forEach(function (p) {
+      x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+    });
+    return [x0, y0, x1, y1];
+  }
+  function dragStart(e) {
+    if (MODE !== 'unit' || (e.button != null && e.button > 0)) return;
+    if (e.target.closest && e.target.closest('.depth, .hud, .bossbadge, .cardbadge')) return;
+    DRAG = { id: e.pointerId, x: e.clientX, y: e.clientY, cam: { x: CAM.x, y: CAM.y, s: CAM.s }, moved: false, b: netBounds() };
+  }
+  function dragMove(e) {
+    if (!DRAG || e.pointerId !== DRAG.id) return;
+    var dx = e.clientX - DRAG.x, dy = e.clientY - DRAG.y;
+    if (!DRAG.moved && Math.abs(dx) + Math.abs(dy) < 9) return;
+    if (!DRAG.moved) { DRAG.moved = true; if (CAM_T) { cancelAnimationFrame(CAM_T); CAM_T = null; } var st = stageEl(); if (st) st.classList.add('dragging'); }
+    var b = DRAG.b, m = 40;
+    CAM = { x: Math.min(b[2] + m, Math.max(b[0] - m, DRAG.cam.x - dx / CAM.s)), y: Math.min(b[3] + m, Math.max(b[1] - m, DRAG.cam.y - dy / CAM.s)), s: CAM.s };
+    layoutNet();
+  }
+  function dragEnd(e) {
+    if (!DRAG || (e && e.pointerId !== DRAG.id)) return;
+    var moved = DRAG.moved;
+    DRAG = null;
+    var st = stageEl();
+    if (st) st.classList.remove('dragging');
+    if (moved) { JUST_DRAGGED = true; setTimeout(function () { JUST_DRAGGED = false; }, 60); layoutNet(); }
+  }
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('#stage.net')) dragStart(e); });
+  document.addEventListener('pointermove', dragMove);
+  document.addEventListener('pointerup', dragEnd);
+  document.addEventListener('pointercancel', dragEnd);
+  document.addEventListener('click', function (e) { if (JUST_DRAGGED) { e.stopPropagation(); e.preventDefault(); JUST_DRAGGED = false; } }, true);
+
+  /* ubicar las etiquetas sin que se pisen: para cada una se prueban cuatro lados */
+  function ovl(a, b) {
+    var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+  function outside(r, W, H) {
+    var area = (r[2] - r[0]) * (r[3] - r[1]);
+    var vw = Math.max(0, Math.min(r[2], W) - Math.max(r[0], 0)), vh = Math.max(0, Math.min(r[3], H) - Math.max(r[1], 0));
+    return area - vw * vh;
+  }
+  function boxOf(el, stage) {
+    if (!el) return null;
+    var a = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    if (!a.width) return null;
+    return [a.left - s.left - 4, a.top - s.top - 4, a.right - s.left + 4, a.bottom - s.top + 4];
+  }
+  function layoutNet() {
+    var el = stageEl();
+    if (!el || MODE !== 'unit') return;
+    var W = el.clientWidth, H = el.clientHeight, tier = tierFor(CAM.s), moving = !!CAM_T || !!(DRAG && DRAG.moved);
+    var P = function (x, y) { return [(x - CAM.x) * CAM.s + W / 2, (y - CAM.y) * CAM.s + H / 2]; };
+    el.setAttribute('data-lv', LV);
+    el.setAttribute('data-tier', tier);
+    var pos = {}, obs = [];
+    el.querySelectorAll('.nd').forEach(function (nd) {
+      var n = IDX.node[nd.dataset.id], p = P(n.x, n.y), r = TIER_SZ[n.kind][tier] / 2 + (n.kind === 'concept' ? 2 : -2);
+      pos[n.id] = p;
+      nd.style.transform = 'translate(' + Math.round(p[0]) + 'px,' + Math.round(p[1]) + 'px)';
+      obs.push({ id: n.id, r: [p[0] - r, p[1] - r, p[0] + r, p[1] + r] });
+    });
+    el.querySelectorAll('.edges line').forEach(function (ln) {
+      var a = pos[ln.dataset.a], b = pos[ln.dataset.b];
+      ln.setAttribute('x1', a[0]); ln.setAttribute('y1', a[1]); ln.setAttribute('x2', b[0]); ln.setAttribute('y2', b[1]);
+    });
+    el.querySelectorAll('.edges path').forEach(function (pt) {
+      var a = pos[pt.dataset.a], b = pos[pt.dataset.b];
+      var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+      pt.setAttribute('d', 'M' + a[0] + ' ' + a[1] + ' Q' + (mx - dy * 0.32) + ' ' + (my + dx * 0.32) + ' ' + b[0] + ' ' + b[1]);
+    });
+    if (!FIXED_OBS) {
+      FIXED_OBS = [];
+      ['.depth', '.hud', '.bossbadge', '.cardbadge'].forEach(function (sel) { var b = boxOf(el.querySelector(sel), el); if (b) FIXED_OBS.push({ id: sel, r: b }); });
+    }
+    obs = obs.concat(FIXED_OBS);
+    var zf = zoneOf(SEL), items = [];
+    el.querySelectorAll('.nl').forEach(function (lb) {
+      var n = IDX.node[lb.dataset.for], show, focus = false;
+      if (n.kind === 'center') show = LV === 1 && tier >= 1;
+      else if (n.kind === 'zone') { show = true; lb.classList.toggle('dimz', LV > 1 && !!zf && n !== zf); }
+      else { show = LV > 1 && zf === n.zone; focus = LV === 3 && SEL === n; lb.classList.toggle('focus', focus); }
+      var pp = pos[n.id];
+      if (show && (pp[0] < -8 || pp[0] > W + 8 || pp[1] < -8 || pp[1] > H + 8)) show = false;
+      lb.style.display = show ? '' : 'none';
+      if (!show) return;
+      var key = tier + (focus ? 'f' : '');
+      if (!lb._sz || lb._sz.k !== key) { lb.style.transform = 'translate(-9999px,0)'; lb._sz = { k: key, w: lb.offsetWidth, h: lb.offsetHeight }; }
+      var pr = n.kind === 'center' ? 0 : focus ? 1 : n.kind === 'zone' ? 2 : 3;
+      items.push({ lb: lb, n: n, w: lb._sz.w, h: lb._sz.h, pr: pr, focus: focus });
+    });
+    items.sort(function (a, b) { return a.pr - b.pr; });
+    var placed = [];
+    items.forEach(function (it) {
+      var n = it.n, p = pos[n.id], r = TIER_SZ[n.kind][tier] / 2, w = it.w, h = it.h, g = n.kind === 'concept' ? 7 : 3;
+      var C = {
+        below: [p[0] - w / 2, p[1] + r + g], above: [p[0] - w / 2, p[1] - r - g - h],
+        right: [p[0] + r + g + 2, p[1] - h / 2], left: [p[0] - r - g - 2 - w, p[1] - h / 2]
+      };
+      var order;
+      if (n.kind === 'center') order = ['below', 'above'];
+      else if (it.focus) order = ['right', 'left', 'below', 'above'];
+      else if (n.kind === 'zone') order = Math.sin(n.a) > 0.3 ? ['below', 'above', 'right', 'left'] : ['above', 'below', 'right', 'left'];
+      else {
+        var sd = labelSide(n);
+        order = sd === 'up' ? ['above', 'right', 'left', 'below'] : sd === 'down' ? ['below', 'right', 'left', 'above'] : sd === 'right' ? ['right', 'above', 'below', 'left'] : ['left', 'above', 'below', 'right'];
+      }
+      if (moving && it.lb._side && order.indexOf(it.lb._side) >= 0) order = [it.lb._side];
+      var best = null, bs = Infinity;
+      order.forEach(function (side, k) {
+        var x = C[side][0], y = C[side][1], rc = [x, y, x + w, y + h], sc = k * 40 + outside(rc, W, H) * 3;
+        obs.forEach(function (o) { if (o.id !== n.id) sc += ovl(rc, o.r); });
+        var pad = [rc[0] - 7, rc[1] - 2, rc[2] + 7, rc[3] + 2];
+        placed.forEach(function (q) { sc += ovl(pad, q) * 2; });
+        if (sc < bs) { bs = sc; best = { side: side, rc: rc }; }
+      });
+      it.lb._side = best.side;
+      placed.push(best.rc);
+      it.lb.style.transform = 'translate(' + Math.round(best.rc[0]) + 'px,' + Math.round(best.rc[1]) + 'px)';
+    });
+  }
+  function camTo(t, ms) {
+    if (CAM_T) cancelAnimationFrame(CAM_T);
+    CAM_T = null;
+    var dur = ms == null ? 560 : ms;
+    if (!dur || reduceMotion) { CAM = t; layoutNet(); return; }
+    var from = { x: CAM.x, y: CAM.y, s: CAM.s }, t0 = performance.now();
+    var step = function (tt) {
+      var k = Math.min(1, (tt - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      var el = stageEl(), tg = el ? camFor(LV, SEL, el.clientWidth, el.clientHeight) : t;
+      CAM = { x: from.x + (tg.x - from.x) * e, y: from.y + (tg.y - from.y) * e, s: from.s * Math.pow(tg.s / from.s, e) };
+      CAM_T = k < 1 ? requestAnimationFrame(step) : null;
+      layoutNet();
+    };
+    CAM_T = requestAnimationFrame(step);
+  }
+  function refit(anim) {
+    var el = stageEl();
+    if (!el || MODE !== 'unit') return;
+    var t = camFor(LV, SEL, el.clientWidth, el.clientHeight);
+    if (anim) camTo(t); else { CAM = t; layoutNet(); }
+  }
+  // elegir un nodo: la cámara baja al nivel que le corresponde
+  function selectNode(n, keepVisit) {
+    if (!keepVisit && V && !V.boss) endVisit(true);
+    SEL = n;
+    LV = !n ? 1 : n.kind === 'center' ? 1 : n.kind === 'zone' ? 2 : 3;
+    if (n) S.at = { u: n.unit.id, n: n.id };
+    renderDialog();
+    renderStage();
+    refit(true);
+    sfx('pick');
+  }
+
+  /* ───────────────────────── visitas: lo que pasa en el cuadro de diálogo ───────────────────────── */
+  // Explorar y repasar son lo mismo: ir a un nodo. Si tiene algo sin leer, se lee; después, preguntas.
+  function kindFor(n) {
+    if (n.kind === 'concept') return cExplored(n) ? 'practice' : 'explore';
+    return S.nv[n.id] ? 'practice' : 'explore';
+  }
+  function qStep(q, ctx) { return { t: 'q', q: q.id, ctx: ctx }; }
+  function pageSteps(b, mark) {
+    return b.cards.map(function (cd, i) { return { t: 'page', c: cd.id, k: i + 1, n: b.cards.length, mark: mark && i === b.cards.length - 1 ? b.id : null }; });
+  }
+  function conceptSteps(c, kind) {
+    var st = [];
+    if (kind === 'read') { c.blocks.forEach(function (b) { st = st.concat(pageSteps(b, false)); }); return st; }
+    if (kind === 'explore') {
+      c.blocks.forEach(function (b) {
+        if (S.bd[b.id]) return;
+        var a = b.author;
+        if (a && a.pre && S.pre[a.id] == null && !st.some(function (s) { return s.t === 'pre' && s.a === a.id; })) st.push({ t: 'pre', a: a.id });
+        st = st.concat(pageSteps(b, true));
+        b.qs.filter(function (q) { return q.tr === 1 && q.node === c; }).slice(0, 3).forEach(function (q) { st.push(qStep(q, 'check')); });
+      });
+      if (st.length) return st;
+    }
+    return pickQs(c, 5).map(function (q) { return qStep(q, 'node'); });
+  }
+  function newVisit(o) {
+    return Object.assign({ node: null, kind: '', mode: 'node', steps: [], i: 0, cur: null, log: [], ev: [], pend: [], again: {}, anim: true }, o);
+  }
+  function startVisit(n, kind, via) {
+    if (LT) ltStop();
+    touchSession();
+    kind = kind || kindFor(n);
+    var v = newVisit({ node: n, kind: kind, via: via || '' });
+    if (n.kind === 'concept') v.steps = conceptSteps(n, kind);
+    else {
+      if (!S.nv[n.id]) {
+        S.nv[n.id] = now();
+        v.pend = checkMedal(n);
+        v.steps.push({ t: n.kind === 'zone' ? 'zintro' : 'uintro' });
+        v.kind = 'explore';
+      }
+      v.steps = v.steps.concat(pickQs(n, 4).map(function (q) { return qStep(q, 'node'); }));
+    }
+    v.steps.push({ t: 'end' });
+    V = v;
+    S.at = { u: n.unit.id, n: n.id };
+    save();
+    if (SEL !== n) { SEL = n; LV = n.kind === 'center' ? 1 : n.kind === 'zone' ? 2 : 3; }
+    stepEnter();
+    renderStage(); refit(true);
+    renderDialog();
+  }
+  function startPrologue() {
+    var u0 = IDX.unit.u0;
+    if (!u0 || !u0.ok) return;
+    touchSession();
+    var st = [], left = u0.blocks.filter(function (b) { return !S.bd[b.id]; });
+    (left.length ? left : u0.blocks).forEach(function (b) {
+      st = st.concat(pageSteps(b, true));
+      b.qs.filter(function (q) { return q.tr === 1; }).slice(0, 2).forEach(function (q) { st.push(qStep(q, 'check')); });
+    });
+    V = newVisit({ mode: 'prologue', steps: st.concat([{ t: 'end' }]) });
+    renderDialog();
+  }
+  var MIX_T = { rev: 'Repaso mezclado', trap: 'Trampas', sim: 'Simulacro' };
+  function startMix(mode) {
+    var qs = [];
+    if (mode === 'rev') {
+      qs = dueAll().sort(byPrio).slice(0, 12);
+      if (qs.length < 8) {
+        var more = IDX.qs.filter(function (q) { return avail(q) && qs.indexOf(q) < 0 && q.unit && q.unit.zones.length; }).sort(byPrio);
+        qs = qs.concat(more.slice(0, 10 - qs.length));
+      }
+      qs = interleave(qs);
+    } else if (mode === 'trap') qs = interleave(trapsOpen());
+    else if (mode === 'sim') {
+      var bq = [];
+      IDX.units.forEach(function (u) { if (u.boss && u.zones.some(function (z) { return z.concepts.some(cExplored); })) bq = bq.concat(u.boss.qs); });
+      var gq = IDX.qs.filter(function (q) { return avail(q) && (q.def || q.k === 'idea' || q.gen === 'zi' || q.gen === 'ui'); });
+      qs = shuffle(bq.concat(gq)).slice(0, 14);
+    }
+    if (!qs.length) { toast(mode === 'trap' ? 'No tenés trampas abiertas.' : 'Todavía no hay preguntas para esto: primero explorá.'); return; }
+    if (LT) ltStop();
+    closeSheet();
+    touchSession();
+    V = newVisit({ mode: 'mix', kind: mode, steps: qs.map(function (q) { return qStep(q, 'mix'); }).concat([{ t: 'end' }]) });
+    if (MODE !== 'units') { MODE = 'units'; render(); } else { renderStage(); renderDialog(); }
+  }
+  function curStep() { return V && V.steps[V.i]; }
+  // al entrar en un paso: la conexión de la pregunta se enciende en el mapa
+  function stepEnter() {
+    var s = curStep();
+    var q = s && s.t === 'q' ? IDX.q[s.q] : null;
+    HOT = q && q.link ? { a: q.ca.id, b: q.cb.id } : null;
+  }
+  function vNext() {
+    if (!V) return;
+    var s = curStep();
+    if (s && s.t === 'page' && s.mark && !S.bd[s.mark]) {
+      S.bd[s.mark] = now();
+      var b = IDX.block[s.mark];
+      var ev = b.concept ? checkMedal(b.concept) : [];
+      if (ev.length) { V.pend = V.pend.concat(ev); V.ev = V.ev.concat(ev); sfx('medal'); }
+      save();
+    }
+    if (s && s.t === 'pre' && S.pre[s.a] == null) S.pre[s.a] = -1;
+    if (V.boss && s && s.t === 'q' && (V.boss.hp <= 0 || V.boss.hearts <= 0)) {
+      for (var j = V.i + 1; j < V.steps.length; j++) if (V.steps[j].t === 'bend') { V.i = j - 1; break; }
+    }
+    V.i++; V.cur = null; V.anim = true;
+    if (V.boss) V.boss.fx = null;
+    if (V.i >= V.steps.length) { endVisit(); return; }
+    var nx = curStep();
+    if (nx.t === 'end' && V.mode === 'prologue' && !S.ud.u0) { S.ud.u0 = now(); save(); if (MODE === 'units') renderStage(); }
+    stepEnter();
+    if (MODE === 'unit') { renderStage(); layoutNet(); }
+    if (MODE === 'units' && V.mode === 'mix') renderStage();
+    renderDialog();
+  }
+  function endVisit(quiet) {
+    var was = V;
+    V = null; HOT = null;
+    if (quiet) return;
+    if (was && was.boss) { MODE = was.boss.u === 'final' ? 'units' : 'unit'; render(); return; }
+    if (MODE === 'unit') { renderStage(); layoutNet(); }
+    else if (MODE === 'units') renderStage();
+    renderDialog();
+  }
+
+  /* respuesta confirmada */
+  function confirmAnswer(sure) {
+    var s = curStep(), q = s && IDX.q[s.q], c = V && V.cur;
+    if (!q || !c || c.done || !complete(q, c)) return;
+    var g = grade(q, c);
+    var res = g === 'right' ? (sure ? 'ok' : 'doubt') : g === 'almost' ? 'almost' : (sure ? 'trap' : 'wrong');
+    touchSession();
+    record(q, res);
+    c.done = true; c.res = res;
+    c.ev = q.node ? checkMedal(q.node) : [];
+    if (c.ev.length) { V.ev = V.ev.concat(c.ev); sfx('medal'); }
+    V.log.push({ q: q.id, res: res });
+    if (V.boss) {
+      var B = V.boss, dmg = 0, lost = 0;
+      if (res === 'ok') dmg = B.full; else if (res === 'doubt') dmg = Math.round(B.full / 2); else if (res === 'almost') dmg = Math.round(B.full / 4);
+      else lost = res === 'trap' ? 2 : 1;
+      B.hp = Math.max(0, B.hp - dmg); B.hearts = Math.max(0, B.hearts - lost); B.n++;
+      B.fx = { dmg: dmg, lost: lost, crit: res === 'ok' };
+      c.fx = B.fx;
+      sfx(lost ? 'bad' : res === 'ok' ? 'crit' : 'hit');
+    } else if (!c.ev.length) sfx(res === 'ok' || res === 'doubt' ? 'ok' : res === 'almost' ? 'hit' : 'bad');
+    // lo que no salió vuelve una vez antes de terminar
+    if (!V.boss && res !== 'ok' && res !== 'doubt' && !V.again[q.id]) {
+      V.again[q.id] = 1;
+      var endAt = V.steps.length - 1;
+      V.steps.splice(endAt, 0, { t: 'q', q: q.id, ctx: s.ctx, again: true });
+    }
+    save();
+    if (V.boss) { bossHitFx(c.fx); }
+    if (MODE === 'unit') { renderStage(); layoutNet(); }
+    renderDialog(true);
+    var fb = $('#dlg .fb');
+    if (fb && fb.scrollIntoView) setTimeout(function () { fb.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }, 60);
+  }
+
+  /* ───────────────────────── vistas del cuadro de diálogo ───────────────────────── */
+  function dh(icon, title, sub, tag, tagCls, gothic, close) {
+    return '<div class="dh"><span class="dh-ic">' + icon + '</span><div class="tt"><b class="' + (gothic ? 'goth g' : '') + '">' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' +
+      (tag ? '<span class="tag ' + (tagCls || '') + '">' + tag + '</span>' : '') +
+      (close ? '<button type="button" class="dh-x" data-act="' + close + '" aria-label="Cerrar">' + pic('x') + '</button>' : '') + '</div>';
+  }
+  var LV_TAG = { center: ['General', ''], zone: ['Intermedio', 'k2'], concept: ['Particular', 'k3'] };
+  function nodeTitle(n) { return n.kind === 'center' ? 'La idea central' : esc(n.name); }
+  function nodeSub(n) {
+    if (n.kind === 'center') return wtitle(n.unit) + ' · lo general';
+    if (n.kind === 'zone') return 'Zona del ' + wtitle(n.unit) + ' · lo intermedio';
+    var a = n.blocks[0] && n.blocks[0].author;
+    return esc(n.zone.name) + (a ? ' · ' + esc(a.short || a.name) : '');
+  }
+  function nodeHead(n, sub, close) {
+    var t = LV_TAG[n.kind];
+    return dh(nodeIcon(n, n.kind === 'concept' ? 2 : 1, ''), nodeTitle(n), sub != null ? sub : nodeSub(n), t[0], t[1], n.kind === 'zone', close);
+  }
+  function zoneOf(n) { return !n ? null : n.kind === 'zone' ? n : n.kind === 'concept' ? n.zone : null; }
+  function medalLine(n) {
+    var m = medal(n);
+    if (!m) return n.kind === 'concept' ? (cStarted(n) ? 'Empezado: te falta leer una parte.' : 'Sin explorar.') : 'Sin explorar.';
+    if (m === 1) { var k = toSilver(n); return k ? 'Bronce. Para la plata: ' + plural(k, 'pregunta', 'preguntas') + ' por acertar.' : 'Bronce.'; }
+    if (m === 2) { var g = toGold(n); return 'Plata. ' + (g.length && g.every(rightToday) ? 'El oro se juega otro día.' : 'Para el oro: ' + plural(g.length, 'pregunta', 'preguntas') + ' otro día.'); }
+    return 'Oro.';
+  }
+  function mChip(m) { return '<em class="mch m' + m + '">' + MEDAL_N[m] + '</em>'; }
+
+  // tarjeta del mapa de unidades
+  var SHOWN_NEXT = null;   // la sugerencia que muestra el botón «Seguir» en pantalla
+  function unitsCardView() {
+    var all = allCounts(), r = globalNext(), due = dueAll().length;
+    SHOWN_NEXT = r;
+    var body = '<div class="tally">' + [1, 2, 3].map(function (k) { return '<span class="m' + k + '">' + ART.gem('fog', k, '', 2) + '<b>' + all[k] + '</b><i>' + MEDAL_N[k] + '</i></span>'; }).join('') +
+      '<span class="of">de ' + all[0] + ' conceptos</span></div>';
+    if (r) body += '<p class="dt">' + (r.prologue ? 'Empezá por el prólogo: cuatro tarjetas para ubicarte.' : r.final ? 'Tenés las cuatro reliquias: la torre final está abierta.' :
+      r.boss ? esc(r.u.boss.name) + ' te espera en el ' + wtitle(r.u) + '.' : r.type === 'due' ? 'Lo que te espera: ' + plural(nodeDue(r.n), 'pregunta', 'preguntas') + ' en «' + esc(nextLabel(r)) + '».' :
+        'Seguís en el ' + wtitle(r.u) + ': ' + esc(nextLabel(r)) + '.') + '</p>';
+    else body += '<p class="dt">Todo al día. Tocá un mundo para recorrer su red.</p>';
+    if (due) body += '<p class="dnote"><i class="dot"></i>' + plural(due, 'pregunta te espera', 'preguntas te esperan') + ' en el mapa.</p>';
+    if (!isStandalone() && isTouch() && !S.tips.inst) {
+      body += '<div class="install">' + '<b>Instalala en tu celu.</b> ' + (deferredInstall ? 'Queda como una app más y funciona sin internet.' :
+        isIOS() ? 'En Safari: Compartir y después «Agregar a inicio».' : 'En Chrome: menú ⋮ y «Instalar app».') +
+        '<span class="install-b">' + (deferredInstall ? '<button type="button" class="lnk" data-act="install">Instalar</button>' : '') + '<button type="button" class="lnk" data-act="install-ok">Entendido</button></span></div>';
+    }
+    return {
+      head: dh(ART.emblem('book', 2), 'Tu recorrido', 'Bronce: explorado · plata: todo acertado · oro: acertado otro día', '', '', false),
+      body: body,
+      foot: '<button type="button" class="b" data-act="more">Más práctica</button>' + (r ? '<button type="button" class="b p" data-act="go-next">' + (r.prologue ? 'Empezar' : 'Seguir') + '</button>' : ''),
+      size: 'compact'
+    };
+  }
+  // tarjeta de la unidad abierta, sin nodo elegido
+  function unitCardView(u) {
+    var k = unitCounts(u), r = nextFor(u), B = S.boss[u.id];
+    SHOWN_NEXT = r;
+    var body = '<p class="dq">' + esc(u.meta.title) + '</p>';
+    if (S.nv[u.center.id]) body += '<p class="dt idea">' + esc(u.idea) + '</p>';
+    body += '<div class="tally">' + [1, 2, 3].map(function (m) { return '<span class="m' + m + '">' + ART.gem(u.zones[0].color, m, '', 2) + '<b>' + k[m] + '</b><i>' + MEDAL_N[m] + '</i></span>'; }).join('') +
+      '<span class="of">de ' + k[0] + '</span></div>';
+    var cnt = 0; [u.center].concat(u.zones).concat(IDX.concepts.filter(function (c) { return c.unit === u; })).forEach(function (n) { cnt += nodeDue(n); });
+    if (cnt) body += '<p class="dnote"><i class="dot"></i>' + plural(cnt, 'pregunta te espera', 'preguntas te esperan') + ' en esta red.</p>';
+    if (u.boss) body += '<p class="dnote">' + (B && B.beaten ? 'Venciste ' + esc(aName(u.boss.name)) + '. Su reliquia: ' + esc(OVO.relics[u.id].name) + '.' :
+      B ? 'Le sacaste ' + B.best + ' de vida ' + esc(aName(u.boss.name)) + '. Espera la revancha.' : unitExplored(u) ? esc(u.boss.name) + ' te espera.' : 'El jefe aparece cuando explores todos los conceptos.') + '</p>';
+    var foot = r ? '<button type="button" class="b p" data-act="go-next">' + (r.boss ? 'Al jefe' : 'Seguir: ' + esc(nextLabel(r))) + '</button>' :
+      '<button type="button" class="b" data-act="home">Volver al mapa</button>';
+    return { head: dh(ART.rose(u.zones.map(function (z) { return z.color; }), !!S.rel[u.id], 1), wtitle(u), esc(u.idea), 'General', '', true), body: body, foot: foot, size: 'compact' };
+  }
+  // tarjeta de un nodo elegido
+  function nodeCardView(n) {
+    var body = '', foot = '', explored = nodeOpen(n);
+    if (n.kind === 'center') {
+      var u = n.unit;
+      body += '<p class="dq">' + esc(u.meta.title) + '</p>' + (S.nv[n.id] ? '<p class="dt idea">' + esc(u.idea) + '</p>' : '<p class="dt dim">Lo general de la unidad: su idea central y cómo se conectan sus zonas.</p>');
+      body += '<div class="nlist">' + u.zones.map(function (z) {
+        return '<button type="button" class="nrow" data-act="node" data-id="' + z.id + '">' + nodeIcon(z, 1) + '<span><b class="goth">' + gt(z.name) + '</b><i>' + (S.nv[z.id] ? esc(z.idea) : 'Sin explorar') + '</i></span>' + mChip(medal(z)) + '</button>';
+      }).join('') + '</div>';
+    } else if (n.kind === 'zone') {
+      body += S.nv[n.id] ? '<p class="dt idea">' + esc(n.idea) + '</p>' : '<p class="dt dim">Una zona nueva: al explorarla vas a ver la idea que une a sus conceptos.</p>';
+      var lk = n.links.filter(isRight).length;
+      body += '<div class="nlist">' + n.concepts.map(function (c) {
+        var m = medal(c);
+        return '<button type="button" class="nrow" data-act="node" data-id="' + c.id + '">' + ART.gem(n.color, m, m || cStarted(c) ? '' : 'lock', 2) + '<span><b>' + esc(c.name) + '</b></span>' + mChip(m) + '</button>';
+      }).join('') + '</div>';
+      if (n.links.length) body += '<p class="dnote">' + pic('links') + ' Conexiones dibujadas: ' + lk + ' de ' + n.links.length + '. Aparecen cuando explorás los dos conceptos que unen.</p>';
+    } else {
+      var right = n.qs.filter(isRight).length;
+      body += '<div class="nblocks">' + n.blocks.map(function (b) {
+        return '<div class="nb">' + (b.star ? '<span class="st">★</span>' : '') + '<span>' + esc(b.title) + '</span><b>' + (S.bd[b.id] ? 'Leído' : 'Sin leer') + '</b></div>';
+      }).join('') + '</div>';
+      if (explored) body += '<p class="dnote">' + right + ' de ' + n.qs.length + ' preguntas acertadas en su último intento.</p>';
+      n.cards.forEach(function (cd) {
+        var cs = cardState(cd);
+        body += '<button type="button" class="ncard" data-act="card" data-id="' + cd.id + '">' + cardHtml(cd, 1, false) + '<span><b>' + (cs.revealed ? 'Carta de ' + esc(cd.name) : 'Carta de autor sin revelar') + '</b><i>' +
+          cs.n + ' de ' + cd.concepts.length + ' conceptos en plata' + (cs.revealed ? '' : ': con todos en plata se revela') + '.</i></span></button>';
+      });
+    }
+    body = '<p class="mline m' + medal(n) + '">' + esc(medalLine(n)) + '</p>' + body;
+    var due = nodeDue(n);
+    if (due) body += '<p class="dnote"><i class="dot"></i>' + plural(due, 'pregunta te espera', 'preguntas te esperan') + ' acá.</p>';
+    if (n.kind === 'concept') {
+      foot = explored ? '<button type="button" class="b" data-act="visit" data-k="read">Releer</button><button type="button" class="b p" data-act="visit" data-k="practice">Practicar</button>' :
+        '<button type="button" class="b p" data-act="visit" data-k="explore">' + (cStarted(n) ? 'Seguir leyendo' : 'Explorar') + '</button>';
+    } else {
+      foot = '<button type="button" class="b p" data-act="visit">' + (S.nv[n.id] ? 'Practicar' : 'Explorar') + '</button>';
+    }
+    return { head: nodeHead(n), body: body, foot: foot, size: 'compact' };
+  }
+
+  function preView(s) {
+    var a = IDX.author[s.a], pre = a.pre, cp = V.cur || (V.cur = { pre: S.pre[a.id] != null && S.pre[a.id] >= 0 ? S.pre[a.id] : -1 }), picked = cp.pre >= 0;
+    var h = '<div class="kicker"><span class="pill">Apuesta</span><span class="pill neutral">Antes de leer a ' + esc(a.short || a.name) + '</span></div><p class="q-prompt">' + esc(pre.q) + '</p>' +
+      '<div class="opts" role="group">' + pre.o.map(function (o, i) {
+        var ok = o.charAt(0) === '*', cls = 'opt', mark = false;
+        if (picked) { if (ok) { cls += ' good'; mark = true; } else if (cp.pre === i) { cls += ' bad'; mark = true; } else cls += ' dim'; }
+        return '<button type="button" class="' + cls + '" data-act="pre" data-i="' + i + '" ' + (picked ? 'disabled' : '') + '>' + mk(mark) + '<span>' + esc(o.replace(/^\*/, '')) + '</span></button>';
+      }).join('') + '</div>' +
+      (picked ? '<div class="fb fb-plain"><p class="x">' + esc(pre.x) + '</p></div>' : '<p class="q-sub">No cuenta para las medallas: intentar responder antes de leer ayuda a retener.</p>');
+    return { body: h, foot: '<button type="button" class="b' + (picked ? ' p' : '') + '" data-act="next">' + (picked ? 'A leer' : 'Saltar') + '</button>' };
+  }
+  function pageView(s) {
+    var cd = IDX.card[s.c], b = cd.block;
+    var h = '<div class="kicker">' + (b.star ? '<span class="pill star">' + pic('star') + 'Prioridad</span>' : '') +
+      (b.concept && b.title !== b.concept.name ? '<span class="pill neutral">' + esc(b.title) + '</span>' : '') + '</div>' +
+      '<article class="read">' + renderEls(cd.els) + '</article>';
+    var nx = V.steps[V.i + 1], toQ = nx && nx.t === 'q';
+    return { body: h, foot: '<span class="pg">' + s.k + ' / ' + s.n + '</span><button type="button" class="b p" data-act="next">' + (toQ && s.k === s.n ? 'A las preguntas' : 'Seguir') + '</button>',
+      sub: (b.author ? esc(b.author.short || b.author.name) + ' · ' : '') + 'resumen, pág. ' + b.p };
+  }
+  function qView(s) {
+    var q = IDX.q[s.q];
+    if (!V.cur || V.cur.qid !== q.id) V.cur = initCur(q);
+    var c = V.cur;
+    var h = '<div class="kicker"><span class="pill">' + esc(kindLabel(q)) + '</span>' + (q.star && !q.boss ? '<span class="pill star">' + pic('star') + '</span>' : '') +
+      (s.again ? '<span class="pill neutral">Otra vez</span>' : '') + (s.ctx === 'check' ? '<span class="pill neutral">Control</span>' : '') + '</div>' +
+      '<p class="q-prompt">' + esc(q.q) + '</p>' + qBody(q, c) + (c.done ? fbHtml(q, c, s) : '');
+    var foot;
+    if (!c.done) {
+      var okc = complete(q, c);
+      foot = '<button type="button" class="b" data-act="conf" data-v="doubt" ' + (okc ? '' : 'disabled') + '>Dudando</button>' +
+        '<button type="button" class="b p" data-act="conf" data-v="sure" ' + (okc ? '' : 'disabled') + '>Seguro</button>';
+    } else {
+      foot = (q.block ? '<button type="button" class="b" data-act="see-card">Ver tarjeta</button>' : '') + '<button type="button" class="b p" data-act="next">Seguir</button>';
+    }
+    return { body: h, foot: foot };
+  }
+  function introView(s) {
+    var n = V.node, u = n.unit, h = evHtml(V.pend);
+    if (s.t === 'zintro') {
+      h += '<div class="idea-box"><small>La idea de esta zona</small><div>' + esc(n.idea) + '</div></div>' +
+        '<p class="dsec">Sus conceptos</p><div class="nlist">' + n.concepts.map(function (c) {
+          return '<div class="nrow static">' + ART.gem(n.color, medal(c), '', 2) + '<span><b>' + esc(c.name) + '</b></span></div>';
+        }).join('') + '</div><p class="dnote">Ahora, unas preguntas sobre lo que une a la zona. Después, tocá un concepto para leerlo.</p>';
+    } else {
+      h += '<p class="dq">' + esc(u.meta.title) + '</p><div class="idea-box"><small>La idea central</small><div>' + esc(u.idea) + '</div></div>' +
+        '<p class="dt">' + esc(u.meta.text) + '</p><p class="dsec">Sus zonas</p><div class="nlist">' + u.zones.map(function (z) {
+          return '<div class="nrow static">' + nodeIcon(z, 1) + '<span><b class="goth">' + gt(z.name) + '</b></span></div>';
+        }).join('') + '</div>';
+    }
+    V.pend = [];
+    return { body: h, foot: '<button type="button" class="b p" data-act="next">Seguir</button>' };
+  }
+  function endView() {
+    var L = V.log, right = 0, traps = 0;
+    L.forEach(function (e) { if (e.res === 'ok' || e.res === 'doubt') right++; if (e.res === 'trap') traps++; });
+    var h = evHtml(V.pend);
+    V.pend = [];
+    if (L.length) h += '<p class="dt"><b>' + right + ' de ' + L.length + '</b> correctas' + (traps ? ', ' + plural(traps, 'trampa nueva', 'trampas nuevas') : '') + '.</p>';
+    else if (V.mode === 'prologue') h += '<p class="dt">Listo el prólogo. Ya sabés qué priorizar: sigue el Mundo I.</p>';
+    else h += '<p class="dt">Lectura terminada.</p>';
+    var gained = V.ev.filter(function (e) { return e.medal || e.card; });
+    if (gained.length) h += '<p class="dsec">Lo que ganaste</p>' + evHtml(gained);
+    if (V.node) h += '<p class="mline m' + medal(V.node) + '">' + esc(medalLine(V.node)) + '</p>';
+    h += '<p class="rule">Lo que acertaste hoy vuelve a contar otro día: así se gana el oro.</p>';
+    var deep = V.kind === 'practice' || V.via === 'silver' || V.via === 'due';
+    var r = V.mode === 'node' && CUR_U ? (nextFor(CUR_U, !deep) || globalNext()) : globalNext();
+    SHOWN_NEXT = r;
+    var nxt = r ? '<button type="button" class="b p" data-act="go-next">' + (r.boss ? 'Al jefe' : r.final ? 'A la torre' : 'Seguir: ' + esc(nextLabel(r))) + '</button>' : '';
+    return { body: h, foot: '<button type="button" class="b" data-act="close-visit">' + (V.mode === 'node' ? 'Ver la red' : 'Cerrar') + '</button>' + nxt };
+  }
+  function visitView() {
+    var s = curStep(), v;
+    if (s.t === 'pre') v = preView(s);
+    else if (s.t === 'page') v = pageView(s);
+    else if (s.t === 'q') v = qView(s);
+    else if (s.t === 'zintro' || s.t === 'uintro') v = introView(s);
+    else v = endView();
+    var head;
+    var x = s.t === 'end' ? '' : 'close-visit';
+    if (V.mode === 'node') head = nodeHead(V.node, s.t === 'page' ? v.sub : s.t === 'end' ? 'Listo' : null, x);
+    else if (V.mode === 'prologue') {
+      var b = s.t === 'page' ? IDX.card[s.c].block : s.t === 'q' ? IDX.q[s.q].block : null;
+      head = dh(ART.emblem('book', 2), 'Prólogo', b ? esc(b.title) : 'Antes de empezar', '', '', false, x);
+    } else {
+      var q = s.t === 'q' ? IDX.q[s.q] : null, n = q && q.node;
+      head = dh(n ? nodeIcon(n, n.kind === 'concept' ? 2 : 1) : pic('sword'), esc(MIX_T[V.kind] || 'Repaso'), q ? (n ? (n.kind === 'center' ? 'La idea central' : esc(n.name)) + ' · ' : '') + wtitle(q.unit) : 'Listo', '', '', false, x);
+    }
+    if (s.t !== 'end' && s.t !== 'zintro' && s.t !== 'uintro' && V.pend.length) { v.body = evHtml(V.pend) + v.body; V.pend = []; }
+    v.head = head; v.size = 'full';
+    return v;
+  }
+  function dialogView() {
+    if (LT) return ltView();
+    if (V && V.boss) return bossView();
+    if (V) return visitView();
+    if (MODE === 'units') return unitsCardView();
+    if (MODE === 'unit') return SEL ? nodeCardView(SEL) : unitCardView(CUR_U);
+    return { head: '', body: '', foot: '' };
+  }
+  function renderDialog(keep) {
+    var el = document.getElementById('dlg');
+    if (!el) return;
+    var db = el.querySelector('.db'), top = keep && db ? db.scrollTop : 0;
+    var v = dialogView(), anim = V ? V.anim : true;
+    if (V) V.anim = false;
+    el.innerHTML = (v.head || '') + '<div class="db"><div class="db-in' + (anim && !keep ? ' step-anim' : '') + '">' + v.body + '</div></div>' + (v.foot ? '<div class="df">' + v.foot + '</div>' : '');
+    var scr = document.getElementById('scr');
+    if (scr && v.size) {
+      var prev = scr.getAttribute('data-size');
+      scr.setAttribute('data-size', v.size);
+      if (prev !== v.size && MODE === 'units') renderStage();
+    }
+    goth(el);
+    var nb = el.querySelector('.db');
+    if (nb) nb.scrollTop = top;
+    syncHistory();
+  }
+
+  /* ───────────────────────── jefes: la batalla ocupa el mismo escenario ───────────────────────── */
+  function bossOf(uid) { return uid === 'final' ? IDX.final : IDX.unit[uid].boss; }
+  function bossReady(uid) {
+    if (uid === 'final') return relicsOwned() >= 4;
+    var u = IDX.unit[uid];
+    return !!u.boss && (unitExplored(u) || !!S.boss[uid]);
+  }
+  function finalPick() {
+    var per = OVO.finalBoss.perUnit || 3, r = [];
+    IDX.units.forEach(function (u) {
+      if (!u.boss) return;
+      r = r.concat(shuffle(u.boss.qs).slice(0, per));
+      var idea = shuffle(u.qs.filter(function (q) { return q.k === 'idea' || q.gen === 'ui' || q.gen === 'zi'; }))[0];
+      if (idea) r.push(idea);
+    });
+    return shuffle(r);
+  }
+  function startBoss(uid) {
+    if (!bossReady(uid)) {
+      toast(uid === 'final' ? 'La torre se abre con las cuatro reliquias.' : 'El jefe aparece cuando explores todos los conceptos del ' + wtitle(IDX.unit[uid]) + '.');
+      return;
+    }
+    if (LT) ltStop();
+    closeSheet();
+    touchSession();
+    var b = bossOf(uid), qs = uid === 'final' ? finalPick() : shuffle(b.qs), n = qs.length;
+    V = newVisit({ mode: 'boss', boss: { u: uid, b: b, hp: 100, max: 100, hearts: 3, n: 0, total: n, full: Math.ceil(100 / Math.ceil(n * 0.7)), fx: null, out: null, ko: false },
+      steps: [{ t: 'bintro' }].concat(qs.map(function (q) { return qStep(q, 'boss'); })).concat([{ t: 'bend' }]) });
+    if (uid !== 'final') CUR_U = IDX.unit[uid];
+    MODE = 'boss';
+    render();
+  }
+  function bossExit() {
+    var u = V && V.boss ? V.boss.u : null;
+    V = null; HOT = null;
+    MODE = !u || u === 'final' ? 'units' : 'unit';
+    render();
+  }
+  function bossStageHtml() {
+    var B = V.boss, b = B.b, bv = bossArtView(b.art), rel = OVO.relics[B.u];
+    var to = Math.max(0, B.hp) / B.max * 100;
+    if (B.ko) {
+      return '<div class="arena dead" style="--focus:' + bv.focus + '"><div class="relic-rise on">' + relicImg(rel, 3) + '</div></div>' +
+        '<div class="bhp"><div class="hp-l"><b class="bname">' + esc(b.name) + '</b><div class="hpbar"><i style="width:0%"></i></div></div><div class="hearts">' + hearts(B.hearts) + '</div></div>';
+    }
+    return '<div class="arena enter' + (B.out === 'lose' ? ' won' : '') + '" style="--focus:' + bv.focus + '">' +
+      '<div class="bwrap"><img class="bimg" src="img/jefes/' + b.art + '.webp" alt="" draggable="false"></div>' +
+      '<canvas class="kocanvas" aria-hidden="true"></canvas><div class="fxl" aria-hidden="true"></div></div>' +
+      '<div class="bhp"><div class="hp-l"><b class="bname">' + esc(b.name) + '</b><div class="hpbar"><i style="width:' + to + '%"></i></div></div>' +
+      '<div class="hearts" aria-label="Te quedan ' + B.hearts + ' corazones">' + hearts(B.hearts) + '</div></div>';
+  }
+  function bossHud(lostNow) {
+    var B = V && V.boss;
+    if (!B) return;
+    var bar = $('#stage .hpbar i'), hs = $('#stage .hearts');
+    if (bar) bar.style.width = Math.max(0, B.hp) / B.max * 100 + '%';
+    if (hs) {
+      hs.innerHTML = hearts(B.hearts + (lostNow || 0));
+      hs.setAttribute('aria-label', 'Te quedan ' + B.hearts + ' corazones');
+      if (lostNow) setTimeout(function () {
+        var imgs = hs.querySelectorAll('img');
+        for (var i = B.hearts; i < B.hearts + lostNow && i < imgs.length; i++) imgs[i].classList.add('lose');
+        setTimeout(function () { hs.innerHTML = hearts(B.hearts); }, 650);
+      }, 380);
+    }
+  }
+  // una vez que la animación termina, la capa de efectos se limpia sola
+  function fxAdd(html, ms) {
+    var fx = $('#stage .fxl');
+    if (!fx) return;
+    var w = document.createElement('div');
+    w.className = 'fxg';
+    w.innerHTML = html;
+    fx.appendChild(w);
+    setTimeout(function () { w.remove(); }, ms || 1400);
+  }
+  function retrigger(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function focusXY() {
+    var ar = $('#stage .arena');
+    var f = ((ar && ar.style.getPropertyValue('--focus')) || '50% 40%').trim().split(/\s+/).map(parseFloat);
+    return { x: f[0], y: Math.min(70, Math.max(30, f[1] + 18)) };
+  }
+  function sparks(n, x, y) {
+    var h = '';
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+      h += '<i class="spark" style="left:' + x + '%;top:' + y + '%;--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d) + 'px;animation-delay:' + Math.round(Math.random() * 90) + 'ms"></i>';
+    }
+    return h;
+  }
+  // golpe al jefe: destello, retroceso, tajo, chispas y el daño
+  function fxHit(dmg, crit) {
+    var ar = $('#stage .arena');
+    if (!ar) return;
+    ar.classList.remove('enter');
+    retrigger(ar, 'hit');
+    var p = focusXY();
+    fxAdd('<i class="slash' + (crit ? ' crit' : '') + '"></i>' + sparks(crit ? 14 : 8, p.x, p.y) +
+      '<b class="dmg' + (crit ? ' crit' : '') + '" style="left:' + Math.min(72, p.x + 12) + '%;top:' + Math.max(14, p.y - 22) + '%">−' + dmg + '</b>', 1300);
+    bossHud(0);
+  }
+  // ataque del jefe: se agazapa, embiste hacia vos, zarpazo y destello rojo
+  function fxAtk(lost) {
+    var ar = $('#stage .arena'), stg = stageEl();
+    if (!ar) return;
+    ar.classList.remove('enter');
+    retrigger(ar, 'atk');
+    fxAdd('<i class="claws"><s></s><s></s><s></s></i><i class="redflash"></i>', 1200);
+    setTimeout(function () { retrigger(stg, 'shake'); }, 330);
+    bossHud(lost);
+  }
+  // la caída: la imagen se congela, se apaga y se deshace en ceniza; queda la reliquia
+  function fxKO(done) {
+    var ar = $('#stage .arena'), img = ar && $('.bimg', ar), cv = ar && $('.kocanvas', ar);
+    if (!ar || !img || !cv) { if (done) done(); return; }
+    var W = ar.clientWidth, H = ar.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var iw = img.naturalWidth || 768, ih = img.naturalHeight || 768, sc = Math.max(W / iw, H / ih), dw = iw * sc, dhh = ih * sc;
+    var f = ((ar.style.getPropertyValue('--focus')) || '50% 40%').trim().split(/\s+/).map(parseFloat);
+    try { ctx.drawImage(img, (W - dw) * f[0] / 100, (H - dhh) * f[1] / 100, dw, dhh); } catch (e) { /* sin lienzo: igual se apaga */ }
+    ar.classList.add('ko');
+    var B = 6, cols = Math.ceil(W / B), rows = Math.ceil(H / B), cells = [];
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) cells.push({ x: x, y: y, t: (rows - y) / rows * 0.65 + Math.random() * 0.35 });
+    cells.sort(function (a, b) { return a.t - b.t; });
+    var t0 = performance.now(), hold = 650, dur = reduceMotion ? 1 : 1500, k0 = 0, fxl = $('.fxl', ar), ash = '';
+    var frame = function (t) {
+      var k = Math.min(1, (t - t0 - hold) / dur);
+      if (k > 0) {
+        var upto = Math.floor(cells.length * k);
+        ash = '';
+        for (; k0 < upto; k0++) {
+          var c = cells[k0];
+          ctx.clearRect(c.x * B, c.y * B, B, B);
+          if (k0 % 55 === 0) ash += '<i class="ash" style="left:' + c.x * B + 'px;top:' + c.y * B + 'px;--dx:' + Math.round((Math.random() - 0.5) * 40) + 'px"></i>';
+        }
+        if (ash && fxl) { var g = document.createElement('div'); g.className = 'fxg'; g.innerHTML = ash; fxl.appendChild(g); setTimeout(function () { g.remove(); }, 1500); }
+      }
+      if (k < 1) requestAnimationFrame(frame);
+      else {
+        ar.classList.add('dead');
+        var rel = OVO.relics[V && V.boss ? V.boss.u : 'u1'];
+        if (rel) ar.insertAdjacentHTML('beforeend', '<div class="relic-rise">' + relicImg(rel, 3) + '</div>');
+        requestAnimationFrame(function () { var rr = $('.relic-rise', ar); if (rr) rr.classList.add('on'); });
+        if (V && V.boss) V.boss.ko = true;
+        if (done) done();
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+  // si perdés: el jefe se agranda y el escenario se oscurece
+  function fxWin() { var ar = $('#stage .arena'); if (ar) { ar.classList.remove('enter'); ar.classList.add('won'); } }
+  function bossHitFx(f) {
+    if (!f) return;
+    var B = V.boss;
+    if (f.dmg) {
+      fxHit(f.dmg, f.crit);
+      if (B.hp <= 0) { B.out = 'win'; setTimeout(function () { fxKO(); sfx('win'); }, 520); }
+    } else if (f.lost) {
+      fxAtk(f.lost);
+      if (B.hearts <= 0) { B.out = 'lose'; setTimeout(function () { fxWin(); sfx('lose'); }, 900); }
+    }
+  }
+  function bossFinish(s) {
+    if (s.saved) return;
+    s.saved = true;
+    var B = V.boss, u = B.u, out = B.hp <= 0 ? 'win' : B.hearts <= 0 ? 'lose' : 'escape';
+    B.out = out;
+    var prev = S.boss[u] || { best: 0, beaten: 0, tries: 0 };
+    S.boss[u] = { best: Math.max(prev.best || 0, 100 - Math.max(0, B.hp)), beaten: prev.beaten || (out === 'win' ? 1 : 0), tries: (prev.tries || 0) + 1,
+      hearts: out === 'win' ? Math.max(prev.hearts || 0, B.hearts) : (prev.hearts || 0), at: prev.at || (out === 'win' ? now() : 0) };
+    s.newRelic = out === 'win' && !S.rel[u];
+    if (s.newRelic) S.rel[u] = now();
+    save();
+  }
+  function bossView() {
+    var B = V.boss, b = B.b, s = curStep(), uid = B.u;
+    var sub = uid === 'final' ? 'Jefe final' : 'Jefe del ' + wtitle(IDX.unit[uid]);
+    var head = dh(bossThumb(b.art, 'mini'), esc(b.name), sub, 'Jefe', 'boss', true);
+    if (s.t === 'bintro') {
+      return { head: head, size: 'full',
+        body: '<div class="speech">“' + esc(b.taunt) + '”</div><div class="rules"><div class="hearts">' + hearts(3, 2) + '</div>' +
+          '<p>' + (uid === 'final' ? 'Preguntas de las cuatro unidades, mezcladas.' : plural(b.qs.length, 'pregunta', 'preguntas') + ' de examen.') +
+          ' Cada acierto le saca vida: con «Seguro», golpe crítico; con «Dudando», la mitad.</p><p>Si fallás con «Dudando» perdés 1 corazón; si fallás con «Seguro», 2. Sin corazones, gana el jefe.</p></div>',
+        foot: '<button type="button" class="b" data-act="boss-exit">Más tarde</button><button type="button" class="b p" data-act="next">A pelear</button>' };
+    }
+    if (s.t === 'q') {
+      var v = qView(s), k = 0, n = 0;
+      V.steps.forEach(function (x, i) { if (x.t === 'q') { n++; if (i <= V.i) k = n; } });
+      v.head = dh(bossThumb(b.art, 'mini'), esc(b.name), 'Pregunta ' + k + ' de ' + n, 'Jefe', 'boss', true);
+      v.size = 'full';
+      return v;
+    }
+    bossFinish(s);
+    var rel = OVO.relics[uid], out = B.out, h;
+    if (out === 'win') {
+      h = '<div class="relic-drop' + (s.newRelic ? ' new' : '') + '"><small>' + (s.newRelic ? 'Reliquia obtenida' : 'Su reliquia ya es tuya') + '</small><h3 class="goth">' + esc(rel.name) + '</h3>' +
+        '<p>' + esc(rel.text) + '</p><p class="relic-key">' + esc(rel.key) + '</p></div><div class="speech">“' + esc(b.defeat) + '”</div>' +
+        (b.box ? '<details class="box"><summary>Recuadro «Para el examen»</summary><article class="read">' + renderEls(b.box) + '</article></details>' : '');
+      if (uid !== 'final' && relicsOwned() >= 4 && !(S.boss.final && S.boss.final.beaten)) h += '<p class="dnote">Tenés las cuatro reliquias: se abrió la torre final.</p>';
+    } else {
+      h = '<p class="dq">' + (out === 'lose' ? 'Esta vez ganó ' + esc(elName(b.name)) + '.' : 'Se escapó ' + esc(elName(b.name)) + '.') + '</p>' +
+        '<div class="speech">“' + esc(b.taunt) + '”</div><p class="dt">' + (out === 'lose' ? 'Le sacaste ' + (100 - Math.max(0, B.hp)) + ' de vida. Repasá el recuadro y volvé cuando quieras.' :
+          'Le quedaron ' + B.hp + ' de vida. Se gana con más aciertos marcados «Seguro».') + '</p>' +
+        (b.box ? '<details class="box" open><summary>Recuadro «Para el examen»</summary><article class="read">' + renderEls(b.box) + '</article></details>' : '');
+    }
+    return { head: dh(bossThumb(b.art, 'mini'), esc(b.name), out === 'win' ? 'Vencido' : out === 'lose' ? 'Ganó el jefe' : 'Se escapó', 'Jefe', 'boss', true), size: 'full', body: h,
+      foot: out === 'win' ? '<button type="button" class="b p" data-act="boss-exit">' + (uid === 'final' ? 'Volver al mapa' : 'Volver a la red') + '</button>' :
+        '<button type="button" class="b" data-act="boss-exit">Salir</button><button type="button" class="b p" data-act="boss-again" data-u="' + uid + '">Revancha</button>' };
+  }
+
+  /* ───────────────────────── pantallas ───────────────────────── */
   function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function isTouch() { return window.matchMedia && matchMedia('(pointer: coarse)').matches; }
 
-  function medalBar(n, total) {
-    var w = function (k) { return total ? (n[k] - (n[k + 1] || 0)) / total * 100 : 0; };
-    return '<div class="mbar"><i class="m3" style="width:' + (total ? n[3] / total * 100 : 0) + '%"></i><i class="m2" style="width:' + w(2) + '%"></i><i class="m1" style="width:' + w(1) + '%"></i></div>';
-  }
-  function medalCount(n, total, z) {
-    var col = z || 'fog';
-    return '<span class="mcount">' + [1, 2, 3].map(function (k) { return '<span>' + ART.gem(col, k, '', 1) + n[k] + '</span>'; }).join('') + '<span class="of">de ' + total + '</span></span>';
-  }
-
-  function homeHtml() {
-    var info = posInfo(), started = !!S.pos, all = allCounts();
-    var h = '<div class="home-head" style="background-image:url(' + ART.sky(130, 64) + ')"><div class="wordmark goth">OVO</div><div class="wordmark-sub">Orientación Vocacional y Ocupacional</div></div>';
-    h += '<section class="dominio frame-s"><div class="dom-t"><span>Tus medallas</span>' + medalCount(all, all[0]) + '</div>' + medalBar(all, all[0]) +
-      '<p class="hud-note">Bronce: lo exploraste. Plata: acertaste todas sus preguntas. Oro: las volviste a acertar otro día.</p>' +
-      '<button type="button" class="icon-btn set-btn" data-act="settings" aria-label="Ajustes">' + pic('sliders') + '</button></section>';
-    if (info.end) {
-      h += '<button type="button" class="go" data-act="tab" data-tab="review"><span class="go-l">Primera pasada completa</span><span class="go-t">A ganar plata y oro</span><span class="go-s">Elegí qué repasar</span><span class="go-ic">' + pic('arrow') + '</span></button>';
-    } else {
-      h += '<button type="button" class="go" data-act="go-fam"><span class="go-l">' + (started ? 'Seguir donde dejaste' : 'Empezar') + '</span><span class="go-t">' + esc(info.t) + '</span>' +
-        '<span class="go-s">' + esc(info.sub) + '</span><span class="go-ic">' + pic('arrow') + '</span></button>';
+  function headerHtml() {
+    var gear = '<button type="button" class="tb-r icon-btn plain" data-act="settings" aria-label="Ajustes">' + pic('sliders') + '</button>';
+    if (MODE === 'unit') {
+      return '<header class="tb"><button type="button" class="bk" data-act="home">' + pic('arrow', 'flip') + '<span>Mapa</span></button><h1 class="goth">' + wtitle(CUR_U) + '</h1>' + gear + '</header>';
     }
-    var due = dueAnswered().length, readAny = IDX.qs.some(isRead);
-    if (readAny) {
-      h += '<button type="button" class="go2 frame-s" data-act="mode" data-mode="rev"><span class="go2-ic">' + pic('sword') + '</span><span><b>Repaso del día</b><br><span>' +
-        (due ? 'Errores, dudas y lo que espera su segundo día para el oro' : 'Estás al día: práctica libre') + '</span></span><span class="n">' + (due > 99 ? '99+' : due || '') + '</span></button>';
+    if (MODE === 'boss') {
+      return '<header class="tb"><button type="button" class="bk" data-act="boss-exit">' + pic('arrow', 'flip') + '<span>Huir</span></button><h1 class="goth">' +
+        (V.boss.u === 'final' ? 'La torre' : wtitle(IDX.unit[V.boss.u])) + '</h1><span class="tb-r"></span></header>';
     }
-    if (!isStandalone() && isTouch() && !S.tips.inst) {
-      h += '<div class="install frame-s"><b>Instalala en tu celu.</b> ' + (deferredInstall ? 'Queda como una app más y funciona sin internet.' :
-        isIOS() ? 'En Safari, tocá Compartir y después «Agregar a inicio». Funciona sin internet.' :
-          'En Chrome, abrí el menú ⋮ y tocá «Instalar app» o «Agregar a la pantalla principal».') +
-        '<div class="btn-row">' + (deferredInstall ? '<button type="button" class="btn btn-pri" data-act="install">Instalar</button>' : '') +
-        '<button type="button" class="btn btn-sec" data-act="install-ok">Entendido</button></div></div>';
-    }
-    h += '<h2 class="sec-h goth">El mapa</h2>';
-    IDX.units.forEach(function (u) { h += worldCardHtml(u, info); });
-    h += finalCardHtml();
-    return h;
+    if (MODE === 'page') return '<header class="tb"><span class="tb-l"></span><h1 class="goth">' + (TAB === 'coll' ? 'Colección' : 'Grimorio') + '</h1>' + gear + '</header>';
+    return '<header class="tb"><span class="tb-l"></span><h1 class="goth">El mapa</h1>' + gear + '</header>';
   }
-  function worldCardHtml(u, info) {
-    var m = u.meta;
-    if (u.intro) {
-      var done = !!S.ud[u.id], cur = !info.end && info.unit === u;
-      return '<div class="wcard frame-s mini"><div class="wc-row">' + ART.emblem('book', 3) +
-        '<div class="wc-t"><span class="wc-n">Prólogo</span><b>' + esc(m.title) + '</b></div><span class="wc-st">' + (done ? pic('check') + 'Hecho' : cur ? 'Acá estás' : '') + '</span></div></div>';
-    }
-    if (!u.ok) return '<div class="wcard frame-s soon"><span class="wc-n">' + wtitle(u) + '</span><b>' + esc(m.title) + '</b><span class="soon-tag">Próximamente</span></div>';
-    var n = unitCounts(u), isCur = !info.end && info.unit === u, rel = OVO.relics[u.id], has = !!S.rel[u.id];
-    return '<button type="button" class="wcard frame' + (isCur ? ' cur' : '') + '" data-act="world" data-u="' + u.id + '">' +
-      '<span class="wc-rose">' + ART.rose(u.zones.map(function (z) { return z.color; }), has, 2) + '</span>' +
-      '<span class="wc-body"><span class="wc-n goth">' + wtitle(u) + (isCur ? '<em class="here">Acá estás</em>' : '') + '</span><span class="wc-q">' + esc(m.title) + '</span>' +
-      '<span class="wc-a">' + esc(u.idea) + '</span>' + medalBar(n, n[0]) + '<span class="wc-foot">' + medalCount(n, n[0], u.zones[0].color) +
-      '<span class="wc-rel' + (has ? ' got' : '') + '">' + (has ? relicImg(rel, 1) : pic('lock')) + '</span></span></span></button>';
+  function tabbarHtml() {
+    var tabs = [['map', 'flag', 'Mapa'], ['coll', 'cards', 'Colección'], ['gloss', 'book', 'Grimorio']];
+    var cur = MODE === 'page' ? TAB : 'map';
+    return '<nav class="tabbar" aria-label="Secciones"><div class="tabbar-in">' + tabs.map(function (t) {
+      return '<button type="button" class="tab" data-act="tab" data-tab="' + t[0] + '" ' + (cur === t[0] ? 'aria-current="page"' : '') + '>' + pic(t[1]) + '<span>' + t[2] + '</span></button>';
+    }).join('') + '</div></nav>';
   }
-  function finalCardHtml() {
-    var nr = relicsOwned(), open = nr >= 4, beaten = S.boss.final && S.boss.final.beaten;
-    var slots = ['u1', 'u2', 'u3', 'u4'].map(function (u) { return '<span class="fslot' + (S.rel[u] ? ' got' : '') + '">' + (S.rel[u] ? relicImg(OVO.relics[u], 1) : pic('lock')) + '</span>'; }).join('');
-    return '<div class="wcard frame final' + (open ? ' open' : '') + '"><div class="fc-top">' + (open ? bossThumb('final') : '<span class="fc-lock">' + pic('lock') + '</span>') +
-      '<div class="wc-body"><span class="wc-n goth">La torre final</span><span class="wc-q">' + esc(IDX.final.name) + '</span>' +
-      '<span class="wc-a">' + (beaten ? 'Vencido. Su reliquia: ' + esc(OVO.relics.final.name) + '.' : open ? 'Mezcla las cuatro unidades, como un simulacro de examen.' : 'Se abre con las cuatro reliquias.') + '</span>' +
-      '<span class="fslots">' + slots + '</span></div></div>' +
-      (open ? btn(beaten ? 'Volver a enfrentarlo' : 'Enfrentarlo', 'boss', 'btn-pri', 'data-u="final"') : '') + '</div>';
+  // el botón «atrás» del celular: cierra la hoja, la visita o la batalla, o vuelve al mapa general
+  function syncHistory() {
+    var deep = MODE !== 'units' || !!V || !!LT || !!sheetEl;
+    try { if (deep && !(history.state && history.state.ovo)) history.pushState({ ovo: 1 }, ''); } catch (e) { /* sin historial */ }
   }
-
-  /* el mundo como red: idea central → zonas → conceptos */
-  function worldMapHtml(u) {
-    var info = posInfo(), nz = u.zones.length, cols = nz > 3 ? 2 : nz, colors = u.zones.map(function (z) { return z.color; });
-    var h = '<div class="wmap"><div class="wm-head"><button type="button" class="back" data-act="nav-home">' + pic('arrow', 'flip') + 'Mapa</button>' +
-      '<h1 class="goth">' + wtitle(u) + '</h1><p class="wm-q">' + esc(u.meta.title) + '</p></div>' +
-      '<button type="button" class="wm-rose" data-act="unit-sheet" data-u="' + u.id + '" aria-label="La idea central del ' + wtitle(u) + '">' + ART.rose(colors, !!S.rel[u.id], 3) + '</button>' +
-      '<div class="wm-idea frame">' + esc(u.idea) + '</div>';
-    var rows = [];
-    for (var i = 0; i < nz; i += cols) rows.push(u.zones.slice(i, i + cols));
-    rows.forEach(function (row, ri) {
-      h += '<svg class="wm-lines" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">' + row.map(function (z, k) {
-        var x = (k + 0.5) * 100 / row.length, lit = z.concepts.some(cStarted) || zoneMedal(z) > 0;
-        return '<line x1="50" y1="0" x2="' + x + '" y2="20" class="ln-s"/><line x1="50" y1="0" x2="' + x + '" y2="20" class="ln' + (lit ? '' : ' fog') + '"/>';
-      }).join('') + '</svg><div class="wm-zones c' + cols + (ri < rows.length - 1 ? ' trunk' : '') + '">';
-      row.forEach(function (z) {
-        var zm = zoneMedal(z), explored = z.concepts.some(cStarted) || zm > 0;
-        var cur = (info.concept && info.concept.zone === z) || (info.s && info.s.z === z);
-        var zc = zoneCounts(z), st = zm ? MEDAL_N[zm] : explored ? zc[1] + ' de ' + z.concepts.length + ' explorados' : 'En la niebla';
-        h += '<div class="wz' + (explored ? '' : ' fog') + '"><button type="button" class="wz-med" data-act="zone" data-z="' + z.id + '" aria-label="Zona: ' + esc(z.name) + '">' +
-          ART.zone(z.emb, explored ? z.color : 'fog', zm, !!cur, 3) + '</button>' +
-          '<b class="wz-name goth">' + gt(z.name) + '</b><span class="wz-st m' + zm + '">' + st + '</span><div class="wz-list z-' + (explored ? z.color : 'fog') + '">';
-        z.concepts.forEach(function (c) {
-          var m = medal(c), isCur = info.concept === c, started = cStarted(c);
-          var kind = isCur ? 'cur' : (!m && !started ? 'lock' : '');
-          h += '<button type="button" class="wc' + (m || isCur || started ? '' : ' dim') + '" data-act="concept" data-c="' + c.id + '">' + ART.gem(z.color, m, kind, 2) + '<span>' + esc(c.short) + '</span></button>';
-        });
-        h += '</div></div>';
-      });
-      h += '</div>';
-    });
-    if (u.boss) {
-      var B = S.boss[u.id], beaten = B && B.beaten, ready = unitExplored(u);
-      h += '<div class="wm-boss frame"><div class="wmb-art' + (ready || B ? '' : ' shadow') + '">' + bossThumb(u.id) + '</div><div class="wmb-t"><b class="goth">' + esc(u.boss.name) + '</b><span>' +
-        (beaten ? 'Vencido. Su reliquia: ' + esc(OVO.relics[u.id].name) + '.' : B ? 'Le sacaste ' + B.best + ' de vida. Espera la revancha.' : ready ? 'Te espera.' : 'Aparece cuando explores todas las zonas.') + '</span>' +
-        (ready || B ? '<button type="button" class="btn btn-pri" data-act="boss" data-u="' + u.id + '">' + (beaten ? 'Volver a pelear' : B ? 'Revancha' : 'Pelear') + '</button>' : '') + '</div></div>';
+  window.addEventListener('popstate', function () {
+    if (sheetEl) closeSheet();
+    else if (LT) ltClose();
+    else if (V && V.boss) bossExit();
+    else if (V) { endVisit(); if (MODE === 'unit') refit(true); }
+    else if (MODE !== 'units') goHome();
+    syncHistory();
+  });
+  var RO = null;
+  function render() {
+    if (CAM_T) { cancelAnimationFrame(CAM_T); CAM_T = null; }
+    var withTabs = MODE === 'units' || MODE === 'page';
+    if (MODE === 'page') {
+      app.innerHTML = '<div id="scr" class="scr scr-page">' + headerHtml() + '<main class="page">' + (TAB === 'coll' ? collHtml() : glossHtml()) + '</main>' + tabbarHtml() + '</div>';
+      goth(app);
+      syncHistory();
+      return;
     }
-    return h + '</div>';
+    app.innerHTML = '<div id="scr" class="scr scr-' + MODE + '" data-size="compact">' + headerHtml() +
+      '<section id="stage" class="stage' + (MODE === 'unit' ? ' net' : MODE === 'units' ? ' world' : ' boss') + '" aria-label="Mapa"></section>' +
+      '<section id="dlg" class="dlg" aria-live="polite"></section>' + (withTabs ? tabbarHtml() : '') + '</div>';
+    goth(app);
+    renderDialog();
+    renderStage();
+    if (MODE === 'unit') refit(false);
+    if (RO) RO.disconnect();
+    if (window.ResizeObserver) {
+      RO = new ResizeObserver(function () { onStageResize(); });
+      RO.observe(stageEl());
+    }
+    syncHistory();
   }
-
-  function conceptStatus(c, info) {
-    var m = medal(c), isCur = info && info.concept === c;
-    if (!m) {
-      if (isCur) { var sc = info.s && info.s.c; return { cls: 'cur', t: sc ? 'Explorando · tarjeta ' + (sc.i + 1) + ' de ' + sc.block.cards.length : 'Explorando · control' }; }
-      return { cls: 'none', t: cStarted(c) ? 'Empezado' : 'Sin explorar' };
-    }
-    if (m === 1) { var k = toSilver(c); return { cls: 'm1', t: 'Bronce · para la plata: ' + plural(k, 'pregunta', 'preguntas') }; }
-    if (m === 2) {
-      var g = toGold(c), today = g.length && g.every(rightToday);
-      return { cls: 'm2', t: 'Plata · ' + (today ? 'el oro se juega otro día' : 'para el oro: ' + plural(g.length, 'pregunta', 'preguntas') + ' otro día') };
-    }
-    return { cls: 'm3', t: 'Oro' };
+  var lastStage = { w: 0, h: 0 };
+  function onStageResize() {
+    var el = stageEl();
+    if (!el) return;
+    var w = el.clientWidth, h = el.clientHeight;
+    if (w === lastStage.w && h === lastStage.h) return;
+    lastStage = { w: w, h: h };
+    FIXED_OBS = null;
+    if (MODE !== 'boss') fitSky(el, MODE === 'unit' ? CUR_U.num * 11 : 9);
+    if (MODE === 'unit' && !CAM_T) { CAM = camFor(LV, SEL, w, h); layoutNet(); }
+    if (MODE === 'units' && w !== unitsW) { clearTimeout(unitsT); unitsT = setTimeout(function () { if (MODE === 'units') renderStage(); }, 120); }
   }
-  function zoneHtml(z) {
-    var info = posInfo(), zm = zoneMedal(z), zc = zoneCounts(z), N = z.concepts.length;
-    var pending = z.concepts.some(function (c) { return !cExplored(c); }), any = z.concepts.some(cExplored);
-    var cur = info.concept && info.concept.zone === z;
-    var h = '<div class="zv"><div class="zv-head"><button type="button" class="back" data-act="nav-world" data-u="' + z.unit.id + '">' + pic('arrow', 'flip') + wtitle(z.unit) + '</button>' +
-      '<h1 class="goth">' + gt(z.name) + '</h1><p class="zv-idea">' + esc(z.idea) + '</p></div>' +
-      '<div class="zv-top">' + ART.zone(z.emb, any || cur ? z.color : 'fog', zm, !!cur, 4) + '<div class="zv-bars">' +
-      [1, 2, 3].map(function (k) {
-        var segsH = ''; for (var i = 0; i < N; i++) segsH += '<i class="' + (i < zc[k] ? 'm' + k : '') + '"></i>';
-        return '<div class="zb">' + ART.gem(z.color, k, '', 2) + '<span class="zb-n m' + k + '">' + MEDAL_N[k] + '</span><span class="zb-segs">' + segsH + '</span><span class="zb-c">' + zc[k] + '/' + N + '</span></div>';
-      }).join('') + '<p class="rule">Plata: acertá todas sus preguntas. Oro: volvé a acertarlas otro día.</p></div></div>' +
-      '<div class="zv-tree z-' + z.color + '">';
-    z.concepts.forEach(function (c) {
-      var s = conceptStatus(c, info), m = medal(c);
-      h += '<button type="button" class="zt" data-act="concept" data-c="' + c.id + '">' + ART.gem(z.color, m, s.cls === 'cur' ? 'cur' : (!m && !cStarted(c) ? 'lock' : ''), 3) +
-        '<span><b class="' + (m || s.cls === 'cur' ? '' : 'dim') + '">' + esc(c.name) + '</b><em class="' + s.cls + '">' + esc(s.t) + '</em></span></button>';
-    });
-    h += '</div>' + zoneCardsHtml(z) + '<div class="zv-actions">';
-    if (pending) h += btn(any ? 'Seguir explorando' : 'Explorar la zona', 'zone-fam', 'btn-pri', 'data-z="' + z.id + '"');
-    if (any) h += btn('Repasar zona', 'mode', pending ? 'btn-sec' : 'btn-pri', 'data-mode="zone" data-z="' + z.id + '"');
-    if (any) h += btn('Releer sus tarjetas', 'mode', 'btn-sec', 'data-mode="read" data-z="' + z.id + '"');
-    return h + '</div></div>';
+  var unitsW = 0, unitsT = null;
+  function renderStage() {
+    var el = stageEl();
+    if (!el) return;
+    if (MODE === 'units') el.innerHTML = unitsStageHtml();
+    else if (MODE === 'unit') el.innerHTML = netStageHtml(CUR_U);
+    else if (MODE === 'boss') el.innerHTML = bossStageHtml();
+    goth(el);
+    lastStage = { w: 0, h: 0 };
+    FIXED_OBS = null;
+    if (MODE !== 'boss') fitSky(el, MODE === 'unit' ? CUR_U.num * 11 : 9);
+    if (MODE === 'unit') layoutNet();
+    if (MODE === 'units') {
+      unitsW = el.clientWidth;
+      var sc = el.querySelector('.wscroll'), cur = el.querySelector('.un.cur');
+      if (sc && cur && sc.scrollHeight > sc.clientHeight) sc.scrollTop = Math.max(0, cur.offsetTop - sc.clientHeight / 2);
+    }
+  }
+  function enterUnit(u, n) {
+    if (LT) ltStop();
+    if (V) endVisit(true);
+    MODE = 'unit'; CUR_U = u; SEL = n || null; HOT = null;
+    LV = !n ? 1 : n.kind === 'center' ? 1 : n.kind === 'zone' ? 2 : 3;
+    S.at = { u: u.id, n: n ? n.id : null };
+    save();
+    render();
+  }
+  function goHome() {
+    if (LT) ltStop();
+    if (V && !V.boss) endVisit(true);
+    MODE = 'units'; SEL = null; HOT = null;
+    render();
+  }
+  function goNext() {
+    var r = SHOWN_NEXT || (MODE === 'unit' && CUR_U ? nextFor(CUR_U) : null) || globalNext();
+    SHOWN_NEXT = null;
+    if (V) endVisit(true);
+    if (!r) { if (MODE === 'unit') { SEL = null; LV = 1; renderStage(); refit(true); } renderDialog(); return; }
+    if (r.prologue) { if (MODE !== 'units') { MODE = 'units'; render(); } startPrologue(); return; }
+    if (r.final) { startBoss('final'); return; }
+    if (r.boss) { startBoss(r.u.id); return; }
+    if (MODE !== 'unit' || CUR_U !== r.u) { MODE = 'unit'; CUR_U = r.u; SEL = r.n; LV = r.n.kind === 'center' ? 1 : r.n.kind === 'zone' ? 2 : 3; render(); }
+    startVisit(r.n, null, r.type);
+  }
+  function goDue() {
+    var n = CUR_U && mostDue(CUR_U);
+    if (!n) return;
+    if (V) endVisit(true);
+    startVisit(n, n.kind === 'concept' ? 'practice' : null, 'due');
+  }
+  // los niveles de profundidad: General, Intermedio, Particular
+  function goLevel(l) {
+    var u = CUR_U;
+    if (V && !V.boss) { LV = l; renderStage(); refit(true); return; }
+    if (l === 1) { selectNode(null); return; }
+    var z = zoneOf(SEL), sug = nextFor(u);
+    if (l === 2) {
+      if (!z) z = sug && sug.n ? zoneOf(sug.n) : null;
+      selectNode(z || u.zones[0]);
+      return;
+    }
+    if (SEL && SEL.kind === 'concept') { selectNode(SEL); return; }
+    if (!z) z = sug && sug.n ? (zoneOf(sug.n) || u.zones[0]) : u.zones[0];
+    var c = z.concepts.filter(function (x) { return !cExplored(x); })[0] || z.concepts[0];
+    selectNode(c);
   }
 
-  function reviewHtml() {
-    var due = dueAnswered().length, traps = trapsOpen().length, readAny = IDX.qs.some(isRead);
-    var mode = function (act, icn, t, d, n, dis, extra) {
-      return '<button type="button" class="mode frame-s" data-act="' + act + '" ' + (extra || '') + ' ' + (dis ? 'disabled' : '') + '><span class="mode-ic">' + icn + '</span>' +
-        '<span class="mode-b"><span class="mode-t">' + t + '</span><br><span class="mode-d">' + d + '</span></span>' + (n != null && n !== '' ? '<span class="mode-n">' + n + '</span>' : '') + '</button>';
-    };
-    var h = '<div class="page-h"><h1 class="goth">Repaso</h1></div><p class="page-lead">Nada se vence: usalo cuando puedas, el tiempo que tengas.</p>';
-    if (!readAny) h += '<p class="empty">Cuando termines de explorar tu primer concepto, acá vas a poder repasar.</p>';
-    h += mode('mode', pic('sword'), 'Repaso del día', 'Errores, dudas y lo que espera su segundo día para el oro.', due || '', !readAny, 'data-mode="rev"');
-    var zs = IDX.zones.filter(function (z) { return z.concepts.some(cExplored); });
-    if (zs.length) {
-      h += '<h2 class="sec-h goth">Por zona</h2>';
-      zs.forEach(function (z) {
-        var zc = zoneCounts(z), toS = z.concepts.reduce(function (a, c) { return a + (cExplored(c) ? toSilver(c) : 0); }, 0);
-        h += mode('mode', ART.zone(z.emb, z.color, zoneMedal(z), false, 1), esc(z.name), wtitle(z.unit) + ' · ' + (toS ? plural(toS, 'pregunta', 'preguntas') + ' para la plata' : zc[3] === z.concepts.length ? 'Todo en oro' : 'Lista para el oro otro día'), zc[2] + '/' + z.concepts.length, false, 'data-mode="zone" data-z="' + z.id + '"');
-      });
-    }
-    h += '<h2 class="sec-h goth">Más</h2>';
-    h += mode('mode', pic('skull'), 'Trampas', 'Errores que cometiste estando seguro.', traps || '', !traps, 'data-mode="trap"');
-    var simOk = IDX.units.some(function (u) { return u.boss && u.zones.some(function (z) { return z.concepts.some(cExplored); }); });
-    h += mode('mode', pic('target'), 'Simulacro de examen', simOk ? 'Preguntas de examen, definiciones e ideas de cada unidad.' : 'Se habilita cuando explores algo de un mundo.', '', !simOk, 'data-mode="sim"');
-    var lm = ltMode();
-    h += mode('lt-open', pic('bolt'), 'Relámpago', lm ? '60 segundos: ¿de qué mundo es esta idea?' : 'Se habilita cuando explores dos mundos.', S.lt.best ? 'Récord ' + S.lt.best : '', !lm);
-    var bossy = IDX.units.filter(function (u) { return u.boss && (unitExplored(u) || S.boss[u.id]); });
-    if (bossy.length || relicsOwned() >= 4) {
-      h += '<h2 class="sec-h goth">Jefes</h2>';
-      bossy.forEach(function (u) {
-        var B = S.boss[u.id];
-        h += mode('boss', bossThumb(u.id), esc(u.boss.name), (B && B.beaten ? 'Vencido. Podés volver a pelear para practicar.' : B ? 'Tu mejor golpe: ' + B.best + '%. Revancha.' : wtitle(u) + ': te espera.'), '', false, 'data-u="' + u.id + '"');
-      });
-      if (relicsOwned() >= 4) h += mode('boss', bossThumb('final'), esc(IDX.final.name), 'Jefe final: las cuatro unidades mezcladas.', '', false, 'data-u="final"');
-    }
-    h += '<details class="how"><summary>Cómo funcionan las medallas</summary>' +
-      '<p><b>Bronce:</b> exploraste el concepto: leíste sus tarjetas y pasaste su control.</p>' +
-      '<p><b>Plata:</b> acertaste todas sus preguntas. Las que faltan aparecen en «Repasar zona».</p>' +
-      '<p><b>Oro:</b> las volviste a acertar otro día. Acertar después de dormir es lo que más fija la memoria.</p>' +
-      '<p>Una medalla ganada no se pierde. Cada carta de autor se revela cuando todos sus conceptos llegan a plata y se dora cuando llegan a oro. Cada jefe vencido deja una reliquia; con las cuatro se abre el jefe final.</p>' +
-      '<p>Tu progreso se guarda en este dispositivo. Hacé una copia de seguridad desde Ajustes de vez en cuando.</p></details>';
-    return h;
-  }
-
+  /* colección y grimorio */
   function collHtml() {
     var rev = IDX.cards.filter(function (cd) { return cardState(cd).revealed; }).length;
-    var h = '<div class="page-h"><h1 class="goth">Colección</h1></div><p class="page-lead">' + rev + ' de ' + IDX.cards.length + ' cartas reveladas. Cada carta se revela cuando todos los conceptos de su autor llegan a plata.</p>';
+    var h = '<p class="page-lead">' + rev + ' de ' + IDX.cards.length + ' cartas reveladas. Cada carta se revela cuando todos los conceptos de su autor llegan a plata, y se dora cuando llegan a oro.</p>';
     h += '<div class="cgrid">' + IDX.cards.map(function (cd) { return cardHtml(cd, 2, true); }).join('') + '</div>';
     h += '<h2 class="sec-h goth">Reliquias</h2><div class="rgrid">' + ['u1', 'u2', 'u3', 'u4', 'final'].map(function (k) {
       var r = OVO.relics[k], got = !!S.rel[k];
       return '<button type="button" class="rslot frame-s' + (got ? ' got' : '') + '" data-act="relic" data-k="' + k + '">' + (got ? relicImg(r, 2) : '<span class="rlock">' + pic('lock') + '</span>') +
         '<b>' + (got ? esc(r.name) : '???') + '</b><span>' + (k === 'final' ? 'Jefe final' : wtitle(IDX.unit[k])) + '</span></button>';
     }).join('') + '</div>';
+    h += '<details class="how"><summary>Cómo funcionan las medallas</summary>' +
+      '<p><b>Bronce:</b> exploraste el nodo. Un concepto, leyendo sus tarjetas; una zona o la idea central, abriéndolas.</p>' +
+      '<p><b>Plata:</b> acertaste todas sus preguntas.</p>' +
+      '<p><b>Oro:</b> las volviste a acertar otro día. Acertar después de dormir es lo que más fija la memoria.</p>' +
+      '<p>Una medalla ganada no se pierde. Los puntos naranjas del mapa son preguntas que te esperan: errores y lo que espera su segundo día. Cada jefe vencido deja una reliquia; con las cuatro se abre la torre final.</p>' +
+      '<p>Tu progreso se guarda en este dispositivo. Hacé una copia de seguridad desde Ajustes de vez en cuando.</p></details>';
     return h;
   }
-
   function glossList() {
     var q = norm(glQuery.trim());
     var items = Object.keys(IDX.terms).map(function (k) { return IDX.terms[k]; })
@@ -1384,26 +1814,9 @@
     }).join('');
   }
   function glossHtml() {
-    return '<div class="page-h"><h1 class="goth">Grimorio</h1></div><p class="page-lead">Los conceptos del resumen. En las tarjetas, tocá un término subrayado para verlo.</p>' +
+    return '<p class="page-lead">Los conceptos del resumen. En las tarjetas, tocá un término subrayado para verlo.</p>' +
       '<div class="gl-search-w">' + pic('search') + '<input class="gl-search" type="search" placeholder="Buscá un concepto" value="' + esc(glQuery) + '" aria-label="Buscar en el grimorio"></div>' +
       '<div id="gl-list" class="frame-s gl-box">' + glossList() + '</div>';
-  }
-
-  function renderTab() {
-    var body;
-    if (TAB === 'map') body = NAV.zone ? zoneHtml(IDX.zone[NAV.zone]) : NAV.world ? worldMapHtml(IDX.unit[NAV.world]) : homeHtml();
-    else body = TAB === 'review' ? reviewHtml() : TAB === 'coll' ? collHtml() : glossHtml();
-    var tabs = [['map', 'flag', 'Mapa'], ['review', 'sword', 'Repaso'], ['coll', 'cards', 'Colección'], ['gloss', 'book', 'Grimorio']];
-    app.innerHTML = '<main class="shell' + (TAB === 'map' && (NAV.world || NAV.zone) ? ' wide' : '') + '">' + body + '</main><nav class="tabbar" aria-label="Secciones"><div class="tabbar-in">' +
-      tabs.map(function (t) {
-        return '<button type="button" class="tab" data-act="tab" data-tab="' + t[0] + '" ' + (TAB === t[0] ? 'aria-current="page"' : '') + '>' + pic(t[1]) + '<span>' + t[2] + '</span></button>';
-      }).join('') + '</div></nav>';
-    goth(app);
-    var wm = $('.wmap', app);
-    if (wm) {
-      var hh = Math.max(200, Math.round(130 * wm.offsetHeight / Math.max(1, wm.offsetWidth)));
-      wm.style.backgroundImage = 'url(' + ART.sky(130, hh, IDX.unit[NAV.world].num * 11) + ')';
-    }
   }
 
   /* ───────────────────────── hojas ───────────────────────── */
@@ -1416,6 +1829,7 @@
     goth(sheetEl);
     var b = sheetEl.querySelector('.icon-btn[data-act="sheet-close"]');
     if (b) b.focus({ preventScroll: true });
+    syncHistory();
   }
   function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; } }
   function sheetHead(t) { return '<div class="sheet-h"><h3 class="goth">' + t + '</h3><button type="button" class="icon-btn" data-act="sheet-close" aria-label="Cerrar">' + pic('x') + '</button></div>'; }
@@ -1427,23 +1841,9 @@
   }
   function cardSheet(q) {
     var b = q.block, ids = cardIds(q);
+    if (!ids.length) ids = b.cards.map(function (c) { return c.id; });
     openSheet(sheetHead(esc(b.concept ? b.concept.name : b.title)) + '<p class="term-a" style="margin:-4px 0 12px">' + esc(where(b)) + ', resumen pág. ' + b.p + '</p>' +
       ids.map(function (id) { return '<article class="read" style="margin-bottom:14px">' + renderEls(IDX.card[id].els) + '</article>'; }).join(''));
-  }
-  function conceptSheet(c) {
-    var s = conceptStatus(c, posInfo()), m = medal(c), exp = cExplored(c);
-    var right = c.qs.filter(isRight).length;
-    var h = sheetHead(esc(c.name)) + '<p class="term-a" style="margin:-4px 0 12px">' + esc(c.zone.name) + ' · ' + wtitle(c.unit) + '</p>' +
-      '<div class="cs-top">' + ART.gem(c.zone.color, m, s.cls === 'cur' ? 'cur' : (!m ? 'lock' : ''), 4) + '<div><b class="m' + m + '">' + MEDAL_N[m] + '</b><p>' + esc(s.t) + '</p>' +
-      (exp ? '<p class="hud-note">' + right + ' de ' + c.qs.length + ' preguntas acertadas en su último intento.</p>' : '') + '</div></div>';
-    if (c.cards.length) h += '<p class="hud-note">Suma a la carta de ' + c.cards.map(function (cd) { return cardState(cd).revealed ? esc(cd.name) : 'un autor sin revelar'; }).join(' y ') + '.</p>';
-    h += '<h4 class="sec-h">Bloques</h4><div class="blocks-list">' + c.blocks.map(function (b) {
-      return '<div class="bl-it">' + (b.star ? '<span class="st">★</span>' : '') + '<span>' + esc(b.title) + '</span><b>' + (S.bd[b.id] ? 'Leído' : 'Sin leer') + '</b></div>';
-    }).join('') + '</div>';
-    if (exp) h += '<div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-sec" data-act="mode" data-mode="read" data-c="' + c.id + '">' + pic('open') + 'Releer</button>' +
-      '<button type="button" class="btn btn-pri" data-act="mode" data-mode="concept" data-c="' + c.id + '">' + pic('sword') + 'Repasar</button></div>';
-    else h += '<div class="btn-row" style="margin-top:14px">' + btn('Explorar su zona', 'zone-fam', 'btn-pri', 'data-z="' + c.zone.id + '"') + '</div>';
-    openSheet(h);
   }
   function authorCardSheet(cd) {
     var cs = cardState(cd), a = cd.author;
@@ -1454,7 +1854,9 @@
       h += '<h4 class="sec-h">Ideas clave</h4><ul class="ideas">' + a.figu.ideas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<p class="quote">' + esc(a.figu.frase) + '</p><p class="ojo frame-s"><b>No lo confundas.</b> ' + esc(a.figu.ojo) + '</p>';
     }
-    if (cd.concepts.some(cExplored)) h += '<div class="btn-row" style="margin-top:14px">' + btn('Repasar sus conceptos', 'mode', 'btn-pri', 'data-mode="card" data-card="' + cd.id + '"') + '</div>';
+    h += '<h4 class="sec-h">Sus conceptos</h4><div class="nlist">' + cd.concepts.map(function (c, i) {
+      return '<button type="button" class="nrow" data-act="goto" data-id="' + c.id + '">' + ART.gem(c.zone.color, cs.ms[i], cs.ms[i] || cStarted(c) ? '' : 'lock', 2) + '<span><b>' + esc(c.name) + '</b><i>' + esc(c.zone.name) + ' · ' + wtitle(c.unit) + '</i></span>' + mChip(cs.ms[i]) + '</button>';
+    }).join('') + '</div>';
     openSheet(h);
   }
   function relicSheet(k) {
@@ -1464,17 +1866,33 @@
       h += '<p class="lead">' + (k === 'final' ? 'La deja el jefe final, que se abre con las cuatro reliquias.' : 'La deja ' + esc(elName(u.boss.name)) + ', el jefe del ' + wtitle(u) + '.') + '</p>';
     } else {
       h += '<div class="center relic-glow">' + relicImg(r, 5) + '</div><p class="lead">' + esc(r.text) + '</p><p class="relic-key">' + esc(r.key) + '</p>';
-      if (u) h += '<h4 class="sec-h">' + wtitle(u) + ': sus zonas</h4><div class="zlist">' + u.zones.map(function (z) {
-        return '<div class="zli">' + ART.zone(z.emb, z.color, zoneMedal(z), false, 2) + '<span><b>' + gt(z.name) + '</b><em>' + esc(z.idea) + '</em></span></div>';
+      if (u) h += '<h4 class="sec-h">' + wtitle(u) + ': sus zonas</h4><div class="nlist">' + u.zones.map(function (z) {
+        return '<div class="nrow static">' + ART.zone(z.emb, z.color, medal(z), false, 1) + '<span><b class="goth">' + gt(z.name) + '</b><i>' + esc(z.idea) + '</i></span></div>';
       }).join('') + '</div>';
     }
     openSheet(h);
   }
-  function unitSheet(u) {
-    var r = OVO.relics[u.id], got = !!S.rel[u.id];
-    var h = sheetHead(wtitle(u)) + '<p class="hero-q">' + esc(u.meta.title) + '</p><div class="idea-box frame"><small>La idea central</small><div>' + esc(u.idea) + '</div></div>' +
-      '<p class="lead">' + esc(u.meta.text) + '</p>' +
-      '<div class="cs-top">' + (got ? relicImg(r, 2) : '<span class="rlock">' + pic('lock') + '</span>') + '<div><b>' + (got ? esc(r.name) : 'Reliquia del jefe') + '</b><p>' + (got ? esc(r.key) : 'Se obtiene al vencer ' + esc(aName(u.boss.name)) + '.') + '</p></div></div>';
+  function moreSheet() {
+    var due = dueAll().length, traps = trapsOpen().length, readAny = IDX.qs.some(avail);
+    var simOk = IDX.units.some(function (u) { return u.boss && u.zones.some(function (z) { return z.concepts.some(cExplored); }); });
+    var lm = ltMode();
+    var mode = function (act, icn, t, d, n, dis, extra) {
+      return '<button type="button" class="mode frame-s" data-act="' + act + '" ' + (extra || '') + ' ' + (dis ? 'disabled' : '') + '><span class="mode-ic">' + icn + '</span>' +
+        '<span class="mode-b"><span class="mode-t">' + t + '</span><br><span class="mode-d">' + d + '</span></span>' + (n ? '<span class="mode-n">' + n + '</span>' : '') + '</button>';
+    };
+    var h = sheetHead('Más práctica') + '<p class="lead" style="margin-top:0">Lo principal es recorrer el mapa. Esto es para mezclar.</p>' +
+      mode('mix', pic('sword'), 'Repaso mezclado', due ? 'Lo que te espera en todos los mundos, mezclado.' : 'Estás al día: práctica libre.', due > 99 ? '99+' : due, !readAny, 'data-m="rev"') +
+      mode('mix', pic('skull'), 'Trampas', 'Errores que cometiste estando seguro.', traps, !traps, 'data-m="trap"') +
+      mode('mix', pic('target'), 'Simulacro de examen', simOk ? 'Preguntas de examen e ideas generales de cada unidad.' : 'Se habilita cuando explores algo de un mundo.', '', !simOk, 'data-m="sim"') +
+      mode('lt-open', pic('bolt'), 'Relámpago', lm ? '60 segundos: ¿de qué mundo es esta idea? También podés tocar el mundo en el mapa.' : 'Se habilita cuando explores dos mundos.', S.lt.best ? 'Récord ' + S.lt.best : '', !lm);
+    var bossy = IDX.units.filter(function (u) { return u.boss && S.boss[u.id]; });
+    if (bossy.length) {
+      h += '<h4 class="sec-h">Jefes</h4>';
+      bossy.forEach(function (u) {
+        var B = S.boss[u.id];
+        h += mode('boss', bossThumb(u.boss.art), esc(u.boss.name), B.beaten ? 'Vencido. Podés volver a pelear para practicar.' : 'Tu mejor golpe: ' + B.best + '%. Revancha.', '', false, 'data-u="' + u.id + '"');
+      });
+    }
     openSheet(h);
   }
   var resetArm = false;
@@ -1500,12 +1918,15 @@
       var d = JSON.parse(String(txt).trim());
       if (!d || d.app !== 'ovo-estudio' || !d.state || d.state.v !== 1) throw new Error('formato');
       S = fixState(d.state);
-      save(); applySettings(); closeSheet(); renderTab();
+      migrate();
+      save(); applySettings(); closeSheet();
+      if (LT) ltStop();
+      V = null; HOT = null; MODE = 'units'; SEL = null; render();
       toast('Progreso cargado.');
     } catch (e) { toast('Ese código no es una copia válida de esta app.'); }
   }
 
-  /* ───────────────────────── relámpago ───────────────────────── */
+  /* ───────────────────────── relámpago: ¿de qué mundo es? ───────────────────────── */
   var LT = null;
   function ltPool() {
     var as = IDX.authors.filter(function (a) { return a.flash && a.flash.length && a.blocks.some(function (b) { return S.bd[b.id]; }); });
@@ -1515,8 +1936,12 @@
   function ltMode() { return ltPool().us.length >= 2 ? 'unit' : null; }
   function ltOpen() {
     if (!ltMode()) { toast('Se habilita cuando explores dos mundos.'); return; }
+    if (LT) ltStop();
+    if (V) endVisit(true);
+    closeSheet();
     var p = ltPool();
     LT = { as: p.as, us: p.us, score: 0, end: now() + 60000, cur: null, lock: false, miss: [], recent: [], done: false, timer: null };
+    if (MODE !== 'units') { MODE = 'units'; SEL = null; render(); }
     ltNext();
     LT.timer = setInterval(ltTick, 250);
   }
@@ -1529,60 +1954,70 @@
     LT.recent.push(pick.t); if (LT.recent.length > 10) LT.recent.shift();
     LT.cur = { t: pick.t, answer: pick.a.unit, options: LT.us.slice().sort(function (x, y) { return x.num - y.num; }), chosen: null };
     LT.lock = false;
-    ltRender();
+    document.querySelectorAll('#stage .un').forEach(function (b) { b.classList.remove('good', 'bad'); });
+    renderDialog();
   }
   function ltTick() {
     if (!LT) return;
-    if (now() >= LT.end) { clearInterval(LT.timer); LT.done = true; if (LT.score > S.lt.best) S.lt.best = LT.score; S.lt.plays++; save(); sfx('win'); ltRender(); return; }
-    var bar = $('.lt-bar i', layer);
+    if (now() >= LT.end) {
+      clearInterval(LT.timer); LT.timer = null; LT.done = true;
+      if (LT.score > S.lt.best) S.lt.best = LT.score;
+      S.lt.plays++; save(); sfx('win'); renderDialog(); return;
+    }
+    var bar = $('#dlg .lt-bar i');
     if (bar) bar.style.width = Math.max(0, (LT.end - now()) / 600) + '%';
   }
-  function ltRender() {
-    var h;
+  function ltView() {
+    var head = dh(pic('bolt'), 'Relámpago', LT.done ? 'Tiempo' : '¿De qué mundo es? Tocalo abajo o en el mapa.', '', '', false);
     if (LT.done) {
-      h = '<div class="milestone center"><div class="big-ic gold">' + pic('bolt') + '</div><div class="score">' + LT.score + '</div><h2 class="goth">' + (LT.score >= S.lt.best && LT.score > 0 ? 'Récord' : 'Tiempo') + '</h2>' +
-        '<p>Tu récord: ' + S.lt.best + '.</p>' +
-        (LT.miss.length ? '<div class="lt-miss"><h4 class="sec-h">Para repasar</h4><ul>' + LT.miss.slice(0, 6).map(function (m) { return '<li>' + esc(m.t) + ' <span>Es del ' + esc(m.a) + '.</span></li>'; }).join('') + '</ul></div>' : '') + '</div>';
-      layer.innerHTML = runShell('Relámpago', '', h, '<div class="btn-row"><button type="button" class="btn btn-sec" data-act="lt-exit">Salir</button><button type="button" class="btn btn-pri" data-act="lt-again">Otra vez</button></div>');
-      return;
+      return { head: head, size: 'full',
+        body: '<div class="center"><div class="score">' + LT.score + '</div><p class="dq">' + (LT.score >= S.lt.best && LT.score > 0 ? 'Récord.' : 'Tu récord: ' + S.lt.best + '.') + '</p></div>' +
+          (LT.miss.length ? '<p class="dsec">Para repasar</p><ul class="lt-miss">' + LT.miss.slice(0, 6).map(function (m) { return '<li>' + esc(m.t) + ' <span>Es del ' + esc(m.a) + '.</span></li>'; }).join('') + '</ul>' : ''),
+        foot: '<button type="button" class="b" data-act="lt-exit">Salir</button><button type="button" class="b p" data-act="lt-open">Otra vez</button>' };
     }
     var c = LT.cur;
-    h = '<div class="lt-top"><div class="lt-bar"><i style="width:' + Math.max(0, (LT.end - now()) / 600) + '%"></i></div><div class="lt-score" aria-label="Puntaje">' + LT.score + '</div></div>' +
-      '<div class="lt-card frame ' + (c.chosen ? (c.chosen === c.answer ? 'ok' : 'no') : '') + '">' + esc(c.t) + '</div><p class="lt-q">¿De qué mundo es?</p><div class="lt-opts">' +
-      c.options.map(function (o, i) {
-        var cls = 'lt-opt frame-s';
-        if (c.chosen) { if (o === c.answer) cls += ' good'; else if (o === c.chosen) cls += ' bad'; }
-        return '<button type="button" class="' + cls + '" data-act="lt-pick" data-i="' + i + '">' + ART.rose(o.zones.map(function (z) { return z.color; }), !!S.rel[o.id], 1) + '<b class="goth">' + wtitle(o) + '</b><em>' + esc(o.idea) + '</em></button>';
-      }).join('') + '</div>';
-    layer.innerHTML = runShell('Relámpago', '60 segundos', h, '<button type="button" class="btn btn-sec btn-block" data-act="lt-exit">Terminar</button>');
-    document.body.classList.add('run-open');
-    goth(layer);
-  }
-  function runShell(tb, ts, body, actions) {
-    return '<div class="run" role="dialog" aria-modal="true" aria-label="' + esc(tb) + '"><div class="run-top"><div class="run-top-in"><button type="button" class="icon-btn plain" data-act="lt-exit" aria-label="Salir">' + pic('x') + '</button>' +
-      '<div class="run-ttl"><b>' + esc(tb) + '</b><span>' + esc(ts) + '</span></div><span></span></div></div><div class="run-body"><div class="run-in">' + body + '</div></div>' +
-      '<div class="run-actions"><div class="run-actions-in">' + actions + '</div></div></div>';
+    return { head: head, size: 'full',
+      body: '<div class="lt-top"><div class="lt-bar"><i style="width:' + Math.max(0, (LT.end - now()) / 600) + '%"></i></div><div class="lt-score" aria-label="Puntaje">' + LT.score + '</div></div>' +
+        '<div class="lt-card ' + (c.chosen ? (c.chosen === c.answer ? 'ok' : 'no') : '') + '">' + esc(c.t) + '</div><div class="lt-opts">' +
+        c.options.map(function (o, i) {
+          var cls = 'lt-opt';
+          if (c.chosen) { if (o === c.answer) cls += ' good'; else if (o === c.chosen) cls += ' bad'; }
+          return '<button type="button" class="' + cls + '" data-act="lt-pick" data-i="' + i + '">' + ART.rose(o.zones.map(function (z) { return z.color; }), !!S.rel[o.id], 1) + '<b class="goth">' + wtitle(o) + '</b></button>';
+        }).join('') + '</div>',
+      foot: '<button type="button" class="b" data-act="lt-exit">Terminar</button>' };
   }
   function ltPick(i) {
     if (!LT || LT.lock || LT.done) return;
     var c = LT.cur, o = c.options[i];
+    if (!o) return;
     LT.lock = true; c.chosen = o;
     if (o === c.answer) { LT.score++; sfx('ok'); } else { LT.miss.push({ t: c.t, a: wtitle(c.answer) }); sfx('bad'); }
-    ltRender();
-    setTimeout(function () { if (LT && !LT.done) ltNext(); }, o === c.answer ? 350 : 1000);
+    var nodeOf = function (u) { return $('#stage .un[data-u="' + u.id + '"]'); };
+    var a = nodeOf(c.answer), b = nodeOf(o);
+    if (a) a.classList.add('good');
+    if (b && o !== c.answer) b.classList.add('bad');
+    renderDialog();
+    setTimeout(function () { if (LT && !LT.done) ltNext(); }, o === c.answer ? 380 : 1100);
   }
+  function ltPickUnit(u) {
+    if (!LT || LT.done) return false;
+    var i = LT.cur.options.indexOf(u);
+    if (i < 0) { toast('Ese mundo todavía no entra en el relámpago.'); return true; }
+    ltPick(i);
+    return true;
+  }
+  function ltStop() { if (LT && LT.timer) clearInterval(LT.timer); LT = null; }
   function ltClose() {
-    if (LT && LT.timer) clearInterval(LT.timer);
-    LT = null; layer.innerHTML = ''; document.body.classList.remove('run-open'); renderTab();
+    ltStop();
+    document.querySelectorAll('#stage .un').forEach(function (b) { b.classList.remove('good', 'bad'); });
+    renderDialog();
   }
-
   /* ───────────────────────── ajustes visuales ───────────────────────── */
   function applySettings() {
     var r = document.documentElement;
     if (S.set.size === 'm') r.removeAttribute('data-size'); else r.setAttribute('data-size', S.set.size);
   }
   var toastT = null;
-  var savedToastShown = false;
   function toast(msg) {
     var old = document.querySelector('.toast'); if (old) old.remove();
     var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
@@ -1590,94 +2025,99 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, 2800);
   }
 
+
   /* ───────────────────────── eventos ───────────────────────── */
+  function rq() { var s = curStep(); return s && s.t === 'q' ? IDX.q[s.q] : null; }
+  function redraw() { renderDialog(true); }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el || el.disabled) return;
     var act = el.getAttribute('data-act'), d = el.dataset;
-    var it = R && R.queue[R.i], c = R && R.cur, q = it && it.q ? IDX.q[it.q] : null;
+    var c = V && V.cur, q = rq();
     switch (act) {
-      case 'tab': TAB = d.tab; if (TAB === 'map' && el.closest('.tabbar')) { NAV.world = null; NAV.zone = null; } closeSheet(); renderTab(); window.scrollTo(0, 0); break;
-      case 'nav-home': NAV.world = null; NAV.zone = null; renderTab(); window.scrollTo(0, 0); break;
-      case 'nav-world': NAV.zone = null; NAV.world = d.u; renderTab(); window.scrollTo(0, 0); break;
-      case 'world': NAV.world = d.u; NAV.zone = null; renderTab(); window.scrollTo(0, 0); break;
-      case 'zone': closeSheet(); NAV.zone = d.z; NAV.world = IDX.zone[d.z].unit.id; renderTab(); window.scrollTo(0, 0); break;
-      case 'concept': conceptSheet(IDX.concept[d.c]); break;
-      case 'unit-sheet': unitSheet(IDX.unit[d.u]); break;
-      case 'card': authorCardSheet(IDX.cardById[d.id]); break;
-      case 'relic': relicSheet(d.k); break;
-      case 'go-fam': startFam(); break;
-      case 'zone-fam': closeSheet(); startZone(d.z); break;
-      case 'mode': closeSheet(); startMode(d.mode, { u: d.u, z: d.z, c: d.c, card: d.card }); break;
-      case 'boss': {
-        if (d.u === 'final') { if (relicsOwned() < 4) { toast('Se abre con las cuatro reliquias.'); break; } closeSheet(); startMode('boss', { u: 'final' }); break; }
-        var ub = IDX.unit[d.u];
-        if (!unitExplored(ub) && !S.boss[ub.id]) { toast('El jefe aparece cuando explores todas las zonas del ' + wtitle(ub) + '.'); break; }
-        closeSheet(); startMode('boss', { u: ub.id }); break;
+      case 'tab':
+        closeSheet();
+        if (LT) ltStop();
+        if (d.tab === 'map') { if (V && !V.boss && V.mode !== 'node') endVisit(true); MODE = 'units'; SEL = null; }
+        else { if (V && !V.boss) endVisit(true); MODE = 'page'; TAB = d.tab; }
+        render(); window.scrollTo(0, 0); break;
+      case 'home': goHome(); break;
+      case 'unit': {
+        if (LT && ltPickUnit(IDX.unit[d.u])) break;
+        if (V && V.mode !== 'node') endVisit(true);
+        enterUnit(IDX.unit[d.u]); break;
       }
-      case 'boss-again': startMode('boss', { u: d.u }); break;
+      case 'prologue': if (LT) break; if (V) endVisit(true); startPrologue(); break;
+      case 'final': if (LT) break; startBoss('final'); break;
+      case 'node': {
+        if (V && V.boss) break;
+        var n = IDX.node[d.id];
+        if (!n) break;
+        closeSheet();
+        if (MODE !== 'unit' || CUR_U !== n.unit) { enterUnit(n.unit, n); break; }
+        if (V && V.node === n) { refit(true); break; }
+        selectNode(n); break;
+      }
+      case 'goto': { var g = IDX.node[d.id]; closeSheet(); if (g) enterUnit(g.unit, g); break; }
+      case 'lvl': goLevel(+d.l); break;
+      case 'boss': closeSheet(); startBoss(d.u); break;
+      case 'boss-exit': bossExit(); break;
+      case 'boss-again': startBoss(d.u); break;
+      case 'visit': if (SEL) startVisit(SEL, d.k); break;
+      case 'go-next': goNext(); break;
+      case 'go-due': goDue(); break;
+      case 'close-visit': endVisit(); if (MODE === 'unit') refit(true); break;
+      case 'next': vNext(); break;
+      case 'more': moreSheet(); break;
+      case 'mix': startMix(d.m); break;
       case 'settings': settingsSheet(); break;
       case 'sheet-close': closeSheet(); break;
       case 'term': e.preventDefault(); termSheet(d.id); break;
-      case 'exit': {
-        if (R && it && it.last && (it.t === 'unitEnd' || it.t === 'zoneEnd' || it.t === 'bossEnd')) completeSeq(it.seq);
-        var did = R && (R.log.length || R.i > 0) && !savedToastShown;
-        if (did) savedToastShown = true;
-        closeRun(did ? 'Tu progreso quedó guardado.' : '');
-        break;
-      }
-      case 'next': next(); break;
-      case 'warm-skip': {
-        var j = R.i + 1;
-        while (j < R.queue.length && R.queue[j].ctx === 'warm') j++;
-        R.queue.splice(R.i + 1, j - R.i - 1);
-        next(); break;
-      }
-      case 'boss-skip': {
-        R.queue = R.queue.slice(0, R.i + 1);
-        it.last = true; it.seq = 'B:' + it.u;
-        R.boss = null;
-        next(); break;
-      }
+      case 'card': authorCardSheet(IDX.cardById[d.id]); break;
+      case 'relic': relicSheet(d.k); break;
       case 'pre': {
-        var a = IDX.author[it.a];
-        c.pre = +d.i; S.pre[a.id] = c.pre; save(); sfx('pick'); renderRun(true); break;
+        var s0 = curStep();
+        if (!s0 || s0.t !== 'pre') break;
+        V.cur.pre = +d.i; S.pre[s0.a] = V.cur.pre; save(); sfx('pick'); redraw(); break;
       }
       case 'pick':
         if (!q || c.done) break;
         if (q.ty === 'mc') c.sel = +d.i; else c.msel[d.i] = !c.msel[d.i];
-        sfx('pick'); renderRun(true); break;
-      case 'seg': if (!q || c.done) break; c.sel = +d.i; sfx('pick'); renderRun(true); break;
-      case 'ord-add': if (c.done) break; c.seq.push(+d.i); sfx('pick'); renderRun(true); break;
-      case 'ord-del': if (c.done) break; c.seq.splice(+d.k, 1); renderRun(true); break;
+        sfx('pick'); redraw(); break;
+      case 'seg': if (!q || c.done) break; c.sel = +d.i; sfx('pick'); redraw(); break;
+      case 'ord-add': if (!q || c.done) break; c.seq.push(+d.i); sfx('pick'); redraw(); break;
+      case 'ord-del': if (!q || c.done) break; c.seq.splice(+d.k, 1); redraw(); break;
       case 'mrow': {
-        if (c.done) break;
+        if (!q || c.done) break;
         var i = +d.i;
         if (c.assign[i] >= 0 && (c.active === i || c.assign.indexOf(-1) < 0)) c.assign[i] = -1;
-        c.active = i; renderRun(true); break;
+        c.active = i; redraw(); break;
       }
       case 'mopt': {
-        if (c.done) break;
+        if (!q || c.done) break;
         var jj = +d.j, prevAt = c.assign.indexOf(jj);
         if (prevAt >= 0) c.assign[prevAt] = -1;
         c.assign[c.active] = jj;
-        var nxt = c.assign.indexOf(-1);
-        if (nxt >= 0) c.active = nxt;
-        sfx('pick'); renderRun(true); break;
+        var nx = c.assign.indexOf(-1);
+        if (nx >= 0) c.active = nx;
+        sfx('pick'); redraw(); break;
       }
-      case 'cz-b': if (c.done) break; c.czA = +d.i; renderRun(true); break;
+      case 'cz-b': if (!q || c.done) break; c.czA = +d.i; redraw(); break;
       case 'cz-o': {
-        if (c.done) break;
+        if (!q || c.done) break;
         c.cz[c.czA] = +d.j;
         var nb = -1;
         for (var k = 1; k <= c.cz.length; k++) { var t = (c.czA + k) % c.cz.length; if (c.cz[t] < 0) { nb = t; break; } }
         if (nb >= 0) c.czA = nb;
-        sfx('pick'); renderRun(true); break;
+        sfx('pick'); redraw(); break;
       }
-      case 'cls': if (c.done) break; c.cl[+d.i] = +d.c; sfx('pick'); renderRun(true); break;
+      case 'cls': if (!q || c.done) break; c.cl[+d.i] = +d.c; sfx('pick'); redraw(); break;
       case 'conf': confirmAnswer(d.v === 'sure'); break;
-      case 'see-card': if (q) cardSheet(q); break;
-      case 'set-size': S.set.size = d.v; save(); applySettings(); settingsSheet(); break;
+      case 'see-card': if (q && q.block) cardSheet(q); break;
+      case 'lt-open': ltOpen(); break;
+      case 'lt-pick': ltPick(+d.i); break;
+      case 'lt-exit': ltClose(); break;
+      case 'set-size': S.set.size = d.v; save(); applySettings(); settingsSheet(); if (MODE === 'unit') refit(false); break;
       case 'set-snd': S.set.snd = d.v === 'true'; save(); sfx('ok'); settingsSheet(); break;
       case 'bk-copy': {
         var txt = exportText();
@@ -1704,16 +2144,14 @@
       case 'bk-file': document.getElementById('bk-input').click(); break;
       case 'reset':
         if (!resetArm) { resetArm = true; el.textContent = 'Tocá otra vez para borrar todo'; break; }
-        S = fresh(); touchSession(); save(); applySettings(); closeSheet(); TAB = 'map'; NAV.world = null; NAV.zone = null; renderTab(); toast('Progreso borrado.');
+        if (LT) ltStop();
+        S = fresh(); touchSession(); save(); applySettings(); closeSheet();
+        V = null; HOT = null; MODE = 'units'; SEL = null; CUR_U = null; render(); toast('Progreso borrado.');
         break;
       case 'install':
-        if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; renderTab(); }); }
+        if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; if (MODE === 'units' && !V && !LT) renderDialog(); }); }
         break;
-      case 'install-ok': S.tips.inst = 1; save(); renderTab(); break;
-      case 'lt-open': ltOpen(); break;
-      case 'lt-pick': ltPick(+d.i); break;
-      case 'lt-exit': ltClose(); break;
-      case 'lt-again': if (LT && LT.timer) clearInterval(LT.timer); ltOpen(); break;
+      case 'install-ok': S.tips.inst = 1; save(); renderDialog(); break;
     }
   });
   function showCode(txt) {
@@ -1744,7 +2182,7 @@
   });
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredInstall = e;
-    if (!R && TAB === 'map' && !NAV.world) renderTab();
+    if (MODE === 'units' && !V && !LT) renderDialog();
   });
 
   /* ───────────────────────── arranque ───────────────────────── */
@@ -1759,10 +2197,11 @@
       });
     }));
   }
+  // progreso de versiones anteriores: las zonas con conceptos leídos cuentan como visitadas
   function migrate() {
-    // zonas ya leídas con versiones anteriores: su cierre cuenta como hecho, y sus medallas se calculan
-    IDX.zones.forEach(function (z) { if (!S.zc[z.id] && zoneExplored(z)) S.zc[z.id] = now(); });
-    IDX.concepts.forEach(function (c) { var m = liveMedal(c); if (m > (S.med[c.id] || 0)) S.med[c.id] = m; });
+    IDX.zones.forEach(function (z) { if (!S.nv[z.id] && ((S.zc && S.zc[z.id]) || z.concepts.some(cExplored))) S.nv[z.id] = now(); });
+    IDX.units.forEach(function (u) { if (u.center && !S.nv[u.center.id] && u.zones.some(function (z) { return S.nv[z.id]; })) S.nv[u.center.id] = now(); });
+    Object.keys(IDX.node).forEach(function (id) { var m = liveMedal(IDX.node[id]); if (m > (S.med[id] || 0)) S.med[id] = m; });
     IDX.cards.forEach(function (cd) { var cs = cardState(cd); if (cs.revealed && !S.cr[cd.id]) S.cr[cd.id] = now(); if (cs.gold && !S.cg[cd.id]) S.cg[cd.id] = now(); });
   }
   applySettings();
@@ -1771,11 +2210,15 @@
     migrate();
     touchSession();
     save();
-    renderTab();
+    render();
   });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     var reg = function () { navigator.serviceWorker.register('sw.js').catch(function () { /* se reintenta en la próxima visita */ }); };
     if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
   }
-  window.__ovo = { state: function () { return S; }, idx: function () { return IDX; }, run: function () { return R; }, medal: function (id) { return medal(IDX.concept[id]); } };
+  window.__ovo = {
+    state: function () { return S; }, idx: function () { return IDX; }, visit: function () { return V; }, mode: function () { return MODE; },
+    sel: function () { return SEL; }, cam: function () { return CAM; }, lv: function () { return LV; }, lt: function () { return LT; },
+    medal: function (id) { return medal(IDX.node[id]); }, next: function () { return globalNext(); }
+  };
 })();

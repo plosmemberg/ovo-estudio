@@ -1,5 +1,5 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-estudio-v3';
+var CACHE = 'ovo-estudio-v4';
 var CORE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ var CORE = [
   './pixel.js',
   './content/curso.js',
   './content/mapa.js',
+  './content/conexiones.js',
   './content/unidad1.js',
   './content/unidad2.js',
   './content/unidad3.js',
