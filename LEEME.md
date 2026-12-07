@@ -2,22 +2,22 @@
 
 Juego para estudiar Orientación Vocacional y Ocupacional. Funciona en el navegador del celular y de la compu, se instala como una app y anda sin internet. No usa IA ni cuentas: todo queda en tu dispositivo.
 
-Atendés la ventanilla de El Puesto de Destinos. El apunte es el reglamento: cada sector es una unidad y cada jornada, un tema.
+Atendés la ventanilla 7 del Puesto de Destinos. El apunte es el reglamento: cada sector es una unidad y cada turno, un tema.
 
 ## Cómo se juega
 
-- **Cada jornada empieza con el circular**: la lectura del tema. Leelo con calma: el reloj todavía no corre.
-- **Después abrís la ventanilla.** El turno va de 9 a 17 y cada atención lleva media hora. Llegan cinco tipos de encuentro, uno nuevo por jornada:
+- **Cada turno empieza con la circular**: la lectura del tema, sin apuro: el reloj todavía no corre.
+- **Después abrís la ventanilla.** El turno va de 9 a 15 y cada atención lleva media hora. Llegan cinco tipos de encuentro: dos desde el principio y uno más por cada turno que aprobás.
   - **Preguntas:** alguien te consulta y le respondés.
   - **Afirmaciones:** alguien declara algo para pasar. Si es correcto, aprobás; si algo está mal, tocás esa parte y rechazás.
   - **Formularios incompletos:** completás los huecos.
-  - **Casos:** alguien trae una situación y lo mandás a la puerta del concepto que corresponde.
+  - **Casos:** alguien trae una situación y lo mandás a la compuerta del concepto que corresponde.
   - **Dos papeles:** tienen que coincidir; si un campo contradice al otro, lo marcás y rechazás.
-- **Confianza:** sube con cada acierto y baja el doble con cada error. Si a las 17 está arriba de la línea, aprobás la jornada; si se vacía antes, te degradan y la repetís.
+- **Confianza:** sube con cada acierto y baja el doble con cada error. Si a las 15 está arriba de la línea, aprobás el turno (alcanza con acertar 10 de 12); si se vacía antes, te degradan y lo repetís.
 - **El reglamento** guarda todo lo que leíste. Durante el turno, cada consulta te cuesta media hora.
-- **Lo que fallás vuelve** en las jornadas siguientes.
-- **Para pasar de sector**, aprobá todas sus jornadas y la auditoría: mezcla todos los temas y se hace sin reglamento. Si la aprobás, te dan el permiso para la siguiente.
-- Las jornadas y sectors que ya destrabaste se pueden volver a jugar. Con todas destrabadas se abre el **repaso final**.
+- **Lo que fallás vuelve** en los turnos siguientes.
+- **Para pasar de sector**, aprobá todos sus turnos y la auditoría: mezcla todos los temas y se hace sin reglamento. Si la aprobás, te dan la habilitación para el siguiente.
+- Los turnos y los sectores que ya destrabaste se pueden volver a jugar. Con todos los sectores destrabados se abre la **inspección general**.
 
 ## En la compu o con el celular acostado
 
@@ -26,10 +26,10 @@ Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla
 En la compu se puede jugar con el teclado:
 
 - **Enter:** el botón principal (Seguir, Responder, Que pase el siguiente…).
-- **A** y **D:** los dos sellos.
-- **1 a 9:** las opciones y las puertas, en orden.
+- **A** y **D:** los sellos «Aprobado» y «Denegado».
+- **1 a 9:** las opciones y las compuertas, en orden.
 - **M:** el reglamento. **Esc:** cerrar o volver.
-- **Flechas:** las páginas del circular.
+- **Flechas:** las páginas de la circular.
 
 ## El sonido
 

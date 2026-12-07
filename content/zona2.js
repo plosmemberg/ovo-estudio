@@ -1,19 +1,18 @@
 /* Zona II · ¿Qué posición jugamos los profesionales en la OVO?
-   Material: resumen de OVO, págs. 18 a 21. */
+   Cada tema es un turno corto (3 o 4 secciones del apunte): su boletín y sus encuentros. Material: resumen de OVO,
+   págs. 18 a 21. Las segundas mitades empiezan con «Para retomar», lo que hace falta de la primera.
+   Marcas del boletín: ==idea fuerza==, **negrita**, [[clave|texto]] abre el glosario. */
 CURSO.addZona({
   id: 'z2',
   temas: [
     {
-      id: 'z2-identidad',
-      title: 'La identidad del orientador',
-      idea: 'Su mundo interno entra en la tarea: lo decisivo es la claridad con que lo percibe.',
+      id: 'z2-identidad-1',
+      title: 'El orientador y su encuadre',
+      idea: 'Las cuatro hipótesis, la disociación instrumental y el encuadre: la posición técnica del orientador.',
       conceptos: [
         { id: 'c-hipotesis', name: 'Las cuatro hipótesis', autor: 'bohoslavsky' },
         { id: 'c-disociacion', name: 'Disociación instrumental', autor: 'bohoslavsky' },
-        { id: 'c-encuadre', name: 'El encuadre', autor: 'bohoslavsky' },
-        { id: 'c-reparacion', name: 'Reparación', autor: 'bohoslavsky' },
-        { id: 'c-vinculos', name: 'Vínculos patológicos', autor: 'bohoslavsky' },
-        { id: 'c-omnipotencia', name: 'Identidad y omnipotencia', autor: 'bohoslavsky' }
+        { id: 'c-encuadre', name: 'El encuadre', autor: 'bohoslavsky' }
       ],
       boletin: [
         {
@@ -92,89 +91,6 @@ CURSO.addZona({
               'La modalidad clínica articula estrategia (clínica cuando sintetiza ver, pensar y actuar, según Ulloa), táctica (el encuadre), técnica (sobre todo la entrevista) e ideología. ==Solo es operativa si la identidad del orientador está establecida.=='
             ]
           ]
-        },
-        {
-          title: 'Reparación',
-          p: 19,
-          cards: [
-            [
-              'Con Vera Campo: “la reparación no es privativa de ninguna especialidad”; cada uno repara en su tarea en la medida en que se halla integrado. ==“Toda elección supone una renuncia”==, y eso puede incluir la fantasía de haber dañado los objetos internos ligados a las carreras dejadas: ==el orientador intenta repararlos ayudando al adolescente a elegir==.'
-            ],
-            [
-              {
-                ul: [
-                  '**[[reparacion|Reparación auténtica]] (depresiva):** supone sublimación y claridad sobre el rol.',
-                  '**Seudorreparación** (maníaca, compulsiva o melancólica): por ejemplo, ==la compulsión de curar==, que vuelve terapéutica una situación psicoprofiláctica (“si lo ayudo a elegir, lo curo”).'
-                ]
-              },
-              'Quien elige la OV elige como depositarios a adolescentes que están “entre paréntesis” respecto del rol ocupacional, en plena moratoria (Erikson).'
-            ]
-          ]
-        },
-        {
-          title: 'Vínculos patológicos',
-          p: 19,
-          cards: [
-            [
-              'Son formas de ==[[simbiotica|identificación simbiótica]]== con el adolescente:',
-              {
-                rows: [
-                  {
-                    a: 'Complot',
-                    c: 'El psicólogo se une al adolescente para criticar a padres, profesores o la facultad'
-                  },
-                  { a: 'Parasitosis', c: 'Demora innecesariamente el final para que “termine perfectamente bien”' },
-                  { a: 'Simbiosis', c: 'Actúa como si se estuviera orientando a sí mismo' },
-                  {
-                    a: 'Envidia y follow up',
-                    c: 'Envidia la amplitud de elección del joven; lo llama para saber cómo le va y no lo deja independizarse'
-                  }
-                ]
-              }
-            ],
-            [
-              {
-                rows: [
-                  {
-                    a: 'Escotomas',
-                    c: 'Puntos ciegos de su propia historia (una ex profesora que no concibe que alguien sea feliz en la docencia)'
-                  },
-                  { a: 'Desvalorizador', c: 'Cree que el adolescente “se mueve en círculos” y no ve sus avances' },
-                  {
-                    a: 'Idealizador',
-                    c: '“Es genial, le va a ir excelente”: deposita en esa carrera proyectos propios abandonados'
-                  },
-                  {
-                    a: 'Paralizador',
-                    c: 'Actúa como un padre castrador que “corta las alas” (por ejemplo, pide volver a verlo una vez por mes)'
-                  }
-                ]
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Otros puntos del texto (menos prioritarios)',
-          p: 20,
-          cards: [
-            [
-              {
-                ul: [
-                  '**La OV como juego:** la entrevista es una investigación conjunta; el adolescente aprende quién quiere ser jugando al “Yo quisiera ser” que le ofrece la actitud permisiva del psicólogo, que no es apoyo (el apoyo da seudoseguridad y lo trata como incapaz).',
-                  '**Ataques a la identidad profesional:** la ambigüedad adolescente (el test se vuelve recurso mágico o “distanciador”), el éxito y el fracaso, y la “culpa por cobrar”.'
-                ]
-              }
-            ],
-            [
-              {
-                ul: [
-                  'El egreso de la universidad es tan crítico como el ingreso; su duelo puede ser melancólico o maníaco.',
-                  '**Identidad y omnipotencia:** una identidad segura combina coherencia interna con ambigüedad externa, es decir, disponibilidad. Se falla por distancia excesiva (“modalidad microscópica”, Liberman) o por proximidad excesiva (“macroscópica”). Si la omnipotencia no se integra, la profesión se vuelve un baluarte (Baranger): el saber deja de funcionar como ECRO (Pichon-Rivière) y se ritualiza.'
-                ]
-              },
-              { quote: 'Ni impotencia ni omnipotencia, sino potencia.' }
-            ]
-          ]
         }
       ],
       encuentros: [
@@ -234,40 +150,6 @@ CURSO.addZona({
             ['*conectarse y desconectarse', 'anotar y callar', 'aconsejar y dictaminar']
           ],
           x: 'Porosa: entrar y salir, observar y dejar de observar, conectarse y desconectarse.'
-        },
-        {
-          id: 'boh-6.4',
-          ty: 'pregunta',
-          c: 'c-vinculos',
-          p: 19,
-          q: 'El orientador se suma al adolescente para criticar a sus padres y a la facultad. ¿Qué vínculo es?',
-          o: ['*Complot', 'Simbiosis', 'Paralizador', 'Desvalorizador'],
-          x: 'Complot: el orientador hace alianza contra los otros.',
-          reserva: true
-        },
-        {
-          id: 'boh-7.6',
-          ty: 'pregunta',
-          c: 'c-omnipotencia',
-          p: 20,
-          q: 'Frente a la ambigüedad adolescente, ¿en qué puede volverse el test?',
-          o: ['*En un recurso mágico o “distanciador”', 'En una investigación conjunta', 'En un juego', 'En el encuadre'],
-          x: 'Usado para defenderse, el test deja de ser una herramienta.',
-          reserva: true
-        },
-        {
-          id: 'boh-7.7',
-          ty: 'formulario',
-          c: 'c-omnipotencia',
-          p: 20,
-          titulo: 'Formulario',
-          text: 'Ni {0} ni {1}, sino {2}.',
-          b: [
-            ['*impotencia', 'distancia', 'neutralidad'],
-            ['*omnipotencia', 'cercanía', 'saber'],
-            ['*potencia', 'disponibilidad', 'apoyo']
-          ],
-          x: '“Ni impotencia ni omnipotencia, sino potencia.”'
         },
         {
           id: 'id-q2',
@@ -351,6 +233,192 @@ CURSO.addZona({
           x: 'Para Bohoslavsky, el encuadre es «el arte de poner orden en las cosas».'
         },
         {
+          id: 'id-a4',
+          ty: 'afirmacion',
+          s: ['Para Bohoslavsky,', 'el psicólogo necesita identificarse con el otro', '*sin tomar nunca distancia.'],
+          tipo: 'dato',
+          c: 'c-disociacion',
+          p: 18,
+          fix: 'Necesita identificarse y, a la vez, tomar distancia: una disociación porosa (Bleger).',
+          x: 'Disociación instrumental: entrar y salir, observar y dejar de observar.'
+        },
+        {
+          id: 'id-f2',
+          ty: 'formulario',
+          c: 'c-disociacion',
+          p: 18,
+          titulo: 'Disociación',
+          text: 'Con Bleger, la disociación debe ser {0}: el sujeto puede entrar y salir, observar y dejar de observar.',
+          b: [['*porosa', 'total', 'rígida']],
+          x: 'Sin disociación queda absorbido; sin identificación queda frío.'
+        },
+        {
+          id: 'id-c2',
+          ty: 'caso',
+          titulo: 'Un entrevistador frío',
+          text: 'Durante la entrevista escucha, anota todo y queda «frío»: describe al joven desde afuera, sin asumir su cuadro de referencias.',
+          puerta: 'c-disociacion',
+          puertas: ['c-disociacion', 'c-encuadre', 'c-hipotesis'],
+          p: 18,
+          x: 'Falla la disociación instrumental por falta de identificación: comprender exige asumir el cuadro de referencias interno del otro (Rogers).'
+        },
+        {
+          id: 'id-p2',
+          ty: 'papeles',
+          c: 'c-encuadre',
+          p: 19,
+          a: {
+            titulo: 'Ficha',
+            campos: [['Concepto', 'Encuadre'], ['Para Bohoslavsky', 'Un conjunto de reglas de juego']]
+          },
+          b: {
+            titulo: 'Función',
+            campos: [
+              [
+                'Por qué se mantiene fijo',
+                'Las reglas manifiestas permiten que aparezcan las reglas latentes del entrevistado'
+              ],
+              ['Riesgo', 'Puede volverse una adicción si no se analiza (Bleger)']
+            ]
+          },
+          x: 'Coinciden: el encuadre según Bohoslavsky.'
+        }
+      ]
+    },
+    {
+      id: 'z2-identidad-2',
+      title: 'Las fantasías del orientador',
+      idea: 'Reparación, vínculos patológicos y omnipotencia: lo que el orientador pone en juego.',
+      conceptos: [
+        { id: 'c-reparacion', name: 'Reparación', autor: 'bohoslavsky' },
+        { id: 'c-vinculos', name: 'Vínculos patológicos', autor: 'bohoslavsky' },
+        { id: 'c-omnipotencia', name: 'Identidad y omnipotencia', autor: 'bohoslavsky' }
+      ],
+      boletin: [
+        {
+          title: 'Para retomar',
+          p: 18,
+          cards: [
+            [
+              'Para Bohoslavsky, la elección del adolescente ==reactualiza en el orientador sus propias elecciones== y sus duelos, y el orientador tiene la ==fantasía latente de proseguir, a través de los adolescentes, las carreras que abandonó==. Si la reconoce, es instrumental; si no, provoca actuaciones que simbiotizan la relación. Ahora, lo que pasa en ese caso.'
+            ]
+          ]
+        },
+        {
+          title: 'Reparación',
+          p: 19,
+          cards: [
+            [
+              'Con Vera Campo: “la reparación no es privativa de ninguna especialidad”; cada uno repara en su tarea en la medida en que se halla integrado. ==“Toda elección supone una renuncia”==, y eso puede incluir la fantasía de haber dañado los objetos internos ligados a las carreras dejadas: ==el orientador intenta repararlos ayudando al adolescente a elegir==.'
+            ],
+            [
+              {
+                ul: [
+                  '**[[reparacion|Reparación auténtica]] (depresiva):** supone sublimación y claridad sobre el rol.',
+                  '**Seudorreparación** (maníaca, compulsiva o melancólica): por ejemplo, ==la compulsión de curar==, que vuelve terapéutica una situación psicoprofiláctica (“si lo ayudo a elegir, lo curo”).'
+                ]
+              },
+              'Quien elige la OV elige como depositarios a adolescentes que están “entre paréntesis” respecto del rol ocupacional, en plena moratoria (Erikson).'
+            ]
+          ]
+        },
+        {
+          title: 'Vínculos patológicos',
+          p: 19,
+          cards: [
+            [
+              'Son formas de ==[[simbiotica|identificación simbiótica]]== con el adolescente:',
+              {
+                rows: [
+                  { a: 'Complot', c: 'El psicólogo se une al adolescente para criticar a padres, profesores o la facultad' },
+                  { a: 'Parasitosis', c: 'Demora innecesariamente el final para que “termine perfectamente bien”' },
+                  { a: 'Simbiosis', c: 'Actúa como si se estuviera orientando a sí mismo' },
+                  {
+                    a: 'Envidia y follow up',
+                    c: 'Envidia la amplitud de elección del joven; lo llama para saber cómo le va y no lo deja independizarse'
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                rows: [
+                  {
+                    a: 'Escotomas',
+                    c: 'Puntos ciegos de su propia historia (una ex profesora que no concibe que alguien sea feliz en la docencia)'
+                  },
+                  { a: 'Desvalorizador', c: 'Cree que el adolescente “se mueve en círculos” y no ve sus avances' },
+                  {
+                    a: 'Idealizador',
+                    c: '“Es genial, le va a ir excelente”: deposita en esa carrera proyectos propios abandonados'
+                  },
+                  {
+                    a: 'Paralizador',
+                    c: 'Actúa como un padre castrador que “corta las alas” (por ejemplo, pide volver a verlo una vez por mes)'
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          title: 'Otros puntos del texto (menos prioritarios)',
+          p: 20,
+          cards: [
+            [
+              {
+                ul: [
+                  '**La OV como juego:** la entrevista es una investigación conjunta; el adolescente aprende quién quiere ser jugando al “Yo quisiera ser” que le ofrece la actitud permisiva del psicólogo, que no es apoyo (el apoyo da seudoseguridad y lo trata como incapaz).',
+                  '**Ataques a la identidad profesional:** la ambigüedad adolescente (el test se vuelve recurso mágico o “distanciador”), el éxito y el fracaso, y la “culpa por cobrar”.'
+                ]
+              }
+            ],
+            [
+              {
+                ul: [
+                  'El egreso de la universidad es tan crítico como el ingreso; su duelo puede ser melancólico o maníaco.',
+                  '**Identidad y omnipotencia:** una identidad segura combina coherencia interna con ambigüedad externa, es decir, disponibilidad. Se falla por distancia excesiva (“modalidad microscópica”, Liberman) o por proximidad excesiva (“macroscópica”). Si la omnipotencia no se integra, la profesión se vuelve un baluarte (Baranger): el saber deja de funcionar como ECRO (Pichon-Rivière) y se ritualiza.'
+                ]
+              },
+              { quote: 'Ni impotencia ni omnipotencia, sino potencia.' }
+            ]
+          ]
+        }
+      ],
+      encuentros: [
+        {
+          id: 'boh-6.4',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          q: 'El orientador se suma al adolescente para criticar a sus padres y a la facultad. ¿Qué vínculo es?',
+          o: ['*Complot', 'Simbiosis', 'Paralizador', 'Desvalorizador'],
+          x: 'Complot: el orientador hace alianza contra los otros.'
+        },
+        {
+          id: 'boh-7.6',
+          ty: 'pregunta',
+          c: 'c-omnipotencia',
+          p: 20,
+          q: 'Frente a la ambigüedad adolescente, ¿en qué puede volverse el test?',
+          o: ['*En un recurso mágico o “distanciador”', 'En una investigación conjunta', 'En un juego', 'En el encuadre'],
+          x: 'Usado para defenderse, el test deja de ser una herramienta.'
+        },
+        {
+          id: 'boh-7.7',
+          ty: 'formulario',
+          c: 'c-omnipotencia',
+          p: 20,
+          titulo: 'Formulario',
+          text: 'Ni {0} ni {1}, sino {2}.',
+          b: [
+            ['*impotencia', 'distancia', 'neutralidad'],
+            ['*omnipotencia', 'cercanía', 'saber'],
+            ['*potencia', 'disponibilidad', 'apoyo']
+          ],
+          x: '“Ni impotencia ni omnipotencia, sino potencia.”'
+        },
+        {
           id: 'id-a3',
           ty: 'afirmacion',
           s: [
@@ -364,16 +432,6 @@ CURSO.addZona({
           p: 19,
           fix: 'Eso es el complot; en la simbiosis actúa como si se estuviera orientando a sí mismo.',
           x: 'Complot, parasitosis, simbiosis, envidia: formas de identificación simbiótica con el adolescente.'
-        },
-        {
-          id: 'id-a4',
-          ty: 'afirmacion',
-          s: ['Para Bohoslavsky,', 'el psicólogo necesita identificarse con el otro', '*sin tomar nunca distancia.'],
-          tipo: 'dato',
-          c: 'c-disociacion',
-          p: 18,
-          fix: 'Necesita identificarse y, a la vez, tomar distancia: una disociación porosa (Bleger).',
-          x: 'Disociación instrumental: entrar y salir, observar y dejar de observar.'
         },
         {
           id: 'id-a5',
@@ -409,16 +467,6 @@ CURSO.addZona({
           x: 'Reparación auténtica (depresiva) y seudorreparación.'
         },
         {
-          id: 'id-f2',
-          ty: 'formulario',
-          c: 'c-disociacion',
-          p: 18,
-          titulo: 'Disociación',
-          text: 'Con Bleger, la disociación debe ser {0}: el sujeto puede entrar y salir, observar y dejar de observar.',
-          b: [['*porosa', 'total', 'rígida']],
-          x: 'Sin disociación queda absorbido; sin identificación queda frío.'
-        },
-        {
           id: 'id-c1',
           ty: 'caso',
           titulo: 'Una ex profesora',
@@ -427,16 +475,6 @@ CURSO.addZona({
           puertas: ['c-vinculos', 'c-reparacion', 'c-encuadre', 'c-disociacion'],
           p: 19,
           x: 'Es un escotoma: un punto ciego de la propia historia del orientador, una de las formas de vínculo patológico.'
-        },
-        {
-          id: 'id-c2',
-          ty: 'caso',
-          titulo: 'Un entrevistador frío',
-          text: 'Durante la entrevista escucha, anota todo y queda «frío»: describe al joven desde afuera, sin asumir su cuadro de referencias.',
-          puerta: 'c-disociacion',
-          puertas: ['c-disociacion', 'c-encuadre', 'c-hipotesis'],
-          p: 18,
-          x: 'Falla la disociación instrumental por falta de identificación: comprender exige asumir el cuadro de referencias interno del otro (Rogers).'
         },
         {
           id: 'id-c3',
@@ -464,25 +502,59 @@ CURSO.addZona({
           x: 'Idealizador: «Es genial, le va a ir excelente».'
         },
         {
-          id: 'id-p2',
-          ty: 'papeles',
-          c: 'c-encuadre',
+          id: 'id-n1',
+          ty: 'afirmacion',
+          c: 'c-reparacion',
           p: 19,
-          a: {
-            titulo: 'Ficha',
-            campos: [['Concepto', 'Encuadre'], ['Para Bohoslavsky', 'Un conjunto de reglas de juego']]
-          },
-          b: {
-            titulo: 'Función',
-            campos: [
-              [
-                'Por qué se mantiene fijo',
-                'Las reglas manifiestas permiten que aparezcan las reglas latentes del entrevistado'
-              ],
-              ['Riesgo', 'Puede volverse una adicción si no se analiza (Bleger)']
-            ]
-          },
-          x: 'Coinciden: el encuadre según Bohoslavsky.'
+          s: [
+            'Para Bohoslavsky,',
+            'la compulsión de curar',
+            'vuelve terapéutica una situación psicoprofiláctica:',
+            '«si lo ayudo a elegir, lo curo».'
+          ],
+          x: 'Es una forma de seudorreparación, no de reparación auténtica.'
+        },
+        {
+          id: 'id-n2',
+          ty: 'afirmacion',
+          c: 'c-vinculos',
+          p: 19,
+          tipo: 'concepto',
+          nivel: 2,
+          s: [
+            'Según Bohoslavsky,',
+            '*en el vínculo idealizador',
+            'el orientador actúa como un padre castrador que «corta las alas».'
+          ],
+          fix: 'Ese es el vínculo paralizador. En el idealizador, el orientador deposita en esa carrera proyectos propios abandonados.',
+          x: 'Idealizador: «Es genial, le va a ir excelente». Paralizador: el padre castrador que corta las alas.'
+        },
+        {
+          id: 'id-n3',
+          ty: 'pregunta',
+          c: 'c-reparacion',
+          p: 19,
+          q: 'Según Bohoslavsky, ¿a quiénes elige como depositarios quien elige la OV?',
+          o: [
+            '*A adolescentes que están «entre paréntesis» respecto del rol ocupacional',
+            'A adultos que ya eligieron su carrera y quieren cambiarla',
+            'A padres que quieren decidir la carrera de sus hijos',
+            'A otros orientadores, para formarlos en la tarea'
+          ],
+          x: 'Elige adolescentes en plena moratoria (Erikson).'
+        },
+        {
+          id: 'id-n4',
+          ty: 'afirmacion',
+          c: 'c-omnipotencia',
+          p: 20,
+          s: [
+            'Para Bohoslavsky,',
+            'una identidad profesional segura',
+            'combina coherencia interna con ambigüedad externa,',
+            'es decir, disponibilidad.'
+          ],
+          x: 'Se falla por distancia excesiva o por proximidad excesiva: ni impotencia ni omnipotencia, sino potencia.'
         }
       ]
     },

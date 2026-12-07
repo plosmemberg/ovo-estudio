@@ -1,6 +1,6 @@
 /* Motor de la aduana: jugás de inspector en un puesto de control y el apunte es el reglamento.
    Cada zona es una unidad; cada jornada, un tema. La jornada empieza con el boletín (la lectura del tema)
-   y sigue con el turno en la ventanilla: reloj de 9 a 17 que avanza por acciones, barra de confianza y
+   y sigue con el turno en la ventanilla: reloj de 9 a 15 que avanza por acciones, barra de confianza y
    cinco tipos de encuentro (preguntas, afirmaciones, formularios, casos y dos papeles).
    Todo el contenido está en content/ (ver referencias/contenido.md) y la estética en content/tema.js. */
 (function () {
@@ -11,7 +11,7 @@
   var KEY = (APP.id || 'aduana') + '-aduana-v1';
 
   /* ───────────── reglas (se pueden ajustar en CURSO.reglas) ───────────── */
-  var R = assign({ slots: 16, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1 }, CURSO.reglas || {});
+  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1 }, CURSO.reglas || {});
   var TIPOS = ['pregunta', 'afirmacion', 'formulario', 'caso', 'papeles'];
 
   /* ───────────── vocabulario (lo pone el tema; esto es lo de una aduana neutra) ───────────── */
