@@ -158,7 +158,7 @@ main.turno { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .estampa.no { color: var(--d2); }
 html.claro .estampa.si { color: var(--ok); }
 @keyframes sello { from { transform: rotate(-11deg) scale(2.2); opacity: 0; } to { transform: rotate(-11deg) scale(1); opacity: .88; } }
-.sellos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.sellos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .sello { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-sello, var(--f-title)); font-size: 21px; text-transform: uppercase; letter-spacing: .03em; border: 3px solid; border-radius: 3px; background: var(--raise); box-shadow: 0 4px 0 var(--l0); }
 .sello svg { width: 18px; height: 18px; }
 .sello.ok { border-color: var(--ok-bd); color: var(--ok); }
@@ -327,8 +327,10 @@ table.cmp th, table.cmp td { border: 1px solid var(--paper-line); padding: 5px 6
 .vacio { color: var(--t3); }
 .chico { font-size: 13px; color: var(--t3); }
 
-/* pantallas más anchas: los dos papeles uno al lado del otro */
-@media (min-width: 520px) { .papeles { grid-template-columns: 1fr 1fr; } }
+/* con lugar en el escritorio, los dos papeles uno al lado del otro */
+.desk { container-type: inline-size; }
+@container (min-width: 520px) { .papeles { grid-template-columns: 1fr 1fr; } }
+@supports not (container-type: inline-size) { @media (min-width: 520px) and (max-aspect-ratio: 5/4) { .papeles { grid-template-columns: 1fr 1fr; } } }
 @media (min-width: 700px) { #app { border-left: 2px solid var(--l1); border-right: 2px solid var(--l1); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
@@ -372,3 +374,58 @@ html.ilustrado .dots i { border-radius: 50%; }
 html.ilustrado .estampa { border-radius: 10px; }
 html.ilustrado .hojam { border-radius: 18px 18px 0 0; border-top-width: 2px; }
 html.ilustrado .hueco { border-radius: 4px 4px 0 0; }
+
+/* el parlante: en la cabecera del turno de un celular angosto no entra (queda en el inicio y en Ajustes) */
+@media (max-width: 419px) { #top.turno .ib.son { display: none; } }
+
+/* ───────── pantalla apaisada: compu, tablet o celular acostado ─────────
+   El puesto a la izquierda (.lado, en todas las pantallas) y el papel a la derecha; la cabecera arriba, de punta a
+   punta. En vertical, .lado solo se ve en el turno: es la escena de arriba. */
+.lado { display: none; }
+.p-turno > .lado { display: flex; flex-direction: column; flex: none; }
+@media (min-aspect-ratio: 5/4) and (min-width: 600px) {
+  #app { --col: clamp(360px, 40vw, 640px); max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1fr) var(--col); grid-template-rows: auto minmax(0, 1fr) auto; }
+  #app > #top { grid-column: 1 / -1; grid-row: 1; }
+  #app > .lado { display: flex; flex-direction: column; align-items: center; justify-content: center; grid-column: 1; grid-row: 2 / 4; min-height: 0; overflow: hidden; container-type: size; background: var(--bg); border-right: 2px solid var(--l1); }
+  #app > main { grid-column: 2; grid-row: 2; min-height: 0; }
+  #app > main:last-child { grid-row: 2 / 4; }
+  #app > footer { grid-column: 2; grid-row: 3; }
+  #app .lado .scene { border-bottom: 0; }
+  #app .lado .scene.foto { width: min(100cqw, 100cqh * var(--asp, 1.5)); align-self: center; }
+  #app .lado .scene:not(.foto) { width: min(100cqw, 100cqh * 1.6); height: auto; aspect-ratio: 1.6; min-height: 0; max-height: none; }
+  #app main .scene.small { display: none; }
+  /* la cabecera del turno en un renglón: título, reloj y confianza */
+  #top.turno .tt { display: flex; align-items: center; gap: 18px; }
+  #top.turno .tt > p { flex: 1 1 auto; margin: 0; font-size: 15px; }
+  #top.turno .reloj { flex: 0 1 300px; }
+  #top.turno .barra { flex: 0 1 320px; margin-top: 0; }
+  /* el manual y los ajustes entran por la derecha, con el puesto a la vista */
+  .velo-hoja { align-items: stretch; justify-content: flex-end; }
+  .hojam, html.ilustrado .hojam { height: 100%; max-width: min(680px, 58vw); border-top: 0; border-left: 3px solid var(--a2); border-radius: 6px 0 0 6px; animation: entraLado .28s cubic-bezier(.2, .8, .3, 1) both; }
+  html.ilustrado .hojam { border-left-width: 2px; border-radius: 18px 0 0 18px; }
+}
+@keyframes entraLado { from { transform: translateX(30%); opacity: 0; } }
+/* celular acostado: poco alto, todo un poco más compacto */
+@media (min-aspect-ratio: 5/4) and (min-width: 600px) and (max-height: 520px) {
+  #app { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  #top { padding: 6px 10px; padding-top: max(6px, env(safe-area-inset-top)); }
+  #top.home { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; }
+  #top h1 { font-size: 21px; }
+  #top.home h1 { font-size: 24px; }
+  .ib { width: 40px; height: 40px; }
+  .ib.man { width: 48px; }
+  footer.acciones { padding: 6px 10px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .btn { min-height: 42px; padding: 8px 12px; }
+  .desk { padding: 10px 10px 14px; }
+  .sello { min-height: 48px; font-size: 18px; gap: 6px; }
+}
+/* con mouse: las teclas a la vista (los sellos con su letra; las opciones y las puertas, numeradas) */
+kbd.tecla { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  kbd.tecla { display: inline-block; margin-left: 6px; padding: 0 6px 1px; font: 600 12px/1.35 var(--f-ui); letter-spacing: 0; text-transform: none; color: inherit; border: 1.5px solid currentColor; border-radius: 4px; opacity: .6; }
+  .desk { counter-reset: tecla; }
+  .desk [data-act="op"], .desk [data-act="hop"], .desk [data-act="puerta"] { counter-increment: tecla; position: relative; }
+  .desk .op[data-act] { padding-right: 38px; }
+  .desk [data-act="op"]::after, .desk [data-act="hop"]::after, .desk [data-act="puerta"]::after { content: counter(tecla); position: absolute; right: 9px; top: 50%; transform: translateY(-50%); min-width: 20px; padding: 0 5px 1px; font: 600 12px/1.35 var(--f-ui); text-align: center; border: 1.5px solid currentColor; border-radius: 4px; opacity: .5; }
+  .desk [data-act="puerta"]::after { top: 8px; transform: none; }
+}

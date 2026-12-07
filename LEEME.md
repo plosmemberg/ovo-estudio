@@ -1,6 +1,6 @@
 # OVO · Destinos
 
-Juego para estudiar Orientación Vocacional y Ocupacional. Funciona en el navegador del celular, se instala como una app y anda sin internet. No usa IA ni cuentas: todo queda en tu teléfono.
+Juego para estudiar Orientación Vocacional y Ocupacional. Funciona en el navegador del celular y de la compu, se instala como una app y anda sin internet. No usa IA ni cuentas: todo queda en tu dispositivo.
 
 Atendés la ventanilla de El Puesto de Destinos. El apunte es el reglamento: cada sector es una unidad y cada jornada, un tema.
 
@@ -19,6 +19,22 @@ Atendés la ventanilla de El Puesto de Destinos. El apunte es el reglamento: cad
 - **Para pasar de sector**, aprobá todas sus jornadas y la auditoría: mezcla todos los temas y se hace sin reglamento. Si la aprobás, te dan el permiso para la siguiente.
 - Las jornadas y sectors que ya destrabaste se pueden volver a jugar. Con todas destrabadas se abre el **repaso final**.
 
+## En la compu o con el celular acostado
+
+Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. Si es más ancha que alta (la compu, una tablet o el celular acostado), el puesto queda a la izquierda y los papeles a la derecha; si es más alta, como en el celular parado, el puesto queda arriba. Si girás el celular, cambia en el momento.
+
+En la compu se puede jugar con el teclado:
+
+- **Enter:** el botón principal (Seguir, Responder, Que pase el siguiente…).
+- **A** y **D:** los dos sellos.
+- **1 a 9:** las opciones y las puertas, en orden.
+- **M:** el reglamento. **Esc:** cerrar o volver.
+- **Flechas:** las páginas del circular.
+
+## El sonido
+
+La música y los efectos se arman en el momento, sin descargas, y empiezan con el primer toque (así lo piden los navegadores). Para silenciar, tocá el parlante del inicio (en la compu, también el de la cabecera del turno); en **Ajustes → Sonido** se prenden y apagan por separado la música y los efectos.
+
 ## Subirla a GitHub Pages
 
 1. Entrá a github.com con tu cuenta (o creá una).
@@ -30,7 +46,7 @@ Atendés la ventanilla de El Puesto de Destinos. El apunte es el reglamento: cad
 6. Andá a **Settings → Pages**. En *Build and deployment* elegí **Deploy from a branch**, rama **main** y carpeta **/ (root)**. Tocá **Save**.
 7. En uno o dos minutos aparece arriba la dirección, del estilo `https://TU-USUARIO.github.io/ovo-aduana/`.
 
-Con una cuenta gratuita, el repositorio tiene que ser público: cualquiera con la dirección puede abrir la app (tu progreso no, ese queda en tu teléfono).
+Con una cuenta gratuita, el repositorio tiene que ser público: cualquiera con la dirección puede abrir la app (tu progreso no, ese queda en tu dispositivo).
 
 **Para actualizarla** más adelante: **Add file → Upload files**, arrastrá todo de nuevo y **Commit changes**. En el celular, abrila con internet; si sigue la versión vieja, cerrala del todo y volvé a abrirla.
 
@@ -43,7 +59,7 @@ Después de abrirla una vez con internet, funciona sin conexión.
 
 ## Tu progreso
 
-Se guarda en el teléfono. En iPhone, la app instalada y Safari guardan progresos separados: usala siempre desde el ícono. Para no perderlo, andá a **Ajustes → Copia de seguridad**.
+Se guarda en cada dispositivo: el celular y la compu llevan progresos separados. Para pasarlo de uno al otro (o para no perderlo), andá a **Ajustes → Copia de seguridad**: bajá la copia en uno y cargala en el otro. En iPhone, la app instalada y Safari también guardan progresos separados: usala siempre desde el ícono.
 
 ## Probarla en la compu
 

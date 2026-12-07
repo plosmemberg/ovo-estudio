@@ -36,6 +36,8 @@ CURSO.tema = {
   // haz: una luz fría de afuera, desde arriba, y un resplandor del piso, para que el negro tenga espacio
   escena: { ventana: [0.164, 0.201, 0.838, 0.815], persiana: [0.17, 0.215, 0.83, 0.835], tubo: [0.33, 0.038, 0.675, 0.066], alto: 1.1, luz: 'parpadeo', polvo: false,
             haz: { color: '#cfd9e2', fuerza: 0.42 } },
+  // la ciudad de noche: colchones de sintetizador, bronces lentos, campanas lejanas, lluvia y el zumbido del tubo
+  sonido: { musica: 'neon', volumen: 0.8 },
   lore: {
     puesto: 'El Puesto de Destinos',
     cargo: 'Ventanilla 7',

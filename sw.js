@@ -7,6 +7,7 @@ var CORE = [
   "./app.js",
   "./arte.js",
   "./pixel.js",
+  "./sonido.js",
   "./manifest.webmanifest",
   "./content/curso.js",
   "./content/tema.js",

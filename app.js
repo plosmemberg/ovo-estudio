@@ -32,6 +32,23 @@
     consultan: assign({ nombre: 'Consultantes', uno: 'alguien que consulta', saludo: ['Disculpe, ¿me aclara una cosa?', 'Tengo una duda sobre el reglamento.', 'Antes de seguir, necesito saber algo.'] }, (L.roles || {}).consultan || {}),
     casos: assign({ nombre: 'Extraviados', uno: 'alguien que no sabe adónde ir', saludo: ['No sé por dónde seguir.', 'Me perdí. ¿Adónde me corresponde ir?', 'Le cuento lo que me pasa.'] }, (L.roles || {}).casos || {})
   };
+  // en la compu: la inicial de cada sello (A y R si chocan entre sí o con la M del manual)
+  var TECLA = (function () {
+    var a = norm(N.aprobar).charAt(0), r = norm(N.rechazar).charAt(0);
+    return (!/^[a-z]{2}$/.test(a + r) || a === r || a === 'm' || r === 'm') ? { aprobar: 'a', rechazar: 'r' } : { aprobar: a, rechazar: r };
+  })();
+  // el sonido (sonido.js): música según la pantalla y efectos de lo que pasa
+  function sfx(n, v, d) { if (window.SONIDO) SONIDO.efecto(n, v, d); }
+  function botonSonido() {
+    if (!window.SONIDO || !SONIDO.disponible) return '';
+    var e = SONIDO.estado(), on = e.musica || e.efectos;
+    return '<button class="ib son" data-act="sonido" aria-label="' + (on ? 'Silenciar' : 'Prender el sonido') + '" aria-pressed="' + on + '">' + icon(on ? 'sound' : 'mute') + '</button>';
+  }
+  function botonesSonido() {
+    var e = SONIDO.estado();
+    return (e.hayMusica ? '<button class="btn" data-act="son-musica" aria-pressed="' + e.musica + '">' + icon(e.musica ? 'sound' : 'mute') + ' Música: ' + (e.musica ? 'sí' : 'no') + '</button>' : '') +
+      '<button class="btn" data-act="son-efectos" aria-pressed="' + e.efectos + '">' + icon(e.efectos ? 'sound' : 'mute') + ' Efectos: ' + (e.efectos ? 'sí' : 'no') + '</button>';
+  }
   var MENT = assign({ firma: 'falsificador de firmas', concepto: 'confundido', dato: 'contrabandista' }, L.mentirosos || {});
   var MENTP = assign({ firma: 'falsificadores de firmas', concepto: 'confundidos', dato: 'contrabandistas' }, L.mentirososPlural || {});
   function lo(k) { return (G[k] === 'm' ? 'el ' : 'la ') + min1(N[k]); }
@@ -167,6 +184,7 @@
   function memo(k, arg, despues) { colaMemos.push({ k: k, arg: arg, despues: despues }); if (colaMemos.length === 1) mostrarMemo(); }
   function mostrarMemo() {
     var m = colaMemos[0]; if (!m) return;
+    sfx('memo');
     S.memos[m.k + (m.arg && m.arg.id ? ':' + m.arg.id : '')] = Date.now(); guardar();
     capa('<div class="memo" role="dialog" aria-label="Memo"><div class="mh"><span>MEMO</span><small>De: ' + esc(AUTORIDAD) + '<br>Para: ' + esc(CARGO) + ' · ' + esc(PUESTO) + '</small></div><p>' + fmt(memoTexto(m.k, m.arg)) + '</p><div class="firma">' + esc(AUTORIDAD) + '</div><button class="btn pri" data-act="memo-ok">Entendido</button></div>', 'velo-memo');
   }
@@ -196,6 +214,7 @@
     }
     app.innerHTML = html;
     app.className = 'p-' + V.pantalla;
+    if (window.SONIDO) SONIDO.escena({ turno: 'turno', boletin: 'lectura', parte: 'parte' }[V.pantalla] || 'menu');
     if (V.pantalla === 'turno') afterTurno();
     var sc = app.querySelector('.scroll'); if (sc && V.scrollTop) { sc.scrollTop = 0; V.scrollTop = false; }
   }
@@ -275,6 +294,9 @@
       '</section>';
   }
 
+  // con la pantalla más ancha que alta, el puesto va a la izquierda en todas las pantallas (en vertical, solo en el turno)
+  function lado(opts) { return '<div class="lado">' + escena(opts) + '</div>'; }
+
   /* ── inicio ── */
   function pInicio() {
     var p = siguientePaso();
@@ -285,8 +307,8 @@
         '<span class="zn">' + esc(N.zona) + ' ' + roman(z.num) + '</span><b>' + esc(z.title) + '</b>' + (z.idea ? '<span class="zi">' + esc(z.idea) + '</span>' : '') + '<span class="zs">' + st + '</span></button>';
     }).join('');
     var fin = finalAbierto() ? '<button class="zcard final" data-act="final"><span class="zn">' + esc(N.repasoFinal) + '</span><b>' + esc(may1(ROL.pasan.nombre) + ' de ' + todos('zona')) + '</b><span class="zi">Lo que más fallaste viene primero.</span></button>' : '';
-    return '<header id="top" class="home"><div class="tt"><h1>' + esc(APP.nombre || 'Aduana') + '</h1><p>' + esc(PUESTO) + '</p></div><button class="ib" data-act="ajustes" aria-label="Ajustes">' + icon('sliders') + '</button></header>' +
-      '<main class="scroll">' + escena({ cls: 'small', cartel: PUESTO, fila: true }) +
+    return '<header id="top" class="home"><div class="tt"><h1>' + esc(APP.nombre || 'Aduana') + '</h1><p>' + esc(PUESTO) + '</p></div>' + botonSonido() + '<button class="ib" data-act="ajustes" aria-label="Ajustes">' + icon('sliders') + '</button></header>' +
+      lado({ cartel: PUESTO }) + '<main class="scroll">' + escena({ cls: 'small', cartel: PUESTO, fila: true }) +
       '<div class="seguir"><button class="btn pri big" data-act="continuar">' + (p ? 'Seguir: ' + esc(etiquetaPaso(p)) : 'Elegí una zona') + '</button></div>' +
       '<div class="zonas">' + zonas + fin + '</div>' +
       '<nav class="pie"><button class="btn" data-act="manual">' + icon('book') + ' ' + esc(N.manual) + '</button><button class="btn" data-act="comojugar">' + icon('q') + ' Cómo se juega</button></nav></main>';
@@ -307,7 +329,7 @@
       '<span class="js">' + (pe ? icon('check', 'mini') + ' ' + esc(N.permiso) + ' otorgad' + ao('permiso') : ia ? (zs.intentos ? 'Sin aprobar · ' + zs.intentos + (zs.intentos > 1 ? ' intentos' : ' intento') : 'Disponible: da ' + lo('permiso')) : icon('lock', 'mini') + ' Aprobá ' + todos('jornada')) + '</span></button>';
     var rep = ia ? '<button class="btn" data-act="repaso-zona" data-z="' + z.id + '">' + icon('search') + ' Repasar ' + esc(lo('zona')) + ' complet' + ao('zona') + '</button>' : '';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.zona) + ' ' + roman(z.num) + '</p><h1>' + esc(z.title) + '</h1></div></header>' +
-      '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
+      lado({ cartel: N.zona + ' ' + roman(z.num) }) + '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
   }
 
   /* ── prólogo y cómo se juega ── */
@@ -323,7 +345,7 @@
   }
   function pPrologo() {
     var pags = paginasPrologo(), i = Math.min(V.prologo, pags.length - 1), pg = pags[i], last = i === pags.length - 1;
-    return '<main class="prologo">' + escena({ cls: 'small', cartel: PUESTO }) +
+    return lado({ cartel: PUESTO }) + '<main class="prologo">' + escena({ cls: 'small', cartel: PUESTO }) +
       '<article class="hoja lore">' + (pg.h ? '<h3>' + esc(pg.h) + '</h3>' : '<h3>' + esc(PUESTO) + '</h3>') + '<p>' + fmt(pg.t) + '</p>' +
       '<div class="dots">' + pags.map(function (_, k) { return '<i' + (k === i ? ' class="on"' : '') + '></i>'; }).join('') + '</div></article>' +
       '<div class="acciones">' + (i > 0 ? '<button class="btn" data-act="pro-ant">Anterior</button>' : '<button class="btn" data-act="pro-saltar">Saltar</button>') +
@@ -337,7 +359,7 @@
     var leido = S.temas[t.id] && S.temas[t.id].leido;
     var cuerpo = pg ? '<div class="sec"><span>' + esc(pg.sec.title || '') + '</span>' + (pg.sec.p ? '<small>pág. ' + esc(pg.sec.p) + '</small>' : '') + '</div>' + tarjeta(pg.card) : '<p>Este tema no tiene boletín.</p>';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.boletin) + ' · ' + esc(N.jornada) + ' ' + (t.n + 1) + '</p><h1>' + esc(t.title) + '</h1></div><button class="ib" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon('book') + '</button></header>' +
-      '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' +
+      lado({}) + '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' +
       '<div class="dots">' + pags.map(function (_, k) { return '<i' + (k === i ? ' class="on"' : k < i ? ' class="ya"' : '') + '></i>'; }).join('') + '</div></main>' +
       '<footer class="acciones">' + (i > 0 ? '<button class="btn" data-act="bol-ant">Anterior</button>' : (leido ? '<button class="btn" data-act="bol-abrir">Ir al turno</button>' : '<span></span>')) +
       (last ? '<button class="btn pri" data-act="bol-abrir">Abrir ' + esc(lo('ventanilla')) + '</button>' : '<button class="btn pri" data-act="bol-sig">Seguir</button>') + '</footer>';
@@ -432,6 +454,7 @@
     } else { c.marca = null; }
     J.cur = c;
     if (guia && TIPOS.indexOf(guia) >= 2) { S.tipos[guia] = Date.now(); guardar(); }
+    sfx('timbre', null, J.abrio ? 0.1 : 2.0); sfx('papel', null, 0.25);
   }
   function usaGlosario(it, k) {
     if (!k) return false;
@@ -476,10 +499,11 @@
     var c = J.cur, cerrado = J.modo === 'integradora';
     var top = '<header id="top" class="turno"><button class="ib" data-act="volver" aria-label="Salir">' + icon('x') + '</button>' +
       '<div class="tt"><p>' + esc(tituloTurno()) + '</p>' + relojHTML() + barraHTML() + '</div>' +
-      '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : '30 min') + '</small></button></header>';
+      botonSonido() + '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : '30 min') + '</small></button></header>';
     var v = c ? { src: c.viajero.src, px: c.viajero.px, alt: c.viajero.alt, dice: c.fase === 'atiende' ? c.dice : null, sale: c.fase === 'resuelto' ? (c.salida || 'pasa') : null } : null;
     var abre = !J.abrio; J.abrio = true;
-    return top + '<main class="turno">' + escena({ viajero: v, paso: J.i, abierta: true, abre: abre, k: 'turno:' + J.i + ':' + (c ? c.id + ':' + c.fase : '-') }) + '<section class="desk scroll">' + (c ? escritorio(c) : '') + '</section></main>';
+    if (abre) { sfx('enciende'); sfx('persiana-sube', null, 1.0); }
+    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: 'turno:' + J.i + ':' + (c ? c.id + ':' + c.fase : '-') }) + '<main class="turno"><section class="desk scroll">' + (c ? escritorio(c) : '') + '</section></main>';
   }
   var GUIA = {
     verdadera: function () { return 'Quiere pasar y declara algo. Comparalo con ' + lo('boletin') + ': si todo es correcto, sellá ' + N.aprobar.toUpperCase() + '.'; },
@@ -505,10 +529,11 @@
     return h;
   }
   function sellos(c, puedeRechazar) {
-    return '<div class="sellos"><button class="sello ok" data-act="aprobar">' + icon('check') + ' ' + esc(N.aprobar) + '</button>' +
-      '<button class="sello no" data-act="rechazar"' + (puedeRechazar ? '' : ' disabled') + '>' + icon('x') + ' ' + esc(N.rechazar) + '</button></div>' +
+    return '<div class="sellos"><button class="sello ok" data-act="aprobar">' + icon('check') + ' ' + esc(N.aprobar) + tecla(TECLA.aprobar) + '</button>' +
+      '<button class="sello no" data-act="rechazar"' + (puedeRechazar ? '' : ' disabled') + '>' + icon('x') + ' ' + esc(N.rechazar) + tecla(TECLA.rechazar) + '</button></div>' +
       (puedeRechazar ? '' : '<p class="ayuda">Para sellar ' + esc(N.rechazar.toUpperCase()) + ', primero tocá la parte que está mal.</p>');
   }
+  function tecla(t) { return '<kbd class="tecla" aria-hidden="true">' + esc(t.toUpperCase()) + '</kbd>'; }
   function estampa(c) { return c.fase === 'resuelto' ? '<div class="estampa ' + (c.ok ? 'si' : 'no') + '">' + esc(c.estampa) + '</div>' : ''; }
   function dPregunta(c, res) {
     var it = c.it, h = '<article class="papel consulta">' + estampa(c) + '<div class="ph">Consulta</div><p class="q">' + fmt(it.q) + '</p>';
@@ -634,6 +659,9 @@
       c.salida = 'pasa';
     }
     c.ok = ok; c.msg = msg; c.detalle = detalle; c.fase = 'resuelto';
+    if (accion === 'aprobar' || accion === 'rechazar' || accion === 'sellar') sfx('sello', accion === 'rechazar' ? 'no' : 'si');
+    else if (accion === 'derivar') sfx('sello', 'puerta');
+    sfx(ok ? 'bien' : 'mal', null, accion === 'responder' ? 0 : 0.2);
     if (!c.salida) c.salida = ok ? 'pasa' : 'vuelve';
     // tiempo, confianza y registro
     if (!c.guia) J.slot += 1;
@@ -689,6 +717,8 @@
       }
     } else if (J.modo === 'final') S.final = (S.final || 0) + 1;
     guardar();
+    sfx('persiana-baja', null, 0.25); sfx('apaga', null, 1.35);
+    sfx(motivo === 'degradado' ? 'degradado' : J.barra >= R.linea ? 'aprobado' : 'medio', null, 2.1);
     var cortina = cortinaCierre();
     ir('parte');
     if (cortina) mostrarCortina(cortina);
@@ -727,7 +757,7 @@
     botones += '<button class="btn" data-act="a-zona">' + (J.zona || J.tema ? 'Volver ' + esc(al('zona')) : 'Volver al inicio') + '</button>';
     var nuevoTipo = J.desbloqueo ? '<p class="nuevo">' + icon('letter', 'mini') + ' Desde ' + esc(prox('jornada')) + ' llega un tipo nuevo de encuentro.</p>' : '';
     return '<header id="top"><div class="tt"><p>Parte del día · ' + esc(tituloTurno()) + '</p><h1>' + esc(titulo) + '</h1></div></header>' +
-      '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
+      lado({}) + '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
       '<div class="cifras"><div><b>' + hechos.length + '</b><span>atendidos</span></div><div><b>' + bien + '</b><span>aciertos</span></div><div><b>' + mal + '</b><span>errores</span></div><div><b>' + J.manual + '</b><span>consultas</span></div></div>' +
       (ment ? '<div class="bloque ment">' + ment + '</div>' : '') + nuevoTipo + flojos + fl + '</main><footer class="acciones col">' + botones + '</footer>';
   }
@@ -746,14 +776,15 @@
   }
 
   /* ───────────── capas: manual, glosario, ajustes, confirmaciones ───────────── */
-  function capa(html, cls) { layer.innerHTML = '<div class="velo ' + (cls || '') + '" data-act="velo">' + html + '</div>'; layer.className = 'on'; var f = layer.querySelector('button.pri, button'); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* */ } }
+  function capa(html, cls) { layer.innerHTML = '<div class="velo ' + (cls || '') + '" data-act="velo">' + html + '</div>'; layer.className = 'on'; var f = layer.querySelector('button.pri:not(.peligro)') || layer.querySelector('button'); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* */ } }
   function cerrarCapa() { layer.innerHTML = ''; layer.className = ''; if (V.trasManual) { var fn = V.trasManual; V.trasManual = null; fn(); } }
-  function confirmar(texto, si, no, accion) {
+  function confirmar(texto, si, no, accion, peligro) {
     V.confirmar = accion;
-    capa('<div class="dlg"><p>' + fmt(texto) + '</p><div class="acciones"><button class="btn" data-act="capa-cerrar">' + esc(no || 'Cancelar') + '</button><button class="btn pri" data-act="confirmar">' + esc(si) + '</button></div></div>');
+    capa('<div class="dlg"><p>' + fmt(texto) + '</p><div class="acciones"><button class="btn" data-act="capa-cerrar">' + esc(no || 'Cancelar') + '</button><button class="btn pri' + (peligro ? ' peligro' : '') + '" data-act="confirmar">' + esc(si) + '</button></div></div>');
   }
   function temasLeidos() { return I.temas.filter(function (t) { return (S.temas[t.id] && S.temas[t.id].leido) || temaAprobado(t); }); }
   function manual(tid, sec) {
+    sfx('pagina');
     var leidos = temasLeidos();
     var tab = V.manualTab || 'reglamento';
     var cuerpo;
@@ -799,7 +830,8 @@
   }
   function ajustes() {
     capa('<div class="hojam" role="dialog" aria-label="Ajustes"><div class="mhd"><b>Ajustes</b><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll">' +
-      '<h4>Copia de seguridad</h4><p>Tu progreso queda en este teléfono. Bajá una copia para no perderlo o para pasarlo a otro.</p><div class="acciones"><button class="btn" data-act="exportar">Bajar copia</button><button class="btn" data-act="importar">Cargar copia</button></div><input type="file" accept=".json,application/json" data-in="importar" hidden>' +
+      (window.SONIDO && SONIDO.disponible ? '<h4>Sonido</h4><p>La música y los efectos se arman en el momento: no se descarga nada.</p><div class="acciones sonido">' + botonesSonido() + '</div>' : '') +
+      '<h4>Copia de seguridad</h4><p>Tu progreso queda en este dispositivo. Bajá una copia para no perderlo o para pasarlo a otro (del celular a la compu, por ejemplo).</p><div class="acciones"><button class="btn" data-act="exportar">Bajar copia</button><button class="btn" data-act="importar">Cargar copia</button></div><input type="file" accept=".json,application/json" data-in="importar" hidden>' +
       '<h4>Empezar de nuevo</h4><p>Borra todo el progreso de esta app.</p><div class="acciones"><button class="btn peligro" data-act="borrar">Borrar el progreso</button></div>' +
       '<h4>Sobre esta app</h4><p>' + esc(APP.nota || '') + '</p><p class="chico">Versión ' + esc(CURSO.version || '1.0.0') + ' · ' + esc((T.nombre || 'Aduana')) + '. Tipografías con licencia SIL OFL.</p></div></div>', 'velo-hoja');
   }
@@ -870,7 +902,12 @@
     if (a === 'velo') { if (ev.target === b && !layer.querySelector('.memo')) cerrarCapa(); return; }
     if (b.disabled) return;
     var c = J && J.cur;
+    if (/^(op|marca|hueco|hop|puerta|sug)$/.test(a)) sfx('tic');
+    else if (/^(bol|pro)-(sig|ant)$/.test(a)) sfx('pagina');
     switch (a) {
+      case 'sonido': var e = SONIDO.estado(), on = e.musica || e.efectos; SONIDO.musica(!on && e.hayMusica); SONIDO.efectos(!on); SONIDO.iniciar(); render(); break;
+      case 'son-musica': SONIDO.musica(!SONIDO.estado().musica); b.parentNode.innerHTML = botonesSonido(); break;
+      case 'son-efectos': SONIDO.efectos(!SONIDO.estado().efectos); b.parentNode.innerHTML = botonesSonido(); break;
       case 'continuar': cerrarCapa(); continuar(); break;
       case 'zona': ir('zona', { zona: b.getAttribute('data-z') }); break;
       case 'tema': empezarTema(b.getAttribute('data-t')); break;
@@ -902,7 +939,7 @@
       case 'term': termino(b.getAttribute('data-k')); break;
       case 'exportar': exportar(); break;
       case 'importar': var inp = layer.querySelector('[data-in="importar"]'); if (inp) inp.click(); break;
-      case 'borrar': confirmar('¿Borrar todo el progreso? No se puede deshacer.', 'Borrar', 'Cancelar', function () { S = nuevo(); guardar(); J = null; ir('inicio'); }); break;
+      case 'borrar': confirmar('¿Borrar todo el progreso? No se puede deshacer.', 'Borrar', 'Cancelar', function () { S = nuevo(); guardar(); J = null; ir('inicio'); }, true); break;
       // ventanilla
       case 'op': c.sel = +b.getAttribute('data-k'); render(); break;
       case 'sug':
@@ -920,6 +957,45 @@
       case 'derivar': resolver('derivar'); break;
       case 'siguiente': siguiente(); break;
     }
+  }
+  // en la compu: Enter = el botón principal; A/R (o las iniciales de los sellos) = sellar; 1-9 = opciones y
+  // puertas; M = manual; flechas = páginas del boletín y del prólogo; Esc = cerrar o volver
+  function visible(el) { return !!el && !el.disabled && el.getClientRects().length > 0; }
+  function tocar(sel, raiz) {
+    var els = (raiz || app).querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) if (visible(els[i])) { els[i].click(); return true; }
+    return false;
+  }
+  function onKey(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+    var t = ev.target, k = ev.key, campo = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName), capaOn = layer.className === 'on';
+    var hecho = function () { ev.preventDefault(); };
+    if (k === 'Escape') {
+      if (campo) t.blur();
+      if (capaOn ? !layer.querySelector('.memo') : V.pantalla !== 'turno') { volver(); hecho(); }
+      return;
+    }
+    if (campo) return;
+    var raiz = capaOn ? layer : app;
+    if (k === 'Enter') {
+      if (t && t.tagName === 'BUTTON' && raiz.contains(t)) return;      // el botón con foco responde solo
+      if (tocar('.btn.pri:not(.peligro)', raiz)) hecho();
+      return;
+    }
+    if (capaOn) return;
+    var key = k.length === 1 ? norm(k) : '';
+    if (V.pantalla === 'turno' && J && J.cur && J.cur.fase !== 'resuelto') {
+      if (key === TECLA.aprobar && tocar('[data-act="aprobar"]')) return hecho();
+      if (key === TECLA.rechazar && tocar('[data-act="rechazar"]')) return hecho();
+      if (/^[1-9]$/.test(k)) {
+        var ops = [].filter.call(app.querySelectorAll('.desk [data-act="op"], .desk [data-act="hop"], .desk [data-act="puerta"]'), visible);
+        if (ops[+k - 1]) { ops[+k - 1].click(); hecho(); }
+        return;
+      }
+    }
+    if (key === 'm' && tocar('#top [data-act="manual"]')) return hecho();
+    if (k === 'ArrowRight' && tocar('[data-act="bol-sig"], [data-act="pro-sig"]')) return hecho();
+    if (k === 'ArrowLeft' && tocar('[data-act="bol-ant"], [data-act="pro-ant"]')) return hecho();
   }
   function avanzarHueco(c) {
     for (var k = 1; k <= c.huecos.length; k++) { var j = (c.activo + k) % c.huecos.length, h = c.huecos[j]; if (h.g ? !h.gsel : h.sel === null) { c.activo = j; return; } }
@@ -961,6 +1037,9 @@
     indexar();
     app.addEventListener('click', onClick); layer.addEventListener('click', onClick);
     app.addEventListener('input', onInput); layer.addEventListener('input', onInput); layer.addEventListener('change', onChange);
+    document.addEventListener('keydown', onKey);
+    // los navegadores dejan sonar solo después de un gesto de quien juega
+    ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (window.SONIDO) SONIDO.iniciar(); }, true); });
     window.addEventListener('popstate', function () { volver(); try { history.pushState({ p: V.pantalla }, ''); } catch (e) { /* */ } });
     try { history.replaceState({ p: 'inicio' }, ''); history.pushState({ p: 'inicio' }, ''); } catch (e) { /* */ }
     if (!S.prologo) { V.pantalla = 'prologo'; V.prologo = 0; }
