@@ -1,7 +1,7 @@
 /* La materia: la app, sus zonas (una por unidad) y los autores que firman las afirmaciones.
    Cada zona se carga desde su propio archivo (content/zonaN.js); si el archivo no existe, aparece como «Próximamente». */
 var CURSO = window.CURSO = {
-  version: '2.0.0',
+  version: '2.1.0',
   app: {
     id: 'ovo-aduana',
     nombre: 'OVO',                      // el tema le suma el puesto (tema.app.nombre)

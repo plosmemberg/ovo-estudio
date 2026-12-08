@@ -22,7 +22,7 @@ Atendés la ventanilla 7 del Puesto de Destinos. El apunte es el reglamento: cad
 
 ## En la compu o con el celular acostado
 
-Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. Si es más ancha que alta (la compu, una tablet o el celular acostado), la escena queda a la izquierda y los papeles a la derecha; si es más alta, como en el celular parado, la escena queda arriba. Si girás el celular, cambia en el momento.
+Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. En la compu o una tablet acostada, la escena ocupa toda la pantalla: los papeles aparecen en el medio, debajo de quien te los trae, y al costado queda lo que se consulta (lo que vas a leer, la planilla del turno o el plano). En el celular parado, la escena queda arriba y el papel abajo; con el celular acostado, la escena a la izquierda y el papel a la derecha. Si girás el celular, cambia en el momento.
 
 En la compu se puede jugar con el teclado:
 

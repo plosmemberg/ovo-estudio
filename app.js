@@ -96,6 +96,11 @@
   /* ───────────── utilidades ───────────── */
   function assign(a) { for (var i = 1; i < arguments.length; i++) { var b = arguments[i] || {}; for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; } return a; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // la compu y la tablet (apaisadas y con alto): el puesto en el medio y el costado a la derecha; si no, el armado
+  // del celular (vertical, o acostado: poco alto), donde lo del costado se abre desde un rincón de la escena
+  var MQ_COSTADO = '(min-aspect-ratio: 5/4) and (min-width: 600px) and (min-height: 521px)';
+  function conCostado() { return !!(window.matchMedia && matchMedia(MQ_COSTADO).matches); }
+  function sinMovimiento() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function star(t) { return String(Array.isArray(t) ? t[0] : t).charAt(0) === '*'; }
   function clean(t) { t = String(Array.isArray(t) ? t[0] : t); return t.charAt(0) === '*' || t.charAt(0) === '=' ? t.slice(1) : t; }
   function fijo(t) { return String(t).charAt(0) === '='; }
@@ -246,9 +251,9 @@
   function render() {
     var f = { inicio: pInicio, zona: pZona, prologo: pPrologo, boletin: pBoletin, turno: pTurno, parte: pParte }[V.pantalla] || pInicio;
     var html = f(), viejo = app.querySelector('.scene');
-    if (viejo && V.pantalla === 'turno' && app.className === 'p-turno') {
-      // si la escena no cambió, se cambian solo el encabezado y el escritorio: la escena sigue en el documento y sus
-      // animaciones (la persiana, la luz, el viajero que respira) no se reinician con cada toque
+    if (viejo && V.pantalla === 'turno' && app.classList.contains('p-turno')) {
+      // si la escena no cambió, se cambian solo el encabezado, el escritorio y el costado: la escena sigue en el
+      // documento y sus animaciones (la persiana, la luz, el viajero que respira) no se reinician con cada toque
       var tmp = document.createElement('div'); tmp.innerHTML = html;
       var nuevo = tmp.querySelector('.scene'), oT = app.querySelector('#top'), nT = tmp.querySelector('#top'), oD = app.querySelector('.desk'), nD = tmp.querySelector('.desk');
       if (nuevo && oT && nT && oD && nD && viejo.getAttribute('data-k') === nuevo.getAttribute('data-k')) {
@@ -256,16 +261,47 @@
         var arriba = oD.scrollTop;
         oT.parentNode.replaceChild(nT, oT); oD.parentNode.replaceChild(nD, oD);
         nD.scrollTop = arriba;         // y sin saltar arriba al tocar algo
+        cambiarCostado(app.querySelector(':scope > aside.costado'), tmp.querySelector('aside.costado'));
         afterTurno();
         if (V.scrollTop) { nD.scrollTop = 0; V.scrollTop = false; }
+        ajustarPapel();
         return;
       }
     }
     app.innerHTML = html;
-    app.className = 'p-' + V.pantalla;
+    app.className = 'p-' + V.pantalla + (app.querySelector(':scope > aside.costado') ? ' con-costado' : '');
     if (window.SONIDO) SONIDO.escena({ turno: 'turno', boletin: 'lectura', parte: 'parte' }[V.pantalla] || 'menu');
     if (V.pantalla === 'turno') afterTurno();
-    var sc = app.querySelector('.scroll'); if (sc && V.scrollTop) { sc.scrollTop = 0; V.scrollTop = false; }
+    var sc = app.querySelector('main.scroll, main .scroll'); if (sc && V.scrollTop) { sc.scrollTop = 0; V.scrollTop = false; }
+    var co = listaPlanilla(app.querySelector(':scope > aside.costado')); if (co && V.pantalla === 'turno') co.scrollTop = co.scrollHeight;
+    ajustarPapel();
+  }
+  // el costado cambia con cada respuesta: la planilla baja hasta la última fila si hay una nueva; el resto, quieto
+  function listaPlanilla(a) { return a ? a.querySelector('ol.planilla') : null; }
+  function cambiarCostado(oA, nA) {
+    if (!oA || !nA) return;
+    var oL = listaPlanilla(oA), filas = function (a) { var l = listaPlanilla(a); return l ? l.children.length : 0; };
+    var mas = filas(nA) !== filas(oA), arriba = oA.scrollTop, arribaL = oL ? oL.scrollTop : 0;
+    oA.parentNode.replaceChild(nA, oA);
+    nA.scrollTop = arriba;
+    var nL = listaPlanilla(nA); if (nL) nL.scrollTop = mas ? nL.scrollHeight : arribaL;
+  }
+  // en la compu, el papel no sube más que la cara de quien lo trae: --tope es esa línea, medida desde arriba del
+  // escenario (la ventanilla o la puerta vienen del tema; el viajero o la criatura, de cómo los para escena())
+  function lineaCara() {
+    var E = CURSO.escena, fotos = E && (E.abierta || E.cerrada), dibujada = MZ && !fotos && window.ART && ART.mazmorra;
+    if (!fotos && !dibujada) return 0.09 + 0.84 * 0.3;
+    var TE = T.escena || {}, w = dibujada ? ART.puertaMazmorra : (TE.ventana || [0.3, 0.12, 0.7, 0.86]), alto = TE.alto || 1, hv = w[3] - w[1];
+    if (MZ) return w[3] - hv * alto * 0.7;          // la cabeza de la criatura, parada en el umbral
+    return w[1] + hv * (0.04 + alto * 0.3);       // la cara del viajero, en la ventanilla
+  }
+  function ajustarPapel() {
+    if (!app || V.pantalla !== 'turno') return;
+    var lado = app.querySelector(':scope > .lado'), sc = lado && lado.querySelector('.scene');
+    if (!sc) return;
+    var L0 = lado.getBoundingClientRect(), r = sc.getBoundingClientRect();
+    if (!r.height || !L0.height) return;
+    app.style.setProperty('--tope', Math.max(0, Math.round(r.top - L0.top + r.height * lineaCara())) + 'px');
   }
   function ir(p, opts) {
     var prev = V.pantalla;
@@ -339,27 +375,129 @@
         cria = '<div class="cria ' + (v.estado || 'entra') + '" style="left:' + cx + '%;bottom:' + ((1 - w[3]) * 100) + '%;height:' + (alto * 100) + '%"><img class="' + (v.px ? 'px ' : '') + 'retrato" src="' + esc(v.src) + '" alt="' + esc(v.alt || '') + '"><i class="tajo"></i></div>';
         if (v.vida) { var pips = ''; for (var k = 0; k < v.vida; k++) pips += '<i' + (k < v.quedan ? ' class="on"' : '') + '></i>'; cria += '<div class="vidacr" style="left:' + cx + '%;top:' + Math.max(1, (w[3] - alto) * 100 - 8) + '%" role="meter" aria-label="Vida de la criatura" aria-valuemin="0" aria-valuemax="' + v.vida + '" aria-valuenow="' + v.quedan + '">' + pips + '</div>'; }
       }
+      // en el celular, lo del costado queda en un rincón de la escena: el plano (mazmorra) o la planilla (aduana)
       var plano = opts.plano ? '<button class="plano-mini" data-act="plano" aria-label="Plano ' + esc(del('zona')) + '">' + opts.plano + '</button>' : '';
+      if (!fondoLado) fondoLado = ce;
       return '<section class="scene foto' + (MZ ? ' mz' : '') + (opts.cls ? ' ' + opts.cls : '') + (opts.abierta ? ' abierta' : '') + (opts.abre ? ' abre' : '') + ' luz-' + esc(TE.luz || 'quieta') + '" data-k="' + key + '"' + forma + '>' +
         '<img class="bg' + px + '" src="' + esc(ce) + '" alt="">' +
         (opts.abierta ? '<img class="bg on' + px + '" src="' + esc(ab) + '" alt="">' : '') +
         (v && !MZ ? '<div class="ventana" style="' + vent + '">' + vjHTML + '</div>' : '') +
-        luz + cria + extra + plano + '</section>';
+        luz + cria + extra + plano + (opts.mini || '') + '</section>';
     }
     var bg = window.ART ? ART.escena(140, 78, 11) : '';
     var filaSrc = window.ART ? ART.fila(140, 34, 5 + (opts.paso || 0)) : '';
     var mos = window.ART ? ART.mostrador(140, 9) : '';
     var pxUI = !(window.ART && ART.ilustrado), pxBG = window.ART && ART.fondoImagen ? !!CURSO.fondoPixel : pxUI;
+    if (!fondoLado && bg) fondoLado = bg;
     return '<section class="scene' + (opts.cls ? ' ' + opts.cls : '') + '" data-k="' + key + '">' +
       '<img class="bg' + (pxBG ? ' px' : '') + '" src="' + esc(bg) + '" alt="">' +
       (opts.fila !== false ? '<img class="fila' + (pxUI ? ' px' : '') + '" src="' + filaSrc + '" alt="">' : '') +
       vjHTML + extra +
       '<img class="mos' + (pxUI ? ' px' : '') + '" src="' + mos + '" alt="">' +
-      '</section>';
+      (opts.mini || '') + '</section>';
   }
 
-  // con la pantalla más ancha que alta, el puesto va a la izquierda en todas las pantallas (en vertical, solo en el turno)
-  function lado(opts) { return '<div class="lado">' + escena(opts) + '</div>'; }
+  // el puesto: en vertical, arriba (en el turno, y como franja en la lectura); apaisado, el escenario de todas las
+  // pantallas, con lo que hacés en el medio. Sus costados se rellenan con la misma imagen, desenfocada.
+  var fondoLado = null, fondoPuesto = false;
+  function lado(opts) {
+    var h = '<div class="lado">' + escena(opts) + '</div>';
+    if (!fondoPuesto && fondoLado && app) { fondoPuesto = true; app.style.setProperty('--escena-fondo', 'url("' + String(fondoLado).replace(/["\\]/g, '\\$&') + '")'); }
+    return h;
+  }
+
+  /* ── el costado (en la compu): lo que se consulta mientras se juega ──
+     En la lectura, el índice de lo que se lee. En el turno y el parte: la planilla del turno (aduana: cada atención,
+     con la regla que se revela recién al atenderla, el resultado y los mentirosos atrapados) o el plano del piso
+     (mazmorra). En el celular no se ve: la planilla y el plano se abren desde un rincón de la escena. */
+  function costado() {
+    var h = '';
+    if (V.pantalla === 'boletin') h = indiceLectura();
+    else if ((V.pantalla === 'turno' || V.pantalla === 'parte') && J) {
+      var nt = V.pantalla === 'turno' && J.cur && J.cur.nota ? nota(J.cur.nota.t, J.cur.nota.a) : '';
+      h = nt + (MZ ? planoCostado(zonaTurno(), V.pantalla === 'turno' && J.e ? J.e.c : null) : planilla());
+    } else if (V.pantalla === 'zona' && MZ) h = planoCostado(I.zona[V.zona], null);
+    return h ? '<aside class="costado" aria-label="' + esc(MZ ? 'Plano' : 'Planilla') + '">' + h + '</aside>' : '';
+  }
+  function zonaTurno() { return J ? I.zona[J.zona] || (J.e && I.concepto[J.e.c] && I.zona[I.concepto[J.e.c].zona]) || null : null; }
+  function indiceLectura() {
+    var t = I.tema[V.tema]; if (!t) return '';
+    var leido = S.temas[t.id] && S.temas[t.id].leido, max = Math.max(V.pagMax || 0, V.pag), k = 0;
+    var items = (t.boletin || []).map(function (s, si) {
+      var n = (s.cards || []).length || 1, desde = k; k += n;
+      var st = V.pag >= desde + n ? 'ya' : V.pag >= desde ? 'on' : 'falta';
+      var dentro = '<i>' + (st === 'ya' ? icon('check', 'mini') : si + 1) + '</i><span>' + esc(s.title || '') + '</span>' + (s.p ? '<small>pág. ' + esc(s.p) + '</small>' : '');
+      // se vuelve a cualquier parte ya leída (o a todas, si ya leíste entero el tema)
+      return '<li class="' + st + '">' + (st !== 'on' && (leido || desde <= max) ? '<button data-act="bol-ir" data-pag="' + desde + '">' + dentro + '</button>' : '<div>' + dentro + '</div>') + '</li>';
+    }).join('');
+    var z = MZ ? I.zona[t.zona] : null;
+    var archivo = MZ ? 'Cuando entrás, ' + lo('boletin') + ' queda en ' + lo('manual') + '. Hasta entonces se consulta gratis; adentro, cada consulta gasta ' + TX.costo + '.'
+      : 'Cuando abrís ' + lo('ventanilla') + ', ' + lo('boletin') + ' queda archivad' + ao('boletin') + ' en ' + lo('manual') + '. Hasta entonces se consulta gratis; con ' + lo('ventanilla') + ' abiert' + ao('ventanilla') + ', cada consulta cuesta ' + TX.costo + '.';
+    return '<div class="ck">' + (G.boletin === 'm' ? 'En este ' : 'En esta ') + esc(min1(N.boletin)) + '</div><ol class="indice">' + items + '</ol>' +
+      (z ? '<div class="cb"><div class="ck">El ala que vas a recorrer</div><div class="plano-grande">' + planoSVG(z, (t.conceptos[0] || {}).id, true) + '</div></div>' : '') +
+      '<div class="archivo">' + icon('book') + '<p>' + esc(archivo) + '</p></div>';
+  }
+  var TIPO_PLANILLA = { afirmacion: 'Declaración', pregunta: 'Consulta', formulario: 'Formulario', caso: 'Caso', papeles: 'Dos papeles' };
+  function atrapado(t) { return /^una /.test(MENT[t] || '') ? 'atrapada' : 'atrapado'; }
+  function planilla() {
+    var hechos = J.hechos.filter(function (h) { return !h.guia; }), bien = 0, atrap = 0, filas = [];
+    hechos.forEach(function (h) {
+      var it = I.item[h.id] || {}, co = I.concepto[conceptoDe(it)], regla = co ? co.name : ((I.tema[it._tema] || {}).title || '');
+      if (h.ok) bien++;
+      var ment = '';
+      if (h.falsa && h.tipo && h.ok) { atrap++; ment = '<em>' + esc(may1(sinArt(MENT[h.tipo] || 'mentiroso'))) + ' ' + atrapado(h.tipo) + '</em>'; }
+      else if (h.falsa && h.tipo && h.accion === 'aprobar') ment = '<em class="paso">Se te pasó ' + esc(unMent(h.tipo)) + '</em>';
+      var ver = !h.ok && J.modo !== 'integradora' ? '<button class="ver" data-act="ver-fila" data-id="' + esc(h.id) + '">' + icon('book', 'mini') + ' Ver en ' + esc(lo('manual')) + '</button>' : '';
+      filas.push([h.slot || 0, 0, '<li class="' + (h.ok ? 'bien' : 'mal') + '"><span class="h">' + hora(h.slot || 0) + '</span><span class="que"><small>' + esc(TIPO_PLANILLA[it.ty] || '') + '</small>' + esc(regla) + ment + ver + '</span><span class="r">' + icon(h.ok ? 'check' : 'x', 'mini') + '</span></li>']);
+    });
+    (J.consultas || []).forEach(function (s) { filas.push([s, 1, '<li class="consulta"><span class="h">' + hora(s) + '</span><span class="que">Consultaste ' + esc(lo('manual')) + '</span><span class="r">' + icon('book', 'mini') + '</span></li>']); });
+    filas.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var c = J.cur, ahora = V.pantalla === 'turno' && c && !c.guia && c.fase !== 'resuelto' ? '<li class="ahora"><span class="h">' + hora(J.slot) + '</span><span class="que"><small>' + esc(TIPO_PLANILLA[c.it.ty] || '') + '</small>En ' + esc(lo('ventanilla')) + '…</span><span class="r"></span></li>' : '';
+    var lista = filas.map(function (f) { return f[2]; }).join('') + ahora;
+    return '<div class="ck">Planilla ' + esc(del('jornada')) + '</div>' +
+      '<div class="cuenta"><div><b>' + hechos.length + '</b><span>atendidos</span></div><div><b>' + bien + '</b><span>aciertos</span></div><div><b>' + atrap + '</b><span>atrapados</span></div></div>' +
+      (lista ? '<ol class="planilla">' + lista + '</ol>' : '<p class="vacio">Todavía no atendiste a nadie.</p>') +
+      '<p class="pie-c">Cada regla aparece recién cuando atendiste a quien la trae. ' + (J.modo === 'integradora' ? may1(lo('manual')) + ' está cerrad' + ao('manual') + ' durante ' + lo('integradora') + '.' : 'Las que fallaste se abren en ' + lo('manual') + '.') + '</p>';
+  }
+  function planoCostado(z, aqui) {
+    if (!z) return '';
+    return '<div class="ck">' + icon('map', 'mini') + ' Plano ' + esc(del('zona')) + ' ' + roman(z.num) + '</div>' + planoDetalle(z, aqui);
+  }
+  // en el celular: la planilla grande, desde el rincón de la escena
+  function abrirPlanilla() {
+    if (!J) return;
+    capa('<div class="hojam" role="dialog" aria-label="Planilla"><div class="mhd"><b>' + icon('stamp') + ' Planilla</b><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll costado-hoja">' + planilla() + '</div></div>', 'velo-hoja');
+  }
+  function miniPlanilla() {
+    var hechos = J.hechos.filter(function (h) { return !h.guia; }), bien = hechos.filter(function (h) { return h.ok; }).length;
+    return '<button class="planilla-mini" data-act="planilla" aria-label="Planilla ' + esc(del('jornada')) + '">' + icon('stamp') + '<span>' + icon('check', 'mini') + bien + '</span><span>' + icon('x', 'mini') + (hechos.length - bien) + '</span></button>';
+  }
+  // una fila fallada de la planilla: abre el manual en ese tema, en la parte de esa regla (con las mismas reglas de
+  // costo que el botón del manual: gratis con el encuentro resuelto o fuera del turno)
+  function verFila(id) {
+    var it = I.item[id]; if (!it || !I.tema[it._tema]) return;
+    var t = I.tema[it._tema], co = I.concepto[conceptoDe(it)], sec = null;
+    (t.boletin || []).forEach(function (s, si) { if (sec === null && co && s.title && norm(s.title) === norm(co.name)) sec = si; });
+    (t.boletin || []).forEach(function (s, si) { if (sec === null && it.p && s.p === it.p) sec = si; });
+    if (V.pantalla === 'turno') abrirManual(true, t.id, sec);
+    else { V.manualTab = 'reglamento'; manual(t.id, sec); }
+  }
+  // al abrir: la hoja que se leyó vuela al costado (queda archivada) mientras se prende la luz
+  function archivarLectura(abrir) {
+    var h = app.querySelector('main.boletin .hoja'), r = h && h.getBoundingClientRect();
+    abrir();
+    if (!r || !r.width || sinMovimiento() || !document.body.animate) return;
+    var c = h.cloneNode(true);
+    c.classList.add('archivando');
+    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:45;pointer-events:none;overflow:hidden';
+    var dest = app.querySelector(':scope > aside.costado'), d = dest && dest.getBoundingClientRect();
+    if (!d || !d.width) { var m = app.querySelector('.planilla-mini, .plano-mini'); d = m && m.getBoundingClientRect(); }
+    var dx = 0, dy = -r.height * 0.5, s = 0.6;
+    if (d && d.width) { s = Math.max(0.12, Math.min(0.45, d.width / r.width)); dx = d.left + d.width / 2 - (r.left + r.width / 2); dy = d.top + Math.min(d.height, 160) / 2 - (r.top + r.height / 2); }
+    document.body.appendChild(c);
+    var a = c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ') rotate(4deg)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' });
+    a.onfinish = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+  }
 
   /* ── inicio ── */
   function pInicio() {
@@ -395,7 +533,7 @@
     // en la mazmorra, el plano del piso arriba de las incursiones: el mapa conceptual de la unidad, lo recorrido a la vista
     var plano = MZ ? '<button class="plano-card" data-act="plano" data-z="' + z.id + '">' + planoSVG(z, null) + '<span>' + icon('map', 'mini') + ' Plano ' + esc(del('zona')) + ' · tocalo para verlo grande</span></button>' : '';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.zona) + ' ' + roman(z.num) + '</p><h1>' + esc(z.title) + '</h1></div></header>' +
-      lado({ cartel: N.zona + ' ' + roman(z.num) }) + '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + plano + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
+      lado({ cartel: N.zona + ' ' + roman(z.num) }) + costado() + '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + plano + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
   }
 
   /* ── el plano del piso (mazmorra): el mapa conceptual de la unidad, dibujado como una mazmorra ──
@@ -433,9 +571,8 @@
     var W = PX * 2 + (z.temas.length + 1) * CW, H = PY * 2 + filas * CH;
     return '<svg class="plano' + (grande ? ' grande' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Plano ' + esc(del('zona')) + ' ' + roman(z.num) + '">' + pas + ent + salas + guard + '</svg>';
   }
-  function abrirPlano(zid) {
-    var z = I.zona[zid] || I.zona[V.zona] || (J && I.zona[J.zona]) || I.zonas[0];
-    var aqui = J && J.e && V.pantalla === 'turno' ? J.e.c : null;
+  // el plano grande con su leyenda y las salas de cada ala: en la capa (celular) y en el costado (compu)
+  function planoDetalle(z, aqui) {
     var lista = z.temas.map(function (t) {
       if (!temaVisitado(t)) return '<li class="ala oculta"><b>' + esc(N.jornada) + ' ' + (t.n + 1) + '</b> · sin explorar</li>';
       return '<li class="ala"><b>' + esc(N.jornada) + ' ' + (t.n + 1) + ' · ' + esc(t.title) + '</b><ul>' + t.conceptos.map(function (c) {
@@ -443,9 +580,14 @@
         return '<li class="' + st + (c.id === aqui ? ' aqui' : '') + '"><i></i>' + (st === 'nueva' ? 'Sala sin explorar' : esc(c.name)) + (st === 'vencida' ? ' <small>vencida</small>' : st === 'vista' ? ' <small>se escapó</small>' : '') + '</li>';
       }).join('') + '</ul></li>';
     }).join('');
+    return '<div class="plano-grande">' + planoSVG(z, aqui, true) + '</div><p class="leyenda"><span class="l vencida"><i></i>vencida</span><span class="l vista"><i></i>se escapó</span><span class="l nueva"><i></i>sin explorar</span></p>' +
+      '<p class="ayuda">Cada ala es un tema y cada sala, un concepto, en el orden del apunte. Al final, ' + esc(lo('integradora')) + '.</p><ul class="alas">' + lista + '</ul>';
+  }
+  function abrirPlano(zid) {
+    var z = I.zona[zid] || I.zona[V.zona] || zonaTurno() || I.zonas[0];
+    var aqui = J && J.e && V.pantalla === 'turno' ? J.e.c : null;
     capa('<div class="hojam" role="dialog" aria-label="Plano"><div class="mhd"><b>' + icon('map') + ' Plano ' + esc(del('zona')) + ' ' + roman(z.num) + '</b><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll">' +
-      '<div class="plano-grande">' + planoSVG(z, aqui, true) + '</div><p class="leyenda"><span class="l vencida"><i></i>vencida</span><span class="l vista"><i></i>se escapó</span><span class="l nueva"><i></i>sin explorar</span></p>' +
-      '<p class="ayuda">Cada ala es un tema y cada sala, un concepto, en el orden del apunte. Al final, ' + esc(lo('integradora')) + '.</p><ul class="alas">' + lista + '</ul></div></div>', 'velo-hoja');
+      planoDetalle(z, aqui) + '</div></div>', 'velo-hoja');
   }
 
   /* ── prólogo y cómo se juega ── */
@@ -456,7 +598,7 @@
         { h: 'Cada ' + min1(N.jornada) + ', un tema', t: 'Empieza con ' + lo('boletin') + ', la parte del apunte que rige esa ala. Lee' + pron('boletin') + ' con calma: la antorcha todavía no se consume. ' + may1(lo('manual')) + ' guarda todo lo que ya leíste.' },
         { h: 'Las criaturas', t: 'Cada criatura es un concepto y aguanta dos o tres golpes. Te desafía: si acertás, le pegás; si te equivocás, te pega. Cuando afirma algo, si todo es correcto elegís ' + N.aprobar.toUpperCase() + '; si algo está mal, tocás esa parte y elegís ' + N.rechazar.toUpperCase() + '. Si no la vencés, se escapa y vuelve más adelante.' },
         { h: 'La antorcha y ' + lo('confianza'), t: 'La antorcha dura ' + R.slots + ' tramos: cada respuesta consume uno, y consultar ' + lo('manual') + ' también. Cada golpe que das sube tu ' + min1(N.confianza) + ' y cada zarpazo ' + pron('confianza') + ' baja el doble. Si cuando se apaga la antorcha está arriba de la línea, superás ' + lo('jornada') + '; si se vacía, huís y ' + pron('jornada') + ' repetís.' },
-        { h: 'El plano', t: 'Abajo a la derecha está el plano ' + del('zona') + ': cada ala es un tema y cada sala, un concepto, en el orden del apunte. Se revela a medida que recorrés y marca las criaturas que venciste. Tocalo para verlo grande.' },
+        { h: 'El plano', t: (conCostado() ? 'Al costado está el plano ' + del('zona') : 'Arriba, a la derecha de la escena, está el plano ' + del('zona')) + ': cada ala es un tema y cada sala, un concepto, en el orden del apunte. Se revela a medida que recorrés y marca las criaturas que venciste.' + (conCostado() ? '' : ' Tocalo para verlo grande.') },
         { h: 'Cómo se avanza', t: 'Cada ' + min1(N.zona) + ' es una unidad. Con ' + todos('jornada') + ' superad' + ao('jornada') + 's te toca ' + lo('integradora') + ', sin ' + min1(N.manual) + ': si l' + ao('integradora') + ' superás, te ganás ' + lo('permiso') + ' para ' + sig('zona') + '. Al final se abre ' + lo('repasoFinal') + '.' }
       ]);
     }
@@ -483,9 +625,10 @@
   function pBoletin() {
     var t = I.tema[V.tema], pags = paginasTema(t), i = Math.min(V.pag, Math.max(0, pags.length - 1)), pg = pags[i], last = i >= pags.length - 1;
     var leido = S.temas[t.id] && S.temas[t.id].leido;
+    V.pagMax = Math.max(V.pagMax || 0, i);
     var cuerpo = pg ? '<div class="sec"><span>' + esc(pg.sec.title || '') + '</span>' + (pg.sec.p ? '<small>pág. ' + esc(pg.sec.p) + '</small>' : '') + '</div>' + tarjeta(pg.card) : '<p>Este tema no tiene boletín.</p>';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.boletin) + ' · ' + esc(N.jornada) + ' ' + (t.n + 1) + '</p><h1>' + esc(t.title) + '</h1></div><button class="ib" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon('book') + '</button></header>' +
-      lado({}) + '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' +
+      lado({}) + costado() + '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' +
       '<div class="dots">' + pags.map(function (_, k) { return '<i' + (k === i ? ' class="on"' : k < i ? ' class="ya"' : '') + '></i>'; }).join('') + '</div></main>' +
       '<footer class="acciones">' + (i > 0 ? '<button class="btn" data-act="bol-ant">Anterior</button>' : (leido ? '<button class="btn" data-act="bol-abrir">' + esc(TX.irTurno) + '</button>' : '<span></span>')) +
       (last ? '<button class="btn pri" data-act="bol-abrir">' + esc(TX.abrir) + '</button>' : '<button class="btn pri" data-act="bol-sig">Seguir</button>') + '</footer>';
@@ -712,8 +855,13 @@
     // en la mazmorra la escena es la misma mientras dura la criatura: los golpes se animan sin volver a dibujarla
     var k = MZ ? 'turno:c' + (J.e ? J.e.num : 0) : 'turno:' + J.i + ':' + (c ? c.id + ':' + c.fase : '-');
     if (MZ && v && J.e) { v.vida = J.e.n; v.quedan = J.e.vida; v.sale = null; }
-    var plano = MZ && J.zona ? planoSVG(I.zona[J.zona], J.e ? J.e.c : null) : MZ && J.e && I.concepto[J.e.c] ? planoSVG(I.zona[I.concepto[J.e.c].zona], J.e.c) : '';
-    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: k, plano: plano }) + '<main class="turno"><section class="desk scroll">' + (c ? escritorio(c) : '') + '</section></main>';
+    var zt = MZ ? zonaTurno() : null, plano = zt ? planoSVG(zt, J.e ? J.e.c : null) : '';
+    // el escritorio queda libre (el papel puede usar todo el alto) cuando quien lo trajo ya se fue
+    var libre = c && c.fase === 'resuelto' && (!MZ || (J.e && J.e.fin));
+    var desk = c ? escritorio(c) : '';   // antes del costado: ahí se decide la nota del tutorial
+    // al abrir, el papel llega con el primero de la fila, cuando ya subió la persiana
+    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: k, plano: plano, mini: MZ ? '' : miniPlanilla() }) + costado() +
+      '<main class="turno"><section class="desk scroll' + (libre ? ' libre' : '') + (abre ? ' llega' : '') + '">' + desk + '</section></main>';
   }
   var GUIA;
   GUIA = {
@@ -732,13 +880,19 @@
     formulario: function () { return 'La inscripción tiene huecos. Tocá cada uno, elegí lo que corresponde y completala.'; },
     caso: function () { return 'Te cuenta una situación. Elegí ' + lo('puerta') + ' del concepto que corresponde.'; },
     papeles: function () { return 'La primera inscripción es la de referencia. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '; si coinciden, ' + N.aprobar.toUpperCase() + '.'; },
-    manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero cada consulta te cuesta un tramo de antorcha. Abajo, a la derecha de la escena, está el plano ' + del('zona') + '.'; }
+    manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero cada consulta te cuesta un tramo de antorcha. ' + (conCostado() ? 'Al costado' : 'Arriba, a la derecha de la escena,') + ' está el plano ' + del('zona') + '.'; }
   };
   function nota(texto, aparte) { return '<div class="nota">' + icon('letter') + '<p>' + fmt(texto) + (aparte ? ' <em>' + esc(aparte) + '</em>' : '') + '</p></div>'; }
   function escritorio(c) {
     var it = c.it, h = '';
-    if (c.guia) h += nota(GUIA[c.guia](), 'Esta no cuenta para ' + lo('confianza') + '.');
-    else if (J.tutorial && !S.guias.manual && J.i >= 3) { h += nota(GUIA.manual()); S.guias.manual = Date.now(); guardar(); }
+    // la nota del tutorial se decide una vez por encuentro y queda hasta que pasa el siguiente (en la compu va al
+    // costado, para no quitarle lugar al papel)
+    if (c.nota === undefined) {
+      if (c.guia) c.nota = { t: GUIA[c.guia](), a: 'Esta no cuenta para ' + lo('confianza') + '.' };
+      else if (J.tutorial && !S.guias.manual && J.i >= 3) { c.nota = { t: GUIA.manual() }; S.guias.manual = Date.now(); guardar(); }
+      else c.nota = null;
+    }
+    if (c.nota) h += nota(c.nota.t, c.nota.a);
     var res = c.fase === 'resuelto';
     if (it.ty === 'pregunta') h += dPregunta(c, res);
     else if (it.ty === 'afirmacion') h += dAfirmacion(c, res);
@@ -849,7 +1003,7 @@
 
   /* ── responder ── */
   function resolver(accion) {
-    var c = J.cur, it = c.it, ok = false, falsa = esFalsa(it), msg = '', detalle = '';
+    var c = J.cur, it = c.it, ok = false, falsa = esFalsa(it), msg = '', detalle = '', slot0 = J.slot;
     var golpe = function () { return ok ? 'Golpe' : 'Zarpazo'; };   // la estampa, en la mazmorra
     if (it.ty === 'pregunta') {
       if (c.modoG) ok = esLaClave(c.sel, it.k);
@@ -904,7 +1058,7 @@
     if (ok) s.ok++; else s.mal++;
     s.t = Date.now();
     if (!ok) S.vig[it.id] = Date.now(); else if (S.vig[it.id] && !c.guia) delete S.vig[it.id];
-    J.hechos.push({ id: it.id, ok: ok, guia: !!c.guia, falsa: falsa, tipo: it.tipo || null, accion: c.accion || null });
+    J.hechos.push({ id: it.id, ok: ok, guia: !!c.guia, falsa: falsa, tipo: it.tipo || null, accion: c.accion || null, slot: slot0 });
     if (c.guia === 'falsa') S.guias.inicio = Date.now();
     // la criatura: el golpe o el zarpazo; si se queda sin vida cae, y si terminan sus golpes con vida, se escapa
     if (MZ && J.e) {
@@ -1016,7 +1170,7 @@
     var unicas = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k; }).length; };
     var cifras = MZ ? [[unicas(J.vencidas), 'vencidas'], [bien, 'golpes'], [mal, 'zarpazos'], [J.manual, 'consultas']] : [[hechos.length, 'atendidos'], [bien, 'aciertos'], [mal, 'errores'], [J.manual, 'consultas']];
     return '<header id="top"><div class="tt"><p>' + esc(TX.parte) + ' · ' + esc(tituloTurno()) + '</p><h1>' + esc(titulo) + '</h1></div></header>' +
-      lado({}) + '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
+      lado({}) + costado() + '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
       '<div class="cifras">' + cifras.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
       bestiario + (ment ? '<div class="bloque ment">' + ment + '</div>' : '') + nuevoTipo + flojos + fl + '</main><footer class="acciones col">' + botones + '</footer>';
   }
@@ -1071,16 +1225,18 @@
       return '<dt>' + esc(g.w || k) + (g.a ? ' <small>' + esc(g.a) + (g.p ? ', pág. ' + esc(g.p) : '') + '</small>' : '') + '</dt><dd>' + fmt(g.d || '') + '</dd>';
     }).join('') + '</dl>';
   }
-  function abrirManual(desdeTurno) {
+  // tid y sec (opcionales): abrir en ese tema y esa parte (desde una fila de la planilla)
+  function abrirManual(desdeTurno, tid, sec) {
     if (desdeTurno && J && V.pantalla === 'turno') {
       if (J.modo === 'integradora') { capa('<div class="dlg"><p>' + esc(may1(lo('manual'))) + ' está cerrad' + ao('manual') + ' durante ' + esc(lo('integradora')) + '.</p><div class="acciones"><button class="btn pri" data-act="capa-cerrar">Entendido</button></div></div>'); return; }
-      if (J.cur && J.cur.fase === 'resuelto') { V.manualTab = 'reglamento'; manual(J.cur.it._tema); return; }
+      if (J.cur && J.cur.fase === 'resuelto') { V.manualTab = 'reglamento'; manual(tid || J.cur.it._tema, sec); return; }
       confirmar('Consultar ' + lo('manual') + ' te cuesta **' + TX.costo + '**' + (MZ ? ' (te quedan ' + Math.max(0, R.slots - J.slot) + ')' : ' del turno (ahora son las ' + hora(J.slot) + ')') + '. ¿L' + ao('manual') + ' abrís?', 'Abrir (' + TX.costoCorto + ')', 'Mejor no', function () {
+        (J.consultas || (J.consultas = [])).push(J.slot);
         J.slot += 1; J.manual += 1;
         render();
         V.manualTab = 'reglamento';
         V.trasManual = function () { if (J && J.slot >= R.slots && V.pantalla === 'turno' && J.cur.fase !== 'resuelto') terminar('hora'); };
-        manual(J.modo === 'tema' ? J.tema : null);
+        manual(tid || (J.modo === 'tema' ? J.tema : null), sec);
       });
       return;
     }
@@ -1102,7 +1258,7 @@
   /* ───────────── acciones ───────────── */
   function empezarTema(tid) {
     var t = I.tema[tid];
-    V.tema = tid; V.zona = t.zona; V.pag = 0;
+    V.tema = tid; V.zona = t.zona; V.pag = 0; V.pagMax = 0;
     ir('boletin');
   }
   function abrirVentanilla() {
@@ -1185,7 +1341,10 @@
         break;
       case 'bol-sig': V.pag++; render(); app.querySelector('.scroll').scrollTop = 0; break;
       case 'bol-ant': V.pag = Math.max(0, V.pag - 1); render(); break;
-      case 'bol-abrir': abrirVentanilla(); break;
+      case 'bol-abrir': archivarLectura(abrirVentanilla); break;
+      case 'bol-ir': V.pag = +b.getAttribute('data-pag') || 0; render(); var bs = app.querySelector('main.scroll'); if (bs) bs.scrollTop = 0; break;
+      case 'ver-fila': verFila(b.getAttribute('data-id')); break;
+      case 'planilla': sfx('pagina'); abrirPlanilla(); break;
       case 'manual': abrirManual(V.pantalla === 'turno'); break;
       case 'man-tab': V.manualTab = b.getAttribute('data-tab'); manual(V.manualTema); break;
       case 'man-tema': manual(b.getAttribute('data-t')); break;
@@ -1319,6 +1478,12 @@
     // los navegadores dejan sonar solo después de un gesto de quien juega
     ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (window.SONIDO) SONIDO.iniciar(); }, true); });
     window.addEventListener('popstate', function () { volver(); try { history.pushState({ p: V.pantalla }, ''); } catch (e) { /* */ } });
+    // al cambiar el tamaño (o girar el celular): el tope del papel se vuelve a medir y, si cambia el armado, se redibuja
+    var armado = conCostado(), espera = 0;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(espera);
+      espera = requestAnimationFrame(function () { if (conCostado() !== armado) { armado = conCostado(); if (layer.className !== 'on') render(); } ajustarPapel(); });
+    });
     try { history.replaceState({ p: 'inicio' }, ''); history.pushState({ p: 'inicio' }, ''); } catch (e) { /* */ }
     if (!S.prologo) { V.pantalla = 'prologo'; V.prologo = 0; }
     render();

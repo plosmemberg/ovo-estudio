@@ -1,5 +1,5 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-aduana-2.0.0';
+var CACHE = 'ovo-aduana-2.1.0';
 var CORE = [
   "./",
   "./index.html",
