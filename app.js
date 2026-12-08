@@ -13,7 +13,21 @@
   /* ───────────── reglas (se pueden ajustar en CURSO.reglas) ───────────── */
   // golpes: la vida más alta de una criatura (género mazmorra)
   // escribirDesde: desde qué atención del turno las preguntas con glosario se escriben (en integradoras y repasos, siempre)
-  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1, escribirDesde: 4, golpes: 3 }, CURSO.reglas || {});
+  // el formato: 'estudio' (la base: el mapa conceptual a la vista y la lectura con preguntas, sin escena ni lore),
+  // 'aduana' o 'mazmorra' (el mismo contenido, con una escena encima)
+  var ES = T.genero === 'estudio';
+  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1, escribirDesde: 4, golpes: 3 }, CURSO.reglas || {},
+    // en Estudio la barra son los errores que quedan: tres, y al tercero se repite la ronda (reglas.errores)
+    ES ? { max: (CURSO.reglas || {}).errores || 3, arranque: (CURSO.reglas || {}).errores || 3, linea: 1, sube: 0, baja: 1 } : {});
+  // en Estudio, la ronda de cierre crece con el tema: dos preguntas por concepto, entre `slots` (12) y `rondaMax` (20);
+  // y el error que la corta crece con ella (el tercero de 12, el cuarto de 16, el quinto de 20). Las de la unidad y la materia, las más largas.
+  R.ronda = R.slots; R.errores = R.max; R.rondaMax = Math.max(R.slots, (CURSO.reglas || {}).rondaMax || 20);
+  function medirRonda(modo, tid) {
+    if (!ES) return;
+    var nc = modo === 'tema' && I.tema[tid] ? I.tema[tid].conceptos.length : 99;
+    R.slots = Math.max(R.ronda, Math.min(R.rondaMax, 2 * nc));
+    R.max = R.arranque = Math.max(1, Math.round(R.errores * R.slots / R.ronda));
+  }
   var TIPOS = ['pregunta', 'afirmacion', 'formulario', 'caso', 'papeles'];
 
   /* ───────────── el género: aduana (una ventanilla) o mazmorra (un dungeon crawler) ─────────────
@@ -31,7 +45,13 @@
   var G = assign(MZ ? { zona: 'm', jornada: 'f', confianza: 'm', integradora: 'f', permiso: 'f', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }
     : { zona: 'f', jornada: 'f', confianza: 'f', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
   var PL = assign(MZ ? { jornada: 'incursiones', integradora: 'cámaras del guardián', permiso: 'llaves', repasoFinal: 'descensos finales' } : {}, L.plurales || {});
-  var PUESTO = L.puesto || (MZ ? 'La mazmorra' : 'La aduana');
+  if (ES) {   // sin lore: las cosas se llaman por su nombre
+    N = assign({ zona: 'Unidad', jornada: 'Tema', confianza: 'Margen', integradora: 'Integradora', permiso: 'Pase', manual: 'Apunte', boletin: 'Lectura',
+      puerta: 'Opción', aprobar: 'Verdadero', rechazar: 'Falso', glosario: 'Glosario', repasoFinal: 'Repaso final', ventanilla: 'ronda' }, L.nombres || {});
+    G = assign({ zona: 'f', jornada: 'm', confianza: 'm', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'f', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
+    PL = assign({ integradora: 'integradoras', permiso: 'pases', repasoFinal: 'repasos finales' }, L.plurales || {});
+  }
+  var PUESTO = L.puesto || (ES ? (APP.materia || APP.nombre || 'Estudio') : MZ ? 'La mazmorra' : 'La aduana');
   // «de la Estación…», «del Paso…»: el nombre del puesto en medio de una oración
   function dePuesto() { return /^El /.test(PUESTO) ? 'del ' + PUESTO.slice(3) : /^La /.test(PUESTO) ? 'de la ' + PUESTO.slice(3) : /^Los /.test(PUESTO) ? 'de los ' + PUESTO.slice(4) : /^Las /.test(PUESTO) ? 'de las ' + PUESTO.slice(4) : 'de ' + PUESTO; }
   function unMent(t) { var m = MENT[t] || 'mentiroso'; return /^(un|una) /.test(m) ? m : 'un ' + m; }
@@ -55,7 +75,9 @@
   // el sonido (sonido.js): música según la pantalla y efectos de lo que pasa (en la mazmorra, la antorcha, la reja
   // y las criaturas en vez del tubo, la persiana y el portero)
   var SFX_MZ = { enciende: 'antorcha', apaga: 'apagon', 'persiana-sube': 'reja-sube', 'persiana-baja': 'reja-baja', timbre: 'grunido' };
-  function sfx(n, v, d) { if (window.SONIDO) SONIDO.efecto(MZ ? SFX_MZ[n] || n : n, v, d); }
+  // en Estudio no hay puesto: sin tubo, persiana ni portero, y los sellos son un toque
+  var SFX_ES = { enciende: '', apaga: '', 'persiana-sube': '', 'persiana-baja': '', timbre: '', sello: 'tic', papel: 'pagina' };
+  function sfx(n, v, d) { if (ES && SFX_ES[n] !== undefined) n = SFX_ES[n]; if (n && window.SONIDO) SONIDO.efecto(MZ ? SFX_MZ[n] || n : n, v, d); }
   function botonSonido() {
     if (!window.SONIDO || !SONIDO.disponible) return '';
     var e = SONIDO.estado(), on = e.musica || e.efectos;
@@ -68,6 +90,10 @@
   }
   var MENT = assign(MZ ? { firma: 'suplantador', concepto: 'cambiaformas', dato: 'mímico' } : { firma: 'falsificador de firmas', concepto: 'confundido', dato: 'contrabandista' }, L.mentirosos || {});
   var MENTP = assign(MZ ? { firma: 'suplantadores', concepto: 'cambiaformas', dato: 'mímicos' } : { firma: 'falsificadores de firmas', concepto: 'confundidos', dato: 'contrabandistas' }, L.mentirososPlural || {});
+  if (ES) {
+    MENT = assign({ firma: 'una atribución cambiada', concepto: 'un concepto cambiado', dato: 'un dato cambiado' }, L.mentirosos || {});
+    MENTP = assign({ firma: 'atribuciones cambiadas', concepto: 'conceptos cambiados', dato: 'datos cambiados' }, L.mentirososPlural || {});
+  }
   function lo(k) { return (G[k] === 'm' ? 'el ' : 'la ') + min1(N[k]); }
   function al(k) { return (G[k] === 'm' ? 'al ' : 'a la ') + min1(N[k]); }
   function del(k) { return (G[k] === 'm' ? 'del ' : 'de la ') + min1(N[k]); }
@@ -92,6 +118,11 @@
     costo: 'media hora', costoCorto: '30 min', parte: 'Parte del día', manualTab: 'Reglamento', sellarForm: 'Sellar el formulario', huecoForm: 'Formulario'
   };
   if (MZ) TX.salir = '¿Salís de la mazmorra? Esta ' + min1(N.jornada) + ' no cuenta.';
+  if (ES) TX = {
+    bien: 'Correcto', mal: 'Error', sigue: 'Siguiente', avanza: 'Siguiente', escapo: 'Siguiente', cierra: 'Ver el resultado',
+    abrir: 'Empezar ' + lo('ventanilla'), irTurno: 'Ir a ' + lo('ventanilla'), salir: '¿Salís de ' + lo('ventanilla') + '? Esta vuelta no cuenta.', quedarse: 'Seguir',
+    costo: 'la única consulta', costoCorto: '1 vez', parte: 'Resultado', manualTab: 'Lecturas', sellarForm: 'Completar', huecoForm: 'Para completar'
+  };
 
   /* ───────────── utilidades ───────────── */
   function assign(a) { for (var i = 1; i < arguments.length; i++) { var b = arguments[i] || {}; for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; } return a; }
@@ -119,6 +150,7 @@
   }
   function bloque(el) {
     if (typeof el === 'string') return '<p>' + fmt(el) + '</p>';
+    if (!el || el.pregunta) return '';   // { pregunta: {…} }: la pregunta de la página (la muestra la lectura, aparte)
     if (el.h) return '<h4>' + fmt(el.h) + '</h4>';
     if (el.quote) return '<blockquote>' + fmt(el.quote) + '</blockquote>';
     if (el.ul) return '<ul>' + el.ul.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
@@ -135,15 +167,26 @@
   function indexar() {
     (CURSO.zonas || []).forEach(function (z, zi) {
       var d = (CURSO.data || {})[z.id];
-      var zo = { id: z.id, num: z.num || zi + 1, title: z.title, idea: z.idea || '', ok: !!d, temas: [], color: 'z' + ((zi % 4) + 1), i: zi, conceptos: [], relaciones: [] };
+      var zo = { id: z.id, num: z.num || zi + 1, title: z.title, idea: z.idea || '', ok: !!d, temas: [], color: 'z' + ((zi % 4) + 1), i: zi, conceptos: [], relaciones: [], pares: [] };
       I.zonas.push(zo); I.zona[z.id] = zo;
       if (!d) return;
       assign(I.glos, d.glosario || {});
-      zo.relaciones = d.relaciones || [];   // opcional: [idA, idB, 'cómo se relacionan'] (pasillos de más en el plano)
+      zo.relaciones = d.relaciones || [];   // opcional: [idA, idB, 'cómo se relacionan'] (punteado en el mapa; pasillos de más en el plano)
+      zo.pares = d.pares || [];             // opcional: [idA, idB, 'en qué se diferencian'] (los que se confunden: van a la ficha)
       (d.temas || []).forEach(function (t, ti) {
-        var to = { id: t.id, title: t.title, idea: t.idea || '', zona: z.id, n: ti, conceptos: t.conceptos || [], boletin: t.boletin || [], items: [], reservados: [] };
+        var to = { id: t.id, title: t.title, idea: t.idea || '', frase: t.frase || '', zona: z.id, n: ti, conceptos: t.conceptos || [], boletin: t.boletin || [], items: [], reservados: [] };
         zo.temas.push(to); I.tema[t.id] = to; I.temas.push(to);
-        to.conceptos.forEach(function (c) { I.concepto[c.id] = assign({}, c, { tema: t.id, zona: z.id, n: zo.conceptos.length }); zo.conceptos.push(c.id); });
+        // los tramos del tema (opcional): la lectura se hace de a un tramo, y en el mapa cada tramo es una columna
+        // de conceptos. Sin `tramos`, el tema es un solo tramo. Cada sección del boletín dice en cuál arranca (`tramo: 2`).
+        var enTramo = {};
+        to.tramos = (t.tramos && t.tramos.length ? t.tramos : [{ title: '' }]).map(function (tr, k) { (tr.conceptos || []).forEach(function (id) { enTramo[id] = k; }); return { n: k, title: tr.title || '', conceptos: [] }; });
+        to.conceptos.forEach(function (c) {
+          var k = enTramo[c.id] === undefined ? to.tramos.length - 1 : enTramo[c.id];
+          to.tramos[k].conceptos.push(c.id);
+          I.concepto[c.id] = assign({}, c, { tema: t.id, zona: z.id, n: zo.conceptos.length, tramo: k }); zo.conceptos.push(c.id);
+        });
+        var trAct = 0;
+        to.boletin.forEach(function (sec) { if (sec && sec.tramo) trAct = Math.max(0, Math.min(to.tramos.length - 1, sec.tramo - 1)); if (sec) sec._tr = trAct; });
         (t.encuentros || []).forEach(function (it) {
           if (!it || !it.id || TIPOS.indexOf(it.ty) < 0) return;
           it._tema = t.id; it._zona = z.id;
@@ -170,11 +213,12 @@
   /* ───────────── estado guardado ───────────── */
   var S;
   // salas: en la mazmorra, cada concepto visto (v) y vencido (d); con eso se revela el plano del piso
-  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, salas: {}, final: 0 }; }
+  // mapa: cada concepto leído (l), fijado al leer (f), dominado en una ronda (d) y flojo si lo último fue un error (x)
+  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, salas: {}, mapa: {}, final: 0 }; }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
     if (!S || S.v !== 1) S = nuevo();
-    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos', 'salas'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos', 'salas', 'mapa'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin lugar: sigue en memoria */ } }
 
@@ -233,6 +277,16 @@
     final: function () { return 'Recorriste ' + todos('zona') + '. Se abre ' + lo('repasoFinal') + ': criaturas de cualquier ' + min1(N.zona) + ', primero las que más se te escaparon.'; },
     degradacion: function () { return 'Tu ' + min1(N.confianza) + ' se vació y tuviste que huir. Repetís ' + lo('jornada') + ' desde ' + lo('boletin') + '.'; }
   };
+  if (ES) MEMO = {
+    bienvenida: function () { return 'Cada ' + min1(N.jornada) + ' empieza con ' + lo('boletin') + ': se lee de a una página y, al pie de cada una, hay una pregunta sobre lo que acabás de leer. Esas no cuentan: sirven para fijar. Después viene ' + lo('ventanilla') + '.'; },
+    formulario: function () { return 'Desde ahora aparecen textos con huecos. Tocá cada hueco y elegí (o escribí) lo que corresponde.'; },
+    caso: function () { return 'Desde ahora aparecen casos: una situación concreta. Elegí el concepto que la explica.'; },
+    papeles: function () { return 'Desde ahora aparecen dos fichas: una de referencia y otra que tiene que coincidir con ella. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '.'; },
+    integradora: function (z) { return 'Aprobaste ' + todos('jornada') + ' ' + del('zona') + ' ' + roman(z.num) + '. Te toca ' + lo('integradora') + ': mezcla todos sus temas y se hace sin ' + min1(N.manual) + '.'; },
+    permiso: function (z) { var sg = I.zonas[z.i + 1]; return 'Aprobaste ' + lo('integradora') + ' ' + del('zona') + ' ' + roman(z.num) + '.' + (sg && sg.ok ? ' Se abre ' + lo('zona') + ' ' + roman(sg.num) + '.' : ''); },
+    final: function () { return 'Completaste ' + todos('zona') + '. Se abre ' + lo('repasoFinal') + ': preguntas de cualquier ' + min1(N.zona) + ', con lo que más fallaste primero.'; },
+    degradacion: function () { return 'Llegaste a ' + R.max + ' errores, así que se repite. Podés releer ' + lo('boletin') + ' o ir directo a ' + lo('ventanilla') + '.'; }
+  };
   function memoTexto(k, arg) { var t = (L.memos || {})[k]; if (typeof t === 'function') return t(arg); if (typeof t === 'string') return t; return MEMO[k](arg); }
   var colaMemos = [];
   function memo(k, arg, despues) { colaMemos.push({ k: k, arg: arg, despues: despues }); if (colaMemos.length === 1) mostrarMemo(); }
@@ -240,7 +294,7 @@
     var m = colaMemos[0]; if (!m) return;
     sfx('memo');
     S.memos[m.k + (m.arg && m.arg.id ? ':' + m.arg.id : '')] = Date.now(); guardar();
-    capa('<div class="memo" role="dialog" aria-label="Memo"><div class="mh"><span>' + (MZ ? 'MENSAJE' : 'MEMO') + '</span><small>De: ' + esc(AUTORIDAD) + '<br>Para: ' + esc(CARGO) + ' · ' + esc(PUESTO) + '</small></div><p>' + fmt(memoTexto(m.k, m.arg)) + '</p><div class="firma">' + esc(AUTORIDAD) + '</div><button class="btn pri" data-act="memo-ok">Entendido</button></div>', 'velo-memo');
+    capa('<div class="memo" role="dialog" aria-label="Memo"><div class="mh"><span>' + (ES ? 'AVISO' : MZ ? 'MENSAJE' : 'MEMO') + '</span>' + (ES ? '' : '<small>De: ' + esc(AUTORIDAD) + '<br>Para: ' + esc(CARGO) + ' · ' + esc(PUESTO) + '</small>') + '</div><p>' + fmt(memoTexto(m.k, m.arg)) + '</p>' + (ES ? '' : '<div class="firma">' + esc(AUTORIDAD) + '</div>') + '<button class="btn pri" data-act="memo-ok">Entendido</button></div>', 'velo-memo');
   }
   function memoOk() { var m = colaMemos.shift(); cerrarCapa(); if (m && m.despues) m.despues(); if (colaMemos.length) mostrarMemo(); }
   function memoVisto(k) { return !!S.memos[k]; }
@@ -251,6 +305,27 @@
   function render() {
     var f = { inicio: pInicio, zona: pZona, prologo: pPrologo, boletin: pBoletin, turno: pTurno, parte: pParte }[V.pantalla] || pInicio;
     var html = f(), viejo = app.querySelector('.scene');
+    if (ES) {
+      var kE = V.pantalla === 'turno' && J ? 'turno:' + J.i : V.pantalla === 'boletin' ? 'boletin:' + V.tema + ':' + V.pag : null;
+      if (kE && kE === V.renderK && app.classList.contains('p-' + V.pantalla)) {
+        var tE = document.createElement('div'); tE.innerHTML = html;
+        var oM = app.querySelector(':scope > main'), nM = tE.querySelector(':scope > main');
+        if (oM && nM) {
+          var oS = oM.querySelector('.desk') || oM, nS = nM.querySelector('.desk') || nM, arr = oS.scrollTop;
+          [].forEach.call(nM.querySelectorAll('.desk, .hoja'), function (n) { n.classList.add('quieto'); });
+          ['#top', '.lado', 'main', 'footer.acciones'].forEach(function (sel) {
+            var o = app.querySelector(':scope > ' + sel), n = tE.querySelector(':scope > ' + sel);
+            if (o && n) o.parentNode.replaceChild(n, o); else if (o) o.parentNode.removeChild(o); else if (n) app.appendChild(n);
+          });
+          nS.scrollTop = arr;
+          if (V.pantalla === 'turno') afterTurno();
+          else { var uc = app.querySelector('.chks .chk:last-child'); if (uc) setTimeout(function () { uc.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
+          mapaAnimar();
+          return;
+        }
+      }
+      V.renderK = kE;
+    }
     if (viejo && V.pantalla === 'turno' && app.classList.contains('p-turno')) {
       // si la escena no cambió, se cambian solo el encabezado, el escritorio y el costado: la escena sigue en el
       // documento y sus animaciones (la persiana, la luz, el viajero que respira) no se reinician con cada toque
@@ -275,6 +350,7 @@
     var sc = app.querySelector('main.scroll, main .scroll'); if (sc && V.scrollTop) { sc.scrollTop = 0; V.scrollTop = false; }
     var co = listaPlanilla(app.querySelector(':scope > aside.costado')); if (co && V.pantalla === 'turno') co.scrollTop = co.scrollHeight;
     ajustarPapel();
+    if (ES) mapaAnimar();
   }
   // el costado cambia con cada respuesta: la planilla baja hasta la última fila si hay una nueva; el resto, quieto
   function listaPlanilla(a) { return a ? a.querySelector('ol.planilla') : null; }
@@ -340,6 +416,7 @@
     setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 2800);
   }
   function escena(opts) {
+    if (ES) return '';   // en Estudio no hay escena: en su lugar va el mapa (lado)
     opts = opts || {};
     var v = opts.viajero;
     var vjHTML = v ? '<div class="vj ' + (v.sale ? 'sale-' + v.sale : 'entra') + '"><img class="' + (v.px ? 'px ' : '') + 'retrato" src="' + esc(v.src) + '" alt="' + esc(v.alt || '') + '"></div>' : '';
@@ -401,6 +478,7 @@
   // pantallas, con lo que hacés en el medio. Sus costados se rellenan con la misma imagen, desenfocada.
   var fondoLado = null, fondoPuesto = false;
   function lado(opts) {
+    if (ES) return mapaHTML();
     var h = '<div class="lado">' + escena(opts) + '</div>';
     if (!fondoPuesto && fondoLado && app) { fondoPuesto = true; app.style.setProperty('--escena-fondo', 'url("' + String(fondoLado).replace(/["\\]/g, '\\$&') + '")'); }
     return h;
@@ -411,6 +489,7 @@
      con la regla que se revela recién al atenderla, el resultado y los mentirosos atrapados) o el plano del piso
      (mazmorra). En el celular no se ve: la planilla y el plano se abren desde un rincón de la escena. */
   function costado() {
+    if (ES) return '';   // en Estudio, lo que se consulta es el mapa, que ocupa el lugar de la escena
     var h = '';
     if (V.pantalla === 'boletin') h = indiceLectura();
     else if ((V.pantalla === 'turno' || V.pantalla === 'parte') && J) {
@@ -490,13 +569,332 @@
     var c = h.cloneNode(true);
     c.classList.add('archivando');
     c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:45;pointer-events:none;overflow:hidden';
-    var dest = app.querySelector(':scope > aside.costado'), d = dest && dest.getBoundingClientRect();
+    var dest = app.querySelector(ES ? ':scope > .lado' : ':scope > aside.costado'), d = dest && dest.getBoundingClientRect();
     if (!d || !d.width) { var m = app.querySelector('.planilla-mini, .plano-mini'); d = m && m.getBoundingClientRect(); }
     var dx = 0, dy = -r.height * 0.5, s = 0.6;
     if (d && d.width) { s = Math.max(0.12, Math.min(0.45, d.width / r.width)); dx = d.left + d.width / 2 - (r.left + r.width / 2); dy = d.top + Math.min(d.height, 160) / 2 - (r.top + r.height / 2); }
     document.body.appendChild(c);
     var a = c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ') rotate(4deg)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' });
     a.onfinish = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+  }
+
+  /* ───────────── formato Estudio: el mapa conceptual ─────────────
+     Uno por unidad, en tres niveles: la unidad en el centro, los temas alrededor y los conceptos colgando de su
+     tema; las relaciones entre conceptos, en punteado. Las posiciones son siempre las mismas (así se recuerda dónde
+     está cada cosa); con un tema abierto, la vista se acerca a ese tema y aparecen los nombres de sus conceptos.
+     Cada concepto está apagado, leído (pasó su página), fijado (se acertó su pregunta al leer) o dominado (se
+     acertó en una ronda); y «flojo» si lo último fue un error. S.mapa[cid] = { l, f, d, x }. */
+  var MAPA = {}, mapaPrev = null, mapaVB = null;
+  function mapaChico() { var l = app && app.querySelector('.lado.cielo'); return l && l.clientWidth ? l.clientWidth < 560 || l.clientHeight < 430 : window.innerWidth < 760; }
+  function estadoCon(cid) { var e = S.mapa[cid]; return !e ? 'apagada' : e.d ? 'dominada' : e.f ? 'fijada' : e.l ? 'leida' : 'apagada'; }
+  function marcarCon(cid, k) {
+    if (!cid || !I.concepto[cid]) return;
+    var e = S.mapa[cid] || (S.mapa[cid] = {});
+    if (k === 'x') e.x = 1;
+    else if (k === 'd') { e.d = (e.d || 0) + 1; delete e.x; }
+    else if (!e[k]) e[k] = Date.now();
+  }
+  // Dónde va cada cosa. De lejos (toda la unidad) se ven los dos primeros niveles: arriba, la unidad con su pregunta;
+  // de su estrella baja un tronco y de él salen los temas, uno a cada lado y en el orden del apunte, cada uno con su
+  // nombre y con la frase que lo une a la pregunta (`frase`). De cerca (un tema abierto) aparece el tercer nivel: sus
+  // conceptos, en una columna por tramo. Nada cambia de lugar: así se recuerda dónde está cada cosa.
+  function partir(txt, n, max) {
+    var out = [], l = ''; max = max || 3;
+    String(txt).split(/\s+/).forEach(function (w) { if (l && (l + ' ' + w).length > n) { out.push(l); l = w; } else l = l ? l + ' ' + w : w; });
+    if (l) out.push(l);
+    if (out.length > max) { out = out.slice(0, max); out[max - 1] += '…'; }
+    return out;
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function lineasSVG(ls, x, y, F, cls, anc, lh) {
+    return '<text class="' + cls + '" style="text-anchor:' + anc + '" font-size="' + F + '" y="' + r1(y) + '">' + ls.map(function (l, k) { return '<tspan x="' + r1(x) + '"' + (k ? ' dy="' + r1(lh || F * 1.18) + '"' : '') + '>' + esc(l) + '</tspan>'; }).join('') + '</text>';
+  }
+  function estadoTema(t) { return temaAprobado(t) ? 'aprobado' : temaAbierto(t) ? 'abierto' : 'cerrado'; }
+  // Cada cosa del dibujo significa algo, y siempre lo mismo: el COLOR es la unidad (uno por unidad, el de `tema.zonas`),
+  // la FORMA es el nivel (la pregunta de la unidad en una caja grande, los temas en cajas con su nombre adentro, los
+  // conceptos en píldoras) y el RELLENO es el avance (vacío sin leer, borde leído, tinte fijado, pleno dominado).
+  // No hay adornos: lo que no significa nada compite por la atención.
+  function cajaTema(t, o, x, y, w, grande) {
+    var fr = t.frase ? partir(t.frase, grande ? 34 : 26, 2) : [], tl = partir(t.title, grande ? 26 : 19, grande ? 2 : 3), F = grande ? 20 : 18, lh = grande ? 24 : 22;
+    var h = 14 + (fr.length ? fr.length * 15 + 5 : 2) + tl.length * lh + 6, est = estadoTema(t), vis = temaVisitado(t), aq = o.temaAqui === t.id;
+    var curso = est !== 'aprobado' && !!(S.temas[t.id] && (S.temas[t.id].leido || S.temas[t.id].tr || S.temas[t.id].intentos));
+    return { h: h, est: est, vis: vis, aq: aq, dibujar: function (by) {
+      return '<g class="nt ' + est + (aq ? ' aqui' : '') + (curso ? ' curso' : '') + (grande ? ' foco' : '') + '"' + (grande ? ' data-act="mapa-todo"' : vis ? ' data-act="mapa-tema" data-t="' + esc(t.id) + '"' : '') + '><title>' + esc(grande ? 'Ver ' + (G.zona === 'm' ? 'todo ' : 'toda ') + lo('zona') : N.jornada + ' ' + (t.n + 1) + ' · ' + t.title) + '</title>' +
+        (aq && !grande ? '<rect class="pulso" x="' + (x - 5) + '" y="' + r1(by - 5) + '" width="' + (w + 10) + '" height="' + r1(h + 10) + '" rx="14"/>' : '') +
+        '<rect class="caja" x="' + x + '" y="' + r1(by) + '" width="' + w + '" height="' + r1(h) + '" rx="10"/>' +
+        (fr.length ? lineasSVG(fr, x + w / 2, by + 24, 13.5, 'frase' + (vis ? ' on' : ''), 'middle', 15) : '') +
+        lineasSVG(tl, x + w / 2, by + 14 + (fr.length ? fr.length * 15 + 5 : 2) + lh - 6, F, 'nomt', 'middle', lh) +
+        (est === 'aprobado' ? '<text class="ok" style="text-anchor:end" font-size="15" x="' + (x + w - 12) + '" y="' + r1(by + 22) + '">✓</text>' : '') + '</g>';
+    } };
+  }
+  // toda la unidad: la pregunta, el tronco y los temas (niveles 1 y 2), uno a cada lado y en el orden del apunte
+  function mapaUnidad(z, o) {
+    var W = 504, cx = W / 2, ql = partir(z.title, 38, 3), BW = 214, GAP = 30, uy = 6, uw = 440, uh = 34 + ql.length * 23 + 10;
+    var nodos = '<g class="nu' + (permiso(z) ? ' hecha' : '') + '"><rect class="caja" x="' + (cx - uw / 2) + '" y="' + uy + '" width="' + uw + '" height="' + uh + '" rx="12"/>' +
+      '<text class="mu" style="text-anchor:middle" font-size="12" x="' + cx + '" y="' + (uy + 22) + '">' + esc((N.zona + ' ' + roman(z.num)).toUpperCase()) + (permiso(z) ? ' ✓' : '') + '</text>' + lineasSVG(ql, cx, uy + 47, 18.5, 'mq', 'middle', 23) + '</g>';
+    var cur = { '-1': uy + uh + 30, '1': uy + uh + 30 }, prev = 0, ramas = '', bolas = '';
+    z.temas.forEach(function (t, i) {
+      var sd = i % 2 ? 1 : -1, bx = sd > 0 ? cx + GAP : cx - GAP - BW, c = cajaTema(t, o, bx, 0, BW, false), yc = Math.max(cur[sd] + c.h / 2, prev + 38);
+      cur[sd] = yc + c.h / 2 + 14; prev = yc;
+      ramas += '<line class="en' + (c.vis ? ' on' : '') + '" x1="' + cx + '" y1="' + r1(yc) + '" x2="' + (sd > 0 ? bx : bx + BW) + '" y2="' + r1(yc) + '"/>';
+      bolas += '<g class="nn ' + c.est + (c.vis ? ' on' : '') + '"><circle cx="' + cx + '" cy="' + r1(yc) + '" r="11.5"/><text style="text-anchor:middle" x="' + cx + '" y="' + r1(yc + 4.5) + '" font-size="12.5">' + (t.n + 1) + '</text></g>';
+      nodos += c.dibujar(yc - c.h / 2);
+    });
+    var en = '<line class="tronco" x1="' + cx + '" y1="' + (uy + uh) + '" x2="' + cx + '" y2="' + r1(prev) + '"/>' + ramas;
+    return { vb: [0, 0, W, Math.max(cur['-1'], cur['1']) - 6], en: en, nodos: nodos + bolas, foco: null };
+  }
+  // un tema de cerca: su caja arriba y, debajo, sus conceptos (nivel 3) en píldoras, una columna por tramo
+  function mapaTema(z, t, o) {
+    var cols = t.tramos.map(function (tr) { return { tr: tr, title: tr.title, cs: tr.conceptos }; }), multi = t.tramos.length > 1;
+    // en pantallas chicas se dibuja solo el tramo donde se está (y un tramo largo, en una sola columna): así se lee
+    if (o.solo && multi && o.tramoAqui != null) cols = cols.filter(function (c) { return c.tr.n === o.tramoAqui; });
+    if (cols.length === 1 && cols[0].cs.length > 6 && !o.solo) { var mit = Math.ceil(cols[0].cs.length / 2); cols = [{ tr: cols[0].tr, title: '', cs: cols[0].cs.slice(0, mit) }, { tr: cols[0].tr, title: '', cs: cols[0].cs.slice(mit) }]; }
+    var nC = cols.length, colW = nC >= 3 ? 236 : nC === 2 ? 290 : 400, W = Math.max(o.solo ? 380 : 540, nC * colW + 40), cx = W / 2, m0 = (W - nC * colW) / 2, PW = colW - 22;
+    var cab = cajaTema(t, { temaAqui: null }, cx - 160, 0, 320, true), by = 22, yB = by + cab.h, yH = yB + (multi ? 46 : 30), F = 16, wrap = nC >= 3 ? 19 : nC === 2 ? 25 : 36;
+    var leido = !!(S.temas[t.id] && S.temas[t.id].leido), pos = {}, H = 0, foco = null;
+    var en = '<line class="tronco" x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + by + '"/>', nodos = cab.dibujar(by) +
+      '<g class="nn on ' + cab.est + '"><circle cx="' + cx + '" cy="' + by + '" r="11.5"/><text style="text-anchor:middle" x="' + cx + '" y="' + (by + 4.5) + '" font-size="12.5">' + (t.n + 1) + '</text></g>';
+    cols.forEach(function (col, j) {
+      var x0 = m0 + j * colW + 11, xm = x0 + 22, y = yH, g = '', lejos = o.tramoAqui != null && col.tr.n !== o.tramoAqui;
+      en += '<path class="en on" d="M' + cx + ' ' + r1(yB) + ' V' + r1(yB + 14) + ' H' + xm + ' V' + r1(yH - (multi ? 16 : 6)) + '"/>';
+      if (multi) {
+        var hl = partir(col.title || '', wrap + 3, 2);
+        g += '<text class="mtr" style="text-anchor:start" font-size="11" x="' + x0 + '" y="' + (y - 2) + '">' + esc('TRAMO ' + (col.tr.n + 1) + (nC < t.tramos.length ? ' DE ' + t.tramos.length : '')) + '</text>' + lineasSVG(hl, x0, y + 15, 14.5, 'ttr', 'start', 17);
+        y += 15 + hl.length * 17;
+      }
+      col.cs.forEach(function (id) {
+        var c = I.concepto[id], e = estadoCon(id), st = S.mapa[id] || {}, ve = (e !== 'apagada' || leido) && !o.ocultar;
+        // el lugar del nombre se mide siempre con el nombre real: así nada se mueve cuando aparece
+        var real = partir(c.name, wrap, 3), ls = ve ? real : ['· · ·'], ph = Math.max(30, real.length * 19 + 12), cy = y + ph / 2;
+        g += '<g class="nc ' + e + (st.x ? ' floja' : '') + (o.aqui === id ? ' aqui' : '') + (o.cambios && o.cambios[id] ? ' enciende' : '') + '"' + (e !== 'apagada' && !o.sinFichas ? ' data-act="ficha" data-c="' + esc(id) + '"' : '') + '>' +
+          (ve ? '<title>' + esc(c.name) + '</title>' : '') + (o.aqui === id ? '<rect class="pulso" x="' + (x0 - 4) + '" y="' + r1(y - 4) + '" width="' + (PW + 8) + '" height="' + r1(ph + 8) + '" rx="' + r1(Math.min(19, ph / 2 + 4)) + '"/>' : '') +
+          '<rect class="pil" x="' + x0 + '" y="' + r1(y) + '" width="' + PW + '" height="' + r1(ph) + '" rx="' + r1(Math.min(15, ph / 2)) + '"/>' +
+          lineasSVG(ls, x0 + 14, cy - (ls.length - 1) * 9.5 + 5.5, F, 'nom' + (ve ? '' : ' oculto'), 'start', 19) +
+          (e === 'dominada' ? '<text class="ok" style="text-anchor:end" font-size="14" x="' + (x0 + PW - 11) + '" y="' + r1(cy + 5) + '">✓</text>' : '') + '</g>';
+        pos[id] = { x: x0, y: cy }; y += ph + 8;
+      });
+      nodos += '<g class="col' + (lejos ? ' lejos' : '') + '">' + g + '</g>';
+      if (!o.solo && o.tramoAqui != null && col.tr.n === o.tramoAqui) {
+        var b = [x0 - 12, yH - 26, colW, y - yH + 34];
+        foco = foco ? [Math.min(foco[0], b[0]), Math.min(foco[1], b[1]), Math.max(foco[0] + foco[2], b[0] + b[2]) - Math.min(foco[0], b[0]), Math.max(foco[1] + foco[3], b[1] + b[3]) - Math.min(foco[1], b[1])] : b;
+      }
+      H = Math.max(H, y);
+    });
+    (z.relaciones || []).forEach(function (r) {
+      var a = pos[r[0]], b2 = pos[r[1]]; if (!a || !b2 || a.x !== b2.x) return;
+      var on = estadoCon(r[0]) !== 'apagada' && estadoCon(r[1]) !== 'apagada';
+      en += '<path class="rel' + (on ? ' on' : '') + '" d="M' + a.x + ' ' + r1(a.y) + ' Q' + (a.x - 16) + ' ' + r1((a.y + b2.y) / 2) + ' ' + a.x + ' ' + r1(b2.y) + '"><title>' + esc(r[2] || '') + '</title></path>';
+    });
+    return { vb: [0, 0, W, H + 12], en: en, nodos: nodos, foco: foco };
+  }
+  // o: { tema: el tema abierto (o nada: toda la unidad), temaAqui, tramoAqui: el tramo donde estás, aqui: el concepto
+  // donde estás, ocultar: sin los nombres del tema abierto (mientras se escribe), sinFichas, cambios: los que acaban
+  // de cambiar de estado }
+  function mapaSVG(z, o) {
+    var t = o.tema && I.tema[o.tema] && I.tema[o.tema].zona === z.id ? I.tema[o.tema] : null, m = t ? mapaTema(z, t, o) : mapaUnidad(z, o);
+    return '<svg class="mapa ' + (t ? 'cerca' : 'todo') + '" data-k="' + esc(t ? t.id + (o.solo && o.tramoAqui != null ? ':' + o.tramoAqui : '') : z.id) + '"' + (m.foco ? ' data-foco="' + m.foco.map(r1).join(' ') + '"' : '') + ' viewBox="' + m.vb.map(r1).join(' ') + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa conceptual ' + esc(del('zona')) + ' ' + roman(z.num) + '">' + m.en + m.nodos + '</svg>';
+  }
+  // el mapa de la pantalla: qué unidad, qué tema abierto y dónde estás. Ocupa el lugar de la escena.
+  function mapaHTML() {
+    var p = V.pantalla, z = null, tema = null, o = { aqui: null, temaAqui: null, ocultar: false, sinFichas: false };
+    if (p === 'boletin' && I.tema[V.tema]) { z = I.zona[I.tema[V.tema].zona]; tema = V.tema; o.temaAqui = tema; o.aqui = V.lec ? V.lec.aqui : null; o.tramoAqui = V.lec && V.lec.tr != null ? V.lec.tr : null; }
+    else if ((p === 'turno' || p === 'parte') && J) {
+      var c = J.cur, it = c && c.it, cid = it && I.concepto[conceptoDe(it)] ? conceptoDe(it) : null;
+      z = (p === 'turno' && it && I.zona[it._zona]) || I.zona[J.zona] || (J.tema && I.tema[J.tema] && I.zona[I.tema[J.tema].zona]) || null;
+      if (p === 'turno' && it) {
+        // mientras no se respondió, el mapa dice en qué tema estás, pero no en qué concepto (sería una pista); y si
+        // hay que escribir la respuesta, esconde los nombres de ese tema
+        var res = c.fase === 'resuelto';
+        tema = it._tema; o.temaAqui = tema; o.aqui = res ? cid : null;
+        o.tramoAqui = res && cid && I.concepto[cid].tema === tema ? I.concepto[cid].tramo : null;
+        if (!res && mapaChico()) tema = null;
+        o.ocultar = !res && (!!c.modoG || (c.huecos || []).some(function (hu) { return hu.g; }));
+        o.sinFichas = !res || J.modo === 'integradora';
+      } else tema = J.modo === 'tema' ? J.tema : null;
+    } else if (p === 'zona') z = I.zona[V.zona];
+    if (!z) { var sp = siguientePaso(); z = (sp && (sp.zona || (sp.tema && I.zona[sp.tema.zona]))) || I.zonas.filter(function (x) { return x.ok && zonaAbierta(x); }).pop() || I.zonas[0]; }
+    if (!z || !z.ok) return '<div class="lado cielo"></div>';
+    if (!o.temaAqui) { var sp2 = siguientePaso(); if (sp2 && sp2.tipo === 'tema' && sp2.tema.zona === z.id) o.temaAqui = sp2.tema.id; }
+    // lo que eligió ver quien estudia (otro tema, o toda la unidad) dura hasta la próxima pregunta o página
+    var k = p + ':' + (V.tema || '') + ':' + (J ? J.i : '') + ':' + V.pag + ':' + z.id;
+    if (V.mapaK !== k) { V.mapaK = k; V.mapaVer = null; }
+    if (V.mapaVer === 'todo') tema = null; else if (V.mapaVer && I.tema[V.mapaVer] && I.tema[V.mapaVer].zona === z.id) tema = V.mapaVer;
+    V.mapaAb = tema;
+    // lo que cambió de estado desde el dibujo anterior brilla una vez (y suena, si quedó fijado o dominado)
+    var ahora = {}, cambios = {}, suena = false;
+    z.conceptos.forEach(function (id) {
+      var e = estadoCon(id), fl = (S.mapa[id] || {}).x ? 'x' : '';
+      ahora[id] = e + fl;
+      if (mapaPrev && mapaPrev.z === z.id && mapaPrev.e[id] !== undefined && mapaPrev.e[id] !== e + fl && !fl) { cambios[id] = 1; if (e === 'fijada' || e === 'dominada') suena = true; }
+    });
+    mapaPrev = { z: z.id, e: ahora }; o.cambios = cambios; o.tema = tema; o.solo = mapaChico();
+    if (suena) sfx('estrella', null, 0.12);
+    var t = tema ? I.tema[tema] : null, dom = z.conceptos.filter(function (id) { return estadoCon(id) === 'dominada'; }).length;
+    var cap = t ? '<b>' + esc(N.jornada) + ' ' + (t.n + 1) + '</b> ' + esc(t.title) : '<b>' + esc(N.zona) + ' ' + roman(z.num) + '</b> ' + esc(z.title);
+    return '<div class="lado cielo zc-' + z.color + '"><div class="mcap"><p>' + cap + '</p>' +
+      (t ? '<button class="mtodo" data-act="mapa-todo">' + icon('map', 'mini') + (G.zona === 'm' ? ' Todo ' : ' Toda ') + esc(lo('zona')) + '</button>' : '<span class="mcta">' + dom + ' de ' + z.conceptos.length + ' dominados</span>') + '</div>' +
+      mapaSVG(z, o) +
+      '<p class="mley"><span class="l apagada"><i></i>sin leer</span><span class="l leida"><i></i>leído</span><span class="l fijada"><i></i>fijado</span><span class="l dominada"><i></i>dominado</span></p></div>';
+  }
+  // el encuadre: la vista toma la forma del lugar que tiene. En pantallas chicas, un tema abierto se acerca al tramo
+  // donde estás (data-foco); en las grandes se ve el tema entero.
+  function mapaEncuadre(svg, v) {
+    var W = svg.clientWidth, H = svg.clientHeight, f = svg.getAttribute('data-foco');
+    if (!W || !H) return v;
+    if (f && (W < 560 || H < 430)) {
+      var b = f.split(' ').map(Number), esc0 = Math.min(W / b[2], H / b[3]);
+      if (esc0 > 1) {   // sobra lugar: se ve también lo de alrededor (hacia arriba, el nombre del tema)
+        var bw = Math.min(v[2], W), bh = Math.min(v[3], H);
+        b = [Math.max(v[0], Math.min(v[0] + v[2] - bw, b[0] + b[2] / 2 - bw / 2)), Math.max(v[1], Math.min(v[1] + v[3] - bh, b[1] + b[3] - bh)), bw, bh];
+      }
+      v = b;
+    }
+    var x = v[0], y = v[1], w = v[2], h = v[3], ar = W / H;
+    if (w / h > ar) { var nh = w / ar; y -= (nh - h) / 2; h = nh; } else { var nw = h * ar; x -= (nw - w) / 2; w = nw; }
+    return [x, y, w, h].map(function (n) { return Math.round(n * 10) / 10; });
+  }
+  // dentro de un mismo tema la vista se desplaza de un tramo a otro; al cambiar de vista (de la unidad a un tema), aparece
+  function mapaAnimar() {
+    var svg = app.querySelector('svg.mapa');
+    if (!svg) { mapaVB = null; return; }
+    var k = svg.getAttribute('data-k'), a = mapaEncuadre(svg, svg.getAttribute('viewBox').split(' ').map(Number)), de = mapaVB && mapaVB.k === k ? mapaVB.v : null;
+    svg.setAttribute('viewBox', a.join(' '));
+    if (mapaVB && mapaVB.k !== k && !sinMovimiento()) svg.classList.add('entra');
+    mapaVB = { k: k, v: a };
+    if (!de || de.join() === a.join() || sinMovimiento() || !window.requestAnimationFrame) return;
+    var t0 = 0;
+    svg.setAttribute('viewBox', de.join(' '));
+    requestAnimationFrame(function paso(ts) {
+      if (!svg.isConnected) return;
+      if (!t0) t0 = ts;
+      var u = Math.min(1, (ts - t0) / 520), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      svg.setAttribute('viewBox', de.map(function (v, i) { return Math.round((v + (a[i] - v) * e) * 10) / 10; }).join(' '));
+      if (u < 1) requestAnimationFrame(paso);
+    });
+  }
+  // la ficha de un concepto: definición, ejemplo, con qué se confunde y con qué se relaciona. El mapa es la colección.
+  function glosDe(cid) {
+    var x = I.candidatos.filter(function (q) { return q.ids.indexOf('c:' + cid) >= 0; })[0], k = x && x.ids.filter(function (id) { return id.indexOf('g:') === 0; })[0];
+    return k ? I.glos[k.slice(2)] : null;
+  }
+  function abrirFicha(cid) {
+    var c = I.concepto[cid]; if (!c) return;
+    var z = I.zona[c.zona], t = I.tema[c.tema], g = glosDe(cid) || {}, st = S.mapa[cid] || {}, e = estadoCon(cid);
+    var au = c.autor && I.autores[c.autor] ? I.autores[c.autor].name : (g.a || ''), def = c.d || g.d || '';
+    var con = function (lista) {
+      return lista.filter(function (r) { return (r[0] === cid || r[1] === cid) && I.concepto[r[0] === cid ? r[1] : r[0]]; }).map(function (r) { return '<li><b>' + esc(I.concepto[r[0] === cid ? r[1] : r[0]].name) + '</b>' + (r[2] ? ': ' + fmt(r[2]) : '') + '</li>'; }).join('');
+    };
+    var pares = con(z.pares || []), rels = con(z.relaciones || []);
+    var nombre = { apagada: 'Sin leer', leida: 'Leído', fijada: 'Fijado', dominada: 'Dominado' }[e];
+    capa('<div class="dlg ficha" role="dialog" aria-label="' + esc(c.name) + '"><small class="fk">' + esc(N.jornada) + ' ' + (t.n + 1) + ' · ' + esc(t.title) + '</small><h4>' + esc(c.name) + '</h4>' +
+      (au ? '<small>' + esc(au) + (g.p ? ', pág. ' + esc(g.p) : '') + '</small>' : '') +
+      (def ? '<p>' + fmt(def) + '</p>' : '<p class="vacio">Su definición está en ' + esc(lo('boletin')) + ' del tema.</p>') +
+      (c.ej ? '<h5>Ejemplo</h5><p>' + fmt(c.ej) + '</p>' : '') +
+      (pares ? '<h5>No confundir con</h5><ul>' + pares + '</ul>' : '') +
+      (rels ? '<h5>Se relaciona con</h5><ul>' + rels + '</ul>' : '') +
+      '<p class="fe ' + e + (st.x ? ' floja' : '') + '"><i></i>' + nombre + (st.x ? ' · lo último fue un error' : st.d > 1 ? ' · ' + st.d + ' aciertos en rondas' : '') + '</p>' +
+      '<div class="acciones"><button class="btn" data-act="ficha-leer" data-t="' + esc(t.id) + '">' + icon('book') + ' Ver en ' + esc(lo('manual')) + '</button><button class="btn pri" data-act="capa-cerrar">Cerrar</button></div></div>');
+  }
+
+  /* ───────────── formato Estudio: leer con preguntas ─────────────
+     Cada página de la lectura termina con una pregunta sobre lo que se acaba de leer (dos, si trae dos conceptos).
+     Son de reconocer y no cuentan: si se acierta, el concepto queda fijado en el mapa; si no, se muestra cómo es y
+     la pregunta vuelve al final de la lectura. Se escriben en la tarjeta, como { pregunta: {…} }; si un tema no
+     trae ninguna, se toman del banco, al final de cada sección, las que se responden con lo recién leído. */
+  function reconoce(it) { return !it.reserva && ((it.ty === 'afirmacion' && (it.nivel || 1) < 2) || (it.ty === 'pregunta' && (it.o || []).length > 1)); }
+  function raices(txt) { var o = {}; norm(txt).split(' ').forEach(function (w) { if (w.length > 4) o[w.slice(0, 6)] = 1; }); return o; }
+  function barajar(o) { return shuffle(o.map(function (_, k) { return k; })); }
+  function checkDeItem(it) {
+    if (it.ty === 'afirmacion') return { id: 'b:' + it.id, c: it.c, kind: 'vf', segs: it.s, verdad: !esFalsa(it), fix: it.fix || '', x: it.x || '', item: it.id };
+    return { id: 'b:' + it.id, c: it.c, kind: 'op', q: it.q, o: it.o, x: it.x || '', item: it.id, orden: barajar(it.o) };
+  }
+  function checkDePregunta(P, id) {
+    if (P.o) return { id: id, c: P.c, kind: 'op', q: P.q || '', o: P.o, x: P.x || '', orden: barajar(P.o) };
+    return { id: id, c: P.c, kind: 'vf', segs: ['=' + (P.v || '')], verdad: P.ok !== false, fix: P.fix || '', x: P.x || '' };
+  }
+  function lecturaArmar(t) {
+    var pags = paginasTema(t), checks = pags.map(function () { return []; }), usados = {}, hay = false;
+    pags.forEach(function (pg, i) { (Array.isArray(pg.card) ? pg.card : [pg.card]).forEach(function (el, k) { if (el && el.pregunta) { hay = true; checks[i].push(checkDePregunta(el.pregunta, t.id + ':' + i + ':' + k)); } }); });
+    if (!hay) {
+      var cand = t.items.filter(reconoce), vistos = {}, ult = {};
+      pags.forEach(function (pg, i) { ult[pg.s] = i; });
+      (t.boletin || []).forEach(function (sec, si) {
+        if (ult[si] === undefined) return;
+        var R0 = raices(JSON.stringify(sec.cards || []) + ' ' + (sec.title || '')), mejor = null, pm = 0;
+        cand.forEach(function (it) {
+          if (usados[it.id]) return;
+          var ws = Object.keys(raices(resumen(it) + (it.ty === 'pregunta' ? ' ' + clean(it.o.filter(star)[0] || '') : '')));
+          if (ws.length < 3) return;
+          var pt = ws.filter(function (w) { return R0[w]; }).length / ws.length + (it.c && !vistos[it.c] ? 0.12 : 0) + (sec.c && sec.c === it.c ? 0.3 : 0) + (it.p === sec.p ? 0.05 : 0);
+          if (pt > pm) { pm = pt; mejor = it; }
+        });
+        if (mejor && pm >= 0.62) { usados[mejor.id] = 1; vistos[mejor.c] = 1; checks[ult[si]].push(checkDeItem(mejor)); }
+      });
+    }
+    return { tema: t.id, checks: checks, resp: {}, usados: usados, aqui: null };
+  }
+  // las páginas de la lectura: las del tema y, al final de cada tramo, una por cada pregunta que se falló al leerlo
+  function lecPaginas(t) {
+    var Lc = V.lec, pags = paginasTema(t).map(function (pg, i) { return assign({ checks: Lc.checks[i] || [] }, pg); }), out = [], pend = {};
+    pags.forEach(function (pg) { pg.checks.forEach(function (ch) { var r = Lc.resp[ch.id]; if (r && !r.ok) (pend[pg.tr] = pend[pg.tr] || []).push(ch); }); });
+    pags.forEach(function (pg, i) {
+      out.push(pg);
+      var fin = i === pags.length - 1;
+      if (fin || pags[i + 1].tr !== pg.tr) (pend[pg.tr] || []).forEach(function (ch) { out.push({ repaso: true, ultimo: fin, tr: pg.tr, sec: { title: fin ? 'Antes de terminar' : 'Antes de seguir' }, checks: [assign({}, ch, { id: ch.id + ':r', repaso: true })] }); });
+    });
+    return out;
+  }
+  function checkHTML(ch) {
+    var r = V.lec.resp[ch.id], h = '<div class="chk' + (r ? (r.ok ? ' bien' : ' mal') : '') + '">', fij = r && r.ok && ch.c && I.concepto[ch.c] ? ' Quedó fijado en el mapa.' : '';
+    if (ch.kind === 'vf') {
+      var falso = (ch.segs || []).findIndex(star);
+      h += '<div class="ck2">' + (ch.repaso ? 'De nuevo' : 'Antes de seguir') + ' · ¿verdadero o falso?</div><p class="q">' + ch.segs.map(function (sg, k) { return r && k === falso ? '<del>' + fmt(clean(sg)) + '</del>' : fmt(clean(sg)); }).join(' ') + '</p>';
+      if (!r) h += '<div class="vf"><button class="btn" data-act="chk-vf" data-id="' + esc(ch.id) + '" data-v="1">' + esc(N.aprobar) + tecla(TECLA.aprobar) + '</button><button class="btn" data-act="chk-vf" data-id="' + esc(ch.id) + '" data-v="0">' + esc(N.rechazar) + tecla(TECLA.rechazar) + '</button></div>';
+      else h += '<p class="res">' + icon(r.ok ? 'check' : 'x', 'mini') + ' ' + (r.ok ? 'Correcto: ' : 'No: ') + (ch.verdad ? 'es verdadera.' : 'es falsa.') + esc(fij) + '</p>' + (!ch.verdad && ch.fix ? '<p class="fix">' + fmt(ch.fix) + '</p>' : ch.x ? '<p class="x">' + fmt(ch.x) + '</p>' : '');
+    } else {
+      h += '<div class="ck2">' + (ch.repaso ? 'De nuevo' : 'Antes de seguir') + '</div><p class="q">' + fmt(ch.q) + '</p><div class="opciones">' + ch.orden.map(function (k) {
+        var op = ch.o[k], cls = r ? (star(op) ? ' correcta' : k === r.sel ? ' mal' : ' apagada') : '';
+        return '<button class="op' + cls + '" data-act="chk-op" data-id="' + esc(ch.id) + '" data-k="' + k + '"' + (r ? ' disabled' : '') + '>' + fmt(clean(op)) + '</button>';
+      }).join('') + '</div>' + (r ? '<p class="res">' + icon(r.ok ? 'check' : 'x', 'mini') + ' ' + (r.ok ? 'Correcto.' : 'No era esa.') + esc(fij) + '</p>' + (ch.x ? '<p class="x">' + fmt(ch.x) + '</p>' : '') : '');
+    }
+    return h + '</div>';
+  }
+  function pLectura() {
+    var t = I.tema[V.tema];
+    if (!V.lec || V.lec.tema !== t.id) V.lec = lecturaArmar(t);
+    var Lc = V.lec, pags = lecPaginas(t), i = Math.min(V.pag, Math.max(0, pags.length - 1)), pg = pags[i], last = i >= pags.length - 1;
+    var leido = S.temas[t.id] && S.temas[t.id].leido, chs = pg ? pg.checks : [], pend = chs.filter(function (ch) { return !Lc.resp[ch.id]; }), cambio = false;
+    V.pagMax = Math.max(V.pagMax || 0, i);
+    // el tramo donde estás (el mapa se acerca a él) y hasta cuál se llegó: si se deja a medias, se retoma desde ahí
+    var nT = t.tramos.length, trI = pg ? pg.tr || 0 : 0, st0 = S.temas[t.id] || (S.temas[t.id] = { intentos: 0 });
+    Lc.tr = nT > 1 || pg ? trI : null;
+    if (nT > 1 && (st0.tr || 0) < trI) { st0.tr = trI; cambio = true; }
+    // el concepto de la página queda leído apenas se muestra, y el mapa marca que estás ahí
+    chs.forEach(function (ch) { if (ch.c && I.concepto[ch.c] && !(S.mapa[ch.c] || {}).l) { marcarCon(ch.c, 'l'); cambio = true; } });
+    if (cambio) guardar();
+    Lc.aqui = (pend[0] || chs[chs.length - 1] || {}).c || null;
+    var cuerpo = !pg ? '<p>Este tema no tiene lectura.</p>' : '<div class="sec"><span>' + esc(pg.sec.title || '') + '</span>' + (pg.sec.p ? '<small>pág. ' + esc(pg.sec.p) + '</small>' : '') + '</div>' + (pg.repaso ? '<p class="rep">Esto lo fallaste mientras leías. Probá de nuevo antes de ' + (pg.ultimo ? 'pasar a ' + esc(lo('ventanilla')) : 'seguir con el tramo que viene') + '.</p>' : tarjeta(pg.card));
+    if (pg && nT > 1) cuerpo = '<div class="tramo"><b>Tramo ' + (trI + 1) + ' de ' + nT + '</b>' + (t.tramos[trI].title ? '<span>' + esc(t.tramos[trI].title) + '</span>' : '') + '</div>' + cuerpo;
+    // las preguntas de la página, de a una: las respondidas quedan a la vista
+    var preguntas = chs.filter(function (ch) { return Lc.resp[ch.id]; }).concat(pend.slice(0, 1)).map(checkHTML).join('');
+    var libre = !pend.length;
+    return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.boletin) + ' · ' + esc(N.jornada) + ' ' + (t.n + 1) + '</p><h1>' + esc(t.title) + '</h1></div><button class="ib" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon('book') + '</button></header>' +
+      lado({}) + '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' + (preguntas ? '<section class="chks">' + preguntas + '</section>' : '') +
+      '<div class="dots">' + pags.map(function (x, k) { return '<i class="' + (k === i ? 'on' : k < i ? 'ya' : '') + (x.repaso ? ' rep' : '') + '"></i>'; }).join('') + '</div></main>' +
+      '<footer class="acciones">' + (i > 0 ? '<button class="btn" data-act="bol-ant">Anterior</button>' : (leido ? '<button class="btn" data-act="bol-abrir">' + esc(TX.irTurno) + '</button>' : '<span></span>')) +
+      (last ? '<button class="btn pri" data-act="bol-abrir"' + (libre ? '' : ' disabled') + '>' + esc(TX.abrir) + '</button>' : '<button class="btn pri" data-act="bol-sig"' + (libre ? '' : ' disabled') + '>Seguir</button>') + '</footer>';
+  }
+  // v: 1 o 0 en verdadero o falso; el número de la opción en las demás
+  function lecResponder(id, v) {
+    var t = I.tema[V.tema], ch = null;
+    if (!t || !V.lec || V.lec.resp[id]) return;
+    lecPaginas(t).forEach(function (pg) { pg.checks.forEach(function (x) { if (x.id === id) ch = x; }); });
+    if (!ch) return;
+    var ok = ch.kind === 'vf' ? (v === 1) === ch.verdad : star(ch.o[v] || '');
+    V.lec.resp[id] = { ok: ok, sel: v };
+    if (ok) { marcarCon(ch.c, 'f'); guardar(); }
+    sfx(ok ? 'bien' : 'mal');
+    render();
   }
 
   /* ── inicio ── */
@@ -508,12 +906,12 @@
       return '<button class="zcard zc-' + z.color + (ab ? '' : ' cerrada') + (pe ? ' hecha' : '') + '" data-act="zona" data-z="' + z.id + '"' + (z.ok ? '' : ' disabled') + '>' +
         '<span class="zn">' + esc(N.zona) + ' ' + roman(z.num) + '</span><b>' + esc(z.title) + '</b>' + (z.idea ? '<span class="zi">' + esc(z.idea) + '</span>' : '') + '<span class="zs">' + st + '</span></button>';
     }).join('');
-    var fin = finalAbierto() ? '<button class="zcard final" data-act="final"><span class="zn">' + esc(N.repasoFinal) + '</span><b>' + esc(may1(ROL.pasan.nombre) + ' de ' + todos('zona')) + '</b><span class="zi">Lo que más fallaste viene primero.</span></button>' : '';
+    var fin = finalAbierto() ? '<button class="zcard final" data-act="final"><span class="zn">' + esc(N.repasoFinal) + '</span><b>' + esc((ES ? 'Preguntas' : may1(ROL.pasan.nombre)) + ' de ' + todos('zona')) + '</b><span class="zi">Lo que más fallaste viene primero.</span></button>' : '';
     return '<header id="top" class="home"><div class="tt"><h1>' + esc(APP.nombre || 'Aduana') + '</h1><p>' + esc(PUESTO) + '</p></div>' + botonSonido() + '<button class="ib" data-act="ajustes" aria-label="Ajustes">' + icon('sliders') + '</button></header>' +
       lado({ cartel: PUESTO }) + '<main class="scroll">' + escena({ cls: 'small', cartel: PUESTO, fila: true }) +
       '<div class="seguir"><button class="btn pri big" data-act="continuar">' + (p ? 'Seguir: ' + esc(etiquetaPaso(p)) : 'Elegí una zona') + '</button></div>' +
       '<div class="zonas">' + zonas + fin + '</div>' +
-      '<nav class="pie"><button class="btn" data-act="manual">' + icon('book') + ' ' + esc(N.manual) + '</button><button class="btn" data-act="comojugar">' + icon('q') + ' Cómo se juega</button></nav></main>';
+      '<nav class="pie"><button class="btn" data-act="manual">' + icon('book') + ' ' + esc(N.manual) + '</button><button class="btn" data-act="comojugar">' + icon('q') + (ES ? ' Cómo se usa' : ' Cómo se juega') + '</button></nav></main>';
   }
 
   /* ── zona ── */
@@ -521,9 +919,10 @@
     var z = I.zona[V.zona];
     var js = z.temas.map(function (t) {
       var ab = temaAbierto(t), ok = temaAprobado(t), st = S.temas[t.id] || {};
+      var mas = !ES ? '' : ok ? ' · tocá para repasar' : ab && t.tramos.length > 1 ? ' · ' + t.tramos.length + ' tramos' + (st.tr && !st.leido ? ' (vas por el ' + (st.tr + 1) + ')' : '') : '';
       return '<button class="jcard' + (ok ? ' hecha' : ab ? '' : ' cerrada') + '" data-act="tema" data-t="' + t.id + '"' + (ab || ok ? '' : ' disabled') + '>' +
         '<span class="jn">' + esc(N.jornada) + ' ' + (t.n + 1) + '</span><b>' + esc(t.title) + '</b>' + (t.idea ? '<span class="ji">' + esc(t.idea) + '</span>' : '') +
-        '<span class="js">' + (ok ? icon('check', 'mini') + ' ' + may1(VB.part) + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? VB.sin + ' · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' ' + VB.imp + ' ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + '</span></button>';
+        '<span class="js">' + (ok ? icon('check', 'mini') + ' ' + may1(VB.part) + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? VB.sin + ' · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' ' + VB.imp + ' ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + mas + '</span></button>';
     }).join('');
     var ia = integradoraAbierta(z), pe = permiso(z), zs = S.zonas[z.id] || {};
     var integ = '<button class="jcard integ' + (pe ? ' hecha' : ia ? '' : ' cerrada') + '" data-act="integradora" data-z="' + z.id + '"' + (ia ? '' : ' disabled') + '>' +
@@ -592,6 +991,13 @@
 
   /* ── prólogo y cómo se juega ── */
   function paginasPrologo() {
+    if (ES) return [
+      { h: APP.materia || APP.nombre || 'Estudio', t: 'Vas a estudiar con el mapa conceptual siempre a la vista. Cada ' + min1(N.zona) + ' tiene su color: arriba, la pregunta que responde; de ella salen sus temas, cada uno con la frase que lo une a la pregunta. Los conceptos de un tema aparecen cuando entrás a ese tema.' },
+      { h: 'Leer y responder', t: 'Cada ' + min1(N.jornada) + ' se lee de a una página. Al pie de cada página hay una pregunta sobre lo que acabás de leer: si acertás, el concepto queda fijado en el mapa. Los temas largos se leen por tramos, y lo que falles vuelve al final de cada tramo. Estas preguntas no cuentan.' },
+      { h: may1(lo('ventanilla')), t: 'Cuando terminás de leer el tema viene ' + lo('ventanilla') + ': de ' + R.ronda + ' a ' + R.rondaMax + ' preguntas según el tema, primero de aplicar y, por lo menos la mitad, de escribir la respuesta. Con ' + R.errores + ' errores se repite (en las más largas, con ' + Math.round(R.errores * R.rondaMax / R.ronda) + '). Al terminar ' + lo('zona') + ' hay una de tod' + ao('zona') + ' ' + lo('zona') + ', y al final, una de toda la materia. ' + may1(lo('manual')) + ' se puede abrir una sola vez por ' + min1(N.ventanilla) + '.' },
+      { h: 'El mapa', t: 'Cada concepto se va llenando de color a medida que lo leés, lo fijás y lo dominás. Tocá un tema para ver sus conceptos, y un concepto ya leído para ver su ficha: definición, ejemplo y con qué se confunde. Cada nivel que destrabás (un tema, ' + lo('zona') + ', la materia) queda para repasarlo cuando quieras.' },
+      { h: 'Cómo se avanza', t: 'Con ' + todos('jornada') + ' de una ' + min1(N.zona) + ' aprobados te toca ' + lo('integradora') + ', sin ' + min1(N.manual) + '. Si la aprobás, se abre ' + sig('zona') + ' ' + min1(N.zona) + '. Al final, ' + lo('repasoFinal') + '.' }
+    ];
     if (MZ) {
       var loreM = (L.prologo || ['Bajaste a ' + min1(PUESTO) + '. Cada criatura que te cruza es un concepto de ' + (APP.materia || 'la materia') + ': lo que se sabe, lo que se confunde y lo que alguien quiere colar.']).map(function (t) { return { t: t }; });
       return loreM.concat([
@@ -621,8 +1027,9 @@
   }
 
   /* ── boletín ── */
-  function paginasTema(t) { var out = []; (t.boletin || []).forEach(function (sec, si) { (sec.cards || []).forEach(function (c, ci) { out.push({ sec: sec, s: si, c: ci, card: c }); }); }); return out; }
+  function paginasTema(t) { var out = []; (t.boletin || []).forEach(function (sec, si) { (sec.cards || []).forEach(function (c, ci) { out.push({ sec: sec, s: si, c: ci, card: c, tr: sec._tr || 0 }); }); }); return out; }
   function pBoletin() {
+    if (ES) return pLectura();
     var t = I.tema[V.tema], pags = paginasTema(t), i = Math.min(V.pag, Math.max(0, pags.length - 1)), pg = pags[i], last = i >= pags.length - 1;
     var leido = S.temas[t.id] && S.temas[t.id].leido;
     V.pagMax = Math.max(V.pagMax || 0, i);
@@ -637,6 +1044,7 @@
   /* ───────────── la jornada ───────────── */
   var J = null;
   function nuevaJornada(modo, opts) {
+    medirRonda(modo, opts && opts.tema);
     J = assign({ modo: modo, slot: 0, barra: R.arranque, cola: [], i: 0, hechos: [], manual: 0, fin: null, cur: null, recientes: [], usados: {},
       salieron: {}, antes: {}, e: null, vencidas: [], escapadas: [] }, opts || {});
     armarCola();
@@ -649,6 +1057,8 @@
       tipos = tiposDesbloqueados();
       var t = I.tema[J.tema];
       pool = shuffle(itemsDe(t.items, tipos));
+      // en Estudio, lo que ya se preguntó al leer no vuelve en la misma ronda (si alcanza con el resto)
+      if (ES && V.lec && V.lec.tema === t.id) { var sinUsar = pool.filter(function (it) { return !V.lec.usados[it.id]; }); if (sinUsar.length >= R.slots) pool = sinUsar; }
       var vig = Object.keys(S.vig).map(function (id) { return I.item[id]; }).filter(function (it) { return it && it._tema !== t.id && tipos.indexOf(it.ty) >= 0 && zonaAbierta(I.zona[it._zona]); });
       antes = shuffle(vig).slice(0, R.deAntes);
       if (antes.length < R.deAntes) {
@@ -662,17 +1072,22 @@
       tipos = tiposPresentados();
       var z = I.zona[J.zona], res = [], resto = [];
       z.temas.forEach(function (o) { res = res.concat(itemsDe(o.reservados, tipos)); resto = resto.concat(itemsDe(o.items, tipos)); });
-      pool = rampa(shuffle(res).concat(shuffle(resto)), R.slots);
+      pool = rampa(shuffle(res).concat(shuffle(resto)), R.slots, cuotasES(R.slots));
     } else if (J.modo === 'zona') {
       tipos = tiposPresentados();
       var zz = I.zona[J.zona], todos = [];
       zz.temas.forEach(function (o) { todos = todos.concat(itemsDe(o.items, tipos)); });
-      pool = rampa(todos.sort(function (a, b) { return peso(b) - peso(a); }), R.slots);
+      pool = rampa(todos.sort(function (a, b) { return peso(b) - peso(a); }), R.slots, cuotasES(R.slots));
     } else {
       tipos = tiposPresentados();
-      pool = rampa(Object.keys(I.item).map(function (k) { return I.item[k]; }).filter(function (it) { return tipos.indexOf(it.ty) >= 0; }).sort(function (a, b) { return peso(b) - peso(a); }), R.slots);
+      pool = rampa(Object.keys(I.item).map(function (k) { return I.item[k]; }).filter(function (it) { return tipos.indexOf(it.ty) >= 0; }).sort(function (a, b) { return peso(b) - peso(a); }), R.slots, cuotasES(R.slots));
     }
-    if (J.modo === 'tema') pool = rampa(pool, R.slots - antes.length);
+    if (J.modo === 'tema') {
+      // en Estudio, reconocer ya se hizo leyendo: el primer tercio es lo de antes y poco más; después, aplicar y escribir
+      // y al menos la mitad de la ronda se responde escribiendo (son las que más sirven para estudiar)
+      var nn = R.slots - antes.length, c0 = Math.max(1, 4 - antes.length), esc2 = Math.min(nn - c0, Math.ceil(R.slots / 2));
+      pool = ES ? rampa(pool, nn, [c0, nn - c0 - esc2, esc2]) : rampa(pool, nn);
+    }
     J.pool = pool.map(function (it) { return it.id; });
     var cola = [], guias = {};
     // la primera jornada viene guiada: una declaración verdadera, una consulta y una falsa
@@ -687,7 +1102,7 @@
     (J.nuevos || []).forEach(function (ty) { var it = pool.filter(function (x) { return x.ty === ty && cola.indexOf(x.id) < 0; })[0]; if (it) { cola.push(it.id); guias[it.id] = ty; } });
     var resto2 = pool.filter(function (it) { return cola.indexOf(it.id) < 0; }).map(function (it) { return it.id; });
     // los de antes, repartidos entre los del día
-    antes.forEach(function (it, k) { if (resto2.indexOf(it.id) < 0 && cola.indexOf(it.id) < 0) { var pos = Math.min(resto2.length, Math.round(R.slots / 3) + k * 2); resto2.splice(pos, 0, it.id); J.antes[it.id] = 1; } });
+    antes.forEach(function (it, k) { if (resto2.indexOf(it.id) < 0 && cola.indexOf(it.id) < 0) { var pos = Math.min(resto2.length, ES ? k : Math.round(R.slots / 3) + k * 2); resto2.splice(pos, 0, it.id); J.antes[it.id] = 1; } });
     J.cola = cola.concat(resto2);
     J.guias = guias;
   }
@@ -707,10 +1122,12 @@
     while (out.length < k && orden.some(function (t) { return porTipo[t].length; })) orden.forEach(function (t) { if (out.length < k && porTipo[t].length) out.push(porTipo[t].shift()); });
     return out;
   }
-  function rampa(lista, n) {
+  // en Estudio, la mitad de cada ronda (o más) se responde escribiendo; en los juegos, un tercio (sin cuotas)
+  function cuotasES(n) { if (!ES) return null; var e = Math.ceil(n / 2), r = Math.max(1, Math.round(n * 0.15)); return [r, n - e - r, e]; }
+  function rampa(lista, n, cuotas) {
     var tramos = [[], [], []];
     lista.forEach(function (it) { var d = dificultad(it); tramos[d < 1.5 ? 0 : d < 2.5 ? 1 : 2].push(it); });
-    var c = Math.round(n / 3), cuota = [n - 2 * c, c, c], elegidos = [];
+    var c = Math.round(n / 3), cuota = cuotas || [n - 2 * c, c, c], elegidos = [];
     for (var b = 0; b < 3; b++) elegidos[b] = tomar(tramos[b], cuota[b]);
     var quedan = function (b) { return tramos[b].filter(function (it) { return elegidos[b].indexOf(it) < 0; }); };
     var falta = n - elegidos[0].length - elegidos[1].length - elegidos[2].length;
@@ -740,7 +1157,7 @@
     var rol = it.ty === 'pregunta' ? 'consultan' : it.ty === 'caso' ? 'casos' : 'pasan';
     var guia = J.guias[id] || null;
     var nueva = MZ ? encuentro(id, it, guia) : true;
-    var c = { id: id, it: it, rol: rol, guia: guia, fase: 'atiende', viajero: MZ ? J.e.img : viajero(rol), dice: nueva ? pick(ROL[rol].saludo) : null };
+    var c = { id: id, it: it, rol: rol, guia: guia, fase: 'atiende', viajero: ES ? null : MZ ? J.e.img : viajero(rol), dice: ES ? null : nueva ? pick(ROL[rol].saludo) : null };
     if (it.ty === 'pregunta') {
       c.modoG = usaGlosario(it, it.k);
       c.orden = shuffle(it.o.map(function (_, k) { return k; }));
@@ -828,6 +1245,11 @@
 
   /* ── el turno en pantalla ── */
   function barraHTML() {
+    if (ES) {   // los errores: tres marcas; a la tercera se repite
+      var er = R.max - J.barra, pips = '';
+      for (var q = 0; q < R.max; q++) pips += '<i' + (q < er ? ' class="x"' : '') + '></i>';
+      return '<div class="barra errores" role="meter" aria-label="Errores" aria-valuemin="0" aria-valuemax="' + R.max + '" aria-valuenow="' + er + '"><span class="lbl">Errores</span><span class="pips">' + pips + '</span></div>';
+    }
     var pct = Math.max(0, Math.min(100, J.barra / R.max * 100)), lin = R.linea / R.max * 100;
     var cls = J.barra >= R.linea ? 'alta' : J.barra <= R.max * 0.25 ? 'baja' : 'media';
     return '<div class="barra ' + cls + '" role="meter" aria-label="' + esc(N.confianza) + '" aria-valuemin="0" aria-valuemax="' + R.max + '" aria-valuenow="' + J.barra + '"><span class="lbl">' + esc(N.confianza) + '</span><div class="track"><i style="width:' + pct + '%"></i><b style="left:' + lin + '%"></b></div></div>';
@@ -835,6 +1257,7 @@
   function relojHTML() {
     var ticks = ''; for (var k = 0; k < R.slots; k++) ticks += '<i' + (k < J.slot ? ' class="ya"' : '') + '></i>';
     // en la mazmorra, la antorcha: los tramos que quedan
+    if (ES) return '<div class="reloj cuenta" aria-label="Pregunta ' + Math.min(R.slots, J.slot + 1) + ' de ' + R.slots + '"><b>' + Math.min(R.slots, J.slot + 1) + '</b><small>de ' + R.slots + '</small><span class="ticks">' + ticks + '</span></div>';
     if (MZ) return '<div class="reloj antorcha" aria-label="Antorcha: quedan ' + Math.max(0, R.slots - J.slot) + ' tramos">' + icon('torch') + '<b>' + Math.max(0, R.slots - J.slot) + '</b><span class="ticks">' + ticks + '</span></div>';
     return '<div class="reloj">' + icon('clock') + '<b>' + hora(J.slot) + '</b><span class="ticks">' + ticks + '</span></div>';
   }
@@ -848,8 +1271,8 @@
     var c = J.cur, cerrado = J.modo === 'integradora';
     var top = '<header id="top" class="turno"><button class="ib" data-act="volver" aria-label="Salir">' + icon('x') + '</button>' +
       '<div class="tt"><p>' + esc(tituloTurno()) + '</p>' + relojHTML() + barraHTML() + '</div>' +
-      botonSonido() + '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : TX.costoCorto) + '</small></button></header>';
-    var v = c ? { src: c.viajero.src, px: c.viajero.px, alt: c.viajero.alt, dice: c.fase === 'atiende' ? c.dice : null, sale: c.fase === 'resuelto' ? (c.salida || 'pasa') : null } : null;
+      botonSonido() + '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : ES && J.manual ? 'usado' : TX.costoCorto) + '</small></button></header>';
+    var v = c && c.viajero ? { src: c.viajero.src, px: c.viajero.px, alt: c.viajero.alt, dice: c.fase === 'atiende' ? c.dice : null, sale: c.fase === 'resuelto' ? (c.salida || 'pasa') : null } : null;
     var abre = !J.abrio; J.abrio = true;
     if (abre) { sfx('enciende'); sfx('persiana-sube', null, 1.0); }
     // en la mazmorra la escena es la misma mientras dura la criatura: los golpes se animan sin volver a dibujarla
@@ -860,8 +1283,8 @@
     var libre = c && c.fase === 'resuelto' && (!MZ || (J.e && J.e.fin));
     var desk = c ? escritorio(c) : '';   // antes del costado: ahí se decide la nota del tutorial
     // al abrir, el papel llega con el primero de la fila, cuando ya subió la persiana
-    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: k, plano: plano, mini: MZ ? '' : miniPlanilla() }) + costado() +
-      '<main class="turno"><section class="desk scroll' + (libre ? ' libre' : '') + (abre ? ' llega' : '') + '">' + desk + '</section></main>';
+    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: k, plano: plano, mini: MZ || ES ? '' : miniPlanilla() }) + costado() +
+      '<main class="turno"><section class="desk scroll' + (libre ? ' libre' : '') + (abre && !ES ? ' llega' : '') + '">' + desk + '</section></main>';
   }
   var GUIA;
   GUIA = {
@@ -882,13 +1305,22 @@
     papeles: function () { return 'La primera inscripción es la de referencia. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '; si coinciden, ' + N.aprobar.toUpperCase() + '.'; },
     manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero cada consulta te cuesta un tramo de antorcha. ' + (conCostado() ? 'Al costado' : 'Arriba, a la derecha de la escena,') + ' está el plano ' + del('zona') + '.'; }
   };
+  if (ES) GUIA = {
+    verdadera: function () { return 'Es una afirmación. Comparala con lo que leíste: si todo es correcto, elegí ' + N.aprobar.toUpperCase() + '.'; },
+    pregunta: function () { return 'Elegí la respuesta correcta y tocá Responder.'; },
+    falsa: function () { return 'Algo de esta afirmación está mal. Tocá la parte falsa (lo subrayado se puede marcar) y elegí ' + N.rechazar.toUpperCase() + '.'; },
+    formulario: function () { return 'Al texto le faltan partes. Tocá cada hueco, elegí lo que corresponde y completalo.'; },
+    caso: function () { return 'Es una situación concreta. Elegí el concepto que la explica.'; },
+    papeles: function () { return 'La primera ficha es la de referencia. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '; si coinciden, ' + N.aprobar.toUpperCase() + '.'; },
+    manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero una sola vez por ' + min1(N.ventanilla) + '.'; }
+  };
   function nota(texto, aparte) { return '<div class="nota">' + icon('letter') + '<p>' + fmt(texto) + (aparte ? ' <em>' + esc(aparte) + '</em>' : '') + '</p></div>'; }
   function escritorio(c) {
     var it = c.it, h = '';
     // la nota del tutorial se decide una vez por encuentro y queda hasta que pasa el siguiente (en la compu va al
     // costado, para no quitarle lugar al papel)
     if (c.nota === undefined) {
-      if (c.guia) c.nota = { t: GUIA[c.guia](), a: 'Esta no cuenta para ' + lo('confianza') + '.' };
+      if (c.guia) c.nota = { t: GUIA[c.guia](), a: ES ? 'Esta no cuenta.' : 'Esta no cuenta para ' + lo('confianza') + '.' };
       else if (J.tutorial && !S.guias.manual && J.i >= 3) { c.nota = { t: GUIA.manual() }; S.guias.manual = Date.now(); guardar(); }
       else c.nota = null;
     }
@@ -905,12 +1337,12 @@
   function sellos(c, puedeRechazar) {
     return '<div class="sellos"><button class="sello ok" data-act="aprobar">' + icon('check') + ' ' + esc(N.aprobar) + tecla(TECLA.aprobar) + '</button>' +
       '<button class="sello no" data-act="rechazar"' + (puedeRechazar ? '' : ' disabled') + '>' + icon('x') + ' ' + esc(N.rechazar) + tecla(TECLA.rechazar) + '</button></div>' +
-      (puedeRechazar ? '' : '<p class="ayuda">Para ' + (MZ ? 'elegir ' : 'sellar ') + esc(N.rechazar.toUpperCase()) + ', primero tocá la parte que está mal.</p>');
+      (puedeRechazar ? '' : '<p class="ayuda">Para ' + (MZ || ES ? 'elegir ' : 'sellar ') + esc(N.rechazar.toUpperCase()) + ', primero tocá la parte que está mal.</p>');
   }
   function tecla(t) { return '<kbd class="tecla" aria-hidden="true">' + esc(t.toUpperCase()) + '</kbd>'; }
   function estampa(c) { return c.fase === 'resuelto' ? '<div class="estampa ' + (c.ok ? 'si' : 'no') + '">' + esc(c.estampa) + '</div>' : ''; }
   function dPregunta(c, res) {
-    var it = c.it, h = '<article class="papel consulta">' + estampa(c) + '<div class="ph">' + (MZ ? 'Pregunta' : 'Consulta') + '</div><p class="q">' + fmt(it.q) + '</p>';
+    var it = c.it, h = '<article class="papel consulta">' + estampa(c) + '<div class="ph">' + (MZ || ES ? 'Pregunta' : 'Consulta') + '</div><p class="q">' + fmt(it.q) + '</p>';
     if (c.modoG) {
       if (res) h += '<p class="resp">Respondiste: <b>' + esc(c.txt || '—') + '</b></p>';
       else h += glosarioInput(c.txt, c.sel) ;
@@ -938,7 +1370,7 @@
   }
   function dAfirmacion(c, res) {
     var it = c.it, mal = (it.s || []).findIndex(star);
-    var h = '<article class="papel declaracion">' + estampa(c) + '<div class="ph">' + (MZ ? 'Afirmación' : 'Declaración') + '</div><p class="decl">' + it.s.map(function (s, k) {
+    var h = '<article class="papel declaracion">' + estampa(c) + '<div class="ph">' + (MZ || ES ? 'Afirmación' : 'Declaración') + '</div><p class="decl">' + it.s.map(function (s, k) {
       var cls = 'seg';
       if (res) { if (k === mal) cls += ' falsa'; else if (k === c.marca) cls += ' marcada-mal'; }
       else if (k === c.marca) cls += ' marcada';
@@ -964,7 +1396,7 @@
       h += '<div class="elegir"><p class="ayuda">Hueco ' + (c.activo + 1) + ' de ' + c.huecos.length + ':</p>' +
         (hu.g ? glosarioInput(hu.txt, hu.gsel) : '<div class="opciones">' + hu.orden.map(function (j) { return '<button class="op' + (hu.sel === j ? ' sel' : '') + '" data-act="hop" data-k="' + j + '">' + fmt(clean(b[j])) + '</button>'; }).join('') + '</div>') + '</div>';
       var listo = c.huecos.every(function (x) { return x.g ? !!x.gsel : x.sel !== null; });
-      h += '<div class="acciones"><button class="btn pri" data-act="sellar"' + (listo ? '' : ' disabled') + '>' + icon(MZ ? 'sword' : 'stamp') + ' ' + esc(TX.sellarForm) + '</button></div>';
+      h += '<div class="acciones"><button class="btn pri" data-act="sellar"' + (listo ? '' : ' disabled') + '>' + icon(MZ ? 'sword' : ES ? 'check' : 'stamp') + ' ' + esc(TX.sellarForm) + '</button></div>';
     }
     return h;
   }
@@ -973,13 +1405,13 @@
   function dCaso(c, res) {
     var it = c.it;
     var h = '<article class="papel caso">' + estampa(c) + '<div class="ph">' + esc(it.titulo || 'Situación') + '</div><p>' + fmt(it.text) + '</p>' + (it.q ? '<p class="q">' + fmt(it.q) + '</p>' : '') + '</article>';
-    h += '<p class="ayuda">¿A qué ' + esc(min1(N.puerta)) + ' lo mandás?</p><div class="puertas">' + c.orden.map(function (id) {
+    h += '<p class="ayuda">' + (ES ? '¿Qué concepto lo explica?' : '¿A qué ' + esc(min1(N.puerta)) + ' lo mandás?') + '</p><div class="puertas">' + c.orden.map(function (id) {
       var co = I.concepto[id] || { name: id }, cls = '';
       if (res) cls = id === it.puerta ? ' correcta' : id === c.sel ? ' mal' : ' apagada';
       else if (id === c.sel) cls = ' sel';
-      return '<button class="puerta' + cls + '" data-act="puerta" data-id="' + esc(id) + '"' + (res ? ' disabled' : '') + '>' + icon('door') + '<span>' + esc(co.name) + '</span></button>';
+      return '<button class="puerta' + cls + '" data-act="puerta" data-id="' + esc(id) + '"' + (res ? ' disabled' : '') + '>' + icon(ES ? 'star' : 'door') + '<span>' + esc(co.name) + '</span></button>';
     }).join('') + '</div>';
-    if (!res) h += '<div class="acciones"><button class="btn pri" data-act="derivar"' + (c.sel === null ? ' disabled' : '') + '>Mandar a ' + (G.puerta === 'm' ? 'ese ' : 'esa ') + esc(min1(N.puerta)) + '</button></div>';
+    if (!res) h += '<div class="acciones"><button class="btn pri" data-act="derivar"' + (c.sel === null ? ' disabled' : '') + '>' + (ES ? 'Elegir ese concepto' : 'Mandar a ' + (G.puerta === 'm' ? 'ese ' : 'esa ') + esc(min1(N.puerta))) + '</button></div>';
     return h;
   }
   function dPapeles(c, res) {
@@ -987,7 +1419,7 @@
     ['a', 'b'].forEach(function (d) { (it[d] && it[d].campos || []).forEach(function (cp, k) { if (star(cp[1])) { malDoc = d; malK = k; } }); });
     var doc = function (d) {
       var D = it[d] || { campos: [] };
-      return '<article class="papel doc' + (D.fijo ? ' ficha' : '') + '">' + (d === 'b' ? estampa(c) : '') + '<div class="ph">' + esc(D.titulo || (MZ ? (d === 'a' ? 'Primera inscripción' : 'Segunda inscripción') : (d === 'a' ? 'Documento' : 'Declaración'))) + '</div><dl>' + D.campos.map(function (cp, k) {
+      return '<article class="papel doc' + (D.fijo ? ' ficha' : '') + '">' + (d === 'b' ? estampa(c) : '') + '<div class="ph">' + esc(D.titulo || (MZ ? (d === 'a' ? 'Primera inscripción' : 'Segunda inscripción') : ES ? (d === 'a' ? 'Ficha de referencia' : 'Para cotejar') : (d === 'a' ? 'Documento' : 'Declaración'))) + '</div><dl>' + D.campos.map(function (cp, k) {
         var m = d + k, cls = 'campo';
         // el papel fijo es la ficha de referencia: no se marca (el error, si hay, está en el otro)
         if (D.fijo) return '<div class="campo fijo"><dt>' + esc(cp[0]) + '</dt><dd>' + fmt(clean(cp[1])) + '</dd></div>';
@@ -1010,7 +1442,7 @@
       else ok = c.sel !== null && star(it.o[c.sel]);
       var correcta = clean(it.o.filter(star)[0] || '');
       msg = ok ? TX.bien + '.' : TX.mal + ': la respuesta era «' + correcta + '».';
-      c.estampa = MZ ? golpe() : ok ? 'Respondido' : 'Multa';
+      c.estampa = MZ ? golpe() : ES ? (ok ? 'Bien' : 'Error') : ok ? 'Respondido' : 'Multa';
     } else if (it.ty === 'afirmacion' || it.ty === 'papeles') {
       var malIdx = it.ty === 'afirmacion' ? (it.s || []).findIndex(star) : null, malKey = null;
       if (it.ty === 'papeles') ['a', 'b'].forEach(function (d) { (it[d] && it[d].campos || []).forEach(function (cp, k) { if (star(cp[1])) malKey = d + k; }); });
@@ -1023,6 +1455,11 @@
         else if (!falsa) msg = 'Zarpazo: ' + (it.ty === 'papeles' ? 'las dos coincidían.' : 'era cierto.');
         else if (ok) msg = 'Lo desenmascaraste: era ' + ment + '.';
         else msg = 'Zarpazo: era falso, pero el error estaba en otra parte.';
+      } else if (ES) {
+        if (accion === 'aprobar') msg = ok ? 'Correcto: ' + (it.ty === 'papeles' ? 'las dos coinciden.' : 'era verdadera.') : 'Error: había ' + ment + '.';
+        else if (!falsa) msg = 'Error: ' + (it.ty === 'papeles' ? 'las dos coincidían.' : 'era verdadera.');
+        else if (ok) msg = 'Bien visto: había ' + ment + '.';
+        else msg = 'Error: era falsa, pero lo que estaba mal era otra parte.';
       } else {
         if (accion === 'aprobar') msg = ok ? 'Correcto: ' + (it.ty === 'papeles' ? 'los papeles coinciden.' : 'la declaración era verdadera.') : 'Multa: dejaste pasar a ' + ment + '.';
         else if (!falsa) msg = 'Multa: ' + (it.ty === 'papeles' ? 'los papeles coincidían.' : 'la declaración era verdadera.');
@@ -1035,12 +1472,12 @@
       c.accion = accion;
     } else if (it.ty === 'formulario') {
       ok = c.huecos.every(function (hu, k) { return huecoOk(it, k, hu); });
-      msg = MZ ? (ok ? 'Le diste: la inscripción quedó completa.' : 'Zarpazo: la inscripción quedó mal completada.') : ok ? 'Formulario en regla.' : 'Multa: el formulario quedó mal completado.';
-      c.estampa = MZ ? golpe() : ok ? 'Sellado' : 'Multa';
+      msg = MZ ? (ok ? 'Le diste: la inscripción quedó completa.' : 'Zarpazo: la inscripción quedó mal completada.') : ES ? (ok ? 'Correcto: quedó completo.' : 'Error: quedó mal completado.') : ok ? 'Formulario en regla.' : 'Multa: el formulario quedó mal completado.';
+      c.estampa = MZ ? golpe() : ES ? (ok ? 'Bien' : 'Error') : ok ? 'Sellado' : 'Multa';
     } else if (it.ty === 'caso') {
       ok = c.sel === it.puerta;
-      msg = ok ? (MZ ? 'Le diste: era esa ' + min1(N.puerta) + '.' : 'Bien derivado.') : TX.mal + ': le correspondía «' + ((I.concepto[it.puerta] || {}).name || it.puerta) + '».';
-      c.estampa = MZ ? golpe() : ok ? 'Derivado' : 'Multa';
+      msg = ok ? (MZ ? 'Le diste: era esa ' + min1(N.puerta) + '.' : ES ? 'Correcto: era ese concepto.' : 'Bien derivado.') : TX.mal + ': le correspondía «' + ((I.concepto[it.puerta] || {}).name || it.puerta) + '».';
+      c.estampa = MZ ? golpe() : ES ? (ok ? 'Bien' : 'Error') : ok ? 'Derivado' : 'Multa';
       c.salida = 'pasa';
     }
     c.ok = ok; c.msg = msg; c.detalle = detalle; c.fase = 'resuelto';
@@ -1060,6 +1497,8 @@
     if (!ok) S.vig[it.id] = Date.now(); else if (S.vig[it.id] && !c.guia) delete S.vig[it.id];
     J.hechos.push({ id: it.id, ok: ok, guia: !!c.guia, falsa: falsa, tipo: it.tipo || null, accion: c.accion || null, slot: slot0 });
     if (c.guia === 'falsa') S.guias.inicio = Date.now();
+    // el mapa: el concepto queda dominado si se acertó en la ronda, y flojo si lo último fue un error
+    if (ES) marcarCon(it.c || it.puerta, ok ? 'd' : 'x');
     // la criatura: el golpe o el zarpazo; si se queda sin vida cae, y si terminan sus golpes con vida, se escapa
     if (MZ && J.e) {
       var e = J.e;
@@ -1142,10 +1581,16 @@
     else if (repaso) { titulo = 'Repaso terminado'; sub = J.barra >= R.linea ? (MZ ? 'Saliste' : 'Cerraste') + ' arriba de la línea.' : (MZ ? 'Saliste' : 'Cerraste') + ' abajo de la línea: lo fallado vuelve primero la próxima vez.'; cls = J.barra >= R.linea ? 'bien' : 'medio'; }
     else if (J.aprobada) { titulo = J.modo === 'integradora' ? may1(lo('integradora')) + ' ' + VB.part + ao('integradora') : N.jornada + ' ' + VB.part + ao('jornada'); sub = J.modo === 'integradora' ? (MZ ? 'Te ganaste ' : 'Se te otorga ') + lo('permiso') + '.' : (MZ ? 'Saliste' : 'Cerraste') + ' arriba de la línea.'; cls = 'bien'; }
     else { titulo = 'No llegaste a la línea'; sub = cuando + ' tu ' + min1(N.confianza) + ' estaba abajo de la línea. Repetís ' + cual + '.'; cls = 'medio'; }
+    if (ES) {
+      var er = mal === 1 ? '1 error' : mal + ' errores', sg = J.zona && I.zona[J.zona] ? I.zonas[I.zona[J.zona].i + 1] : null;
+      if (J.fin === 'degradado') { titulo = R.max + ' errores'; sub = 'Llegaste a ' + R.max + ' errores antes de terminar. Se repite ' + cual + '.'; }
+      else if (repaso) sub = 'Terminaste con ' + er + '.';
+      else if (J.aprobada) sub = J.modo === 'integradora' ? 'Terminaste con ' + er + '.' + (sg && sg.ok ? ' Se abre ' + lo('zona') + ' ' + roman(sg.num) + '.' : '') : 'Terminaste ' + lo('ventanilla') + ' con ' + er + '.';
+    }
     var atrap = {}, pasados = {};
     hechos.forEach(function (h) { if (h.falsa && h.tipo) { if (h.ok) atrap[h.tipo] = (atrap[h.tipo] || 0) + 1; else if (h.accion === 'aprobar') pasados[h.tipo] = (pasados[h.tipo] || 0) + 1; } });
     var lista = function (o) { return Object.keys(o).map(function (k) { return o[k] + ' ' + (o[k] === 1 ? sinArt(MENT[k]) : MENTP[k]); }).join(', '); };
-    var ment = (Object.keys(atrap).length ? '<p>' + icon('check', 'mini') + (MZ ? ' Desenmascaraste: ' : ' Atrapaste: ') + esc(lista(atrap)) + '.</p>' : '') + (Object.keys(pasados).length ? '<p>' + icon('x', 'mini') + (MZ ? ' Te engañaron: ' : ' Se te pasaron: ') + esc(lista(pasados)) + '.</p>' : '');
+    var ment = (Object.keys(atrap).length ? '<p>' + icon('check', 'mini') + (MZ ? ' Desenmascaraste: ' : ES ? ' Detectaste: ' : ' Atrapaste: ') + esc(lista(atrap)) + '.</p>' : '') + (Object.keys(pasados).length ? '<p>' + icon('x', 'mini') + (MZ ? ' Te engañaron: ' : ' Se te pasaron: ') + esc(lista(pasados)) + '.</p>' : '');
     // en la mazmorra: qué criaturas (conceptos) cayeron y cuáles se escaparon
     var nombres = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k && I.concepto[c]; }).map(function (c) { return '<li>' + esc(I.concepto[c].name) + '</li>'; }).join(''); };
     // una que se escapó y después cayó en la misma incursión cuenta solo como vencida
@@ -1166,9 +1611,9 @@
     else if (p) botones += '<button class="btn pri" data-act="continuar">Seguir: ' + esc(etiquetaPaso(p)) + '</button>';
     else if (repaso) botones += '<button class="btn pri" data-act="repetir">Otro repaso</button>';
     botones += '<button class="btn" data-act="a-zona">' + (J.zona || J.tema ? 'Volver ' + esc(al('zona')) : 'Volver al inicio') + '</button>';
-    var nuevoTipo = J.desbloqueo ? '<p class="nuevo">' + icon('letter', 'mini') + ' Desde ' + esc(prox('jornada')) + ' llega un tipo nuevo de encuentro.</p>' : '';
+    var nuevoTipo = J.desbloqueo ? '<p class="nuevo">' + icon('letter', 'mini') + ' Desde ' + esc(prox('jornada')) + (ES ? ' aparece un tipo nuevo de pregunta.' : ' llega un tipo nuevo de encuentro.') + '</p>' : '';
     var unicas = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k; }).length; };
-    var cifras = MZ ? [[unicas(J.vencidas), 'vencidas'], [bien, 'golpes'], [mal, 'zarpazos'], [J.manual, 'consultas']] : [[hechos.length, 'atendidos'], [bien, 'aciertos'], [mal, 'errores'], [J.manual, 'consultas']];
+    var cifras = MZ ? [[unicas(J.vencidas), 'vencidas'], [bien, 'golpes'], [mal, 'zarpazos'], [J.manual, 'consultas']] : [[hechos.length, ES ? 'preguntas' : 'atendidos'], [bien, 'aciertos'], [mal, 'errores'], [J.manual, 'consultas']];
     return '<header id="top"><div class="tt"><p>' + esc(TX.parte) + ' · ' + esc(tituloTurno()) + '</p><h1>' + esc(titulo) + '</h1></div></header>' +
       lado({}) + costado() + '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
       '<div class="cifras">' + cifras.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
@@ -1230,6 +1675,16 @@
     if (desdeTurno && J && V.pantalla === 'turno') {
       if (J.modo === 'integradora') { capa('<div class="dlg"><p>' + esc(may1(lo('manual'))) + ' está cerrad' + ao('manual') + ' durante ' + esc(lo('integradora')) + '.</p><div class="acciones"><button class="btn pri" data-act="capa-cerrar">Entendido</button></div></div>'); return; }
       if (J.cur && J.cur.fase === 'resuelto') { V.manualTab = 'reglamento'; manual(tid || J.cur.it._tema, sec); return; }
+      if (ES) {
+        if (J.manual >= 1) { capa('<div class="dlg"><p>Ya abriste ' + esc(lo('manual')) + ' en esta ' + esc(min1(N.ventanilla)) + '. Se puede una sola vez.</p><div class="acciones"><button class="btn pri" data-act="capa-cerrar">Entendido</button></div></div>'); return; }
+        confirmar(may1(lo('manual')) + ' se puede abrir **una sola vez** por ' + min1(N.ventanilla) + '. ¿L' + ao('manual') + ' abrís ahora?', 'Abrir', 'Mejor no', function () {
+          J.manual += 1; (J.consultas || (J.consultas = [])).push(J.slot);
+          render();
+          V.manualTab = 'reglamento';
+          manual(tid || (J.modo === 'tema' ? J.tema : null), sec);
+        });
+        return;
+      }
       confirmar('Consultar ' + lo('manual') + ' te cuesta **' + TX.costo + '**' + (MZ ? ' (te quedan ' + Math.max(0, R.slots - J.slot) + ')' : ' del turno (ahora son las ' + hora(J.slot) + ')') + '. ¿L' + ao('manual') + ' abrís?', 'Abrir (' + TX.costoCorto + ')', 'Mejor no', function () {
         (J.consultas || (J.consultas = [])).push(J.slot);
         J.slot += 1; J.manual += 1;
@@ -1259,12 +1714,20 @@
   function empezarTema(tid) {
     var t = I.tema[tid];
     V.tema = tid; V.zona = t.zona; V.pag = 0; V.pagMax = 0;
+    if (ES) {
+      V.lec = lecturaArmar(t);
+      // una lectura larga que quedó a medias se retoma en el tramo al que se había llegado
+      var st = S.temas[tid];
+      if (st && !st.leido && !st.ok && st.tr > 0) { var k0 = paginasTema(t).findIndex(function (pg) { return pg.tr === st.tr; }); if (k0 > 0) { V.pag = k0; V.pagMax = k0; } }
+    }
     ir('boletin');
   }
   function abrirVentanilla() {
     var t = I.tema[V.tema];
     var st = S.temas[t.id] || (S.temas[t.id] = { intentos: 0 });
-    st.leido = st.leido || Date.now(); guardar();
+    st.leido = st.leido || Date.now();
+    if (ES) t.conceptos.forEach(function (c) { marcarCon(c.id, 'l'); });
+    guardar();
     nuevaJornada('tema', { tema: t.id, zona: t.zona });
     arrancar();
   }
@@ -1344,6 +1807,13 @@
       case 'bol-abrir': archivarLectura(abrirVentanilla); break;
       case 'bol-ir': V.pag = +b.getAttribute('data-pag') || 0; render(); var bs = app.querySelector('main.scroll'); if (bs) bs.scrollTop = 0; break;
       case 'ver-fila': verFila(b.getAttribute('data-id')); break;
+      case 'chk-vf': lecResponder(b.getAttribute('data-id'), +b.getAttribute('data-v')); break;
+      case 'chk-op': lecResponder(b.getAttribute('data-id'), +b.getAttribute('data-k')); break;
+      // el mapa: un tema acerca la vista (o la aleja, si ya estaba abierto); el centro muestra toda la unidad
+      case 'mapa-tema': var mt = I.tema[b.getAttribute('data-t')]; if (mt && temaVisitado(mt)) { sfx('tic'); V.mapaVer = V.mapaAb === mt.id ? 'todo' : mt.id; render(); } break;
+      case 'mapa-todo': sfx('tic'); V.mapaVer = V.mapaAb ? 'todo' : null; render(); break;
+      case 'ficha': sfx('pagina'); abrirFicha(b.getAttribute('data-c')); break;
+      case 'ficha-leer': cerrarCapa(); V.manualTab = 'reglamento'; manual(b.getAttribute('data-t')); break;
       case 'planilla': sfx('pagina'); abrirPlanilla(); break;
       case 'manual': abrirManual(V.pantalla === 'turno'); break;
       case 'man-tab': V.manualTab = b.getAttribute('data-tab'); manual(V.manualTema); break;
@@ -1412,6 +1882,11 @@
         return;
       }
     }
+    if (ES && V.pantalla === 'boletin') {
+      if (key === TECLA.aprobar && tocar('.chk [data-v="1"]')) return hecho();
+      if (key === TECLA.rechazar && tocar('.chk [data-v="0"]')) return hecho();
+      if (/^[1-9]$/.test(k)) { var cs = [].filter.call(app.querySelectorAll('.chk [data-act="chk-op"]'), visible); if (cs[+k - 1]) { cs[+k - 1].click(); hecho(); } return; }
+    }
     if (key === 'm' && tocar('#top [data-act="manual"]')) return hecho();
     if (k === 'ArrowRight' && tocar('[data-act="bol-sig"], [data-act="pro-sig"]')) return hecho();
     if (k === 'ArrowLeft' && tocar('[data-act="bol-ant"], [data-act="pro-ant"]')) return hecho();
@@ -1472,6 +1947,7 @@
     app = document.getElementById('app'); layer = document.getElementById('layer');
     cargar();
     indexar();
+    if (ES) document.documentElement.classList.add('estudio');
     app.addEventListener('click', onClick); layer.addEventListener('click', onClick);
     app.addEventListener('input', onInput); layer.addEventListener('input', onInput); layer.addEventListener('change', onChange);
     document.addEventListener('keydown', onKey);
@@ -1482,7 +1958,7 @@
     var armado = conCostado(), espera = 0;
     window.addEventListener('resize', function () {
       cancelAnimationFrame(espera);
-      espera = requestAnimationFrame(function () { if (conCostado() !== armado) { armado = conCostado(); if (layer.className !== 'on') render(); } ajustarPapel(); });
+      espera = requestAnimationFrame(function () { if (conCostado() !== armado) { armado = conCostado(); if (layer.className !== 'on') render(); } ajustarPapel(); if (ES) mapaAnimar(); });
     });
     try { history.replaceState({ p: 'inicio' }, ''); history.pushState({ p: 'inicio' }, ''); } catch (e) { /* */ }
     if (!S.prologo) { V.pantalla = 'prologo'; V.prologo = 0; }
@@ -1519,6 +1995,19 @@
       }
     },
     siguiente: function () { siguiente(); },
+    // Estudio: responde bien (true) o mal (false) las preguntas de la página de lectura que está en pantalla
+    lectura: function (bien) {
+      var t = I.tema[V.tema], n = 0; if (!t || !V.lec || V.pantalla !== 'boletin') return 0;
+      for (var g = 0; g < 6; g++) {
+        var pags = lecPaginas(t), pg = pags[Math.min(V.pag, pags.length - 1)], ch = pg && pg.checks.filter(function (x) { return !V.lec.resp[x.id]; })[0];
+        if (!ch) break;
+        lecResponder(ch.id, ch.kind === 'vf' ? (ch.verdad === bien ? 1 : 0) : ch.o.findIndex(function (o) { return star(o) === bien; }));
+        n++;
+      }
+      return n;
+    },
+    lec: function () { return V.lec; }, paginasLectura: function () { var t = I.tema[V.tema]; return t && V.lec ? lecPaginas(t).length : 0; },
+    ficha: function (cid) { abrirFicha(cid); }, estudio: ES,
     ir: function (p, o) { ir(p, o); },
     empezarTema: empezarTema, abrirVentanilla: abrirVentanilla, integradora: integradora, repasoFinal: repasoFinal, repasoZona: repasoZona,
     memos: function () { return colaMemos.length; }, cerrarMemos: function () { while (colaMemos.length) memoOk(); },

@@ -1,2315 +1,7543 @@
-/* Zona I · ¿Cómo eligen los orientados?
-   Cada tema es un turno corto (3 o 4 secciones del apunte): su boletín y sus encuentros. Material: resumen de OVO,
-   págs. 12 a 17. Las segundas mitades empiezan con «Para retomar», lo que hace falta de la primera.
-   Marcas del boletín: ==idea fuerza==, **negrita**, [[clave|texto]] abre el glosario. */
+/* Unidad 1 de OVO. Generado por armar-zonas.js desde temas/u1-*.js: no editar a mano. */
 CURSO.addZona({
-  id: 'z1',
-  temas: [
+ "id": "z1",
+ "temas": [
+  {
+   "id": "u1-ovo",
+   "title": "Qué es la OVO",
+   "frase": "porque acompaña a elegir",
+   "idea": "La OVO es un campo de intervención que genera las mejores condiciones para elegir, en el cruce del sujeto, la escuela y el trabajo, y no es neutral: apuesta por el sujeto.",
+   "tramos": [
     {
-      id: 'z1-familia-1',
-      title: 'La familia como sistema',
-      idea: 'La familia es un sistema con reglas y mandatos que atraviesan tres generaciones.',
-      conceptos: [
-        { id: 'c-disfuncion', name: 'Situación paradojal', autor: 'raposo' },
-        { id: 'c-mandato', name: 'Mandato histórico', autor: 'raposo' },
-        { id: 'c-contradiccion', name: 'Convertir en contradicción', autor: 'raposo' }
-      ],
-      boletin: [
-        {
-          title: 'Enfoque sistémico',
-          p: 12,
-          cards: [
-            [
-              'Trabaja con la Teoría General de los Sistemas, la Teoría de la Comunicación y la de las Relaciones Interpersonales. Sus premisas:',
-              {
-                ul: [
-                  '==La familia es un [[sistema_abierto|sistema abierto]], con historia y código propios.==',
-                  'Las conductas de sus miembros se determinan mutuamente.',
-                  'La organización se sostiene en reglas de relación y sistemas de creencias con anclaje histórico.',
-                  'La secuencia “enferma” es parte de una cadena de conductas interrelacionadas.'
-                ]
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Disfunción y paradoja',
-          p: 12,
-          cards: [
-            [
-              'Una familia crece cuando sus miembros pueden diferenciarse. Cuando entra o sale un miembro (nacimientos, muertes, adolescencia, casamientos) debe ==renegociar sus reglas sin perder las que hacen a su identidad==. Si no puede, queda en una [[paradoja|situación paradojal]]: necesita cambiar y, a la vez, mantener su organización. ==El síntoma de un miembro lo denuncia.=='
-            ],
-            [
-              'La adolescencia es especialmente crítica porque ==el hijo funciona en sistemas que los padres no controlan==, y eso pone a prueba las creencias familiares. Ejemplo típico: el hijo que fue mediador del conflicto de sus padres y, al crecer, no puede salir al mundo sin que todos vivan la amenaza de una catástrofe.'
-            ]
-          ]
-        },
-        {
-          title: 'El mandato histórico',
-          p: 12,
-          cards: [
-            [
-              'Se piensa en ==al menos tres generaciones==. Cada miembro trae modelos relacionales de su familia de origen, que reaparecen: son las [[transferencias|transferencias relacionales dominantes]] (con Loketek). Son necesarias porque dan identidad, pero algunas toman fuerza de [[mandato|mandato]]:',
-              { quote: 'Un imperativo que no puede ser desobedecido.' },
-              'En las familias rígidas, ==desobedecer es quedar excluido==: el que lo hace pasa a ser “el enfermo, el loco, el incompetente”.'
-            ],
-            [
-              { h: 'Casos para aplicar' },
-              {
-                kase: {
-                  name: 'Javier',
-                  meta: '18 años',
-                  text: 'Sus dos abuelos fundaron “imperios” en rubros distintos y cada rama espera que ocupe su lugar. No puede elegir uno sin traicionar al otro, ni tener éxito en algo distinto.'
-                }
-              },
-              {
-                kase: {
-                  name: 'Pablo',
-                  meta: '15 años',
-                  text: 'Se fuga y roba. ==En su rebeldía obedece==: hace las cosas “por su cuenta”, como su padre, y le da a la madre ocasión de sacrificarse, como las mujeres de su familia.'
-                }
-              }
-            ]
-          ]
-        },
-        {
-          title: 'De la paradoja a la contradicción',
-          p: 13,
-          cards: [
-            [
-              'El conflicto de todo adolescente es ==“poder ser un individuo sin dejar de pertenecer a su familia”==. Someterse al mandato da la ilusión de un tiempo congelado y evita el duelo.'
-            ],
-            [
-              'La tarea terapéutica es ==convertir la paradoja en [[contradiccion|contradicción]]==: poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir. ==Los padres también están atrapados==: siguen siendo hijos obedientes de su propio mandato.'
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'rm-1.2',
-          ty: 'afirmacion',
-          c: 'c-disfuncion',
-          p: 12,
-          s: [
-            '=Desde el enfoque sistémico,',
-            'la familia tiene historia y código propios,',
-            'las conductas de sus miembros se determinan mutuamente',
-            '*y la secuencia “enferma” es un problema aislado de un solo miembro.'
-          ],
-          tipo: 'dato',
-          fix: 'La secuencia “enferma” es parte de una cadena de conductas interrelacionadas.',
-          x: 'Nada es aislado: el síntoma se lee en la cadena de conductas de toda la familia.'
-        },
-        {
-          id: 'rm-2.2',
-          ty: 'pregunta',
-          c: 'c-disfuncion',
-          p: 12,
-          q: '¿Qué función cumple el síntoma de un miembro?',
-          o: [
-            '*Denuncia que la familia no pudo renegociar sus reglas',
-            'Muestra que ese miembro es el enfermo de la familia',
-            'Prueba que la familia está muy organizada',
-            'Indica que el hijo eligió mal la carrera'
-          ],
-          x: 'El síntoma de un miembro denuncia la situación paradojal de toda la familia.'
-        },
-        {
-          id: 'fa-r1',
-          ty: 'pregunta',
-          c: 'c-disfuncion',
-          p: 12,
-          k: 'paradoja',
-          q: '¿Cómo se llama la situación de una familia que necesita cambiar sus reglas y, a la vez, mantener su organización?',
-          o: [
-            '*Situación paradojal',
-            'Mandato histórico',
-            'Convertir en contradicción',
-            'Transferencias relacionales dominantes'
-          ],
-          x: 'Si la familia no puede renegociar sus reglas sin perder las que hacen a su identidad, queda en una situación paradojal; el síntoma de un miembro lo denuncia.'
-        },
-        {
-          id: 'fa-r2',
-          ty: 'pregunta',
-          c: 'c-mandato',
-          p: 12,
-          k: 'transferencias',
-          q: '¿Cómo se llaman los modelos relacionales de la familia de origen que reaparecen en cada miembro?',
-          o: ['*Transferencias relacionales dominantes', 'Mandato histórico', 'Situación paradojal', 'Enfoque sistémico'],
-          x: 'Son necesarias porque dan identidad, pero algunas toman fuerza de mandato.'
-        },
-        {
-          id: 'fa-r3',
-          ty: 'pregunta',
-          c: 'c-contradiccion',
-          p: 13,
-          k: 'contradiccion',
-          q: '¿Cómo se llama la tarea terapéutica de poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir?',
-          o: ['*Convertir en contradicción', 'Situación paradojal', 'Mandato histórico', 'Tiempo congelado'],
-          x: 'Convertir la paradoja en contradicción: así la familia puede elegir.'
-        },
-        {
-          id: 'fa-r4',
-          ty: 'pregunta',
-          c: 'c-disfuncion',
-          p: 12,
-          k: 'sistema_abierto',
-          q: '¿Desde qué enfoque la familia es un sistema abierto, con historia y código propios, en el que las conductas de sus miembros se determinan mutuamente?',
-          o: ['*Enfoque sistémico', 'Situación paradojal', 'Transferencias relacionales dominantes', 'Mandato histórico'],
-          x: 'Trabaja con la Teoría General de los Sistemas, la Teoría de la Comunicación y la de las Relaciones Interpersonales.'
-        },
-        {
-          id: 'fa-r5',
-          ty: 'pregunta',
-          c: 'c-contradiccion',
-          p: 13,
-          k: 'tiempo_congelado',
-          q: 'Según Raposo de Mensch, someterse al mandato evita el duelo y da la ilusión de… ¿qué?',
-          o: ['*Tiempo congelado', 'Situación paradojal', 'Convertir en contradicción', 'Enfoque sistémico'],
-          x: 'Someterse al mandato da la ilusión de un tiempo congelado y evita el duelo.'
-        },
-        {
-          id: 'fa-v1',
-          ty: 'afirmacion',
-          c: 'c-contradiccion',
-          p: 13,
-          s: [
-            '=Para Raposo de Mensch, poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir,',
-            'es convertir la paradoja en contradicción.'
-          ],
-          x: 'Es la tarea terapéutica: así la familia puede elegir.'
-        },
-        {
-          id: 'rm-2.4',
-          ty: 'formulario',
-          c: 'c-disfuncion',
-          p: 12,
-          titulo: 'Formulario',
-          text: 'Una familia crece cuando sus miembros pueden {0}. Cuando entra o sale un miembro, debe {1} sin perder las que hacen a su identidad. Si no puede, queda en una situación {2}, y {3} lo denuncia.',
-          b: [
-            ['*diferenciarse', 'obedecer', 'parecerse'],
-            ['*renegociar sus reglas', 'cambiar de código', 'abandonar sus creencias'],
-            ['*paradojal', 'contradictoria', 'estable'],
-            ['*el síntoma de un miembro', 'el mandato', 'la negociación']
-          ],
-          x: 'Diferenciarse, renegociar las reglas, paradoja y síntoma: la definición de disfunción para tener armada.',
-          reserva: true
-        },
-        {
-          id: 'rm-3.5',
-          ty: 'afirmacion',
-          c: 'c-mandato',
-          p: 12,
-          s: [
-            '=Las transferencias relacionales dominantes',
-            'son modelos de la familia de origen que reaparecen,',
-            '*les quitan identidad a sus miembros',
-            'y algunas toman fuerza de mandato.'
-          ],
-          tipo: 'dato',
-          fix: 'Son necesarias porque dan identidad; el problema es cuando toman fuerza de mandato.',
-          x: 'Dan identidad; algunas se vuelven “un imperativo que no puede ser desobedecido”.'
-        },
-        {
-          id: 'rm-4.1',
-          ty: 'pregunta',
-          c: 'c-contradiccion',
-          p: 13,
-          q: '¿Cuál es el conflicto de todo adolescente, según este enfoque?',
-          o: [
-            '*Poder ser un individuo sin dejar de pertenecer a su familia',
-            'Elegir la carrera con más salida laboral',
-            'Diferenciarse de sus amigos',
-            'Cumplir con lo que espera la escuela'
-          ],
-          x: 'Individuarse sin dejar de pertenecer: ahí se juega el mandato.'
-        },
-        {
-          id: 'fa-q3',
-          ty: 'pregunta',
-          c: 'c-disfuncion',
-          p: 12,
-          q: 'Según el enfoque sistémico, ¿qué denuncia el síntoma de un miembro de la familia?',
-          o: [
-            '*Que la familia no pudo renegociar sus reglas',
-            'Que ese miembro es el enfermo de la familia',
-            'Que los padres no cumplieron su función',
-            'Que la familia es un sistema cerrado'
-          ],
-          x: 'Cuando la familia no puede renegociar sus reglas queda en una situación paradojal, y el síntoma lo denuncia.'
-        },
-        {
-          id: 'fa-a8',
-          ty: 'afirmacion',
-          s: [
-            '=Según Raposo de Mensch, el conflicto de todo adolescente',
-            'es poder ser un individuo',
-            'sin dejar de pertenecer a su familia.'
-          ],
-          c: 'c-contradiccion',
-          p: 13,
-          x: 'Someterse al mandato da la ilusión de un tiempo congelado y evita el duelo.'
-        },
-        {
-          id: 'fa-a10',
-          ty: 'afirmacion',
-          s: [
-            '=Según Raposo de Mensch,',
-            'los padres también están atrapados:',
-            'siguen siendo hijos obedientes de su propio mandato.'
-          ],
-          c: 'c-contradiccion',
-          p: 13,
-          x: 'Por eso la tarea es convertir la paradoja en contradicción, para que la familia pueda elegir.'
-        },
-        {
-          id: 'fa-q-mandato',
-          ty: 'pregunta',
-          c: 'c-mandato',
-          p: 12,
-          k: 'mandato',
-          q: '¿Cómo se llama el imperativo que no puede ser desobedecido y que se piensa en al menos tres generaciones?',
-          o: ['*Mandato histórico', 'Situación paradojal', 'Reproducción social', 'Transferencia'],
-          x: 'Raposo de Mensch: el mandato es «un imperativo que no puede ser desobedecido»; en las familias rígidas, desobedecer es quedar excluido.'
-        },
-        {
-          id: 'fa-a1',
-          ty: 'afirmacion',
-          s: ['=La familia', 'es un sistema abierto,', 'con historia y código propios,', 'según Raposo de Mensch.'],
-          c: 'c-disfuncion',
-          p: 12,
-          x: 'Enfoque sistémico: la familia es un sistema abierto, con historia y código propios, y las conductas de sus miembros se determinan mutuamente.'
-        },
-        {
-          id: 'fa-a3',
-          ty: 'afirmacion',
-          s: [
-            '=Según Raposo de Mensch, el mandato histórico',
-            'es un imperativo que no puede ser desobedecido',
-            '*y se piensa en una sola generación.'
-          ],
-          tipo: 'dato',
-          c: 'c-mandato',
-          p: 12,
-          fix: 'Se piensa en al menos tres generaciones.',
-          x: 'Cada miembro trae modelos relacionales de su familia de origen, que reaparecen: por eso se piensa en al menos tres generaciones.'
-        },
-        {
-          id: 'fa-f1',
-          ty: 'formulario',
-          c: 'c-contradiccion',
-          p: 13,
-          titulo: 'Formulario de intervención',
-          text: 'La tarea terapéutica es convertir la {0} en {1}: poner la orden histórica y la actual al mismo nivel para que la familia pueda {2}.',
-          b: [
-            ['*paradoja', 'contradicción', 'disfunción'],
-            ['*contradicción', 'paradoja', 'reproducción'],
-            ['*elegir', 'obedecer', 'callar']
-          ],
-          x: 'Raposo de Mensch: convertir la paradoja en contradicción, de modo explícito, para que la familia pueda elegir.'
-        },
-        {
-          id: 'fa-c3',
-          ty: 'caso',
-          titulo: 'Pablo',
-          text: 'Se fuga y roba: dice que hace las cosas «por su cuenta». Pero así repite a su padre, y le da a su madre la ocasión de sacrificarse, como hicieron las mujeres de su familia.',
-          puerta: 'c-mandato',
-          puertas: ['c-mandato', 'c-disfuncion', 'c-contradiccion'],
-          p: 12,
-          x: 'En su rebeldía obedece: repite el mandato familiar.',
-          q: '¿Qué concepto explica que, al rebelarse, obedezca?'
-        },
-        {
-          id: 'fa-p1',
-          ty: 'papeles',
-          c: 'c-mandato',
-          p: 12,
-          a: {
-            titulo: 'Ficha de autora',
-            fijo: true,
-            campos: [['Autora', 'Raposo de Mensch'], ['Enfoque', 'Sistémico'], ['Concepto', 'Mandato histórico']]
-          },
-          b: {
-            titulo: 'Definición declarada',
-            campos: [
-              ['Qué es', 'Un imperativo que no puede ser desobedecido'],
-              ['Cuántas generaciones', 'Al menos tres'],
-              ['Si se desobedece', 'Quien lo hace queda excluido: «el enfermo, el loco, el incompetente»']
-            ]
-          },
-          x: 'Todo coincide: el mandato histórico de Raposo de Mensch.'
-        },
-        {
-          id: 'fa-a7',
-          ty: 'afirmacion',
-          s: [
-            '=Según Raposo de Mensch, el síntoma de un miembro',
-            '*demuestra que esa persona es el enfermo de la familia',
-            'y denuncia que la familia no pudo renegociar sus reglas.'
-          ],
-          tipo: 'dato',
-          c: 'c-disfuncion',
-          p: 12,
-          fix: 'El síntoma no es de una persona aislada: denuncia la situación paradojal de toda la familia.',
-          x: 'Desde el enfoque sistémico, el síntoma no es de un individuo aislado: denuncia la situación paradojal de la familia.'
-        },
-        {
-          id: 'fa-n1',
-          ty: 'pregunta',
-          c: 'c-disfuncion',
-          p: 12,
-          q: '¿Por qué la adolescencia es un momento especialmente crítico para la familia?',
-          o: [
-            '*Porque el hijo funciona en sistemas que los padres no controlan',
-            'Porque el hijo deja de necesitar reglas',
-            'Porque los padres pierden su propio mandato',
-            'Porque la familia deja de tener historia'
-          ],
-          x: 'El hijo funciona en sistemas que los padres no controlan, y eso pone a prueba las creencias familiares.'
-        },
-        {
-          id: 'fa-n2',
-          ty: 'pregunta',
-          c: 'c-mandato',
-          p: 12,
-          q: 'En las familias rígidas, ¿qué le pasa a quien desobedece el mandato?',
-          o: [
-            '*Queda excluido: pasa a ser «el enfermo, el loco, el incompetente»',
-            'Se vuelve el mediador del conflicto de sus padres',
-            'Funda un mandato nuevo para la generación siguiente',
-            'Nada: la familia renegocia sus reglas'
-          ],
-          x: 'En las familias rígidas, desobedecer es quedar excluido.'
-        },
-        {
-          id: 'fa-n3',
-          ty: 'afirmacion',
-          c: 'c-mandato',
-          p: 12,
-          s: [
-            '=Según Raposo de Mensch, las transferencias relacionales dominantes',
-            'son necesarias porque dan identidad,',
-            'aunque algunas toman fuerza de mandato.'
-          ],
-          x: 'Son modelos relacionales de la familia de origen que reaparecen: dan identidad, pero algunas se vuelven mandato.'
-        },
-        {
-          id: 'fa-n4',
-          ty: 'afirmacion',
-          c: 'c-mandato',
-          p: 12,
-          tipo: 'concepto',
-          s: [
-            '=Para Raposo de Mensch, el imperativo que no puede ser desobedecido',
-            '*es una transferencia relacional dominante.'
-          ],
-          fix: 'Ese imperativo es el mandato; las transferencias relacionales dominantes son los modelos de la familia de origen que reaparecen.',
-          x: 'Las transferencias dan identidad; algunas toman fuerza de mandato.'
-        },
-        {
-          id: 'fa-n5',
-          ty: 'afirmacion',
-          c: 'c-contradiccion',
-          p: 13,
-          s: [
-            '=Según Raposo de Mensch, someterse al mandato',
-            'da la ilusión de un tiempo congelado',
-            'y evita el duelo.'
-          ],
-          x: 'Por eso cuesta tanto salir del mandato: congela el tiempo y evita el duelo.'
-        }
-      ]
+     "title": "Qué es la OVO",
+     "conceptos": [
+      "c-ovo",
+      "c-niveles",
+      "c-campos",
+      "c-perdida",
+      "c-ironico"
+     ]
     },
     {
-      id: 'z1-familia-2',
-      title: 'La familia y la reproducción social',
-      idea: 'Para muchas familias la universidad es una vía de reproducción, y el mandato se encubre en la negociación.',
-      conceptos: [
-        { id: 'c-reproduccion', name: 'Reproducción social', autor: 'mercado' },
-        { id: 'c-genero', name: 'Homología', autor: 'mercado' },
-        { id: 'c-encubierto', name: 'Mandato encubierto', autor: 'mercado' }
-      ],
-      boletin: [
-        {
-          title: 'Para retomar',
-          p: 12,
-          cards: [
-            [
-              'Para Raposo de Mensch, la familia es un ==sistema con reglas y mandatos== que se piensan en al menos tres generaciones, y el conflicto de todo adolescente es ==“poder ser un individuo sin dejar de pertenecer a su familia”==. Mercado mira a la misma familia desde otro lado: como la que acumula y transmite **capitales**.'
-            ]
-          ]
-        },
-        {
-          title: 'La universidad como reproducción social',
-          p: 13,
-          cards: [
-            [
-              'Mercado investigó a ingresantes universitarios, desde la indeterminación de la elección de carrera y su relación con el abandono. Su tesis: ==para muchas familias la universidad es una vía de [[reproduccion|reproducción social y cultural]]==.'
-            ],
-            [
-              'Con Bourdieu, ==la familia acumula y transmite capitales entre generaciones== y es el “sujeto” de las estrategias de reproducción. Como los padres sostienen económicamente la carrera, ==su presencia toma la forma socialmente aceptable de la negociación== (Lasch).'
-            ]
-          ]
-        },
-        {
-          title: 'Tres casos',
-          p: 13,
-          cards: [
-            [
-              {
-                rows: [
-                  {
-                    a: 'Melina',
-                    b: 'Ciencias Económicas',
-                    c: 'Familia “muy organizada” con una mueblería: “cada uno tiene su lugar ahí, en el negocio”. Negociación clara y explícita.',
-                    d: 'Muestra una “economía de posibilidades” que resuelve la elección sin conflicto aparente.'
-                  },
-                  {
-                    a: 'Laura',
-                    b: 'Medicina',
-                    c: '“Si hay algo que yo quiero ser en mi vida es médico”. Quiere abandonar tras desaprobar un parcial; un médico amigo del padre la convence de seguir.',
-                    d: 'Muestra “opciones vocacionales virtuales”: poco margen para su propio juego.'
-                  },
-                  {
-                    a: 'Paula',
-                    b: 'Traductorado de Francés',
-                    c: 'Le apasiona la danza, pero debe estudiar “una carrera, como corresponde”. Pasa a Técnico en Laboratorio y después a Medicina.',
-                    d: 'Muestra “una carrera por otra”: no logra correrse del mandato universitario.'
-                  }
-                ]
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Vocación, homología y género',
-          p: 13,
-          cards: [
-            [
-              '[[vocacion_bourdieu|Vocación según Bourdieu]]: ==un largo ajuste entre posiciones y disposiciones== por el que cada campo se asegura agentes con el habitus necesario.',
-              { quote: 'Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido.' },
-              'La familia es un campo de disputas, poderes e intereses.'
-            ],
-            [
-              '**Homología:** Laura y Paula tienen padres médicos y madres en ramas afines. La Medicina es un campo de prestigio y poder, y ==la familia invierte para garantizar su continuidad==.'
-            ],
-            [
-              '★ **Género:** las dos son hijas mayores con hermanos menores. ==Las mujeres son más receptivas al mandato== y viven más la “culpa de la vocación” y la compulsión a cumplir (Ortega): “quizás cumplir sea el mandato”. La presencia de los padres es más fuerte con las hijas, y ==el control es mayor cuanto más encubierto==.'
-            ]
-          ]
-        },
-        {
-          title: 'El mandato encubierto',
-          p: 13,
-          cards: [
-            [
-              '★ [[mandato_encubierto|Mandato encubierto]]: ==la negociación oculta el verdadero interés de los padres==, una inversión para preservar capitales, bajo el argumento de “garantizar el futuro de los hijos”. Bourdieu nombra estrategias de reproducción (sobre todo educativas) y “afectos obligados y obligaciones afectivas”.'
-            ],
-            [
-              'Los padres no son ni posibilidad plena ni límite absoluto: ==están “divididos”==. ==El amplio margen de indeterminación con que eligen los jóvenes favorece el control.=='
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'fa-r7',
-          ty: 'pregunta',
-          c: 'c-reproduccion',
-          p: 13,
-          k: 'reproduccion',
-          q: 'Según Mercado, para muchas familias la universidad es una vía de… ¿qué?',
-          o: ['*Reproducción social', 'Mandato encubierto', 'Homología', 'Economía de posibilidades'],
-          x: 'Con Bourdieu, la familia acumula y transmite capitales entre generaciones y es el «sujeto» de las estrategias de reproducción.'
-        },
-        {
-          id: 'fa-r8',
-          ty: 'pregunta',
-          c: 'c-reproduccion',
-          p: 13,
-          k: 'economia_posibilidades',
-          q: '¿Qué muestra el caso de Melina, cuya familia tiene una mueblería donde «cada uno tiene su lugar»?',
-          o: [
-            '*Economía de posibilidades',
-            'Opciones vocacionales virtuales',
-            'Una carrera por otra',
-            'Mandato encubierto'
-          ],
-          x: 'Una negociación clara y explícita que resuelve la elección sin conflicto aparente.'
-        },
-        {
-          id: 'fa-r9',
-          ty: 'pregunta',
-          c: 'c-reproduccion',
-          p: 13,
-          k: 'opciones_virtuales',
-          q: 'Laura quiere abandonar Medicina y un médico amigo del padre la convence de seguir. ¿Qué muestra su caso, según Mercado?',
-          o: [
-            '*Opciones vocacionales virtuales',
-            'Economía de posibilidades',
-            'Una carrera por otra',
-            'Reproducción social'
-          ],
-          x: 'Poco margen para su propio juego.'
-        },
-        {
-          id: 'fa-r10',
-          ty: 'pregunta',
-          c: 'c-reproduccion',
-          p: 13,
-          k: 'carrera_por_otra',
-          q: 'Paula pasa del Traductorado a Técnico en Laboratorio y después a Medicina, sin correrse del mandato universitario. ¿Qué muestra su caso?',
-          o: ['*Una carrera por otra', 'Economía de posibilidades', 'Opciones vocacionales virtuales', 'Homología'],
-          x: 'Le apasiona la danza, pero debe estudiar «una carrera, como corresponde».'
-        },
-        {
-          id: 'fa-r11',
-          ty: 'pregunta',
-          c: 'c-genero',
-          p: 13,
-          k: 'homologia',
-          q: 'Laura y Paula tienen padres médicos y madres en ramas afines, y la familia invierte para garantizar la continuidad en ese campo. ¿Cómo se llama esa correspondencia?',
-          o: ['*Homología', 'Reproducción social', 'Mandato encubierto', 'Culpa de la vocación'],
-          x: 'La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
-        },
-        {
-          id: 'fa-r12',
-          ty: 'pregunta',
-          c: 'c-genero',
-          p: 13,
-          k: 'culpa_vocacion',
-          q: 'Con Ortega, ¿qué viven más las mujeres, más receptivas al mandato y con la compulsión a cumplir?',
-          o: ['*Culpa de la vocación', 'Mandato encubierto', 'Homología', 'Una carrera por otra'],
-          x: '«Quizás cumplir sea el mandato».'
-        },
-        {
-          id: 'fa-r13',
-          ty: 'pregunta',
-          c: 'c-genero',
-          p: 13,
-          k: 'vocacion_bourdieu',
-          q: 'Según Bourdieu, ¿qué es «un largo ajuste entre posiciones y disposiciones» por el que cada campo se asegura agentes con el habitus necesario?',
-          o: ['*Vocación (lectura sociológica)', 'Homología', 'Reproducción social', 'Mandato encubierto'],
-          x: '«Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido».'
-        },
-        {
-          id: 'fa-v2',
-          ty: 'afirmacion',
-          c: 'c-reproduccion',
-          p: 13,
-          s: [
-            '=Según Mercado, en el caso de Melina, cuya familia «muy organizada» negocia la carrera de forma clara y explícita, aparece',
-            'una «economía de posibilidades».'
-          ],
-          x: 'Resuelve la elección sin conflicto aparente.'
-        },
-        {
-          id: 'fa-v3',
-          ty: 'afirmacion',
-          c: 'c-genero',
-          p: 13,
-          s: [
-            '=Según Mercado, que Laura y Paula tengan padres médicos y madres en ramas afines, y que la familia invierta en ese campo,',
-            'muestra una homología.'
-          ],
-          x: 'La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
-        },
-        {
-          id: 'mer-3.6',
-          ty: 'pregunta',
-          c: 'c-genero',
-          p: 13,
-          q: 'En esta lectura, ¿qué es la familia?',
-          o: [
-            '*Un campo de disputas, poderes e intereses',
-            'Un sistema cerrado',
-            'Un refugio neutral frente a la elección',
-            'Un dato que el orientador puede ignorar'
-          ],
-          x: 'La familia no es neutral: hay disputas, poderes e intereses.',
-          reserva: true
-        },
-        {
-          id: 'mer-3.5',
-          ty: 'formulario',
-          c: 'c-genero',
-          p: 13,
-          titulo: 'Formulario',
-          text: 'Uno se hace a eso por lo que es {0}, elige eso por lo que es {1}.',
-          b: [['*hecho', 'querido', 'pensado'], ['*elegido', 'deseado', 'medido']],
-          x: 'La vocación como ajuste: el campo elige a sus agentes tanto como ellos lo eligen.'
-        },
-        {
-          id: 'mer-3.4',
-          ty: 'afirmacion',
-          c: 'c-genero',
-          p: 13,
-          s: [
-            '=Según Mercado,',
-            'con las hijas la presencia de los padres es más fuerte,',
-            'las mujeres viven más la “culpa de la vocación”',
-            '*y el control es menor cuanto más encubierto.'
-          ],
-          tipo: 'dato',
-          fix: 'Es al revés: el control es mayor cuanto más encubierto.',
-          x: 'Cuanto más encubierto, más control.'
-        },
-        {
-          id: 'mer-4.3',
-          ty: 'pregunta',
-          c: 'c-encubierto',
-          p: 13,
-          q: '¿Por qué se dice que los padres están “divididos”?',
-          o: [
-            '*Porque no son ni posibilidad plena ni límite absoluto',
-            'Porque cada uno quiere una carrera distinta',
-            'Porque están separados',
-            'Porque no saben qué quieren para sus hijos'
-          ],
-          x: 'Ni posibilidad plena ni límite absoluto.'
-        },
-        {
-          id: 'fa-q2',
-          ty: 'pregunta',
-          c: 'c-encubierto',
-          p: 13,
-          k: 'mandato_encubierto',
-          q: '¿Cómo llama Mercado al mandato que se esconde detrás de la negociación y del argumento de «garantizar el futuro de los hijos»?',
-          o: ['*Mandato encubierto', 'Mandato histórico', 'Situación paradojal', 'Reproducción social y cultural'],
-          x: 'La negociación oculta el verdadero interés de los padres: una inversión para preservar capitales.'
-        },
-        {
-          id: 'fa-a9',
-          ty: 'afirmacion',
-          s: [
-            '=Según Bourdieu, la vocación',
-            'es un largo ajuste entre posiciones y disposiciones',
-            'por el que cada campo se asegura agentes con el habitus necesario.'
-          ],
-          c: 'c-genero',
-          p: 13,
-          x: '«Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido.»'
-        },
-        {
-          id: 'fa-a2',
-          ty: 'afirmacion',
-          s: [
-            '=El mandato histórico,',
-            'un imperativo que no puede ser desobedecido,',
-            'se piensa en al menos tres generaciones,',
-            '*según Mercado.'
-          ],
-          tipo: 'firma',
-          c: 'c-mandato',
-          p: 12,
-          fix: 'Es de Raposo de Mensch. Mercado trabaja el mandato encubierto, con Bourdieu.',
-          x: 'Mercado trabaja el mandato encubierto, desde Bourdieu; el mandato como imperativo es de Raposo de Mensch.'
-        },
-        {
-          id: 'fa-a4',
-          ty: 'afirmacion',
-          s: [
-            '=Según Mercado, cuando la negociación oculta una inversión de los padres para preservar sus capitales,',
-            '*se trata del mandato histórico.'
-          ],
-          tipo: 'concepto',
-          nivel: 2,
-          c: 'c-encubierto',
-          p: 13,
-          fix: 'Es el mandato encubierto: la inversión se oculta bajo el argumento de «garantizar el futuro de los hijos».',
-          x: 'Mandato encubierto: bajo el argumento de «garantizar el futuro de los hijos», la negociación oculta una inversión para preservar capitales.'
-        },
-        {
-          id: 'fa-a5',
-          ty: 'afirmacion',
-          s: [
-            '=Para muchas familias,',
-            'la universidad es una vía de reproducción social y cultural',
-            'y la familia acumula y transmite capitales entre generaciones,',
-            'según Mercado.'
-          ],
-          c: 'c-reproduccion',
-          p: 13,
-          x: 'Con Bourdieu, la familia acumula y transmite capitales entre generaciones, y la universidad es una vía para reproducirlos.'
-        },
-        {
-          id: 'fa-a6',
-          ty: 'afirmacion',
-          s: [
-            '=Según Mercado,',
-            'la presencia de los padres es más fuerte con las hijas',
-            '*y su control es mayor cuanto más explícito es.'
-          ],
-          tipo: 'dato',
-          nivel: 2,
-          c: 'c-genero',
-          p: 13,
-          fix: 'Es al revés: el control es mayor cuanto más encubierto.',
-          x: 'La presencia de los padres es más fuerte con las hijas, y el control es mayor cuanto más encubierto.'
-        },
-        {
-          id: 'fa-c1',
-          ty: 'caso',
-          titulo: 'Javier',
-          text: 'Sus dos abuelos fundaron «imperios» en rubros distintos y cada rama de la familia espera que él ocupe su lugar. En su familia, desobedecer es quedar afuera.',
-          puerta: 'c-mandato',
-          puertas: ['c-mandato', 'c-encubierto', 'c-genero'],
-          p: 12,
-          x: 'Es un mandato histórico: imperativos que vienen de generaciones anteriores y que no se pueden desobedecer sin quedar excluido.',
-          q: '¿Qué pesa sobre su elección?'
-        },
-        {
-          id: 'fa-c2',
-          ty: 'caso',
-          titulo: 'Melina',
-          text: 'En su familia, dueña de una mueblería «muy organizada», «cada uno tiene su lugar ahí, en el negocio». Elige Ciencias Económicas, y la carrera se negocia de forma clara y explícita.',
-          puerta: 'c-reproduccion',
-          puertas: ['c-reproduccion', 'c-encubierto', 'c-disfuncion'],
-          p: 13,
-          x: 'Mercado: la universidad como vía de reproducción social; la presencia de los padres toma la forma de la negociación. En Melina, una «economía de posibilidades».',
-          q: '¿Qué concepto de Mercado se ve en su elección?'
-        },
-        {
-          id: 'fa-p2',
-          ty: 'papeles',
-          c: 'c-reproduccion',
-          p: 13,
-          tipo: 'dato',
-          a: {
-            titulo: 'Ficha de autora',
-            fijo: true,
-            campos: [['Autora', 'Mercado'], ['Investigó a', 'Ingresantes universitarios'], ['Marco', 'Bourdieu']]
-          },
-          b: {
-            titulo: 'Tesis declarada',
-            campos: [
-              ['Tesis', 'Para muchas familias la universidad es una vía de reproducción social'],
-              ['La familia', '*Transmite afectos, pero no capitales']
-            ]
-          },
-          fix: 'Con Bourdieu, la familia acumula y transmite capitales entre generaciones.',
-          x: 'La familia es el «sujeto» de las estrategias de reproducción: acumula y transmite capitales.'
-        },
-        {
-          id: 'fa-n6',
-          ty: 'pregunta',
-          c: 'c-reproduccion',
-          p: 13,
-          q: 'Según Mercado, ¿por qué la presencia de los padres en la elección toma la forma de una negociación?',
-          o: [
-            '*Porque sostienen económicamente la carrera',
-            'Porque la universidad les pide que intervengan',
-            'Porque así lo indica el mandato histórico',
-            'Porque los hijos se lo piden'
-          ],
-          x: 'Como los padres sostienen económicamente la carrera, su presencia toma la forma socialmente aceptable de la negociación (Lasch).'
-        },
-        {
-          id: 'fa-n7',
-          ty: 'afirmacion',
-          c: 'c-reproduccion',
-          p: 13,
-          tipo: 'concepto',
-          nivel: 2,
-          s: [
-            '=En el caso de Paula, que pasa del Traductorado a Técnico en Laboratorio y después a Medicina, Mercado ve',
-            '*una «economía de posibilidades».'
-          ],
-          fix: 'Paula muestra «una carrera por otra»: no logra correrse del mandato universitario. La «economía de posibilidades» es la de Melina.',
-          x: 'Tres casos, tres figuras: economía de posibilidades (Melina), opciones vocacionales virtuales (Laura) y una carrera por otra (Paula).'
-        },
-        {
-          id: 'fa-n8',
-          ty: 'afirmacion',
-          c: 'c-genero',
-          p: 13,
-          s: [
-            '=Según Mercado, en los casos de Laura y Paula',
-            'la Medicina es un campo de prestigio y poder',
-            'y la familia invierte para garantizar su continuidad.'
-          ],
-          x: 'Es la homología: padres médicos, madres en ramas afines y una familia que invierte en ese campo.'
-        }
-      ]
-    },
-    {
-      id: 'z1-tiempo-1',
-      title: 'El tiempo de quien elige',
-      idea: 'Se decide antes de estar listo: toda decisión es prematura.',
-      conceptos: [
-        { id: 'c-deseo', name: 'Tiempo del deseo', autor: 'ferrari' },
-        { id: 'c-paradojat', name: 'Paradoja temporal', autor: 'ferrari' },
-        { id: 'c-prematura', name: 'Decisión prematura', autor: 'ferrari' }
-      ],
-      boletin: [
-        {
-          title: 'El tiempo del deseo',
-          p: 14,
-          cards: [
-            [
-              'En psicoanálisis ==el tiempo es el tiempo del deseo==: el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente. La OV no puede ignorarlo, pero tampoco aplicarlo sin más.'
-            ],
-            [
-              'Freud pedía a sus pacientes no tomar decisiones importantes durante el análisis; ==la OV, en cambio, trabaja para producir una decisión==, y justo en la adolescencia, el momento menos adecuado. Aun así, ==suspender toda decisión puede ser contraproducente==: a una joven con una neurosis grave, la orientación le permitió organizarse antes de derivarla a tratamiento.'
-            ]
-          ]
-        },
-        {
-          title: 'Paradojas temporales',
-          p: 14,
-          cards: [
-            [
-              '==La salida exogámica siempre llega anticipada respecto de los propios recursos==: la madurez y la experiencia para decidir bien se obtienen después de haber decidido. Esperar a “estar en condiciones” es una [[paradoja_temporal|paradoja]], como un viaje en el tiempo.'
-            ],
-            [
-              'Por eso ==las decisiones de los jóvenes son iniciáticas==, y cada experiencia construye herramientas nuevas:',
-              { quote: 'Sólo la propia y personal experiencia hace al hombre sabio. (Freud)' }
-            ],
-            [
-              'Si el orientador indica suspender una decisión, ==debe preguntarse si no está intentando anular esta paradoja==. Eso no habilita el “no sé lo que quiero, pero lo quiero ya”: ==el tiempo de informarse y pensar es necesario==.'
-            ]
-          ]
-        },
-        {
-          title: 'El tiempo de la decisión',
-          p: 14,
-          cards: [
-            [
-              'Ferrari critica la idea aristotélica de la ==deliberación razonada==: si hubiera que esperar las condiciones ideales, el momento “se correría ad infinitum” (Florencia: “tendría que hacer todas las carreras para poder decidirme”). ==Toda decisión es prematura.=='
-            ],
-            [
-              { quote: 'La decisión es el punto que adviene después de que se ha accedido a un punto de indecibilidad.' },
-              'No es una conclusión lógica, sino ==“un acto que irrumpe y sorprende”==.'
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'fer-1.4',
-          ty: 'afirmacion',
-          c: 'c-deseo',
-          p: 14,
-          s: [
-            '=El tiempo del deseo',
-            'es el del inconsciente, que ignora las coordenadas de la conciencia;',
-            'la OV no puede ignorarlo',
-            '*y lo aplica sin más, como en un análisis.'
-          ],
-          tipo: 'dato',
-          fix: 'Tampoco puede aplicarlo sin más: a diferencia del análisis, la OV trabaja para producir una decisión.',
-          x: 'Ni ignorarlo ni aplicarlo sin más.'
-        },
-        {
-          id: 'fer-2.4',
-          ty: 'pregunta',
-          c: 'c-paradojat',
-          p: 14,
-          q: 'Si toda decisión llega anticipada, ¿vale el “no sé lo que quiero, pero lo quiero ya”?',
-          o: [
-            '*No: el tiempo de informarse y pensar es necesario',
-            'Sí: como toda decisión es prematura, cuanto antes mejor',
-            'Sí, si el orientador lo garantiza',
-            'No: hay que esperar a estar maduro'
-          ],
-          x: 'La paradoja no habilita la urgencia: informarse y pensar lleva su tiempo.'
-        },
-        {
-          id: 'fer-2.5',
-          ty: 'afirmacion',
-          c: 'c-paradojat',
-          p: 14,
-          s: ['=Según Ferrari, la salida exogámica', '*llega cuando el joven ya reunió los recursos para decidir bien.'],
-          tipo: 'dato',
-          fix: 'Siempre llega anticipada respecto de los propios recursos: la madurez para decidir bien se obtiene después de haber decidido.',
-          x: 'Esperar a “estar en condiciones” es como un viaje en el tiempo.'
-        },
-        {
-          id: 'fer-3.4',
-          ty: 'formulario',
-          c: 'c-prematura',
-          p: 14,
-          titulo: 'Formulario',
-          text: 'Toda decisión es {0}. La decisión es el punto que adviene después de que se ha accedido a un punto de {1}: no es una {2}, sino un acto que {3}.',
-          b: [
-            ['*prematura', 'razonada', 'tardía'],
-            ['*indecibilidad', 'certeza', 'madurez'],
-            ['*conclusión lógica', 'apuesta', 'sorpresa'],
-            ['*irrumpe y sorprende', 'se calcula', 'se posterga']
-          ],
-          x: 'Prematura, indecibilidad, acto que irrumpe: la respuesta a “¿por qué toda decisión es prematura?”.'
-        },
-        {
-          id: 'ti-q2',
-          ty: 'pregunta',
-          c: 'c-paradojat',
-          p: 14,
-          k: 'paradoja_temporal',
-          q: '¿Cómo se llama, en Ferrari, el hecho de que la madurez para decidir bien llegue recién después de haber decidido?',
-          o: ['*Paradoja temporal', 'Dislocación del tiempo', 'Urgencia de la demanda', 'Situación paradojal'],
-          x: 'La salida exogámica siempre llega anticipada respecto de los propios recursos.'
-        },
-        {
-          id: 'ti-a7',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari, las decisiones de los jóvenes',
-            'son iniciáticas:',
-            'cada experiencia construye herramientas nuevas.'
-          ],
-          c: 'c-paradojat',
-          p: 14,
-          x: '«Sólo la propia y personal experiencia hace al hombre sabio» (Freud).'
-        },
-        {
-          id: 'ti-r1',
-          ty: 'pregunta',
-          c: 'c-deseo',
-          p: 14,
-          k: 'c-deseo',
-          q: 'En psicoanálisis, ¿cómo se llama el tiempo en que el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente?',
-          o: ['*Tiempo del deseo', 'Paradoja temporal', 'Decisión prematura', 'Punto de indecibilidad'],
-          x: 'La OV no puede ignorarlo, pero tampoco aplicarlo sin más.'
-        },
-        {
-          id: 'ti-r2',
-          ty: 'pregunta',
-          c: 'c-prematura',
-          p: 14,
-          k: 'c-prematura',
-          q: 'Ferrari critica la deliberación razonada: si hubiera que esperar las condiciones ideales, el momento «se correría ad infinitum». ¿Qué concluye sobre toda decisión?',
-          o: ['*Decisión prematura', 'Paradoja temporal', 'Tiempo del deseo', 'Decisiones iniciáticas'],
-          x: 'Toda decisión es prematura.'
-        },
-        {
-          id: 'ti-r3',
-          ty: 'pregunta',
-          c: 'c-prematura',
-          p: 14,
-          k: 'indecibilidad',
-          q: 'Para Ferrari, la decisión es el punto que adviene después de que se ha accedido a… ¿qué?',
-          o: ['*Punto de indecibilidad', 'Paradoja temporal', 'Tiempo del deseo', 'Decisión prematura'],
-          x: 'No es una conclusión lógica, sino «un acto que irrumpe y sorprende».'
-        },
-        {
-          id: 'ti-r4',
-          ty: 'pregunta',
-          c: 'c-paradojat',
-          p: 14,
-          k: 'iniciaticas',
-          q: 'Como la madurez para decidir se obtiene después de haber decidido, ¿cómo son las decisiones de los jóvenes, para Ferrari?',
-          o: ['*Decisiones iniciáticas', 'Decisión prematura', 'Paradoja temporal', 'Punto de indecibilidad'],
-          x: '«Sólo la propia y personal experiencia hace al hombre sabio» (Freud).'
-        },
-        {
-          id: 'ti-r5',
-          ty: 'pregunta',
-          c: 'c-paradojat',
-          p: 14,
-          k: 'salida_exogamica',
-          q: 'Según Ferrari, ¿qué es lo que siempre llega anticipada respecto de los propios recursos?',
-          o: ['*Salida exogámica', 'Decisión prematura', 'Punto de indecibilidad', 'Tiempo del deseo'],
-          x: 'La madurez y la experiencia para decidir bien se obtienen después de haber decidido.'
-        },
-        {
-          id: 'ti-v1',
-          ty: 'afirmacion',
-          c: 'c-paradojat',
-          p: 14,
-          s: [
-            '=Para Ferrari, que la madurez y la experiencia para decidir bien se obtengan después de haber decidido',
-            'es una paradoja temporal.'
-          ],
-          x: 'La salida exogámica siempre llega anticipada respecto de los propios recursos.'
-        },
-        {
-          id: 'ti-a9',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari, a diferencia del análisis,',
-            'la OV trabaja para producir una decisión,',
-            'aunque la adolescencia sea el momento menos adecuado.'
-          ],
-          reserva: true,
-          c: 'c-deseo',
-          p: 14,
-          x: 'Freud pedía no tomar decisiones importantes durante el análisis; la OV, en cambio, trabaja para producir una decisión.'
-        },
-        {
-          id: 'ti-a1',
-          ty: 'afirmacion',
-          s: [
-            '=Toda decisión es prematura:',
-            'si se esperaran las condiciones ideales, el momento se correría al infinito,',
-            'según Ferrari.'
-          ],
-          c: 'c-prematura',
-          p: 14,
-          x: 'Ferrari critica la deliberación razonada: toda decisión es prematura.'
-        },
-        {
-          id: 'ti-a2',
-          ty: 'afirmacion',
-          s: [
-            '=La paradoja temporal:',
-            'la salida exogámica siempre llega anticipada respecto de los propios recursos,',
-            '*según Raposo de Mensch.'
-          ],
-          tipo: 'firma',
-          c: 'c-paradojat',
-          p: 14,
-          fix: 'Es de Ferrari.',
-          x: 'La madurez para decidir bien se obtiene después de haber decidido: por eso las decisiones de los jóvenes son iniciáticas.'
-        },
-        {
-          id: 'ti-a6',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari, la decisión',
-            'adviene después de un punto de indecibilidad',
-            '*y es la conclusión lógica de una deliberación razonada.'
-          ],
-          tipo: 'dato',
-          nivel: 2,
-          c: 'c-prematura',
-          p: 14,
-          fix: 'No es una conclusión lógica sino «un acto que irrumpe y sorprende».',
-          x: 'La decisión adviene después de haber accedido a un punto de indecibilidad.'
-        },
-        {
-          id: 'ti-c1',
-          ty: 'caso',
-          titulo: 'Florencia',
-          text: 'Dice: «Tendría que hacer todas las carreras para poder decidirme». Quiere llegar a la elección como a la conclusión lógica de comparar todas las opciones.',
-          puerta: 'c-prematura',
-          puertas: ['c-prematura', 'c-deseo', 'c-disfuncion'],
-          p: 14,
-          x: 'Toda decisión es prematura: si hubiera que esperar las condiciones ideales, el momento se correría ad infinitum.',
-          q: '¿Qué concepto de Ferrari le responde?'
-        },
-        {
-          id: 'ti-p2',
-          ty: 'papeles',
-          c: 'c-paradojat',
-          p: 14,
-          a: { titulo: 'Ficha', fijo: true, campos: [['Concepto', 'Paradoja temporal'], ['Autora', 'Ferrari']] },
-          b: {
-            titulo: 'Definición',
-            campos: [
-              ['Qué dice', 'La salida exogámica llega antes de tener los recursos para decidir'],
-              ['Consecuencia', 'Las decisiones de los jóvenes son iniciáticas']
-            ]
-          },
-          x: 'Coinciden: la paradoja temporal de Ferrari.'
-        },
-        {
-          id: 'ti-n1',
-          ty: 'pregunta',
-          c: 'c-paradojat',
-          p: 14,
-          q: '¿Por qué, para Ferrari, las decisiones de los jóvenes son «iniciáticas»?',
-          o: [
-            '*Porque la madurez para decidir se obtiene después de haber decidido',
-            'Porque son las primeras que toman sin sus padres',
-            'Porque no tienen consecuencias importantes',
-            'Porque se toman siempre al terminar la escuela'
-          ],
-          x: 'La salida exogámica llega antes que los recursos: cada experiencia construye herramientas nuevas.'
-        },
-        {
-          id: 'ti-n2',
-          ty: 'pregunta',
-          c: 'c-deseo',
-          p: 14,
-          q: '¿Qué diferencia marca Ferrari entre el análisis y la OV respecto de las decisiones?',
-          o: [
-            '*Freud pedía no decidir durante el análisis; la OV trabaja para producir una decisión',
-            'Las dos piden suspender las decisiones hasta terminar',
-            'El análisis produce decisiones; la OV las suspende',
-            'Ninguna: las dos trabajan con el tiempo de la conciencia'
-          ],
-          x: 'La OV trabaja para producir una decisión, y justo en la adolescencia, el momento menos adecuado.'
-        },
-        {
-          id: 'ti-n3',
-          ty: 'afirmacion',
-          c: 'c-deseo',
-          p: 14,
-          s: [
-            '=Según Ferrari,',
-            'suspender toda decisión puede ser contraproducente:',
-            'a una joven con una neurosis grave, la orientación le permitió organizarse antes de derivarla a tratamiento.'
-          ],
-          x: 'La OV no aplica sin más el tiempo del deseo: trabaja para producir una decisión.'
-        }
-      ]
-    },
-    {
-      id: 'z1-tiempo-2',
-      title: 'El tiempo de quien consulta',
-      idea: 'La consulta llega con urgencia, coartadas y pedidos de garantía.',
-      conceptos: [
-        { id: 'c-dislocacion', name: 'Dislocación del tiempo', autor: 'ferrari' },
-        { id: 'c-urgencia', name: 'Urgencia de la demanda', autor: 'ferrari' },
-        { id: 'c-garantias', name: 'Pedido de garantías', autor: 'ferrari' }
-      ],
-      boletin: [
-        {
-          title: 'Para retomar',
-          p: 14,
-          cards: [
-            [
-              'Para Ferrari, ==toda decisión es prematura==: la salida exogámica llega antes que los recursos para decidir (la paradoja temporal), y la decisión no es una conclusión lógica, sino ==“un acto que irrumpe y sorprende”==. Ahora, el tiempo de quien llega a consultar.'
-            ]
-          ]
-        },
-        {
-          title: 'Dislocación del tiempo y tiempo del que consulta',
-          p: 14,
-          cards: [
-            [
-              'Siempre hay una ==[[dislocacion|inadecuación entre el tiempo subjetivo y el tiempo del Otro]]== (social, tecnológico, político). Prometer que una carrera “está de acuerdo con los tiempos que corren” es un engaño que produce más sufrimiento; ==tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla==.'
-            ],
-            [
-              'También hay que considerar el momento vital y las experiencias previas del consultante: ==no hay “tabla rasa”==. ==La OV tiene un límite de tiempo y debe llegar a una conclusión==, aunque sea no decidir todavía; dejar al sujeto librado a “su” tiempo es engañarse.'
-            ]
-          ]
-        },
-        {
-          title: 'Urgencia de la demanda',
-          p: 15,
-          cards: [
-            [
-              'Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer: [[urgencia|“el imperativo de tener la certeza”]], un espacio de “respuestas prontas”. Esto ==afecta también al orientador==, que puede creer que tiene que dar respuestas.'
-            ],
-            [
-              'Ese “qué hacer” ==no es la pregunta de la desorientación==, que abre a explorar gustos e información, sino ==una pregunta imperiosa que busca respuestas inmediatas y con garantías==. La urgencia evita el tiempo de zozobra:',
-              { quote: 'Hay un tiempo necesario para estar perdido.' },
-              'Es el tiempo entre que los padres dejan de ser guía y uno encuentra su rumbo.'
-            ]
-          ]
-        },
-        {
-          title: 'Coartadas y transferencia',
-          p: 15,
-          cards: [
-            [
-              {
-                kase: {
-                  name: 'Federico',
-                  meta: 'Espera encontrar “lo que le gusta” para empezar a vivir',
-                  text: '==El “todavía” sostiene la ilusión del hallazgo del objeto== y evita confrontarse con la falta.'
-                }
-              }
-            ],
-            [
-              'Al orientador ==se le supone un saber sobre el futuro==: en el punto de indecibilidad el joven lo mira esperando una palabra, y ==si el orientador se abstiene, cae como garante y el joven queda frente a su acto==. Ferrari piensa este momento con los tiempos lógicos de Lacan.'
-            ]
-          ]
-        },
-        {
-          title: 'Pedido de garantías y pedido de ayuda',
-          p: 15,
-          cards: [
-            [
-              {
-                kase: {
-                  name: 'Matías',
-                  meta: 'Necesita saber cuál es “la mejor universidad”',
-                  text: 'Al recorrer los límites de su pregunta, descubre que ya eligió desde sus exigencias y prejuicios.'
-                }
-              },
-              'El orientador ==no puede garantizar la mejor carrera ni el mejor destino==, y eso hace evidente lo absurdo del pedido; muchos pueden entonces cambiar de posición.'
-            ],
-            [
-              {
-                ul: [
-                  '**[[garantias|Pedido de garantías]]:** urgente e imperativo; no tolera la vacilación ni el no saber.',
-                  '**Pedido de ayuda:** busca construir con otros un destino y conocer más el camino.'
-                ]
-              }
-            ],
-            [
-              'Que hoy más padres acompañen a sus hijos ==no es lo mismo que pedir garantías==: responde a un mundo con más certezas de pesar (desocupación, exclusión). Ferrari también advierte sobre los ideales de independencia que, en su faz superyoica, inmovilizan y generan sentimiento de fracaso. ==El orientador no es alguien que solo pregunta==: es una escucha activa, curiosa e informada sobre el mundo de las ocupaciones.'
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'fer-4.4',
-          ty: 'pregunta',
-          c: 'c-dislocacion',
-          p: 14,
-          q: '¿Quién tiene más recursos frente a la dislocación del tiempo?',
-          o: [
-            '*Quien soporta la inadecuación',
-            'Quien logra eliminarla',
-            'Quien elige la carrera de moda',
-            'Quien espera a que los tiempos coincidan'
-          ],
-          x: 'Soportar la inadecuación, no eliminarla.'
-        },
-        {
-          id: 'fer-6.5',
-          ty: 'afirmacion',
-          c: 'c-urgencia',
-          p: 15,
-          s: [
-            '=«Hay un tiempo necesario para estar perdido»:',
-            'va de que los padres dejan de ser guía a que uno encuentra su rumbo',
-            '*y la OV tiene que acortarlo con respuestas prontas.'
-          ],
-          tipo: 'dato',
-          fix: 'Es la urgencia la que evita ese tiempo de zozobra; la OV le da lugar.',
-          x: 'Ese tiempo de zozobra es necesario.'
-        },
-        {
-          id: 'ti-r6',
-          ty: 'pregunta',
-          c: 'c-urgencia',
-          p: 15,
-          k: 'urgencia',
-          q: 'Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer, con «respuestas prontas». ¿Cómo llama Ferrari a esto?',
-          o: ['*Urgencia de la demanda', 'Pedido de ayuda', 'Dislocación del tiempo', 'Tiempo de zozobra'],
-          x: 'No es la pregunta de la desorientación, que abre a explorar, sino una pregunta imperiosa.'
-        },
-        {
-          id: 'ti-r7',
-          ty: 'pregunta',
-          c: 'c-garantias',
-          p: 15,
-          k: 'garantias',
-          q: '¿Cómo se llama el pedido de que el orientador asegure la mejor carrera y el mejor destino, que no tolera la vacilación ni el no saber?',
-          o: ['*Pedido de garantías', 'Pedido de ayuda', 'Urgencia de la demanda', 'Dislocación del tiempo'],
-          x: 'El orientador no puede garantizar la mejor carrera ni el mejor destino, y eso hace evidente lo absurdo del pedido.'
-        },
-        {
-          id: 'ti-r8',
-          ty: 'pregunta',
-          c: 'c-garantias',
-          p: 15,
-          k: 'pedido_ayuda',
-          q: '¿Cómo se llama el pedido que busca construir con otros un destino y conocer más el camino?',
-          o: ['*Pedido de ayuda', 'Pedido de garantías', 'Urgencia de la demanda', 'Tiempo de zozobra'],
-          x: 'Es lo contrario del pedido de garantías, que es urgente e imperativo.'
-        },
-        {
-          id: 'ti-r9',
-          ty: 'pregunta',
-          c: 'c-urgencia',
-          p: 15,
-          k: 'zozobra',
-          q: '«Hay un tiempo necesario para estar perdido»: el que va de que los padres dejan de ser guía a que uno encuentra su rumbo. ¿Qué tiempo es el que evita la urgencia?',
-          o: ['*Tiempo de zozobra', 'Dislocación del tiempo', 'Tiempo del deseo', 'Paradoja temporal'],
-          x: 'La urgencia de la demanda evita el tiempo de zozobra.'
-        },
-        {
-          id: 'ti-r10',
-          ty: 'pregunta',
-          c: 'c-garantias',
-          p: 15,
-          k: 'tiempos_logicos',
-          q: '¿Con qué noción de Lacan piensa Ferrari el momento en que el joven, en el punto de indecibilidad, mira al orientador esperando una palabra?',
-          o: ['*Tiempos lógicos', 'Tiempo de zozobra', 'Dislocación del tiempo', 'Tiempo del deseo'],
-          x: 'Si el orientador se abstiene, cae como garante y el joven queda frente a su acto.'
-        },
-        {
-          id: 'ti-v2',
-          ty: 'afirmacion',
-          c: 'c-garantias',
-          p: 15,
-          s: [
-            '=Para Ferrari, el pedido que busca construir con otros un destino y conocer más el camino',
-            'es un pedido de ayuda.'
-          ],
-          x: 'El pedido de garantías, en cambio, es urgente e imperativo.'
-        },
-        {
-          id: 'fer-5.3',
-          ty: 'pregunta',
-          c: 'c-garantias',
-          p: 15,
-          q: '¿Qué saber se le supone al orientador?',
-          o: ['*Un saber sobre el futuro', 'Un saber sobre las aptitudes', 'Un saber sobre la familia', 'Ninguno'],
-          x: 'Se le supone saber qué va a pasar: por eso puede ocupar el lugar de garante.',
-          reserva: true
-        },
-        {
-          id: 'fer-7.6',
-          ty: 'pregunta',
-          c: 'c-garantias',
-          p: 15,
-          q: '¿Qué pasa con los ideales de independencia en su faz superyoica?',
-          o: [
-            '*Inmovilizan y generan sentimiento de fracaso',
-            'Ayudan a decidir más rápido',
-            'Reemplazan al mandato familiar',
-            'Garantizan una buena elección'
-          ],
-          x: 'Exigirse independencia total también puede paralizar.'
-        },
-        {
-          id: 'ti-a8',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari, si el orientador se abstiene de dar una palabra,',
-            'cae como garante',
-            'y el joven queda frente a su acto.'
-          ],
-          c: 'c-garantias',
-          p: 15,
-          x: 'Al orientador se le supone un saber sobre el futuro.'
-        },
-        {
-          id: 'ti-q-disloc',
-          ty: 'pregunta',
-          c: 'c-dislocacion',
-          p: 14,
-          k: 'dislocacion',
-          q: '¿Cómo llama Ferrari a la inadecuación entre el tiempo subjetivo y el tiempo del Otro?',
-          o: ['*Dislocación del tiempo', 'Paradoja temporal', 'Urgencia de la demanda', 'Mandato histórico'],
-          x: 'Siempre hay una inadecuación entre el tiempo subjetivo y el tiempo del Otro; tiene más recursos quien la soporta que quien intenta eliminarla.'
-        },
-        {
-          id: 'ti-a3',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari, ante la inadecuación entre el tiempo subjetivo y el tiempo social,',
-            'prometer que una carrera «está de acuerdo con los tiempos que corren» es un engaño',
-            '*y tiene más recursos quien intenta eliminarla que quien la soporta.'
-          ],
-          tipo: 'dato',
-          c: 'c-dislocacion',
-          p: 14,
-          fix: 'Es al revés: tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla.',
-          x: 'Prometer que una carrera «está de acuerdo con los tiempos que corren» es un engaño que produce más sufrimiento.'
-        },
-        {
-          id: 'ti-a4',
-          ty: 'afirmacion',
-          s: [
-            '=Para Ferrari, un pedido urgente e imperativo, que no tolera la vacilación ni el no saber,',
-            '*es un pedido de ayuda.'
-          ],
-          tipo: 'concepto',
-          nivel: 2,
-          c: 'c-garantias',
-          p: 15,
-          fix: 'Es el pedido de garantías; el pedido de ayuda busca construir con otros un destino y conocer más el camino.',
-          x: 'Pedido de garantías: urgente e imperativo. Pedido de ayuda: construir con otros un destino y conocer más el camino.'
-        },
-        {
-          id: 'ti-a5',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ferrari,',
-            'la OV tiene un límite de tiempo',
-            'y debe llegar a una conclusión, aunque sea no decidir todavía.'
-          ],
-          c: 'c-dislocacion',
-          p: 14,
-          x: 'Dejar al sujeto librado a «su» tiempo es engañarse.'
-        },
-        {
-          id: 'ti-f1',
-          ty: 'formulario',
-          c: 'c-dislocacion',
-          p: 14,
-          titulo: 'Declaración de tiempos',
-          text: 'Siempre hay una {0} entre el tiempo subjetivo y el tiempo del Otro, y tiene más recursos quien la {1}.',
-          b: [['*inadecuación', 'coincidencia', 'armonía'], ['*soporta', 'elimina', 'ignora']],
-          x: 'Ferrari: tiene más recursos quien soporta la inadecuación que quien intenta eliminarla.'
-        },
-        {
-          id: 'ti-f2',
-          ty: 'formulario',
-          c: 'c-urgencia',
-          p: 15,
-          titulo: 'Formulario de urgencias',
-          text: 'La urgencia de la demanda evita el tiempo de {0}: «Hay un tiempo necesario para estar {1}».',
-          b: [['*zozobra', 'estudio', 'decisión'], ['*perdido', 'seguro', 'solo']],
-          x: 'Es el tiempo entre que los padres dejan de ser guía y uno encuentra su rumbo.'
-        },
-        {
-          id: 'ti-c2',
-          ty: 'caso',
-          titulo: 'Matías',
-          text: 'Le pide al orientador que le asegure cuál es la mejor carrera para él y que no se va a equivocar. Cuando ve que nadie puede garantizarle eso, descubre que ya venía eligiendo desde sus propias exigencias.',
-          puerta: 'c-garantias',
-          puertas: ['c-garantias', 'c-dislocacion', 'c-prematura'],
-          p: 15,
-          x: 'Pedido de garantías: urgente e imperativo, no tolera la vacilación ni el no saber. Al ver que nadie puede garantizarlo, puede cambiar de posición: pedir ayuda para construir su camino.',
-          q: '¿Qué pedido trae al comienzo?'
-        },
-        {
-          id: 'ti-c3',
-          ty: 'caso',
-          reserva: true,
-          titulo: 'Un consultante apurado',
-          text: 'Llega a la primera entrevista pidiendo que le digan hoy mismo qué estudiar: no quiere «perder tiempo» explorando gustos ni buscando información.',
-          puerta: 'c-urgencia',
-          puertas: ['c-urgencia', 'c-dislocacion', 'c-paradojat'],
-          p: 15,
-          x: 'Urgencia de la demanda: una pregunta imperiosa que busca respuestas inmediatas y con garantías.',
-          q: '¿Qué concepto describe su demanda?'
-        },
-        {
-          id: 'ti-p1',
-          ty: 'papeles',
-          c: 'c-garantias',
-          p: 15,
-          tipo: 'concepto',
-          a: {
-            titulo: 'Ficha del pedido',
-            fijo: true,
-            campos: [['Tipo de pedido', 'Pedido de garantías'], ['Autora', 'Ferrari']]
-          },
-          b: {
-            titulo: 'Rasgos declarados',
-            campos: [['Ritmo', 'Urgente e imperativo'], ['Ante el no saber', '*Lo tolera y quiere explorar']]
-          },
-          fix: 'El pedido de garantías no tolera la vacilación ni el no saber; el que busca explorar es el pedido de ayuda.',
-          x: 'Pedido de garantías y pedido de ayuda son las dos caras que distingue Ferrari.'
-        }
-      ]
-    },
-    {
-      id: 'z1-edad-1',
-      title: 'La vejez y la jubilación',
-      idea: 'Jubilarse también es elegir: dos paradigmas de la vejez y la OV como experiencia subjetivante.',
-      conceptos: [
-        { id: 'c-envejecimiento', name: 'Vejez como construcción social', autor: 'puzzi' },
-        { id: 'c-paradigmas', name: 'Paradigmas de la vejez', autor: 'puzzi' },
-        { id: 'c-jubilacion', name: 'Variables de la jubilación', autor: 'puzzi' },
-        { id: 'c-subjetivante', name: 'Experiencia subjetivante', autor: 'puzzi' }
-      ],
-      boletin: [
-        {
-          title: 'Cómo entender el envejecimiento',
-          p: 15,
-          cards: [
-            [
-              '==La orientación acompaña toda la vida==, y la jubilación es un momento de elección que exige reorganizar el proyecto de vida.'
-            ],
-            [
-              {
-                ul: [
-                  '**Poblacional:** una población está envejecida cuando las personas de 65 años o más superan el 7 %; Argentina es uno de los países más envejecidos de la región.',
-                  '**Subjetivo:** cada sujeto significa las marcas de su experiencia según su momento histórico.',
-                  '**Social:** ==la vejez se construye socialmente==; la edad cronológica es “un dato biológico socialmente manipulado y manipulable” (Juri).'
-                ]
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Dos paradigmas de la vejez',
-          p: 16,
-          cards: [
-            [
-              'El ==paradigma tradicional ve la vejez como carencia==: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional. Ana María Fernández propone hablar de ==población [[vulnerabilizada|vulnerabilizada]] y no vulnerable==: la exclusión es producto de decisiones políticas, no un destino.'
-            ],
-            [
-              'El paradigma nuevo es el [[envejecimiento_activo|envejecimiento activo]] de la OMS:',
-              {
-                quote: 'El proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida.'
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Jubilación, género y decisión',
-          p: 16,
-          cards: [
-            [
-              'La cátedra destaca tres variables:',
-              {
-                ul: [
-                  '**La educación superior:** quienes la tienen se adaptan mejor y elaboran más proyectos.',
-                  '**El género:** “jubilarse parece ser más difícil para los hombres que para las mujeres”.',
-                  '**Jubilarse por decisión propia o por imposición.**'
-                ]
-              }
-            ],
-            [
-              'En el taller de Puzzi aparecen la jubilación “por decreto”, el miedo a “no hacer nada”, ==el pasaje de hacer las cosas por obligación a hacerlas por placer== (Iacub), la despedida del trabajo como duelo y el “permiso para” disponer del propio tiempo frente al pedido de cuidar a los nietos. ==Las mujeres que solo trabajaron en el hogar enfrentan más obstáculos==, por prejuicios de edad y de género (Ciano y Gavilán).'
-            ]
-          ]
-        },
-        {
-          title: 'La OV como experiencia subjetivante',
-          p: 16,
-          cards: [
-            [
-              'Puzzi revisa el marco legal y las políticas, y concluye que ==no hay dispositivos de orientación==: se informa sobre actividades, pero no hay un espacio para preguntarse. Propone la OV como [[subjetivante|experiencia subjetivante]] (Rascovan), ==un “paréntesis de singularización”== frente al discurso hegemónico.'
-            ],
-            [
-              'El proyecto (“arrojar hacia adelante”) cambia de sentido: tiempos más acotados, proyectos a corto plazo y prioridad del presente, pero ==sigue siendo un proceso abierto de construcción, deconstrucción y reconstrucción==. Advierte que ==el “si quiero, puedo” es una trampa==: carga toda la responsabilidad en la persona mayor e invisibiliza las políticas públicas.'
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'puz-1.3',
-          ty: 'pregunta',
-          c: 'c-envejecimiento',
-          p: 15,
-          q: '¿Qué quiere decir que la edad cronológica es “un dato biológico socialmente manipulado y manipulable”?',
-          o: [
-            '*Que la vejez se construye socialmente',
-            'Que la edad no existe',
-            'Que conviene ocultar la edad',
-            'Que los adultos mayores son fáciles de manipular'
-          ],
-          x: 'La edad es un dato biológico, pero lo que significa “ser viejo” lo construye la sociedad.'
-        },
-        {
-          id: 'puz-2.3',
-          ty: 'formulario',
-          c: 'c-paradigmas',
-          p: 16,
-          titulo: 'Formulario',
-          text: 'Es el proceso por el cual se {0} las oportunidades de bienestar {1} durante {2}.',
-          b: [
-            ['*optimizan', 'reducen', 'miden'],
-            ['*físico, social y mental', 'económico', 'laboral'],
-            ['*toda la vida', 'la vejez', 'la jubilación']
-          ],
-          x: 'Envejecimiento activo: optimizar oportunidades de bienestar físico, social y mental durante toda la vida.'
-        },
-        {
-          id: 'puz-2.4',
-          ty: 'afirmacion',
-          c: 'c-paradigmas',
-          p: 16,
-          s: [
-            '=El paradigma tradicional',
-            've la vejez como carencia,',
-            'trata a la población como objeto de asistencia',
-            '*y promueve la integración entre generaciones.'
-          ],
-          tipo: 'dato',
-          fix: 'Supone segregación generacional: es el paradigma de la vejez como carencia.',
-          x: 'Paradigma tradicional: falta de autonomía, ausencia de roles sociales, objeto de asistencia y segregación generacional.'
-        },
-        {
-          id: 'puz-3.2',
-          ty: 'pregunta',
-          c: 'c-jubilacion',
-          p: 16,
-          q: '¿Para quién parece más difícil jubilarse?',
-          o: ['*Para los hombres', 'Para las mujeres', 'Para quienes tienen educación superior', 'Es igual para todos'],
-          x: '“Jubilarse parece ser más difícil para los hombres que para las mujeres.”'
-        },
-        {
-          id: 'ed-q2',
-          ty: 'pregunta',
-          c: 'c-paradigmas',
-          p: 16,
-          k: 'vulnerabilizada',
-          q: '¿Cómo propone Ana María Fernández nombrar a esta población, para mostrar que la exclusión es producto de decisiones políticas?',
-          o: ['*Población vulnerabilizada', 'Población vulnerable', 'Población envejecida', 'Población pasiva'],
-          x: 'Vulnerabilizada y no vulnerable: la exclusión no es un destino.'
-        },
-        {
-          id: 'ed-a7',
-          ty: 'afirmacion',
-          s: [
-            '=La vejez',
-            'se construye socialmente,',
-            'y la edad cronológica es un dato biológico socialmente manipulado y manipulable.'
-          ],
-          c: 'c-envejecimiento',
-          p: 15,
-          x: 'Tres dimensiones del envejecimiento: poblacional, subjetiva y social.'
-        },
-        {
-          id: 'ed-a8',
-          ty: 'afirmacion',
-          s: [
-            '=Entre las variables que destaca la cátedra,',
-            'el género pesa:',
-            'jubilarse parece ser más difícil para los hombres que para las mujeres.'
-          ],
-          c: 'c-jubilacion',
-          p: 16,
-          x: 'Tres variables: la educación superior, el género y jubilarse por decisión propia o por imposición.'
-        },
-        {
-          id: 'ed-a1',
-          ty: 'afirmacion',
-          s: ['=Según Puzzi, la jubilación', 'es un momento de elección', 'que exige reorganizar el proyecto de vida.'],
-          c: 'c-envejecimiento',
-          p: 15,
-          x: 'La jubilación exige reorganizar el proyecto de vida.'
-        },
-        {
-          id: 'ed-a3',
-          ty: 'afirmacion',
-          s: [
-            '=Ana María Fernández',
-            'propone hablar de población vulnerabilizada y no vulnerable,',
-            '*porque la exclusión es un destino de la edad.'
-          ],
-          tipo: 'dato',
-          c: 'c-paradigmas',
-          p: 16,
-          fix: 'La exclusión es producto de decisiones políticas, no un destino.',
-          x: 'La exclusión no es un destino: es producto de decisiones políticas.'
-        },
-        {
-          id: 'ed-a5',
-          ty: 'afirmacion',
-          s: [
-            '=Para Puzzi, ver la vejez como carencia, con falta de autonomía y ausencia de roles sociales,',
-            '*es el paradigma del envejecimiento activo.'
-          ],
-          tipo: 'concepto',
-          nivel: 2,
-          c: 'c-paradigmas',
-          p: 16,
-          fix: 'Es el paradigma tradicional; el envejecimiento activo (OMS) optimiza las oportunidades de bienestar durante toda la vida.',
-          x: 'Dos paradigmas: la vejez como carencia y el envejecimiento activo.'
-        },
-        {
-          id: 'ed-f2',
-          ty: 'formulario',
-          c: 'c-paradigmas',
-          p: 16,
-          titulo: 'Dos paradigmas',
-          text: 'El paradigma tradicional ve la vejez como {0}; el nuevo es el {1} de la OMS.',
-          b: [['*carencia', 'oportunidad', 'proyecto'], ['*envejecimiento activo', 'tiempo libre', 'retiro voluntario']],
-          k: [null, 'envejecimiento_activo'],
-          x: 'Envejecimiento activo: optimizar las oportunidades de bienestar físico, social y mental durante toda la vida.'
-        },
-        {
-          id: 'ed-c1',
-          ty: 'caso',
-          titulo: 'Norma, 66 años',
-          text: 'La jubilaron «por decreto». Tiene miedo de «no hacer nada», y su familia ya le pidió que cuide a los nietos todos los días.',
-          puerta: 'c-jubilacion',
-          puertas: ['c-jubilacion', 'c-paradigmas', 'c-envejecimiento'],
-          p: 16,
-          x: 'Puzzi: la jubilación «por decreto», el miedo a «no hacer nada» y el «permiso para» disponer del propio tiempo frente al pedido de cuidar a los nietos.',
-          q: '¿Con qué concepto se lee su situación?'
-        },
-        {
-          id: 'ed-r1',
-          ty: 'pregunta',
-          c: 'c-envejecimiento',
-          p: 15,
-          k: 'poblacion_envejecida',
-          q: '¿Cómo se llama una población en la que las personas de 65 años o más superan el 7 %?',
-          o: ['*Población envejecida', 'Población vulnerabilizada', 'Envejecimiento activo', 'Paradigma tradicional'],
-          x: 'Argentina es uno de los países más envejecidos de la región.'
-        },
-        {
-          id: 'ed-r2',
-          ty: 'pregunta',
-          c: 'c-paradigmas',
-          p: 16,
-          k: 'envejecimiento_activo',
-          q: '¿Cómo llama la OMS al proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida?',
-          o: ['*Envejecimiento activo', 'Paradigma tradicional', 'Experiencia subjetivante', 'Población envejecida'],
-          x: 'Es el paradigma nuevo, frente a la vejez como carencia.'
-        },
-        {
-          id: 'ed-r3',
-          ty: 'pregunta',
-          c: 'c-paradigmas',
-          p: 16,
-          k: 'paradigma_tradicional',
-          q: '¿Qué paradigma ve la vejez como carencia: falta de autonomía, ausencia de roles sociales y segregación generacional?',
-          o: ['*Paradigma tradicional', 'Envejecimiento activo', 'Población vulnerabilizada', 'Experiencia subjetivante'],
-          x: 'Trata a la población como objeto de asistencia.'
-        },
-        {
-          id: 'ed-r4',
-          ty: 'pregunta',
-          c: 'c-subjetivante',
-          p: 16,
-          k: 'subjetivante',
-          q: 'Puzzi concluye que no hay dispositivos de orientación para quienes se jubilan. ¿Qué propone, con Rascovan?',
-          o: ['*Experiencia subjetivante', 'Envejecimiento activo', 'Paradigma tradicional', 'Población vulnerabilizada'],
-          x: 'La OV como experiencia subjetivante: un espacio para preguntarse.'
-        },
-        {
-          id: 'ed-r5',
-          ty: 'pregunta',
-          c: 'c-subjetivante',
-          p: 16,
-          k: 'parentesis',
-          q: 'Frente al discurso hegemónico, ¿cómo describe Puzzi a la OV como experiencia subjetivante?',
-          o: ['*Paréntesis de singularización', 'Envejecimiento activo', 'Población envejecida', 'Paradigma tradicional'],
-          x: 'Se informa sobre actividades, pero falta un espacio para preguntarse.'
-        },
-        {
-          id: 'ed-v1',
-          ty: 'afirmacion',
-          c: 'c-paradigmas',
-          p: 16,
-          s: [
-            '=Según la OMS, optimizar las oportunidades de bienestar físico, social y mental durante toda la vida',
-            'es el envejecimiento activo.'
-          ],
-          x: 'Es el paradigma nuevo, frente a la vejez como carencia.'
-        },
-        {
-          id: 'ed-c3',
-          ty: 'caso',
-          reserva: true,
-          titulo: 'Un centro de jubilados',
-          text: 'Ofrece una larga lista de talleres para anotarse, pero ningún espacio para que cada persona se pregunte qué quiere hacer con su tiempo.',
-          puerta: 'c-subjetivante',
-          puertas: ['c-subjetivante', 'c-envejecimiento', 'c-jubilacion'],
-          p: 16,
-          x: 'Puzzi: se informa sobre actividades, pero no hay un espacio para preguntarse. Propone la OV como experiencia subjetivante, un «paréntesis de singularización».',
-          q: '¿Qué propone Puzzi para lo que falta?'
-        },
-        {
-          id: 'ed-n1',
-          ty: 'papeles',
-          c: 'c-paradigmas',
-          p: 16,
-          tipo: 'concepto',
-          a: { titulo: 'Ficha', fijo: true, campos: [['Paradigma', 'Tradicional'], ['Mira la vejez como', 'Carencia']] },
-          b: {
-            titulo: 'Rasgos declarados',
-            campos: [['Autonomía', 'Falta de autonomía'], ['La población', '*Protagonista del envejecimiento activo']]
-          },
-          fix: 'En el paradigma tradicional la población es objeto de asistencia; el envejecimiento activo es el paradigma nuevo, el de la OMS.',
-          x: 'Dos paradigmas: la vejez como carencia o el envejecimiento activo.'
-        }
-      ]
-    },
-    {
-      id: 'z1-edad-2',
-      title: 'Orientar en la vejez',
-      idea: 'El programa de Ciano: un modelo clínico, su encuadre y sus encuentros.',
-      conceptos: [
-        { id: 'c-orientabilidad', name: 'Encuadre de Ciano', autor: 'ciano' },
-        { id: 'c-encuentros', name: 'Los diez encuentros', autor: 'ciano' }
-      ],
-      boletin: [
-        {
-          title: 'Para retomar',
-          p: 16,
-          cards: [
-            [
-              'Puzzi mostró que ==no hay dispositivos de orientación== para quienes se jubilan y propuso la OV como ==experiencia subjetivante==, junto con el paradigma nuevo: el **envejecimiento activo**. Ciano lleva esa idea a un programa concreto.'
-            ]
-          ]
-        },
-        {
-          title: 'Modelo y encuadre',
-          p: 16,
-          cards: [
-            [
-              'Articula el modelo teórico operativo en orientación de Mirta Gavilán (==la orientación como proceso continuo a lo largo de la vida==) con el envejecimiento activo. Es una ==propuesta de modalidad clínica==: lo central es “quién elige y cómo elige”.'
-            ],
-            [
-              '**El encuadre:**',
-              {
-                ul: [
-                  'Personas de 60 años o más.',
-                  'Un grupo de hasta 9.',
-                  'Entre 8 y 10 encuentros semanales de hora y media.',
-                  'Observador participante y entrevistas individuales si hace falta.'
-                ]
-              }
-            ],
-            [
-              {
-                ul: [
-                  '**[[orientabilidad|Orientabilidad]]** (Gavilán y Souto): el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo. ==En los adultos mayores el objeto es el proyecto; en los adolescentes, la carrera.==',
-                  '**Técnicas adaptadas:** fueron creadas para adolescentes y hay que ajustarlas. Por ejemplo, “Mi valija de viaje” puede pasar a “paseo”, porque “viaje” puede evocar la muerte.'
-                ]
-              }
-            ]
-          ]
-        },
-        {
-          title: 'Los encuentros',
-          p: 17,
-          cards: [
-            [
-              {
-                rows: [
-                  {
-                    a: 'Preliminares',
-                    c: 'Demanda, expectativas, prediagnóstico de orientabilidad',
-                    d: 'Entrevista individual'
-                  },
-                  {
-                    a: '1.º',
-                    c: 'Conocerse, orientabilidad, encuadre',
-                    d: 'Ficha inicial, telaraña, frases “Yo soy”, hoja de expectativas, proyección a 3, 5 o 10 años'
-                  },
-                  {
-                    a: '2.º y 3.º',
-                    c: 'Autoconocimiento, identidad y autoestima, apoyo de otros',
-                    d: '“Mi envejecer” (Zarebski), “Mi valija de viaje” (Müller), relato sobre el “yo”'
-                  },
-                  { a: '4.º', c: 'Aprendizajes logrados, deseados y postergados', d: 'Hoja de aprendizajes o autobiografía' }
-                ]
-              }
-            ],
-            [
-              {
-                rows: [
-                  {
-                    a: '5.º y 6.º',
-                    c: 'Intereses, ocio, elecciones condicionadas por el género',
-                    d: 'Imágenes ocupacionales (Rascovan), CIP (Fogliatto), TCF-OV'
-                  },
-                  {
-                    a: '7.º y 8.º',
-                    c: 'Esbozo del proyecto, de lo ideal a lo posible; revisar información',
-                    d: 'Esquema del proyecto, collage; “información orientada” (Gavilán)'
-                  },
-                  {
-                    a: '9.º y 10.º',
-                    c: 'Proyecto final, cierre, devolución grupal e individual, evaluación',
-                    d: 'Trabajo anticipado del duelo del grupo; ficha de evaluación; mensaje a otro adulto mayor'
-                  },
-                  { a: 'Seguimiento', c: 'Ver cómo avanzan los proyectos', d: 'No antes de tres meses' }
-                ]
-              }
-            ],
-            [
-              'La conclusión de Ciano: ==lo fundamental es que el sujeto pueda decidir dónde incluirse e interrogarse sobre sus intereses, motivaciones y deseos==, “y no solo ocupar un tiempo libre”.'
-            ]
-          ]
-        }
-      ],
-      encuentros: [
-        {
-          id: 'cia-1.1',
-          ty: 'pregunta',
-          c: 'c-orientabilidad',
-          p: 16,
-          q: '¿Qué modalidad sigue el programa?',
-          o: [
-            '*La clínica: lo central es “quién elige y cómo elige”',
-            'La actuarial: medir las aptitudes que quedan',
-            'Una informativa: dar datos de actividades',
-            'Ninguna en particular'
-          ],
-          x: 'Modalidad clínica, también con adultos mayores.'
-        },
-        {
-          id: 'cia-2.3',
-          ty: 'pregunta',
-          c: 'c-encuentros',
-          p: 17,
-          q: '¿Cuándo se hace el seguimiento?',
-          o: ['*No antes de tres meses', 'Al terminar el último encuentro', 'Una semana después', 'No se hace'],
-          x: 'Para ver cómo avanzan los proyectos, no antes de tres meses.'
-        },
-        {
-          id: 'ed-r7',
-          ty: 'pregunta',
-          c: 'c-orientabilidad',
-          p: 16,
-          k: 'modelo_gavilan',
-          q: '¿Qué modelo de Mirta Gavilán, que piensa la orientación como un proceso continuo a lo largo de la vida, articula Ciano con el envejecimiento activo?',
-          o: ['*Modelo teórico operativo', 'Información orientada', 'Orientabilidad', 'Técnicas adaptadas'],
-          x: 'Es una propuesta de modalidad clínica: lo central es «quién elige y cómo elige».'
-        },
-        {
-          id: 'ed-r8',
-          ty: 'pregunta',
-          c: 'c-encuentros',
-          p: 17,
-          k: 'informacion_orientada',
-          q: 'En los encuentros 7.º y 8.º se esboza el proyecto y se revisa la información con una técnica de Gavilán. ¿Cuál?',
-          o: ['*Información orientada', 'Modelo teórico operativo', 'Técnicas adaptadas', 'Orientabilidad'],
-          x: 'Del proyecto ideal al posible, con el esquema del proyecto y el collage.'
-        },
-        {
-          id: 'ed-r9',
-          ty: 'pregunta',
-          c: 'c-orientabilidad',
-          p: 16,
-          k: 'tecnicas_adaptadas',
-          q: 'Las técnicas del programa fueron creadas para adolescentes, y «Mi valija de viaje» puede pasar a «paseo». ¿Cómo se llaman en el encuadre de Ciano?',
-          o: ['*Técnicas adaptadas', 'Información orientada', 'Modelo teórico operativo', 'Orientabilidad'],
-          x: '«Viaje» puede evocar la muerte.'
-        },
-        {
-          id: 'ed-v2',
-          ty: 'afirmacion',
-          c: 'c-orientabilidad',
-          p: 16,
-          s: [
-            '=Según Ciano, el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo',
-            'es la orientabilidad.'
-          ],
-          x: 'Gavilán y Souto: en los adultos mayores el objeto es el proyecto; en los adolescentes, la carrera.'
-        },
-        {
-          id: 'ed-a9',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ciano, lo fundamental del programa',
-            'es que el sujeto pueda decidir dónde incluirse',
-            'y no solo ocupar un tiempo libre.'
-          ],
-          reserva: true,
-          c: 'c-encuentros',
-          p: 17,
-          x: 'Y que pueda interrogarse sobre sus intereses, motivaciones y deseos.'
-        },
-        {
-          id: 'ed-q-orient',
-          ty: 'pregunta',
-          c: 'c-orientabilidad',
-          p: 16,
-          k: 'orientabilidad',
-          q: '¿Cómo se llama el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo?',
-          o: ['*Orientabilidad', 'Envejecimiento activo', 'Experiencia subjetivante', 'Población vulnerabilizada'],
-          x: 'Orientabilidad (Gavilán y Souto): en los adultos mayores el objeto es el proyecto; en los adolescentes, la carrera.'
-        },
-        {
-          id: 'ed-a2',
-          ty: 'afirmacion',
-          s: [
-            '=Según Puzzi, al revisar el marco legal y las políticas,',
-            'se ve que se informa sobre actividades',
-            '*y que ya hay espacios de orientación para preguntarse.'
-          ],
-          tipo: 'dato',
-          c: 'c-subjetivante',
-          p: 16,
-          fix: 'No hay dispositivos de orientación: se informa sobre actividades, pero no hay un espacio para preguntarse.',
-          x: 'Puzzi propone la OV como experiencia subjetivante, un «paréntesis de singularización».'
-        },
-        {
-          id: 'ed-a4',
-          ty: 'afirmacion',
-          s: [
-            '=El encuadre del programa de Ciano',
-            'reúne grupos de hasta 9 personas',
-            '*de 40 años o más',
-            'en encuentros semanales de hora y media.'
-          ],
-          tipo: 'dato',
-          c: 'c-orientabilidad',
-          p: 16,
-          fix: 'Son personas de 60 años o más.',
-          x: 'Encuadre: 60 años o más, hasta 9 personas, entre 8 y 10 encuentros semanales de hora y media.'
-        },
-        {
-          id: 'ed-a6',
-          ty: 'afirmacion',
-          s: [
-            '=Según Ciano, en la orientabilidad,',
-            'en los adultos mayores el objeto es el proyecto',
-            'y en los adolescentes, la carrera.'
-          ],
-          c: 'c-orientabilidad',
-          p: 16,
-          x: 'Por eso las técnicas creadas para adolescentes hay que adaptarlas.'
-        },
-        {
-          id: 'ed-f1',
-          ty: 'formulario',
-          c: 'c-encuentros',
-          p: 17,
-          titulo: 'Planilla de seguimiento',
-          text: 'El seguimiento se hace no antes de {0}, para ver cómo avanzan los {1}.',
-          b: [['*tres meses', 'una semana', 'un año'], ['*proyectos', 'tratamientos', 'tests']],
-          x: 'Ciano: seguimiento no antes de tres meses, para ver cómo avanzan los proyectos.'
-        },
-        {
-          id: 'ed-c2',
-          ty: 'caso',
-          titulo: 'Un taller para mayores',
-          text: 'Una coordinadora quiere usar «Mi valija de viaje» tal como se usa con adolescentes, en un grupo de personas de 70 años.',
-          puerta: 'c-orientabilidad',
-          puertas: ['c-orientabilidad', 'c-subjetivante', 'c-envejecimiento'],
-          p: 16,
-          x: 'Ciano: las técnicas fueron creadas para adolescentes y hay que adaptarlas; «viaje» puede evocar la muerte, y puede pasar a «paseo».',
-          q: '¿Qué concepto le advierte que tiene que adaptarla?'
-        },
-        {
-          id: 'ed-p1',
-          ty: 'papeles',
-          c: 'c-orientabilidad',
-          p: 16,
-          tipo: 'dato',
-          a: {
-            titulo: 'Encuadre del programa',
-            fijo: true,
-            campos: [['Autora', 'Ciano'], ['Destinatarios', 'Personas de 60 años o más'], ['Grupo', 'Hasta 9 personas']]
-          },
-          b: {
-            titulo: 'Planilla de encuentros',
-            campos: [['Cantidad', '*Entre 2 y 3 encuentros'], ['Frecuencia', 'Semanales, de hora y media']]
-          },
-          fix: 'Son entre 8 y 10 encuentros semanales de hora y media.',
-          x: 'El encuadre de Ciano: 60 años o más, hasta 9 personas, entre 8 y 10 encuentros.'
-        },
-        {
-          id: 'ed-p2',
-          ty: 'papeles',
-          c: 'c-orientabilidad',
-          p: 16,
-          a: { titulo: 'Ficha', fijo: true, campos: [['Concepto', 'Orientabilidad'], ['Autoras', 'Gavilán y Souto']] },
-          b: {
-            titulo: 'Definición',
-            campos: [['Qué es', 'El grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo']]
-          },
-          x: 'Coinciden: orientabilidad.'
-        },
-        {
-          id: 'ed-n2',
-          ty: 'afirmacion',
-          c: 'c-orientabilidad',
-          p: 16,
-          tipo: 'dato',
-          s: [
-            '=El programa de Ciano',
-            'es para personas de 60 años o más',
-            '*y tiene entre 3 y 4 encuentros mensuales',
-            'de hora y media.'
-          ],
-          fix: 'Son entre 8 y 10 encuentros semanales de hora y media.',
-          x: 'Encuadre: personas de 60 años o más, grupos de hasta 9 y entre 8 y 10 encuentros semanales de hora y media.'
-        },
-        {
-          id: 'ed-n3',
-          ty: 'pregunta',
-          c: 'c-orientabilidad',
-          p: 16,
-          q: 'Con personas mayores, ¿por qué «Mi valija de viaje» puede pasar a llamarse «paseo»?',
-          o: [
-            '*Porque «viaje» puede evocar la muerte',
-            'Porque las personas mayores ya no viajan',
-            'Porque «paseo» se explica más rápido',
-            'Porque la técnica original es para niños'
-          ],
-          x: 'Las técnicas fueron creadas para adolescentes y hay que ajustarlas.'
-        },
-        {
-          id: 'ed-n4',
-          ty: 'afirmacion',
-          c: 'c-orientabilidad',
-          p: 16,
-          s: ['=La propuesta de Ciano', 'es de modalidad clínica:', 'lo central es «quién elige y cómo elige».'],
-          x: 'Articula el modelo de Gavilán con el envejecimiento activo, desde una modalidad clínica.'
-        }
-      ]
+     "title": "Complejidad y posición ética",
+     "conceptos": [
+      "c-transmision",
+      "c-desempleo",
+      "c-complejidad",
+      "c-azar",
+      "c-apuesta"
+     ]
     }
-  ],
-  glosario: {
-    sistema_abierto: {
-      w: 'Enfoque sistémico',
-      a: 'Raposo de Mensch',
-      p: 12,
-      d: 'La familia es un sistema abierto, con historia y código propios; las conductas de sus miembros se determinan mutuamente, y la secuencia “enferma” es parte de una cadena de conductas interrelacionadas.'
+   ],
+   "conceptos": [
+    {
+     "id": "c-ovo",
+     "name": "Definición de OVO",
+     "autor": "cibeira",
+     "d": "Un campo especializado de intervención cuyo objetivo es generar las mejores condiciones para realizar una elección. El orientador no elige por el otro: facilita el despliegue subjetivo.",
+     "ej": "Un espacio donde el sujeto puede interrogarse sobre sí, sobre la realidad, sobre sus potencialidades y sobre cómo ponerse en juego en lo social."
     },
-    paradoja: {
-      w: 'Situación paradojal',
-      a: 'Raposo de Mensch',
-      p: 12,
-      d: 'Cuando entra o sale un miembro y la familia no puede renegociar sus reglas: necesita cambiar y, a la vez, mantener su organización. El síntoma de un miembro lo denuncia.'
+    {
+     "id": "c-niveles",
+     "name": "Dos niveles de la clínica",
+     "autor": "cibeira",
+     "d": "En la clínica de la OVO hay dos niveles: lo subjetivo (deseos, expectativas e intereses) y la información (oferta y demanda del sistema educativo y del mundo laboral).",
+     "ej": "Trabajar lo que alguien desea y espera es el nivel subjetivo; revisar qué carreras y trabajos existen es el nivel de la información."
     },
-    transferencias: {
-      w: 'Transferencias relacionales dominantes',
-      a: 'Raposo de Mensch',
-      p: 12,
-      d: 'Modelos relacionales de la familia de origen que reaparecen. Son necesarios porque dan identidad, pero algunos toman fuerza de mandato.'
+    {
+     "id": "c-campos",
+     "name": "Los tres campos",
+     "autor": "cibeira",
+     "d": "La OV se ubica en el cruce entre el sujeto, el sistema educativo y el mundo del trabajo, enmarcados por el contexto socioeconómico y cultural.",
+     "ej": "Por ese cruce, la elección es «el punto crucial de inserción en lo social»."
     },
-    mandato: {
-      w: 'Mandato histórico',
-      a: 'Raposo de Mensch',
-      p: 12,
-      d: '“Un imperativo que no puede ser desobedecido”. Se piensa en al menos tres generaciones. En las familias rígidas, desobedecer es quedar excluido.'
+    {
+     "id": "c-perdida",
+     "name": "Pérdida y soledad al decidir",
+     "autor": "cibeira",
+     "d": "Decidir implica una pérdida y la soledad ante la decisión. El adolescente elige en pleno reordenamiento narcisista, oscilando entre omnipotencia e impotencia.",
+     "ej": "Puede imaginar el futuro, pero no pensarlo midiendo riesgos."
     },
-    contradiccion: {
-      w: 'Convertir en contradicción',
-      a: 'Raposo de Mensch',
-      p: 13,
-      d: 'La tarea terapéutica: poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir.'
+    {
+     "id": "c-ironico",
+     "name": "Mandato social irónico",
+     "autor": "cibeira",
+     "d": "Al adolescente se le exige «elegir libremente» mientras el aparato productivo ofrece opciones escasas o devaluadas.",
+     "ej": "Si los padres están debilitados por el desempleo o la pobreza, se complica además el duelo por su autoridad."
     },
-    reproduccion: {
-      w: 'Reproducción social',
-      a: 'Mercado',
-      p: 13,
-      d: 'Para muchas familias la universidad es una vía de reproducción: la familia acumula y transmite capitales entre generaciones.'
+    {
+     "id": "c-transmision",
+     "name": "Crisis de transmisión",
+     "autor": "cibeira",
+     "d": "La escuela media no genera las competencias para la universidad ni sostiene la ley simbólica que anuda el deseo a la ley social (Kaës).",
+     "ej": "Aparece como síntoma en cambios de carrera, inhibición o apatía (Ulloa)."
     },
-    vocacion_bourdieu: {
-      w: 'Vocación (lectura sociológica)',
-      a: 'Mercado',
-      p: 13,
-      d: 'Un largo ajuste entre posiciones y disposiciones por el que cada campo se asegura agentes con el habitus necesario: “uno se hace a eso por lo que es hecho, elige eso por lo que es elegido”.'
+    {
+     "id": "c-desempleo",
+     "name": "Desempleo estructural",
+     "autor": "cibeira",
+     "d": "La globalización y el neocapitalismo instalaron un desempleo que golpea también a los jóvenes: la certeza que daba elegir una carrera se volvió incertidumbre.",
+     "ej": "Elegir una carrera ya no garantiza un lugar en el mundo del trabajo."
     },
-    mandato_encubierto: {
-      w: 'Mandato encubierto',
-      a: 'Mercado',
-      p: 13,
-      d: 'La negociación oculta el verdadero interés de los padres, una inversión para preservar capitales, bajo el argumento de “garantizar el futuro de los hijos”. El control es mayor cuanto más encubierto.'
+    {
+     "id": "c-complejidad",
+     "name": "Paradigma de la complejidad",
+     "autor": "cibeira",
+     "d": "Con Morin: ver la multidimensionalidad de lo real, en lugar de dividir el todo y superespecializar (paradigma de la fragmentación).",
+     "ej": "En la OV, la elección expresa posibilidades, no certidumbres."
     },
-    paradoja_temporal: {
-      w: 'Paradoja temporal',
-      a: 'Ferrari',
-      p: 14,
-      d: 'La salida exogámica siempre llega anticipada respecto de los propios recursos: la madurez y la experiencia para decidir bien se obtienen después de haber decidido.'
+    {
+     "id": "c-azar",
+     "name": "Estatuto de lo azaroso",
+     "autor": "cibeira",
+     "d": "En la OV hay que darle «estatuto y fuerza a lo azaroso»: lo imprevisto también cuenta en una elección.",
+     "ej": "Un encuentro casual con alguien, una actividad o un trabajo puede anclar al sujeto y facilitar la elección."
     },
-    dislocacion: {
-      w: 'Dislocación del tiempo',
-      a: 'Ferrari',
-      p: 14,
-      d: 'La inadecuación entre el tiempo subjetivo y el tiempo del Otro (social, tecnológico, político). Tiene más recursos quien la soporta que quien intenta eliminarla.'
-    },
-    urgencia: {
-      w: 'Urgencia de la demanda',
-      a: 'Ferrari',
-      p: 15,
-      d: '“El imperativo de tener la certeza”: llegar a la OV esperando que alguien diga qué hacer. Busca respuestas inmediatas y con garantías, y evita el tiempo de zozobra.'
-    },
-    garantias: {
-      w: 'Pedido de garantías',
-      a: 'Ferrari',
-      p: 15,
-      d: 'El pedido de garantías es urgente e imperativo y no tolera la vacilación ni el no saber; el pedido de ayuda busca construir con otros un destino y conocer más el camino.'
-    },
-    vulnerabilizada: {
-      w: 'Población vulnerabilizada',
-      a: 'Puzzi',
-      p: 16,
-      d: 'Se habla de población vulnerabilizada y no vulnerable porque la exclusión es producto de decisiones políticas, no un destino.'
-    },
-    envejecimiento_activo: {
-      w: 'Envejecimiento activo',
-      a: 'Puzzi',
-      p: 16,
-      d: '“El proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida”. Es el paradigma nuevo, frente al que ve la vejez como carencia.'
-    },
-    subjetivante: {
-      w: 'Experiencia subjetivante',
-      a: 'Puzzi',
-      p: 16,
-      d: 'Un “paréntesis de singularización” frente al discurso hegemónico: un espacio para preguntarse, no solo para informarse sobre actividades.'
-    },
-    orientabilidad: {
-      w: 'Orientabilidad',
-      a: 'Ciano',
-      p: 16,
-      d: 'El grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo.'
-    },
-    tiempo_congelado: {
-      w: 'Tiempo congelado',
-      a: 'Raposo de Mensch',
-      p: 13,
-      d: 'La ilusión que da someterse al mandato: el tiempo no pasa, y así se evita el duelo.'
-    },
-    economia_posibilidades: {
-      w: 'Economía de posibilidades',
-      a: 'Mercado',
-      p: 13,
-      d: 'Lo que muestra el caso de Melina: una familia «muy organizada», donde «cada uno tiene su lugar», resuelve la elección sin conflicto aparente, con una negociación clara y explícita.'
-    },
-    opciones_virtuales: {
-      w: 'Opciones vocacionales virtuales',
-      a: 'Mercado',
-      p: 13,
-      d: 'Lo que muestra el caso de Laura: quiere ser médica, pero queda poco margen para su propio juego (un médico amigo del padre la convence de no abandonar).'
-    },
-    carrera_por_otra: {
-      w: 'Una carrera por otra',
-      a: 'Mercado',
-      p: 13,
-      d: 'Lo que muestra el caso de Paula: pasa del Traductorado a Técnico en Laboratorio y después a Medicina, sin lograr correrse del mandato universitario.'
-    },
-    homologia: {
-      w: 'Homología',
-      a: 'Mercado, con Bourdieu',
-      p: 13,
-      d: 'Laura y Paula tienen padres médicos y madres en ramas afines: la Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
-    },
-    culpa_vocacion: {
-      w: 'Culpa de la vocación',
-      a: 'Mercado, con Ortega',
-      p: 13,
-      d: 'Lo que viven más las mujeres, más receptivas al mandato: la compulsión a cumplir («quizás cumplir sea el mandato»).'
-    },
-    iniciaticas: {
-      w: 'Decisiones iniciáticas',
-      a: 'Ferrari',
-      p: 14,
-      d: 'Así son las decisiones de los jóvenes: como la madurez para decidir se obtiene después de haber decidido, cada experiencia construye herramientas nuevas.'
-    },
-    indecibilidad: {
-      w: 'Punto de indecibilidad',
-      a: 'Ferrari',
-      p: 14,
-      d: 'La decisión es el punto que adviene después de que se ha accedido a un punto de indecibilidad: no es una conclusión lógica, sino «un acto que irrumpe y sorprende».'
-    },
-    salida_exogamica: {
-      w: 'Salida exogámica',
-      a: 'Ferrari',
-      p: 14,
-      d: 'La salida del joven hacia afuera de la familia: siempre llega anticipada respecto de sus propios recursos.'
-    },
-    pedido_ayuda: {
-      w: 'Pedido de ayuda',
-      a: 'Ferrari',
-      p: 15,
-      d: 'Busca construir con otros un destino y conocer más el camino; es lo contrario del pedido de garantías.'
-    },
-    zozobra: {
-      w: 'Tiempo de zozobra',
-      a: 'Ferrari',
-      p: 15,
-      d: '«Hay un tiempo necesario para estar perdido»: va de que los padres dejan de ser guía a que uno encuentra su rumbo. La urgencia de la demanda lo evita.'
-    },
-    tiempos_logicos: {
-      w: 'Tiempos lógicos',
-      a: 'Ferrari, con Lacan',
-      p: 15,
-      d: 'Con ellos piensa Ferrari el momento de concluir: en el punto de indecibilidad el joven mira al orientador esperando una palabra; si este se abstiene, cae como garante.'
-    },
-    poblacion_envejecida: {
-      w: 'Población envejecida',
-      a: 'Puzzi',
-      p: 15,
-      d: 'Aquella en la que las personas de 65 años o más superan el 7 %. Argentina es uno de los países más envejecidos de la región.'
-    },
-    paradigma_tradicional: {
-      w: 'Paradigma tradicional',
-      a: 'Puzzi',
-      p: 16,
-      d: 'Ve la vejez como carencia: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional.'
-    },
-    parentesis: {
-      w: 'Paréntesis de singularización',
-      a: 'Puzzi, con Rascovan',
-      p: 16,
-      d: 'Lo que es la OV como experiencia subjetivante frente al discurso hegemónico: un espacio para preguntarse.'
-    },
-    modelo_gavilan: {
-      w: 'Modelo teórico operativo',
-      a: 'Gavilán',
-      p: 16,
-      d: 'El modelo de Mirta Gavilán: la orientación como proceso continuo a lo largo de la vida. Ciano lo articula con el envejecimiento activo.'
-    },
-    informacion_orientada: {
-      w: 'Información orientada',
-      a: 'Gavilán',
-      p: 17,
-      d: 'La técnica con la que se revisa la información en los encuentros 7.º y 8.º del programa de Ciano.'
-    },
-    tecnicas_adaptadas: {
-      w: 'Técnicas adaptadas',
-      a: 'Ciano',
-      p: 16,
-      d: 'Las técnicas fueron creadas para adolescentes y hay que ajustarlas: «Mi valija de viaje» puede pasar a «paseo», porque «viaje» puede evocar la muerte.'
+    {
+     "id": "c-apuesta",
+     "name": "Apuesta por el sujeto",
+     "autor": "cibeira",
+     "d": "La OV no puede ser neutral frente a las condiciones de elección: debe dejar de reproducir un sistema que excluye y apostar por el sujeto, dialogando con la incertidumbre, lo inesperado y lo no pensado.",
+     "ej": "Busca que el sujeto pueda cambiar el lugar que le fue asignado, dejando caer unas identificaciones para asumir otras."
     }
+   ],
+   "boletin": [
+    {
+     "title": "Antes de empezar",
+     "p": 1,
+     "tramo": 1,
+     "cards": [
+      [
+       "**La idea que atraviesa toda la materia.** La OVO busca generar las mejores condiciones para que alguien pueda elegir (Cibeira): ==no es un test que dicta una carrera, sino acompañar a un sujeto deseante a construir su elección en un contexto que lo atraviesa== (familia, época, clase social, género, cuerpo).",
+       "Casi todo se responde desde esa idea y desde el contraste entre la modalidad actuarial (medir y aconsejar) y la modalidad clínica (escuchar quién elige y cómo).",
+       {
+        "pregunta": {
+         "v": "La OVO es un test que dicta una carrera.",
+         "ok": false,
+         "fix": "Es acompañar a un sujeto deseante a construir su elección en un contexto que lo atraviesa."
+        }
+       }
+      ],
+      [
+       "**Las cuatro unidades.** Cada una responde una pregunta:",
+       {
+        "rows": [
+         {
+          "a": "1. ¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo?",
+          "c": "Porque elegir es un problema subjetivo y social a la vez."
+         },
+         {
+          "a": "2. ¿Cómo eligen los orientados?",
+          "c": "Nadie elige solo ni en el vacío: pesan la familia, el tiempo y la edad."
+         },
+         {
+          "a": "3. ¿Qué posición jugamos los profesionales?",
+          "c": "El instrumento es la propia persona del orientador."
+         },
+         {
+          "a": "4. ¿Con qué técnicas y recursos trabajamos?",
+          "c": "Con la entrevista y la escucha; técnicas e información son auxiliares."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "q": "¿Cuál es la respuesta corta de la Unidad 1: por qué la OVO es una práctica del psicólogo y el psicopedagogo?",
+         "o": [
+          "*Porque elegir es un problema subjetivo y social a la vez",
+          "Porque solo ellos pueden tomar tests",
+          "Porque la familia no puede opinar"
+         ],
+         "x": "Es el hilo de toda la unidad."
+        }
+       }
+      ],
+      [
+       "**Cómo responder.** ==El parcial es integrador: cruzá autores, atribuí bien cada concepto e ilustralo con un caso.== Tres definiciones para tener armadas con tus palabras: OVO (Cibeira), vocación (Rascovan) y elección (López Bonelli).",
+       "Muy preguntado: actuarial vs. clínica, los cuatro períodos de Germain y «lo vocacional es un campo y no un objeto». Cada unidad cierra con un recuadro de preguntas probables y su clave: lo vas a encontrar al final del último tema.",
+       {
+        "pregunta": {
+         "v": "En el parcial conviene cruzar autores e ilustrar cada concepto con un caso.",
+         "ok": true,
+         "x": "El parcial es integrador."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Qué es la OVO",
+     "p": 2,
+     "cards": [
+      [
+       "Para Cibeira la OVO es un [[campo_intervencion|campo especializado de intervención]] cuyo objetivo es ==generar las mejores condiciones para realizar una elección==. Es un espacio donde el sujeto puede interrogarse sobre sí, sobre la realidad, sobre sus potencialidades y sobre cómo ponerse en juego en lo social.",
+       "El orientador no elige por el otro: ==facilita el despliegue subjetivo== para que pueda enfrentar la problemática del elegir.",
+       {
+        "pregunta": {
+         "c": "c-ovo",
+         "v": "Para Cibeira, el objetivo de la OVO es indicarle a cada sujeto la carrera que mejor se ajusta a él.",
+         "ok": false,
+         "fix": "Su objetivo es generar las mejores condiciones para realizar una elección: el orientador no elige por el otro."
+        }
+       }
+      ],
+      [
+       "La OVO vive un momento de demarcación: debe tomar la demanda social y, a la vez, delimitar sus tareas desde una [[humanizacion|ética de la humanización]].",
+       "En su clínica hay ==dos niveles==:",
+       {
+        "ul": [
+         "**Lo subjetivo**: deseos, expectativas e intereses.",
+         "**La información**: oferta y demanda del sistema educativo y del mundo laboral."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-niveles",
+         "q": "¿Cuáles son los dos niveles de la clínica de la OVO?",
+         "o": [
+          "*Lo subjetivo y la información",
+          "El sujeto y su familia",
+          "Los tests y la entrevista"
+         ],
+         "x": "Lo subjetivo (deseos, expectativas e intereses) y la información (oferta y demanda educativa y laboral)."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Los tres campos que atraviesan la OVO",
+     "p": 2,
+     "cards": [
+      [
+       "La OV se ubica en ==el cruce entre el sujeto, el sistema educativo y el mundo del trabajo==, enmarcados por el contexto socioeconómico y cultural.",
+       "Por eso la elección es «el punto crucial de inserción en lo social».",
+       {
+        "pregunta": {
+         "c": "c-campos",
+         "v": "Los tres campos que atraviesan la OVO son el sujeto, la familia y el mundo del trabajo.",
+         "ok": false,
+         "fix": "Son el sujeto, el sistema educativo y el mundo del trabajo."
+        }
+       }
+      ],
+      [
+       {
+        "h": "El sujeto"
+       },
+       "Decidir implica ==una pérdida y la soledad ante la decisión==. El adolescente elige en pleno [[reordenamiento|reordenamiento narcisista]]: oscila entre omnipotencia e impotencia y puede imaginar el futuro, pero no pensarlo midiendo riesgos.",
+       {
+        "quote": "La elección debe constituir un acto en el que el sujeto pueda jugar un deseo propio."
+       },
+       {
+        "pregunta": {
+         "c": "c-perdida",
+         "q": "Para Cibeira, ¿qué implica decidir?",
+         "o": [
+          "*Una pérdida y la soledad ante la decisión",
+          "La certeza de haber elegido bien",
+          "El acuerdo de la familia con lo elegido"
+         ],
+         "x": "Decidir implica una pérdida y la soledad ante la decisión."
+        }
+       }
+      ],
+      [
+       "El mandato social es irónico: ==se le exige «elegir libremente» mientras el aparato productivo ofrece opciones escasas o devaluadas==.",
+       "Si los padres están debilitados (desempleo, pobreza), se complica el [[duelo_autoridad|duelo por su autoridad]]. Dolto distingue a los jóvenes que asumen que no hay futuro de los que crean respuestas nuevas.",
+       {
+        "pregunta": {
+         "c": "c-ironico",
+         "v": "El mandato social es irónico porque exige elegir libremente cuando las opciones que se ofrecen son escasas o devaluadas.",
+         "ok": true,
+         "x": "Se le exige «elegir libremente» mientras el aparato productivo ofrece opciones escasas o devaluadas."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La escuela y el trabajo",
+     "p": 2,
+     "tramo": 2,
+     "cards": [
+      [
+       {
+        "h": "Las instituciones educativas"
+       },
+       "La escuela media no genera las competencias para la universidad ni sostiene la [[ley_simbolica|ley simbólica]] que anuda el deseo a la ley social: es la ==crisis de transmisión== (Kaës), que aparece como síntoma en cambios de carrera, inhibición o apatía (Ulloa).",
+       "En la adolescencia se revisa el [[contrato|contrato narcisista]] (Aulagnier). Con Freud: la educación manda a los jóvenes al polo con ropa de verano y mapas de los lagos de Italia.",
+       {
+        "pregunta": {
+         "c": "c-transmision",
+         "q": "¿Cómo aparece la crisis de transmisión?",
+         "o": [
+          "*Como síntoma: cambios de carrera, inhibición o apatía",
+          "Como un exceso de vocaciones definidas",
+          "Como desempleo de los padres"
+         ],
+         "x": "Aparece como síntoma en cambios de carrera, inhibición o apatía (Ulloa)."
+        }
+       }
+      ],
+      [
+       {
+        "h": "El mundo del trabajo"
+       },
+       "La globalización y el neocapitalismo instalaron el ==desempleo estructural==, que golpea también a los jóvenes.",
+       "La certeza que daba elegir una carrera se volvió incertidumbre.",
+       {
+        "pregunta": {
+         "c": "c-desempleo",
+         "v": "Para Cibeira, el desempleo estructural afecta a los adultos, pero no a los jóvenes.",
+         "ok": false,
+         "fix": "Golpea también a los jóvenes: la certeza que daba elegir una carrera se volvió incertidumbre."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "El paradigma de la complejidad",
+     "p": 3,
+     "cards": [
+      [
+       "Cibeira toma a Prigogine (los sistemas complejos siguen rumbos imprevisibles: [[incertidumbre|«principio de incertidumbre»]]) y a Morin, que opone el [[fragmentacion|paradigma de la fragmentación]] (dividir el todo, superespecializar) al ==paradigma de la complejidad== (ver la multidimensionalidad de lo real).",
+       {
+        "pregunta": {
+         "c": "c-complejidad",
+         "q": "¿Qué opone Morin al paradigma de la fragmentación?",
+         "o": [
+          "*El paradigma de la complejidad",
+          "El principio de incertidumbre",
+          "La ética de la humanización"
+         ],
+         "x": "El paradigma de la complejidad ve la multidimensionalidad de lo real; el de la fragmentación divide el todo."
+        }
+       }
+      ],
+      [
+       "En la OV, ==la elección expresa posibilidades, no certidumbres==, y hay que darle «estatuto y fuerza a lo azaroso»: un encuentro casual con alguien, una actividad o un trabajo puede anclar al sujeto y facilitar la elección.",
+       {
+        "pregunta": {
+         "c": "c-azar",
+         "v": "Para Cibeira, un encuentro casual puede anclar al sujeto y facilitar su elección.",
+         "ok": true,
+         "x": "Hay que darle «estatuto y fuerza a lo azaroso»."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Posición ética del orientador",
+     "p": 3,
+     "cards": [
+      [
+       "La OV ==no puede ser neutral== frente a las condiciones de elección: debe dejar de reproducir un sistema que excluye y «hacer una apuesta por el sujeto», dialogando con la incertidumbre, lo inesperado y lo no pensado.",
+       "Busca que el sujeto pueda cambiar el lugar que le fue asignado, dejando caer unas identificaciones para asumir otras.",
+       {
+        "pregunta": {
+         "c": "c-apuesta",
+         "v": "Para Cibeira, la OV tiene que mantenerse neutral frente a las condiciones en que se elige.",
+         "ok": false,
+         "fix": "No puede ser neutral: debe «hacer una apuesta por el sujeto»."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "ov-q1",
+     "ty": "pregunta",
+     "c": "c-ovo",
+     "p": 2,
+     "k": "mejores_condiciones",
+     "q": "Para Cibeira, ¿qué busca generar la OVO?",
+     "o": [
+      "*Mejores condiciones para elegir",
+      "Ética de la humanización",
+      "Nivel de la información",
+      "Los tres campos"
+     ],
+     "x": "La OVO es un campo de intervención cuyo objetivo es generar las mejores condiciones para realizar una elección."
+    },
+    {
+     "id": "ov-q2",
+     "ty": "pregunta",
+     "c": "c-ovo",
+     "p": 2,
+     "k": "campo_intervencion",
+     "q": "¿Qué es la OVO para Cibeira: un test, un consejo o un…?",
+     "o": [
+      "*Campo de intervención",
+      "Paradigma de la complejidad",
+      "Contrato narcisista",
+      "Nivel subjetivo"
+     ],
+     "x": "Un campo especializado de intervención: un espacio donde el sujeto puede interrogarse sobre sí y sobre la realidad."
+    },
+    {
+     "id": "ov-q3",
+     "ty": "pregunta",
+     "c": "c-ovo",
+     "p": 2,
+     "k": "humanizacion",
+     "q": "¿Desde qué ética delimita sus tareas la OVO, en su momento de demarcación?",
+     "o": [
+      "*Ética de la humanización",
+      "Apuesta por el sujeto",
+      "Ley simbólica",
+      "Mandato social irónico"
+     ],
+     "x": "Debe tomar la demanda social y, a la vez, delimitar sus tareas desde una ética de la humanización."
+    },
+    {
+     "id": "ov-q4",
+     "ty": "pregunta",
+     "c": "c-niveles",
+     "p": 2,
+     "k": "nivel_subjetivo",
+     "q": "¿En cuál de los dos niveles de la clínica entran los deseos, las expectativas y los intereses?",
+     "o": [
+      "*Nivel subjetivo",
+      "Nivel de la información",
+      "Los tres campos",
+      "Reordenamiento narcisista"
+     ],
+     "x": "Lo subjetivo: deseos, expectativas e intereses."
+    },
+    {
+     "id": "ov-q5",
+     "ty": "pregunta",
+     "c": "c-niveles",
+     "p": 2,
+     "k": "nivel_informacion",
+     "q": "¿En cuál de los dos niveles de la clínica entra la oferta y la demanda del sistema educativo y del mundo laboral?",
+     "o": [
+      "*Nivel de la información",
+      "Nivel subjetivo",
+      "Desempleo estructural",
+      "Crisis de transmisión"
+     ],
+     "x": "La información: oferta y demanda del sistema educativo y del mundo laboral."
+    },
+    {
+     "id": "ov-q6",
+     "ty": "pregunta",
+     "c": "c-campos",
+     "p": 2,
+     "k": "c-campos",
+     "q": "¿Cómo se llama el cruce entre el sujeto, el sistema educativo y el mundo del trabajo en el que Cibeira ubica a la OV?",
+     "o": [
+      "*Los tres campos",
+      "Dos niveles de la clínica",
+      "Paradigma de la complejidad",
+      "Crisis de transmisión"
+     ],
+     "x": "La OV se ubica en el cruce entre el sujeto, el sistema educativo y el mundo del trabajo."
+    },
+    {
+     "id": "ov-q7",
+     "ty": "pregunta",
+     "c": "c-campos",
+     "p": 2,
+     "k": "insercion",
+     "q": "Como está en el cruce de los tres campos, ¿qué es la elección para Cibeira: «el punto crucial de…»?",
+     "o": [
+      "*Inserción en lo social",
+      "Reordenamiento narcisista",
+      "Mejores condiciones para elegir",
+      "Duelo por la autoridad de los padres"
+     ],
+     "x": "La elección es «el punto crucial de inserción en lo social»."
+    },
+    {
+     "id": "ov-q8",
+     "ty": "pregunta",
+     "c": "c-perdida",
+     "p": 2,
+     "k": "c-perdida",
+     "q": "Para Cibeira, ¿qué dos cosas implica decidir?",
+     "o": [
+      "*Pérdida y soledad al decidir",
+      "Mandato social irónico",
+      "Estatuto de lo azaroso",
+      "Apuesta por el sujeto"
+     ],
+     "x": "Decidir implica una pérdida y la soledad ante la decisión."
+    },
+    {
+     "id": "ov-q9",
+     "ty": "pregunta",
+     "c": "c-perdida",
+     "p": 2,
+     "k": "reordenamiento",
+     "q": "¿En pleno qué proceso elige el adolescente, oscilando entre omnipotencia e impotencia?",
+     "o": [
+      "*Reordenamiento narcisista",
+      "Contrato narcisista",
+      "Crisis de transmisión",
+      "Desempleo estructural"
+     ],
+     "x": "Elige en pleno reordenamiento narcisista: puede imaginar el futuro, pero no pensarlo midiendo riesgos."
+    },
+    {
+     "id": "ov-q10",
+     "ty": "pregunta",
+     "c": "c-ironico",
+     "p": 2,
+     "k": "c-ironico",
+     "q": "¿Cómo se llama la exigencia de «elegir libremente» cuando el aparato productivo ofrece opciones escasas o devaluadas?",
+     "o": [
+      "*Mandato social irónico",
+      "Pérdida y soledad al decidir",
+      "Desempleo estructural",
+      "Apuesta por el sujeto"
+     ],
+     "x": "El mandato social es irónico: exige elegir libremente con opciones escasas o devaluadas."
+    },
+    {
+     "id": "ov-q11",
+     "ty": "pregunta",
+     "c": "c-ironico",
+     "p": 2,
+     "k": "duelo_autoridad",
+     "q": "¿Qué se complica cuando los padres están debilitados por el desempleo o la pobreza?",
+     "o": [
+      "*Duelo por la autoridad de los padres",
+      "Reordenamiento narcisista",
+      "Inserción en lo social",
+      "Nivel de la información"
+     ],
+     "x": "Si los padres están debilitados, se complica el duelo por su autoridad."
+    },
+    {
+     "id": "ov-q12",
+     "ty": "pregunta",
+     "c": "c-transmision",
+     "p": 2,
+     "k": "c-transmision",
+     "q": "¿Cómo llama Kaës a que la escuela no sostenga la ley simbólica que anuda el deseo a la ley social?",
+     "o": [
+      "*Crisis de transmisión",
+      "Desempleo estructural",
+      "Contrato narcisista",
+      "Paradigma de la fragmentación"
+     ],
+     "x": "Es la crisis de transmisión, que aparece como síntoma en cambios de carrera, inhibición o apatía."
+    },
+    {
+     "id": "ov-q13",
+     "ty": "pregunta",
+     "c": "c-transmision",
+     "p": 2,
+     "k": "contrato",
+     "q": "¿Qué se revisa en la adolescencia, según Aulagnier?",
+     "o": [
+      "*Contrato narcisista",
+      "Ley simbólica",
+      "Reordenamiento narcisista",
+      "Principio de incertidumbre"
+     ],
+     "x": "En la adolescencia se revisa el contrato narcisista (Aulagnier)."
+    },
+    {
+     "id": "ov-q14",
+     "ty": "pregunta",
+     "c": "c-transmision",
+     "p": 2,
+     "k": "ley_simbolica",
+     "q": "¿Qué deja de sostener la escuela media, además de no generar las competencias para la universidad?",
+     "o": [
+      "*Ley simbólica",
+      "Contrato narcisista",
+      "Nivel subjetivo",
+      "Inserción en lo social"
+     ],
+     "x": "No sostiene la ley simbólica que anuda el deseo a la ley social."
+    },
+    {
+     "id": "ov-q15",
+     "ty": "pregunta",
+     "c": "c-desempleo",
+     "p": 2,
+     "k": "c-desempleo",
+     "q": "¿Qué instalaron la globalización y el neocapitalismo en el mundo del trabajo?",
+     "o": [
+      "*Desempleo estructural",
+      "Crisis de transmisión",
+      "Mandato social irónico",
+      "Paradigma de la complejidad"
+     ],
+     "x": "El desempleo estructural, que golpea también a los jóvenes."
+    },
+    {
+     "id": "ov-q16",
+     "ty": "pregunta",
+     "c": "c-complejidad",
+     "p": 3,
+     "k": "c-complejidad",
+     "q": "¿Qué paradigma propone ver la multidimensionalidad de lo real?",
+     "o": [
+      "*Paradigma de la complejidad",
+      "Paradigma de la fragmentación",
+      "Principio de incertidumbre",
+      "Estatuto de lo azaroso"
+     ],
+     "x": "El paradigma de la complejidad (Morin)."
+    },
+    {
+     "id": "ov-q17",
+     "ty": "pregunta",
+     "c": "c-complejidad",
+     "p": 3,
+     "k": "fragmentacion",
+     "q": "¿Qué paradigma divide el todo y superespecializa?",
+     "o": [
+      "*Paradigma de la fragmentación",
+      "Paradigma de la complejidad",
+      "Crisis de transmisión",
+      "Principio de incertidumbre"
+     ],
+     "x": "El paradigma de la fragmentación, al que Morin opone el de la complejidad."
+    },
+    {
+     "id": "ov-q18",
+     "ty": "pregunta",
+     "c": "c-complejidad",
+     "p": 3,
+     "k": "incertidumbre",
+     "q": "¿Cómo se llama el principio de Prigogine según el cual los sistemas complejos siguen rumbos imprevisibles?",
+     "o": [
+      "*Principio de incertidumbre",
+      "Paradigma de la complejidad",
+      "Estatuto de lo azaroso",
+      "Ley simbólica"
+     ],
+     "x": "El «principio de incertidumbre»: los sistemas complejos siguen rumbos imprevisibles."
+    },
+    {
+     "id": "ov-q19",
+     "ty": "pregunta",
+     "c": "c-azar",
+     "p": 3,
+     "k": "c-azar",
+     "q": "¿Cómo se llama la idea de que un encuentro casual puede anclar al sujeto y facilitar la elección?",
+     "o": [
+      "*Estatuto de lo azaroso",
+      "Principio de incertidumbre",
+      "Apuesta por el sujeto",
+      "Mejores condiciones para elegir"
+     ],
+     "x": "Hay que darle «estatuto y fuerza a lo azaroso»."
+    },
+    {
+     "id": "ov-q20",
+     "ty": "pregunta",
+     "c": "c-apuesta",
+     "p": 3,
+     "k": "c-apuesta",
+     "q": "Como la OV no puede ser neutral, ¿qué tiene que hacer frente a un sistema que excluye?",
+     "o": [
+      "*Apuesta por el sujeto",
+      "Ética de la humanización",
+      "Estatuto de lo azaroso",
+      "Nivel de la información"
+     ],
+     "x": "Debe dejar de reproducir un sistema que excluye y «hacer una apuesta por el sujeto»."
+    },
+    {
+     "id": "ov-q21",
+     "ty": "pregunta",
+     "c": "c-apuesta",
+     "p": 3,
+     "k": "identificaciones",
+     "q": "¿Qué deja caer el sujeto, para asumir otras, cuando cambia el lugar que le fue asignado?",
+     "o": [
+      "*Identificaciones",
+      "Ley simbólica",
+      "Contrato narcisista",
+      "Mejores condiciones para elegir"
+     ],
+     "x": "Cambia el lugar que le fue asignado dejando caer unas identificaciones para asumir otras."
+    },
+    {
+     "id": "ov-o1",
+     "ty": "pregunta",
+     "c": "c-ovo",
+     "p": 2,
+     "q": "¿Qué hace el orientador, según Cibeira?",
+     "o": [
+      "*Facilita el despliegue subjetivo para que el otro pueda elegir",
+      "Elige por el otro cuando este no puede",
+      "Mide aptitudes y aconseja una carrera"
+     ],
+     "x": "El orientador no elige por el otro: facilita el despliegue subjetivo."
+    },
+    {
+     "id": "ov-o2",
+     "ty": "pregunta",
+     "c": "c-desempleo",
+     "p": 2,
+     "q": "¿En qué se volvió la certeza que daba elegir una carrera?",
+     "o": [
+      "*En incertidumbre",
+      "En un mandato familiar",
+      "En una crisis de transmisión"
+     ],
+     "x": "Con el desempleo estructural, la certeza que daba elegir una carrera se volvió incertidumbre."
+    },
+    {
+     "id": "ov-o3",
+     "ty": "pregunta",
+     "c": "c-complejidad",
+     "p": 3,
+     "q": "En la OV, ¿qué expresa la elección según el paradigma de la complejidad?",
+     "o": [
+      "*Posibilidades, no certidumbres",
+      "Aptitudes medibles",
+      "El lugar asignado por la familia"
+     ],
+     "x": "La elección expresa posibilidades, no certidumbres."
+    },
+    {
+     "id": "ov-a1",
+     "ty": "afirmacion",
+     "c": "c-ovo",
+     "p": 2,
+     "s": [
+      "=Para Cibeira, la OVO",
+      "es un campo especializado de intervención",
+      "que busca generar las mejores condiciones para elegir."
+     ],
+     "x": "Un campo de intervención cuyo objetivo es generar las mejores condiciones para realizar una elección."
+    },
+    {
+     "id": "ov-a2",
+     "ty": "afirmacion",
+     "c": "c-ovo",
+     "p": 2,
+     "tipo": "dato",
+     "s": [
+      "=Para Cibeira, el orientador",
+      "*elige por el otro cuando este no puede decidir",
+      "y trabaja con la problemática del elegir."
+     ],
+     "fix": "El orientador no elige por el otro: facilita el despliegue subjetivo.",
+     "x": "Facilita el despliegue subjetivo para que el sujeto pueda enfrentar la problemática del elegir."
+    },
+    {
+     "id": "ov-a3",
+     "ty": "afirmacion",
+     "c": "c-niveles",
+     "p": 2,
+     "tipo": "dato",
+     "s": [
+      "=En la clínica de la OVO, el nivel de la información",
+      "*reúne los deseos, las expectativas y los intereses del sujeto."
+     ],
+     "fix": "Eso es lo subjetivo; la información es la oferta y demanda del sistema educativo y del mundo laboral.",
+     "x": "Dos niveles: lo subjetivo y la información."
+    },
+    {
+     "id": "ov-a4",
+     "ty": "afirmacion",
+     "c": "c-campos",
+     "p": 2,
+     "s": [
+      "=Para Cibeira, la OV se ubica en el cruce",
+      "entre el sujeto, el sistema educativo y el mundo del trabajo,",
+      "enmarcados por el contexto socioeconómico y cultural."
+     ],
+     "x": "Por ese cruce, la elección es «el punto crucial de inserción en lo social»."
+    },
+    {
+     "id": "ov-a5",
+     "ty": "afirmacion",
+     "c": "c-perdida",
+     "p": 2,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=Para Cibeira, el adolescente que elige",
+      "oscila entre omnipotencia e impotencia",
+      "*y puede pensar el futuro midiendo riesgos."
+     ],
+     "fix": "Puede imaginar el futuro, pero no pensarlo midiendo riesgos.",
+     "x": "Elige en pleno reordenamiento narcisista."
+    },
+    {
+     "id": "ov-a6",
+     "ty": "afirmacion",
+     "c": "c-ironico",
+     "p": 2,
+     "s": [
+      "=El mandato social es irónico, según Cibeira,",
+      "porque exige «elegir libremente»",
+      "mientras se ofrecen opciones escasas o devaluadas."
+     ],
+     "x": "Se exige elegir libremente mientras el aparato productivo ofrece opciones escasas o devaluadas."
+    },
+    {
+     "id": "ov-a7",
+     "ty": "afirmacion",
+     "c": "c-transmision",
+     "p": 2,
+     "tipo": "concepto",
+     "s": [
+      "=Que la escuela media no sostenga la ley simbólica que anuda el deseo a la ley social",
+      "*es el desempleo estructural."
+     ],
+     "fix": "Es la crisis de transmisión (Kaës).",
+     "x": "La crisis de transmisión aparece como síntoma en cambios de carrera, inhibición o apatía."
+    },
+    {
+     "id": "ov-a8",
+     "ty": "afirmacion",
+     "c": "c-complejidad",
+     "p": 3,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=El paradigma que divide el todo y superespecializa",
+      "*es el paradigma de la complejidad."
+     ],
+     "fix": "Ese es el paradigma de la fragmentación; el de la complejidad ve la multidimensionalidad de lo real.",
+     "x": "Morin opone fragmentación y complejidad."
+    },
+    {
+     "id": "ov-a9",
+     "ty": "afirmacion",
+     "c": "c-complejidad",
+     "p": 3,
+     "s": [
+      "=El paradigma que ve la multidimensionalidad de lo real",
+      "es el paradigma de la complejidad."
+     ],
+     "x": "Morin lo opone al paradigma de la fragmentación."
+    },
+    {
+     "id": "ov-a10",
+     "ty": "afirmacion",
+     "c": "c-azar",
+     "p": 3,
+     "s": [
+      "=Para Cibeira, en la OV",
+      "la elección expresa posibilidades, no certidumbres,",
+      "y hay que darle estatuto y fuerza a lo azaroso."
+     ],
+     "x": "Un encuentro casual puede anclar al sujeto y facilitar la elección."
+    },
+    {
+     "id": "ov-a11",
+     "ty": "afirmacion",
+     "c": "c-apuesta",
+     "p": 3,
+     "tipo": "dato",
+     "s": [
+      "=Frente a las condiciones de elección, la OV",
+      "*debe mantenerse neutral",
+      "y dialogar con la incertidumbre y lo inesperado."
+     ],
+     "fix": "No puede ser neutral: debe «hacer una apuesta por el sujeto».",
+     "x": "Debe dejar de reproducir un sistema que excluye."
+    },
+    {
+     "id": "ov-a12",
+     "ty": "afirmacion",
+     "c": "c-desempleo",
+     "p": 2,
+     "s": [
+      "=El desempleo estructural, para Cibeira,",
+      "lo instalaron la globalización y el neocapitalismo",
+      "y golpea también a los jóvenes."
+     ],
+     "x": "La certeza que daba elegir una carrera se volvió incertidumbre."
+    },
+    {
+     "id": "ov-f1",
+     "ty": "formulario",
+     "c": "c-campos",
+     "p": 2,
+     "titulo": "Los tres campos",
+     "text": "La OV se ubica en el cruce entre el sujeto, el {0} y el {1}, enmarcados por el contexto socioeconómico y cultural.",
+     "b": [
+      [
+       "*Sistema educativo",
+       "Sistema familiar",
+       "Sistema de salud"
+      ],
+      [
+       "*Mundo del trabajo",
+       "Mundo adulto",
+       "Mundo interno"
+      ]
+     ],
+     "k": [
+      "sistema_educativo",
+      "mundo_trabajo"
+     ],
+     "x": "El sujeto, el sistema educativo y el mundo del trabajo."
+    },
+    {
+     "id": "ov-f2",
+     "ty": "formulario",
+     "c": "c-complejidad",
+     "p": 3,
+     "titulo": "Dos paradigmas",
+     "text": "Morin opone el {0}, que divide el todo y superespecializa, al {1}, que ve la multidimensionalidad de lo real.",
+     "b": [
+      [
+       "*Paradigma de la fragmentación",
+       "Paradigma de la complejidad",
+       "Principio de incertidumbre"
+      ],
+      [
+       "*Paradigma de la complejidad",
+       "Paradigma de la fragmentación",
+       "Estatuto de lo azaroso"
+      ]
+     ],
+     "k": [
+      "fragmentacion",
+      "c-complejidad"
+     ],
+     "x": "Fragmentación: dividir el todo. Complejidad: la multidimensionalidad de lo real."
+    },
+    {
+     "id": "ov-f3",
+     "ty": "formulario",
+     "c": "c-niveles",
+     "p": 2,
+     "titulo": "La clínica de la OVO",
+     "text": "Los deseos, expectativas e intereses son el {0}; la oferta y demanda educativa y laboral, el {1}.",
+     "b": [
+      [
+       "*Nivel subjetivo",
+       "Nivel de la información",
+       "Contrato narcisista"
+      ],
+      [
+       "*Nivel de la información",
+       "Nivel subjetivo",
+       "Mundo del trabajo"
+      ]
+     ],
+     "k": [
+      "nivel_subjetivo",
+      "nivel_informacion"
+     ],
+     "x": "Dos niveles: lo subjetivo y la información."
+    },
+    {
+     "id": "ov-c1",
+     "ty": "caso",
+     "p": 3,
+     "titulo": "Un taller de radio",
+     "text": "Una chica que no sabía qué estudiar acompaña a una amiga a un taller de radio. Ahí conoce a una sonidista, le pregunta por su trabajo y a partir de ese día empieza a averiguar por esa carrera.",
+     "q": "¿Qué idea de Cibeira muestra?",
+     "puerta": "c-azar",
+     "puertas": [
+      "c-azar",
+      "c-ironico",
+      "c-transmision"
+     ],
+     "x": "Estatuto de lo azaroso: un encuentro casual puede anclar al sujeto y facilitar la elección."
+    },
+    {
+     "id": "ov-c2",
+     "ty": "caso",
+     "p": 2,
+     "titulo": "Cambios de carrera",
+     "text": "Un joven empezó tres carreras en dos años. Dice que en el secundario nadie le pidió nada ni le marcó un límite, y que ahora nada lo entusiasma.",
+     "q": "¿De qué es síntoma?",
+     "puerta": "c-transmision",
+     "puertas": [
+      "c-transmision",
+      "c-azar",
+      "c-apuesta"
+     ],
+     "x": "Crisis de transmisión: aparece como síntoma en cambios de carrera, inhibición o apatía."
+    },
+    {
+     "id": "ov-p1",
+     "ty": "papeles",
+     "c": "c-niveles",
+     "p": 2,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autora",
+        "Cibeira"
+       ],
+       [
+        "Tema",
+        "Los dos niveles de la clínica"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Niveles declarados",
+      "campos": [
+       [
+        "Lo subjetivo",
+        "Deseos, expectativas e intereses"
+       ],
+       [
+        "La información",
+        "*Los conflictos inconscientes del sujeto"
+       ]
+      ]
+     },
+     "fix": "La información es la oferta y demanda del sistema educativo y del mundo laboral.",
+     "x": "Lo subjetivo y la información."
+    },
+    {
+     "id": "ov-p2",
+     "ty": "papeles",
+     "c": "c-transmision",
+     "p": 2,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autora",
+        "Cibeira"
+       ],
+       [
+        "Tema",
+        "Las instituciones educativas"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Crisis de transmisión",
+      "campos": [
+       [
+        "Qué falla",
+        "La escuela no sostiene la ley simbólica"
+       ],
+       [
+        "Cómo aparece",
+        "Cambios de carrera, inhibición o apatía"
+       ]
+      ]
+     },
+     "x": "La crisis de transmisión (Kaës) aparece como síntoma (Ulloa)."
+    },
+    {
+     "id": "ov-r1",
+     "ty": "pregunta",
+     "c": "c-apuesta",
+     "p": 3,
+     "k": "c-apuesta",
+     "reserva": true,
+     "q": "¿Cómo resume Cibeira la posición ética del orientador frente a un sistema que excluye?",
+     "o": [
+      "*Apuesta por el sujeto",
+      "Mandato social irónico",
+      "Paradigma de la fragmentación",
+      "Nivel subjetivo"
+     ],
+     "x": "La OV no es neutral: hace una apuesta por el sujeto."
+    },
+    {
+     "id": "ov-r2",
+     "ty": "afirmacion",
+     "c": "c-campos",
+     "p": 2,
+     "tipo": "dato",
+     "reserva": true,
+     "s": [
+      "=Para Cibeira, la elección",
+      "es «el punto crucial de inserción en lo social»",
+      "*porque la OV se ubica por fuera del mundo del trabajo."
+     ],
+     "fix": "Porque la OV se ubica en el cruce entre el sujeto, el sistema educativo y el mundo del trabajo.",
+     "x": "Los tres campos."
+    }
+   ]
+  },
+  {
+   "id": "u1-examen",
+   "title": "Del examen al proceso",
+   "frase": "porque pasó del test a la escucha",
+   "idea": "La orientación pasó del examen al proceso en cuatro períodos que en Argentina coexisten, y de la modalidad actuarial (medir y aconsejar) a la clínica (esclarecer quién elige y cómo).",
+   "tramos": [
+    {
+     "title": "Los cuatro períodos",
+     "conceptos": [
+      "c-exproc",
+      "c-psicotecnico",
+      "c-historia",
+      "c-dinamico",
+      "c-sociologico"
+     ]
+    },
+    {
+     "title": "Actuarial y clínica",
+     "conceptos": [
+      "c-actuarial",
+      "c-clinica",
+      "c-enfoque",
+      "c-metodo",
+      "c-estrategia"
+     ]
+    }
+   ],
+   "conceptos": [
+    {
+     "id": "c-exproc",
+     "name": "Orientación examen y proceso",
+     "autor": "lopezbonelli",
+     "d": "La tesis de López Bonelli: hay un pasaje mundial de la orientación examen a la orientación proceso, centrada en la elaboración de la identidad vocacional.",
+     "ej": "Antecedentes del examen: el mito de las razas de Platón y el «Examen de ingenios» de Huarte de San Juan."
+    },
+    {
+     "id": "c-psicotecnico",
+     "name": "Período psicotécnico",
+     "autor": "lopezbonelli",
+     "d": "Primer período de Germain: psicología de las diferencias individuales, con afán de objetividad y medición.",
+     "ej": "Sus instrumentos: tests, estadística y análisis factorial."
+    },
+    {
+     "id": "c-historia",
+     "name": "Período de la historia personal",
+     "autor": "lopezbonelli",
+     "d": "Segundo período de Germain: la orientación se hace cargo del proceso y se estudia la personalidad.",
+     "ej": "Sus instrumentos: inventarios de personalidad y perfiles profesiográficos."
+    },
+    {
+     "id": "c-dinamico",
+     "name": "Período dinámico",
+     "autor": "lopezbonelli",
+     "d": "Tercer período de Germain: motivaciones conscientes e inconscientes, con el método clínico en el «aquí y ahora».",
+     "ej": "Sus instrumentos: pruebas proyectivas y entrevista."
+    },
+    {
+     "id": "c-sociologico",
+     "name": "Período sociológico",
+     "autor": "lopezbonelli",
+     "d": "Cuarto período de Germain, compatible con el tercero: suma los condicionamientos socioeconómicos y culturales.",
+     "ej": "Sus instrumentos: dinámica grupal y orientación a grupos."
+    },
+    {
+     "id": "c-actuarial",
+     "name": "Modalidad actuarial",
+     "autor": "bohoslavsky",
+     "d": "Se centra en el puntaje: mide aptitudes, intereses y rasgos. Viene de la psicología de las diferencias individuales y experimental. El orientado es objeto de medición y el orientador aconseja, dictamina.",
+     "ej": "Su pregunta es «cuánto puntaje tiene y qué elige»."
+    },
+    {
+     "id": "c-clinica",
+     "name": "Modalidad clínica",
+     "autor": "bohoslavsky",
+     "d": "Se centra en el esclarecimiento a través de la entrevista. Viene del psicoanálisis, la psicología del yo y las teorías de la motivación. El orientado es protagonista de su historia y el orientador «esclarece, refleja, señala, pero no aconseja».",
+     "ej": "Su pregunta es «quién es y cómo elige». Nace en los años sesenta en el DOV de la UBA."
+    },
+    {
+     "id": "c-enfoque",
+     "name": "Enfoque de López Bonelli",
+     "autor": "lopezbonelli",
+     "d": "Evolutivo (la elección es un proceso continuo desde la infancia), psicodinámico (motivos conscientes e inconscientes) e interactivo y psicosocial (la relación individuo-medio forma la identidad y las imágenes profesionales).",
+     "ej": "Por ser evolutivo, la orientación es permanente: no se agota al terminar la secundaria."
+    },
+    {
+     "id": "c-metodo",
+     "name": "Método clínico",
+     "autor": "lopezbonelli",
+     "d": "Una estrategia particularizante (no un lugar ni una rama de la psicología), aplicable a lo individual, grupal, institucional y comunitario.",
+     "ej": "Usa los tests desde la hipótesis proyectiva (Rapaport): cada uno lleva a la prueba su mundo propio."
+    },
+    {
+     "id": "c-estrategia",
+     "name": "Estrategia, táctica y técnica",
+     "autor": "lopezbonelli",
+     "d": "Tres planos del método: la estrategia es el para qué; la táctica, las reglas concretas; la técnica, los procedimientos.",
+     "ej": "Decidir para qué se trabaja es estrategia; fijar las reglas del trabajo, táctica; elegir un procedimiento, técnica."
+    }
+   ],
+   "boletin": [
+    {
+     "title": "Del examen al proceso",
+     "p": 3,
+     "tramo": 1,
+     "cards": [
+      [
+       "López Bonelli rastrea antecedentes en Platón (el [[mito_razas|mito de las razas]]: oro, plata, bronce y hierro según la función social de cada uno) y en el [[examen_ingenios|Examen de ingenios]] de Huarte de San Juan. La orientación profesional crece a fines del siglo XIX y con la Primera Guerra Mundial.",
+       "Su tesis: hay un pasaje mundial ==de la orientación examen a la orientación proceso==, centrada en la elaboración de la identidad vocacional.",
+       {
+        "pregunta": {
+         "c": "c-exproc",
+         "q": "¿Cuál es la tesis de López Bonelli sobre la historia de la orientación?",
+         "o": [
+          "*Se pasó de la orientación examen a la orientación proceso",
+          "Se pasó de la entrevista a los tests",
+          "Se volvió al examen psicotécnico"
+         ],
+         "x": "Un pasaje mundial de la orientación examen a la orientación proceso."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Los cuatro períodos de la OV (Germain)",
+     "p": 3,
+     "cards": [
+      [
+       {
+        "rows": [
+         {
+          "a": "1.º Examen psicotécnico",
+          "b": "Tests, estadística, análisis factorial",
+          "c": "Psicología de las [[diferencias|diferencias individuales]]; ==afán de objetividad y medición==."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-psicotecnico",
+         "v": "El período psicotécnico se caracteriza por el afán de objetividad y medición.",
+         "ok": true,
+         "x": "Es el primero: psicología de las diferencias individuales, con tests, estadística y análisis factorial."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "2.º Inclusión de la historia personal",
+          "b": "Inventarios de personalidad, perfiles profesiográficos",
+          "c": "==La orientación se hace cargo del proceso==; se estudia la personalidad."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-historia",
+         "q": "¿Qué instrumentos usa el segundo período?",
+         "o": [
+          "*Inventarios de personalidad y perfiles profesiográficos",
+          "Pruebas proyectivas y entrevista",
+          "Dinámica grupal"
+         ],
+         "x": "Inventarios de personalidad y perfiles profesiográficos: se estudia la personalidad."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "3.º Dinámico",
+          "b": "Pruebas proyectivas y entrevista",
+          "c": "==Motivaciones conscientes e inconscientes==; método clínico en el «aquí y ahora»."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-dinamico",
+         "v": "El período dinámico trabaja con dinámica grupal y orientación a grupos.",
+         "ok": false,
+         "fix": "Esos son los instrumentos del período sociológico; el dinámico usa pruebas proyectivas y entrevista."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "4.º Sociológico",
+          "b": "Dinámica grupal; orientación a grupos",
+          "c": "Compatible con el 3.º: ==suma los condicionamientos socioeconómicos y culturales==."
+         }
+        ]
+       },
+       "Los períodos no quedaron atrás: ==en Argentina coexisten==. López Bonelli se ubica en los dos últimos.",
+       {
+        "pregunta": {
+         "c": "c-sociologico",
+         "v": "López Bonelli se ubica en los dos primeros períodos de Germain.",
+         "ok": false,
+         "fix": "Se ubica en los dos últimos: el dinámico y el sociológico."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Modalidad actuarial y modalidad clínica (Bohoslavsky)",
+     "p": 3,
+     "tramo": 2,
+     "cards": [
+      [
+       {
+        "h": "Modalidad actuarial"
+       },
+       {
+        "ul": [
+         "**Raíz teórica**: psicología de las diferencias individuales y experimental.",
+         "**Centro**: ==el puntaje==: medir aptitudes, intereses y rasgos.",
+         "**Pregunta**: «cuánto puntaje tiene y qué elige».",
+         "**Orientado**: objeto de medición, con papel pasivo.",
+         "**Orientador**: aconseja, dictamina."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-actuarial",
+         "q": "¿Cuál es la pregunta de la modalidad actuarial?",
+         "o": [
+          "*Cuánto puntaje tiene y qué elige",
+          "Quién es y cómo elige",
+          "Qué desea el Otro de mí"
+         ],
+         "x": "La actuarial se centra en el puntaje; su orientador aconseja, dictamina."
+        }
+       }
+      ],
+      [
+       {
+        "h": "Modalidad clínica"
+       },
+       {
+        "ul": [
+         "**Raíz teórica**: psicoanálisis, psicología del yo, teorías de la motivación.",
+         "**Centro**: ==el esclarecimiento a través de la entrevista==.",
+         "**Pregunta**: «quién es y cómo elige».",
+         "**Orientado**: sujeto protagonista de su historia.",
+         "**Orientador**: «esclarece, refleja, señala, pero no aconseja»."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-clinica",
+         "v": "En la modalidad clínica, el orientador esclarece, refleja y señala, pero no aconseja.",
+         "ok": true,
+         "x": "El orientado es protagonista de su historia; la pregunta es «quién es y cómo elige»."
+        }
+       }
+      ],
+      [
+       "El esquema es extremo: la actuarial puede usar proyectivos y la clínica, tests. Lo que las diferencia es ==dónde se «parapeta» cada una==: en los puntajes o en la pregunta por quién elige y cómo.",
+       {
+        "h": "Lo vocacional en Argentina"
+       },
+       "Primero hubo gabinetes con un enfoque mayormente actuarial. La modalidad clínica nace en los años sesenta en el [[dov|Departamento de Orientación Vocacional (DOV) de la UBA]], y Bohoslavsky, que integraba ese equipo, es el primero en sistematizarla en *Orientación vocacional: la estrategia clínica*. Después se crean la [[jovun|JOVUN]] (red de servicios de OV de las universidades nacionales) y la asociación de profesionales de la orientación.",
+       {
+        "pregunta": {
+         "q": "¿Qué diferencia de verdad a las dos modalidades?",
+         "o": [
+          "*Dónde se «parapeta» cada una: en los puntajes o en quién elige y cómo",
+          "Que la clínica nunca usa tests",
+          "Que la actuarial nunca usa proyectivos"
+         ],
+         "x": "El esquema es extremo: la actuarial puede usar proyectivos y la clínica, tests."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Su enfoque y su método",
+     "p": 4,
+     "cards": [
+      [
+       {
+        "ul": [
+         "**Evolutivo**: la elección es un proceso continuo que empieza en la infancia y sigue en una orientación permanente.",
+         "**Psicodinámico**: explica la conducta por motivos conscientes e inconscientes.",
+         "**Interactivo y psicosocial**: la relación individuo-medio forma la identidad y las imágenes profesionales."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-enfoque",
+         "q": "¿Qué dice el enfoque evolutivo de López Bonelli?",
+         "o": [
+          "*La elección es un proceso continuo que empieza en la infancia",
+          "La conducta se explica por motivos inconscientes",
+          "La relación individuo-medio forma la identidad"
+         ],
+         "x": "Evolutivo: un proceso continuo que sigue en una orientación permanente."
+        }
+       }
+      ],
+      [
+       "Su método es el método clínico: ==una estrategia particularizante== (no un lugar ni una rama de la psicología), aplicable a lo individual, grupal, institucional y comunitario.",
+       {
+        "pregunta": {
+         "c": "c-metodo",
+         "v": "Para López Bonelli, el método clínico es una rama de la psicología que se aplica solo a lo individual.",
+         "ok": false,
+         "fix": "Es una estrategia particularizante, aplicable a lo individual, grupal, institucional y comunitario."
+        }
+       }
+      ],
+      [
+       "Distingue ==estrategia (para qué), táctica (reglas concretas) y técnica (procedimientos)==.",
+       "Usa los tests desde la [[hipotesis_proyectiva|hipótesis proyectiva]] (Rapaport): cada uno lleva a la prueba su mundo propio.",
+       {
+        "pregunta": {
+         "c": "c-estrategia",
+         "q": "En el método de López Bonelli, ¿qué es la táctica?",
+         "o": [
+          "*Las reglas concretas",
+          "El para qué",
+          "Los procedimientos"
+         ],
+         "x": "Estrategia: para qué. Táctica: reglas concretas. Técnica: procedimientos."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "ex-q1",
+     "ty": "pregunta",
+     "c": "c-exproc",
+     "p": 3,
+     "k": "orientacion_proceso",
+     "q": "Según López Bonelli, ¿hacia qué orientación se pasó en todo el mundo, dejando atrás la orientación examen?",
+     "o": [
+      "*Orientación proceso",
+      "Orientación examen",
+      "Modalidad actuarial",
+      "Período psicotécnico"
+     ],
+     "x": "Un pasaje mundial de la orientación examen a la orientación proceso, centrada en la identidad vocacional."
+    },
+    {
+     "id": "ex-q2",
+     "ty": "pregunta",
+     "c": "c-exproc",
+     "p": 3,
+     "k": "mito_razas",
+     "q": "¿Qué antecedente de la orientación encuentra López Bonelli en Platón?",
+     "o": [
+      "*Mito de las razas",
+      "Examen de ingenios",
+      "Hipótesis proyectiva",
+      "Perfiles profesiográficos"
+     ],
+     "x": "El mito de las razas: oro, plata, bronce y hierro según la función social de cada uno."
+    },
+    {
+     "id": "ex-q3",
+     "ty": "pregunta",
+     "c": "c-exproc",
+     "p": 3,
+     "k": "examen_ingenios",
+     "q": "¿Cómo se llama la obra de Huarte de San Juan que es un antecedente de la orientación?",
+     "o": [
+      "*Examen de ingenios",
+      "Mito de las razas",
+      "La estrategia clínica",
+      "Análisis factorial"
+     ],
+     "x": "El «Examen de ingenios», de Huarte de San Juan."
+    },
+    {
+     "id": "ex-q4",
+     "ty": "pregunta",
+     "c": "c-psicotecnico",
+     "p": 3,
+     "k": "c-psicotecnico",
+     "q": "¿Qué período de Germain se caracteriza por el afán de objetividad y medición?",
+     "o": [
+      "*Período psicotécnico",
+      "Período dinámico",
+      "Período sociológico",
+      "Período de la historia personal"
+     ],
+     "x": "El primero: el examen psicotécnico, con tests, estadística y análisis factorial."
+    },
+    {
+     "id": "ex-q5",
+     "ty": "pregunta",
+     "c": "c-psicotecnico",
+     "p": 3,
+     "k": "diferencias",
+     "q": "¿En qué psicología se apoya el período psicotécnico?",
+     "o": [
+      "*Psicología de las diferencias individuales",
+      "Enfoque interactivo y psicosocial",
+      "Período de la historia personal",
+      "Orientación examen y proceso"
+     ],
+     "x": "La psicología de las diferencias individuales, con afán de objetividad y medición."
+    },
+    {
+     "id": "ex-q6",
+     "ty": "pregunta",
+     "c": "c-historia",
+     "p": 3,
+     "k": "c-historia",
+     "q": "¿En qué período de Germain la orientación se hace cargo del proceso y se estudia la personalidad?",
+     "o": [
+      "*Período de la historia personal",
+      "Período psicotécnico",
+      "Período dinámico",
+      "Período sociológico"
+     ],
+     "x": "El segundo: la inclusión de la historia personal."
+    },
+    {
+     "id": "ex-q7",
+     "ty": "pregunta",
+     "c": "c-historia",
+     "p": 3,
+     "k": "perfiles",
+     "q": "Además de los inventarios de personalidad, ¿qué instrumento es propio del segundo período?",
+     "o": [
+      "*Perfiles profesiográficos",
+      "Pruebas proyectivas",
+      "Análisis factorial",
+      "Dinámica grupal"
+     ],
+     "x": "Inventarios de personalidad y perfiles profesiográficos."
+    },
+    {
+     "id": "ex-q8",
+     "ty": "pregunta",
+     "c": "c-dinamico",
+     "p": 3,
+     "k": "c-dinamico",
+     "q": "¿Qué período de Germain atiende a las motivaciones conscientes e inconscientes con el método clínico?",
+     "o": [
+      "*Período dinámico",
+      "Período sociológico",
+      "Período psicotécnico",
+      "Período de la historia personal"
+     ],
+     "x": "El tercero: el dinámico, con pruebas proyectivas y entrevista."
+    },
+    {
+     "id": "ex-q9",
+     "ty": "pregunta",
+     "c": "c-dinamico",
+     "p": 3,
+     "k": "aqui_ahora",
+     "q": "En el período dinámico, ¿dónde trabaja el método clínico: en el…?",
+     "o": [
+      "*Aquí y ahora",
+      "Análisis factorial",
+      "Mito de las razas",
+      "Puntaje"
+     ],
+     "x": "El método clínico trabaja en el «aquí y ahora»."
+    },
+    {
+     "id": "ex-q10",
+     "ty": "pregunta",
+     "c": "c-sociologico",
+     "p": 3,
+     "k": "c-sociologico",
+     "q": "¿Qué período de Germain suma los condicionamientos socioeconómicos y culturales?",
+     "o": [
+      "*Período sociológico",
+      "Período dinámico",
+      "Período psicotécnico",
+      "Período de la historia personal"
+     ],
+     "x": "El cuarto: el sociológico, compatible con el tercero."
+    },
+    {
+     "id": "ex-q11",
+     "ty": "pregunta",
+     "c": "c-sociologico",
+     "p": 3,
+     "k": "dinamica_grupal",
+     "q": "¿Qué instrumento es propio del período sociológico?",
+     "o": [
+      "*Dinámica grupal",
+      "Perfiles profesiográficos",
+      "Análisis factorial",
+      "Examen de ingenios"
+     ],
+     "x": "Dinámica grupal y orientación a grupos."
+    },
+    {
+     "id": "ex-q12",
+     "ty": "pregunta",
+     "c": "c-actuarial",
+     "p": 3,
+     "k": "c-actuarial",
+     "q": "¿Qué modalidad pregunta «cuánto puntaje tiene y qué elige»?",
+     "o": [
+      "*Modalidad actuarial",
+      "Modalidad clínica",
+      "Método clínico",
+      "Período dinámico"
+     ],
+     "x": "La actuarial: mide aptitudes, intereses y rasgos; el orientador aconseja, dictamina."
+    },
+    {
+     "id": "ex-q13",
+     "ty": "pregunta",
+     "c": "c-actuarial",
+     "p": 3,
+     "k": "puntaje",
+     "q": "¿En qué se centra la modalidad actuarial?",
+     "o": [
+      "*Puntaje",
+      "Esclarecimiento",
+      "Aquí y ahora",
+      "Hipótesis proyectiva"
+     ],
+     "x": "En el puntaje: medir aptitudes, intereses y rasgos."
+    },
+    {
+     "id": "ex-q14",
+     "ty": "pregunta",
+     "c": "c-clinica",
+     "p": 3,
+     "k": "c-clinica",
+     "q": "¿Qué modalidad pregunta «quién es y cómo elige»?",
+     "o": [
+      "*Modalidad clínica",
+      "Modalidad actuarial",
+      "Período psicotécnico",
+      "Orientación examen"
+     ],
+     "x": "La clínica: el orientado es protagonista de su historia."
+    },
+    {
+     "id": "ex-q15",
+     "ty": "pregunta",
+     "c": "c-clinica",
+     "p": 3,
+     "k": "esclarecimiento",
+     "q": "¿En qué se centra la modalidad clínica, a través de la entrevista?",
+     "o": [
+      "*Esclarecimiento",
+      "Puntaje",
+      "Dinámica grupal",
+      "Perfiles profesiográficos"
+     ],
+     "x": "En el esclarecimiento a través de la entrevista."
+    },
+    {
+     "id": "ex-q16",
+     "ty": "pregunta",
+     "c": "c-clinica",
+     "p": 4,
+     "k": "dov",
+     "q": "¿Dónde nace la modalidad clínica en Argentina, en los años sesenta?",
+     "o": [
+      "*DOV de la UBA",
+      "JOVUN",
+      "Programa Envión",
+      "Mocha Celis"
+     ],
+     "x": "En el Departamento de Orientación Vocacional (DOV) de la UBA; Bohoslavsky fue el primero en sistematizarla."
+    },
+    {
+     "id": "ex-q17",
+     "ty": "pregunta",
+     "c": "c-clinica",
+     "p": 4,
+     "k": "jovun",
+     "q": "¿Cómo se llama la red de servicios de OV de las universidades nacionales?",
+     "o": [
+      "*JOVUN",
+      "DOV de la UBA",
+      "APORA",
+      "Envión"
+     ],
+     "x": "La JOVUN, creada después del DOV."
+    },
+    {
+     "id": "ex-q18",
+     "ty": "pregunta",
+     "c": "c-enfoque",
+     "p": 4,
+     "k": "evolutivo",
+     "q": "¿Qué enfoque de López Bonelli dice que la elección es un proceso continuo que empieza en la infancia?",
+     "o": [
+      "*Enfoque evolutivo",
+      "Enfoque psicodinámico",
+      "Enfoque interactivo y psicosocial",
+      "Método clínico"
+     ],
+     "x": "El evolutivo: un proceso continuo que sigue en una orientación permanente."
+    },
+    {
+     "id": "ex-q19",
+     "ty": "pregunta",
+     "c": "c-enfoque",
+     "p": 4,
+     "k": "psicodinamico",
+     "q": "¿Qué enfoque de López Bonelli explica la conducta por motivos conscientes e inconscientes?",
+     "o": [
+      "*Enfoque psicodinámico",
+      "Enfoque evolutivo",
+      "Enfoque interactivo y psicosocial",
+      "Modalidad actuarial"
+     ],
+     "x": "El psicodinámico."
+    },
+    {
+     "id": "ex-q20",
+     "ty": "pregunta",
+     "c": "c-enfoque",
+     "p": 4,
+     "k": "psicosocial",
+     "q": "¿Qué enfoque de López Bonelli dice que la relación individuo-medio forma la identidad y las imágenes profesionales?",
+     "o": [
+      "*Enfoque interactivo y psicosocial",
+      "Enfoque evolutivo",
+      "Enfoque psicodinámico",
+      "Período sociológico"
+     ],
+     "x": "El interactivo y psicosocial."
+    },
+    {
+     "id": "ex-q21",
+     "ty": "pregunta",
+     "c": "c-metodo",
+     "p": 4,
+     "k": "c-metodo",
+     "q": "¿Cómo se llama la estrategia particularizante que López Bonelli aplica a lo individual, grupal, institucional y comunitario?",
+     "o": [
+      "*Método clínico",
+      "Modalidad actuarial",
+      "Hipótesis proyectiva",
+      "Enfoque evolutivo"
+     ],
+     "x": "El método clínico: una estrategia, no un lugar ni una rama de la psicología."
+    },
+    {
+     "id": "ex-q22",
+     "ty": "pregunta",
+     "c": "c-metodo",
+     "p": 4,
+     "k": "hipotesis_proyectiva",
+     "q": "¿Desde qué hipótesis de Rapaport usa los tests López Bonelli?",
+     "o": [
+      "*Hipótesis proyectiva",
+      "Análisis factorial",
+      "Método clínico",
+      "Mito de las razas"
+     ],
+     "x": "La hipótesis proyectiva: cada uno lleva a la prueba su mundo propio."
+    },
+    {
+     "id": "ex-q23",
+     "ty": "pregunta",
+     "c": "c-estrategia",
+     "p": 4,
+     "k": "estrategia",
+     "q": "En el método de López Bonelli, ¿cómo se llama el «para qué»?",
+     "o": [
+      "*Estrategia",
+      "Táctica",
+      "Técnica",
+      "Puntaje"
+     ],
+     "x": "Estrategia: para qué. Táctica: reglas concretas. Técnica: procedimientos."
+    },
+    {
+     "id": "ex-q24",
+     "ty": "pregunta",
+     "c": "c-estrategia",
+     "p": 4,
+     "k": "tecnica",
+     "q": "En el método de López Bonelli, ¿cómo se llaman los procedimientos?",
+     "o": [
+      "*Técnica",
+      "Táctica",
+      "Estrategia",
+      "Esclarecimiento"
+     ],
+     "x": "Técnica: los procedimientos."
+    },
+    {
+     "id": "ex-o1",
+     "ty": "pregunta",
+     "c": "c-sociologico",
+     "p": 3,
+     "q": "¿Qué pasó con los cuatro períodos en Argentina?",
+     "o": [
+      "*Coexisten",
+      "Solo queda el sociológico",
+      "Se volvió al psicotécnico"
+     ],
+     "x": "Los períodos no quedaron atrás: en Argentina coexisten."
+    },
+    {
+     "id": "ex-o2",
+     "ty": "pregunta",
+     "c": "c-clinica",
+     "p": 3,
+     "q": "En la modalidad clínica, ¿qué lugar tiene el orientado?",
+     "o": [
+      "*Sujeto protagonista de su historia",
+      "Objeto de medición, con papel pasivo",
+      "Quien recibe un dictamen"
+     ],
+     "x": "En la clínica es protagonista; en la actuarial, objeto de medición."
+    },
+    {
+     "id": "ex-a1",
+     "ty": "afirmacion",
+     "c": "c-exproc",
+     "p": 3,
+     "s": [
+      "=Para López Bonelli, la orientación proceso",
+      "se centra en la elaboración de la identidad vocacional."
+     ],
+     "x": "Hay un pasaje mundial de la orientación examen a la orientación proceso."
+    },
+    {
+     "id": "ex-a2",
+     "ty": "afirmacion",
+     "c": "c-psicotecnico",
+     "p": 3,
+     "tipo": "dato",
+     "s": [
+      "=El período psicotécnico",
+      "se apoya en la psicología de las diferencias individuales",
+      "*y usa pruebas proyectivas y entrevista."
+     ],
+     "fix": "Usa tests, estadística y análisis factorial.",
+     "x": "Las proyectivas y la entrevista son del período dinámico."
+    },
+    {
+     "id": "ex-a3",
+     "ty": "afirmacion",
+     "c": "c-historia",
+     "p": 3,
+     "s": [
+      "=En el período de la historia personal",
+      "la orientación se hace cargo del proceso",
+      "y se estudia la personalidad."
+     ],
+     "x": "Con inventarios de personalidad y perfiles profesiográficos."
+    },
+    {
+     "id": "ex-a4",
+     "ty": "afirmacion",
+     "c": "c-dinamico",
+     "p": 3,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=El período que suma los condicionamientos socioeconómicos y culturales",
+      "*es el período dinámico."
+     ],
+     "fix": "Es el período sociológico; el dinámico atiende a las motivaciones conscientes e inconscientes.",
+     "x": "El sociológico es compatible con el dinámico."
+    },
+    {
+     "id": "ex-a5",
+     "ty": "afirmacion",
+     "c": "c-sociologico",
+     "p": 3,
+     "tipo": "dato",
+     "s": [
+      "=El período sociológico",
+      "*reemplaza al período dinámico",
+      "y suma los condicionamientos socioeconómicos y culturales."
+     ],
+     "fix": "No lo reemplaza: es compatible con él.",
+     "x": "López Bonelli se ubica en los dos últimos."
+    },
+    {
+     "id": "ex-a6",
+     "ty": "afirmacion",
+     "c": "c-actuarial",
+     "p": 3,
+     "s": [
+      "=En la modalidad actuarial",
+      "el orientado es objeto de medición, con papel pasivo,",
+      "y el orientador aconseja, dictamina."
+     ],
+     "x": "Se centra en el puntaje."
+    },
+    {
+     "id": "ex-a7",
+     "ty": "afirmacion",
+     "c": "c-actuarial",
+     "p": 3,
+     "tipo": "concepto",
+     "s": [
+      "=La modalidad cuya raíz teórica es la psicología de las diferencias individuales y experimental",
+      "*es la modalidad clínica."
+     ],
+     "fix": "Es la actuarial; la clínica viene del psicoanálisis, la psicología del yo y las teorías de la motivación.",
+     "x": "Actuarial: diferencias individuales. Clínica: psicoanálisis."
+    },
+    {
+     "id": "ex-a8",
+     "ty": "afirmacion",
+     "c": "c-clinica",
+     "p": 3,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=En la modalidad clínica, el orientador",
+      "esclarece, refleja, señala",
+      "*y, al final, aconseja."
+     ],
+     "fix": "«Esclarece, refleja, señala, pero no aconseja».",
+     "x": "Quien aconseja y dictamina es el orientador actuarial."
+    },
+    {
+     "id": "ex-a9",
+     "ty": "afirmacion",
+     "c": "c-clinica",
+     "p": 3,
+     "s": [
+      "=La modalidad que se centra en el esclarecimiento a través de la entrevista",
+      "es la modalidad clínica."
+     ],
+     "x": "Su pregunta es «quién es y cómo elige»."
+    },
+    {
+     "id": "ex-a10",
+     "ty": "afirmacion",
+     "c": "c-clinica",
+     "p": 4,
+     "tipo": "firma",
+     "s": [
+      "=El primero en sistematizar la modalidad clínica, en «Orientación vocacional: la estrategia clínica»,",
+      "*fue Germain."
+     ],
+     "fix": "Fue Bohoslavsky, que integraba el equipo del DOV de la UBA.",
+     "x": "Germain es el de los cuatro períodos."
+    },
+    {
+     "id": "ex-a11",
+     "ty": "afirmacion",
+     "c": "c-metodo",
+     "p": 4,
+     "s": [
+      "=Para López Bonelli, el método clínico",
+      "es una estrategia particularizante",
+      "aplicable a lo individual, grupal, institucional y comunitario."
+     ],
+     "x": "No es un lugar ni una rama de la psicología."
+    },
+    {
+     "id": "ex-a12",
+     "ty": "afirmacion",
+     "c": "c-estrategia",
+     "p": 4,
+     "tipo": "dato",
+     "s": [
+      "=En el método de López Bonelli",
+      "la estrategia es el para qué",
+      "*y la táctica son los procedimientos."
+     ],
+     "fix": "La táctica son las reglas concretas; los procedimientos son la técnica.",
+     "x": "Estrategia, táctica y técnica."
+    },
+    {
+     "id": "ex-f1",
+     "ty": "formulario",
+     "c": "c-estrategia",
+     "p": 4,
+     "titulo": "Tres planos del método",
+     "text": "El para qué es la {0}; las reglas concretas, la {1}; los procedimientos, la {2}.",
+     "b": [
+      [
+       "*Estrategia",
+       "Táctica",
+       "Técnica"
+      ],
+      [
+       "*Táctica",
+       "Estrategia",
+       "Técnica"
+      ],
+      [
+       "*Técnica",
+       "Táctica",
+       "Estrategia"
+      ]
+     ],
+     "k": [
+      "estrategia",
+      "tactica",
+      "tecnica"
+     ],
+     "x": "Estrategia (para qué), táctica (reglas concretas) y técnica (procedimientos)."
+    },
+    {
+     "id": "ex-f2",
+     "ty": "formulario",
+     "c": "c-dinamico",
+     "p": 3,
+     "titulo": "Los dos últimos períodos",
+     "text": "El {0} atiende a las motivaciones conscientes e inconscientes; el {1} suma los condicionamientos socioeconómicos y culturales.",
+     "b": [
+      [
+       "*Período dinámico",
+       "Período sociológico",
+       "Período psicotécnico"
+      ],
+      [
+       "*Período sociológico",
+       "Período dinámico",
+       "Período de la historia personal"
+      ]
+     ],
+     "k": [
+      "c-dinamico",
+      "c-sociologico"
+     ],
+     "x": "López Bonelli se ubica en esos dos."
+    },
+    {
+     "id": "ex-f3",
+     "ty": "formulario",
+     "c": "c-clinica",
+     "p": 3,
+     "titulo": "Dos modalidades",
+     "text": "La {0} se centra en el puntaje; la {1}, en el esclarecimiento a través de la entrevista.",
+     "b": [
+      [
+       "*Modalidad actuarial",
+       "Modalidad clínica",
+       "Orientación proceso"
+      ],
+      [
+       "*Modalidad clínica",
+       "Modalidad actuarial",
+       "Orientación examen"
+      ]
+     ],
+     "k": [
+      "c-actuarial",
+      "c-clinica"
+     ],
+     "x": "Actuarial: puntaje. Clínica: esclarecimiento."
+    },
+    {
+     "id": "ex-c1",
+     "ty": "caso",
+     "p": 3,
+     "titulo": "Un gabinete",
+     "text": "En un gabinete le toman a cada alumno una batería de tests de aptitudes e intereses. Con los puntajes, el profesional le entrega a cada uno un informe que dice qué carrera le conviene.",
+     "q": "¿Qué modalidad es?",
+     "puerta": "c-actuarial",
+     "puertas": [
+      "c-actuarial",
+      "c-clinica",
+      "c-sociologico"
+     ],
+     "x": "Modalidad actuarial: se centra en el puntaje y el orientador aconseja, dictamina."
+    },
+    {
+     "id": "ex-c2",
+     "ty": "caso",
+     "p": 3,
+     "titulo": "Una orientadora",
+     "text": "Una orientadora no le dice a la consultante qué estudiar. En las entrevistas le devuelve lo que escucha y le marca cómo viene eligiendo hasta ahora.",
+     "q": "¿Qué modalidad es?",
+     "puerta": "c-clinica",
+     "puertas": [
+      "c-clinica",
+      "c-actuarial",
+      "c-psicotecnico"
+     ],
+     "x": "Modalidad clínica: «esclarece, refleja, señala, pero no aconseja»."
+    },
+    {
+     "id": "ex-p1",
+     "ty": "papeles",
+     "c": "c-dinamico",
+     "p": 3,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Clasificación",
+        "Períodos de Germain"
+       ],
+       [
+        "Período",
+        "3.º Dinámico"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Atiende a",
+        "Motivaciones conscientes e inconscientes"
+       ],
+       [
+        "Instrumentos",
+        "*Tests, estadística y análisis factorial"
+       ]
+      ]
+     },
+     "fix": "Sus instrumentos son las pruebas proyectivas y la entrevista.",
+     "x": "Tests, estadística y análisis factorial son del período psicotécnico."
+    },
+    {
+     "id": "ex-p2",
+     "ty": "papeles",
+     "c": "c-actuarial",
+     "p": 3,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Esquema",
+        "Bohoslavsky"
+       ],
+       [
+        "Modalidad",
+        "Actuarial"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Centro",
+        "El puntaje"
+       ],
+       [
+        "Orientador",
+        "Aconseja, dictamina"
+       ]
+      ]
+     },
+     "x": "La actuarial mide aptitudes, intereses y rasgos."
+    },
+    {
+     "id": "ex-r1",
+     "ty": "pregunta",
+     "c": "c-sociologico",
+     "p": 3,
+     "reserva": true,
+     "q": "¿En qué períodos de Germain se ubica López Bonelli?",
+     "o": [
+      "*En los dos últimos",
+      "En los dos primeros",
+      "Solo en el tercero"
+     ],
+     "x": "En el dinámico y el sociológico, que son compatibles."
+    },
+    {
+     "id": "ex-r2",
+     "ty": "afirmacion",
+     "c": "c-actuarial",
+     "p": 3,
+     "tipo": "dato",
+     "reserva": true,
+     "nivel": 2,
+     "s": [
+      "=Según el esquema de Bohoslavsky, que es extremo,",
+      "*la modalidad clínica nunca usa tests",
+      "y lo que diferencia a las modalidades es dónde se «parapeta» cada una."
+     ],
+     "fix": "La clínica puede usar tests y la actuarial, proyectivos.",
+     "x": "Se diferencian por dónde se parapetan: en los puntajes o en quién elige y cómo."
+    }
+   ]
+  },
+  {
+   "id": "u1-eleccion",
+   "title": "Elegir es un proceso",
+   "frase": "porque elegir es un proceso",
+   "idea": "Elegir es un proceso direccional hacia una identidad vocacional, que culmina en un acto e implica duelo; cuando la identidad falla aparecen sus patologías, y la OV sistemática ayuda a elaborarla.",
+   "tramos": [
+    {
+     "title": "La elección como proceso",
+     "conceptos": [
+      "c-eleccion",
+      "c-simismo",
+      "c-fantaseadas",
+      "c-tentativo",
+      "c-realista"
+     ]
+    },
+    {
+     "title": "Identidad, duelo y patologías",
+     "conceptos": [
+      "c-duelo",
+      "c-idvoc",
+      "c-negativa",
+      "c-seudo",
+      "c-sistematica"
+     ]
+    }
+   ],
+   "conceptos": [
+    {
+     "id": "c-eleccion",
+     "name": "Elección como proceso",
+     "autor": "lopezbonelli",
+     "d": "Elegir no es una decisión aislada: es una serie de decisiones a lo largo de los años, direccional (puede acelerarse, detenerse o prolongarse), orientada al logro de una identidad vocacional-ocupacional expresada en roles. Culmina en un acto: la toma de decisión, que implica renunciar a todo lo que no se elige.",
+     "ej": "Se opone a quienes la veían como un hecho instantáneo al terminar la secundaria (Parsons)."
+    },
+    {
+     "id": "c-simismo",
+     "name": "Concepto de sí mismo",
+     "autor": "lopezbonelli",
+     "d": "Con Super, López Bonelli acepta que el «concepto de sí mismo» se liga a la elección, pero lo critica por depender de la psicología diferencial: ella lo liga a la identidad.",
+     "ej": "Con O’Hara y Tiedeman: elegir es desarrollar una identidad profesional."
+    },
+    {
+     "id": "c-fantaseadas",
+     "name": "Elecciones fantaseadas",
+     "autor": "lopezbonelli",
+     "d": "Primer período de Ginzberg, de los 6 a los 11 años: primeras identificaciones, deseo de ser grande y principio de placer.",
+     "ej": "Se juegan roles: «es el dentista y el paciente»."
+    },
+    {
+     "id": "c-tentativo",
+     "name": "Período tentativo",
+     "autor": "lopezbonelli",
+     "d": "Segundo período de Ginzberg (o de proyectos), hasta los 17 años: se reconocen intereses y algunas aptitudes, pero la crisis de identidad dificulta imaginarse a futuro.",
+     "ej": "Es el tiempo de la moratoria (Erikson)."
+    },
+    {
+     "id": "c-realista",
+     "name": "Período realista",
+     "autor": "lopezbonelli",
+     "d": "Tercer período de Ginzberg, desde los 17 o 18 años: hay conciencia de la necesidad de decidir.",
+     "ej": "Tiene tres subetapas: exploración, cristalización y especificación."
+    },
+    {
+     "id": "c-duelo",
+     "name": "Duelo vocacional",
+     "autor": "lopezbonelli",
+     "d": "En lo vocacional se duela todo lo que no se elige: la escuela, los compañeros, las carreras no elegidas y la omnipotencia.",
+     "ej": "De ahí la fantasía de hacer varias carreras. Con Fernández Mouján, no es un duelo puro: se mezcla con un renacer."
+    },
+    {
+     "id": "c-idvoc",
+     "name": "Identidad vocacional",
+     "autor": "lopezbonelli",
+     "d": "La autopercepción a lo largo del tiempo en términos de roles ocupacionales; responde al por qué y al para qué de un rol, e integra las identificaciones.",
+     "ej": "Desear ser médico es serlo «al estilo de alguien»: supone identificaciones previas."
+    },
+    {
+     "id": "c-negativa",
+     "name": "Identidad negativa",
+     "autor": "lopezbonelli",
+     "d": "Patología de la identidad vocacional: identificarse con lo más indeseable, lo contrario de lo que la familia espera. Es identificación con el agresor.",
+     "ej": "Fracasar como protesta."
+    },
+    {
+     "id": "c-seudo",
+     "name": "Seudoidentidad",
+     "autor": "lopezbonelli",
+     "d": "Patología de la identidad vocacional: la elección es una máscara; se elige lo que otros valoran para tapar la inferioridad.",
+     "ej": "Elegir la carrera más prestigiosa para el entorno, sin que responda a un interés propio."
+    },
+    {
+     "id": "c-sistematica",
+     "name": "OV sistemática",
+     "autor": "lopezbonelli",
+     "d": "El proceso en el que el psicólogo, «un especialista en el vínculo» (Bleger), ayuda a elaborar los conflictos que impiden elegir, a interpretar la realidad, a corregir imágenes profesionales distorsionadas y a elaborar la identidad vocacional.",
+     "ej": "Usa el método clínico, con centro en la entrevista; es una tarea psicohigiénica que, si aparece patología, permite detectarla y derivar."
+    }
+   ],
+   "boletin": [
+    {
+     "title": "La elección como proceso",
+     "p": 4,
+     "tramo": 1,
+     "cards": [
+      [
+       "Elegir implica transformación y tiempo: es un ==[[direccional|proceso direccional]]==, que puede acelerarse, detenerse o prolongarse, y se dirige al logro de una identidad vocacional-ocupacional expresada en roles, dentro de la identidad personal adolescente.",
+       "Se opone a quienes la veían como un hecho instantáneo al terminar la secundaria (Parsons).",
+       {
+        "pregunta": {
+         "c": "c-eleccion",
+         "v": "Para López Bonelli, la elección es un hecho instantáneo que ocurre al terminar la secundaria.",
+         "ok": false,
+         "fix": "Es un proceso direccional; verla como un hecho instantáneo es la postura a la que se opone (Parsons)."
+        }
+       }
+      ],
+      [
+       "Con Super acepta que el ==«concepto de sí mismo»== se liga a la elección, pero lo critica por depender de la psicología diferencial; ella lo liga a la identidad (O’Hara y Tiedeman: elegir es desarrollar una identidad profesional).",
+       {
+        "pregunta": {
+         "c": "c-simismo",
+         "q": "¿Qué le critica López Bonelli al «concepto de sí mismo» de Super?",
+         "o": [
+          "*Que depende de la psicología diferencial",
+          "Que se liga a la elección",
+          "Que habla de identidad"
+         ],
+         "x": "Acepta que se liga a la elección, pero ella lo liga a la identidad."
+        }
+       }
+      ],
+      [
+       {
+        "h": "Definición para el examen"
+       },
+       "Elegir es un proceso, no una decisión aislada: ==una serie de decisiones a lo largo de los años==, ligada a la historia personal y a las identificaciones, consciente e inconsciente a la vez.",
+       "Culmina en un acto, la [[toma_decision|toma de decisión]] en un momento y lugar, que ==implica renunciar a todo lo que no se elige==. No termina al ingresar a la carrera.",
+       {
+        "pregunta": {
+         "c": "c-eleccion",
+         "q": "¿En qué culmina el proceso de elegir?",
+         "o": [
+          "*En un acto: la toma de decisión",
+          "En el ingreso a la carrera",
+          "En el resultado de un test"
+         ],
+         "x": "Culmina en un acto, la toma de decisión, que implica renunciar a todo lo que no se elige."
+        }
+       }
+      ],
+      [
+       "**Características para desarrollar:**",
+       {
+        "ul": [
+         "no termina al ingresar a la carrera;",
+         "==los chicos conocen sus intereses, pero no sus raíces==;",
+         "pone en juego la identidad («¿quién soy?, ¿quién seré?»);",
+         "implica duelo;",
+         "es proceso y acto (Rascovan);",
+         "supone pérdida y soledad ante la decisión (Cibeira);",
+         "y está situada: juegan el sujeto, la oferta y el contexto (Rascovan)."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-eleccion",
+         "v": "Según la definición para el examen, los chicos conocen sus intereses, pero no sus raíces.",
+         "ok": true,
+         "x": "Es una de las características de la elección para desarrollar."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Los períodos de la elección (Ginzberg)",
+     "p": 5,
+     "cards": [
+      [
+       {
+        "rows": [
+         {
+          "a": "Elecciones fantaseadas",
+          "b": "6 a 11 años",
+          "c": "==Primeras identificaciones, deseo de ser grande, [[principio_placer|principio de placer]]==; se juegan roles («es el dentista y el paciente»)."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-fantaseadas",
+         "v": "En el período de las elecciones fantaseadas rige el principio de placer y se juegan roles.",
+         "ok": true,
+         "x": "De los 6 a los 11 años: primeras identificaciones y deseo de ser grande."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "Tentativo o de proyectos",
+          "b": "Hasta los 17",
+          "c": "==Se reconocen intereses y algunas aptitudes==, pero la crisis de identidad dificulta imaginarse a futuro; [[moratoria|moratoria]] (Erikson)."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-tentativo",
+         "q": "¿Qué dificulta imaginarse a futuro en el período tentativo?",
+         "o": [
+          "*La crisis de identidad",
+          "El principio de placer",
+          "La falta de intereses"
+         ],
+         "x": "Se reconocen intereses y algunas aptitudes, pero la crisis de identidad dificulta imaginarse a futuro."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "Realista",
+          "b": "Desde los 17 o 18",
+          "c": "==Conciencia de la necesidad de decidir==; subetapas de [[subetapas|exploración, cristalización y especificación]]."
+         }
+        ]
+       },
+       "La identidad vocacional no termina con el ingreso: las crisis durante la carrera y en el egreso son esperables.",
+       {
+        "pregunta": {
+         "c": "c-realista",
+         "v": "Las subetapas del período realista son exploración, cristalización y especificación.",
+         "ok": true,
+         "x": "Desde los 17 o 18 años hay conciencia de la necesidad de decidir."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Adolescencia, identidad y duelo",
+     "p": 5,
+     "tramo": 2,
+     "cards": [
+      [
+       "La crisis adolescente es [[ruptura_mutacion|ruptura]] (pérdida y duelo) y mutación (reorganización). En lo vocacional ==se duela todo lo que no se elige==: la escuela, los compañeros, las carreras no elegidas y la omnipotencia; de ahí la [[varias_carreras|fantasía de hacer varias carreras]].",
+       "Con Fernández Mouján, no es un duelo puro: se mezcla con un renacer.",
+       {
+        "pregunta": {
+         "c": "c-duelo",
+         "q": "¿Qué se duela en lo vocacional?",
+         "o": [
+          "*Todo lo que no se elige",
+          "Solo la carrera elegida",
+          "Las identificaciones previas"
+         ],
+         "x": "La escuela, los compañeros, las carreras no elegidas y la omnipotencia."
+        }
+       }
+      ],
+      [
+       "Con Erikson, el adolescente se pregunta ¿quién soy?, ¿quién seré? y ¿quién soy para los otros? Desear ser médico es serlo «al estilo de alguien»: supone identificaciones previas.",
+       {
+        "ul": [
+         "**Identidad vocacional**: ==la autopercepción a lo largo del tiempo en términos de roles ocupacionales==; responde al por qué y al para qué de un rol, e integra las identificaciones.",
+         "**[[sentimientos_identidad|Sentimientos de identidad]]**: unidad, coherencia, continuidad y mismidad (reconocerse y ser reconocido).",
+         "**El riesgo**: «funcionar como algo al precio de dejar de ser alguien»."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-idvoc",
+         "v": "La identidad vocacional es la autopercepción a lo largo del tiempo en términos de roles ocupacionales.",
+         "ok": true,
+         "x": "Responde al por qué y al para qué de un rol, e integra las identificaciones."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Patologías de la identidad vocacional",
+     "p": 5,
+     "cards": [
+      [
+       "**Identidad negativa**: ==identificarse con lo más indeseable, lo contrario de lo que la familia espera== (fracasar como protesta). Es [[agresor|identificación con el agresor]].",
+       {
+        "pregunta": {
+         "c": "c-negativa",
+         "v": "En la identidad negativa se elige lo que otros valoran, para tapar la inferioridad.",
+         "ok": false,
+         "fix": "Eso es la seudoidentidad. En la identidad negativa hay identificación con lo más indeseable, lo contrario de lo que la familia espera."
+        }
+       }
+      ],
+      [
+       "**Seudoidentidad**: ==la elección es una máscara==; se elige lo que otros valoran para tapar la inferioridad.",
+       "**[[desorientados|Desorientados crónicos]]**: no pueden pasar a una actitud realista y necesitan tratamiento.",
+       "Las dos primeras pueden ser transitorias. La identidad propia, en cambio, es síntesis, elaboración y sublimación.",
+       {
+        "pregunta": {
+         "c": "c-seudo",
+         "q": "¿Qué es la elección en la seudoidentidad?",
+         "o": [
+          "*Una máscara",
+          "Una protesta",
+          "Un duelo"
+         ],
+         "x": "Se elige lo que otros valoran para tapar la inferioridad."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La OV sistemática",
+     "p": 6,
+     "cards": [
+      [
+       "El [[espontaneo|proceso espontáneo]] se da por identificaciones con figuras del entorno; la complejidad social (más carreras, más información, menos certezas) lo dificulta y aumenta la consulta.",
+       "En el proceso sistemático, el psicólogo es ==«un [[especialista_vinculo|especialista en el vínculo]]»== (Bleger): ayuda a elaborar los conflictos que impiden elegir, a interpretar la realidad, a corregir imágenes profesionales distorsionadas y a elaborar la identidad vocacional.",
+       {
+        "pregunta": {
+         "c": "c-sistematica",
+         "q": "¿Qué es el psicólogo en el proceso sistemático, según Bleger?",
+         "o": [
+          "*Un especialista en el vínculo",
+          "Un especialista en tests",
+          "Un consejero"
+         ],
+         "x": "Ayuda a elaborar los conflictos que impiden elegir y a elaborar la identidad vocacional."
+        }
+       }
+      ],
+      [
+       "La OV sistemática usa el método clínico; ==tiene su centro en la entrevista==, en el «aquí, ahora, conmigo»; usa instrumentos psicométricos, proyectivos y dramáticos planificados caso por caso; maneja recursos de información, y entiende la vocación como un llamado (*vocare*) no mágico.",
+       "Es una [[psicohigienica|tarea psicohigiénica]] que, si aparece patología, permite detectarla y derivar.",
+       {
+        "pregunta": {
+         "c": "c-sistematica",
+         "v": "La OV sistemática aplica siempre la misma batería de instrumentos a todos los consultantes.",
+         "ok": false,
+         "fix": "Usa instrumentos psicométricos, proyectivos y dramáticos planificados caso por caso; su centro es la entrevista."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "el-q1",
+     "ty": "pregunta",
+     "c": "c-eleccion",
+     "p": 4,
+     "k": "direccional",
+     "q": "¿Qué tipo de proceso es elegir, dado que puede acelerarse, detenerse o prolongarse?",
+     "o": [
+      "*Proceso direccional",
+      "Proceso espontáneo",
+      "Período tentativo",
+      "Tarea psicohigiénica"
+     ],
+     "x": "Un proceso direccional, dirigido al logro de una identidad vocacional-ocupacional."
+    },
+    {
+     "id": "el-q2",
+     "ty": "pregunta",
+     "c": "c-eleccion",
+     "p": 5,
+     "k": "toma_decision",
+     "q": "¿Cómo se llama el acto en que culmina el proceso de elegir, en un momento y lugar?",
+     "o": [
+      "*Toma de decisión",
+      "Proceso direccional",
+      "Período realista",
+      "Moratoria"
+     ],
+     "x": "La toma de decisión, que implica renunciar a todo lo que no se elige."
+    },
+    {
+     "id": "el-q3",
+     "ty": "pregunta",
+     "c": "c-eleccion",
+     "p": 4,
+     "k": "c-eleccion",
+     "q": "¿Cómo se llama la idea de López Bonelli de que elegir es una serie de decisiones a lo largo de los años y no una decisión aislada?",
+     "o": [
+      "*Elección como proceso",
+      "Elecciones fantaseadas",
+      "Concepto de sí mismo",
+      "OV sistemática"
+     ],
+     "x": "Elegir es un proceso, no una decisión aislada."
+    },
+    {
+     "id": "el-q4",
+     "ty": "pregunta",
+     "c": "c-simismo",
+     "p": 4,
+     "k": "c-simismo",
+     "q": "¿Qué noción de Super acepta López Bonelli, aunque la critica por depender de la psicología diferencial?",
+     "o": [
+      "*Concepto de sí mismo",
+      "Identidad negativa",
+      "Moratoria",
+      "Principio de placer"
+     ],
+     "x": "El «concepto de sí mismo»; ella lo liga a la identidad."
+    },
+    {
+     "id": "el-q5",
+     "ty": "pregunta",
+     "c": "c-fantaseadas",
+     "p": 5,
+     "k": "c-fantaseadas",
+     "q": "¿Cómo se llama el período de Ginzberg que va de los 6 a los 11 años?",
+     "o": [
+      "*Elecciones fantaseadas",
+      "Período tentativo",
+      "Período realista",
+      "Moratoria"
+     ],
+     "x": "Primeras identificaciones, deseo de ser grande y principio de placer."
+    },
+    {
+     "id": "el-q6",
+     "ty": "pregunta",
+     "c": "c-fantaseadas",
+     "p": 5,
+     "k": "principio_placer",
+     "q": "¿Qué principio rige en el período de las elecciones fantaseadas?",
+     "o": [
+      "*Principio de placer",
+      "Principio de incertidumbre",
+      "Proceso direccional",
+      "Toma de decisión"
+     ],
+     "x": "El principio de placer: se juegan roles («es el dentista y el paciente»)."
+    },
+    {
+     "id": "el-q7",
+     "ty": "pregunta",
+     "c": "c-tentativo",
+     "p": 5,
+     "k": "c-tentativo",
+     "q": "¿En qué período de Ginzberg se reconocen intereses y algunas aptitudes, pero la crisis de identidad dificulta imaginarse a futuro?",
+     "o": [
+      "*Período tentativo",
+      "Período realista",
+      "Elecciones fantaseadas",
+      "Proceso espontáneo"
+     ],
+     "x": "El tentativo o de proyectos, hasta los 17 años."
+    },
+    {
+     "id": "el-q8",
+     "ty": "pregunta",
+     "c": "c-tentativo",
+     "p": 5,
+     "k": "moratoria",
+     "q": "¿Qué noción de Erikson se asocia al período tentativo?",
+     "o": [
+      "*Moratoria",
+      "Mismidad",
+      "Seudoidentidad",
+      "Toma de decisión"
+     ],
+     "x": "La moratoria (Erikson)."
+    },
+    {
+     "id": "el-q9",
+     "ty": "pregunta",
+     "c": "c-realista",
+     "p": 5,
+     "k": "c-realista",
+     "q": "¿En qué período de Ginzberg aparece la conciencia de la necesidad de decidir?",
+     "o": [
+      "*Período realista",
+      "Período tentativo",
+      "Elecciones fantaseadas",
+      "Período dinámico"
+     ],
+     "x": "El realista, desde los 17 o 18 años."
+    },
+    {
+     "id": "el-q10",
+     "ty": "pregunta",
+     "c": "c-realista",
+     "p": 5,
+     "k": "subetapas",
+     "q": "¿Cuáles son las tres subetapas del período realista?",
+     "o": [
+      "*Exploración, cristalización y especificación",
+      "Unidad, coherencia y continuidad",
+      "Síntesis, elaboración y sublimación",
+      "Estrategia, táctica y técnica"
+     ],
+     "x": "Exploración, cristalización y especificación."
+    },
+    {
+     "id": "el-q11",
+     "ty": "pregunta",
+     "c": "c-duelo",
+     "p": 5,
+     "k": "c-duelo",
+     "q": "¿Cómo se llama el trabajo psíquico por todo lo que no se elige: la escuela, los compañeros, las otras carreras y la omnipotencia?",
+     "o": [
+      "*Duelo vocacional",
+      "Identidad negativa",
+      "Proceso espontáneo",
+      "Moratoria"
+     ],
+     "x": "En lo vocacional se duela todo lo que no se elige."
+    },
+    {
+     "id": "el-q12",
+     "ty": "pregunta",
+     "c": "c-duelo",
+     "p": 5,
+     "k": "varias_carreras",
+     "q": "¿Qué fantasía aparece por no poder duelar la omnipotencia y las carreras no elegidas?",
+     "o": [
+      "*Fantasía de hacer varias carreras",
+      "Elecciones fantaseadas",
+      "Identificación con el agresor",
+      "Concepto de sí mismo"
+     ],
+     "x": "La fantasía de hacer varias carreras."
+    },
+    {
+     "id": "el-q13",
+     "ty": "pregunta",
+     "c": "c-duelo",
+     "p": 5,
+     "k": "ruptura_mutacion",
+     "q": "¿Qué dos cosas es la crisis adolescente: pérdida y duelo, y reorganización?",
+     "o": [
+      "*Ruptura y mutación",
+      "Proceso y acto",
+      "Omnipotencia e impotencia",
+      "Exploración y cristalización"
+     ],
+     "x": "Ruptura (pérdida y duelo) y mutación (reorganización)."
+    },
+    {
+     "id": "el-q14",
+     "ty": "pregunta",
+     "c": "c-idvoc",
+     "p": 5,
+     "k": "c-idvoc",
+     "q": "¿Cómo se llama la autopercepción a lo largo del tiempo en términos de roles ocupacionales?",
+     "o": [
+      "*Identidad vocacional",
+      "Concepto de sí mismo",
+      "Seudoidentidad",
+      "Sentimientos de identidad"
+     ],
+     "x": "La identidad vocacional: responde al por qué y al para qué de un rol."
+    },
+    {
+     "id": "el-q15",
+     "ty": "pregunta",
+     "c": "c-idvoc",
+     "p": 5,
+     "k": "sentimientos_identidad",
+     "q": "¿Cómo se llaman, en conjunto, la unidad, la coherencia, la continuidad y la mismidad?",
+     "o": [
+      "*Sentimientos de identidad",
+      "Identidad vocacional",
+      "Subetapas del período realista",
+      "Patologías de la identidad"
+     ],
+     "x": "Los sentimientos de identidad; la mismidad es reconocerse y ser reconocido."
+    },
+    {
+     "id": "el-q16",
+     "ty": "pregunta",
+     "c": "c-idvoc",
+     "p": 5,
+     "k": "mismidad",
+     "q": "¿Qué sentimiento de identidad consiste en reconocerse y ser reconocido?",
+     "o": [
+      "*Mismidad",
+      "Moratoria",
+      "Continuidad",
+      "Coherencia"
+     ],
+     "x": "La mismidad."
+    },
+    {
+     "id": "el-q17",
+     "ty": "pregunta",
+     "c": "c-negativa",
+     "p": 5,
+     "k": "c-negativa",
+     "q": "¿Cómo se llama identificarse con lo más indeseable, lo contrario de lo que la familia espera?",
+     "o": [
+      "*Identidad negativa",
+      "Seudoidentidad",
+      "Desorientados crónicos",
+      "Duelo vocacional"
+     ],
+     "x": "Identidad negativa: fracasar como protesta."
+    },
+    {
+     "id": "el-q18",
+     "ty": "pregunta",
+     "c": "c-negativa",
+     "p": 5,
+     "k": "agresor",
+     "q": "¿Qué tipo de identificación es la identidad negativa?",
+     "o": [
+      "*Identificación con el agresor",
+      "Identificación simbiótica",
+      "Identidad vocacional",
+      "Sentimientos de identidad"
+     ],
+     "x": "Es identificación con el agresor."
+    },
+    {
+     "id": "el-q19",
+     "ty": "pregunta",
+     "c": "c-seudo",
+     "p": 5,
+     "k": "c-seudo",
+     "q": "¿Cómo se llama la patología en la que la elección es una máscara y se elige lo que otros valoran?",
+     "o": [
+      "*Seudoidentidad",
+      "Identidad negativa",
+      "Desorientados crónicos",
+      "Moratoria"
+     ],
+     "x": "Seudoidentidad: para tapar la inferioridad."
+    },
+    {
+     "id": "el-q20",
+     "ty": "pregunta",
+     "c": "c-seudo",
+     "p": 5,
+     "k": "desorientados",
+     "q": "¿Cómo llama López Bonelli a quienes no pueden pasar a una actitud realista y necesitan tratamiento?",
+     "o": [
+      "*Desorientados crónicos",
+      "Seudoidentidad",
+      "Identidad negativa",
+      "Período tentativo"
+     ],
+     "x": "Desorientados crónicos. Es la única de las tres patologías que no puede ser transitoria."
+    },
+    {
+     "id": "el-q21",
+     "ty": "pregunta",
+     "c": "c-sistematica",
+     "p": 6,
+     "k": "c-sistematica",
+     "q": "¿Cómo se llama el proceso en el que un psicólogo ayuda a elaborar los conflictos que impiden elegir, con centro en la entrevista?",
+     "o": [
+      "*OV sistemática",
+      "Proceso espontáneo",
+      "Modalidad actuarial",
+      "Período realista"
+     ],
+     "x": "La OV sistemática usa el método clínico."
+    },
+    {
+     "id": "el-q22",
+     "ty": "pregunta",
+     "c": "c-sistematica",
+     "p": 6,
+     "k": "especialista_vinculo",
+     "q": "¿Qué es el psicólogo en la OV sistemática, según Bleger?",
+     "o": [
+      "*Especialista en el vínculo",
+      "Sujeto Supuesto Saber",
+      "Proceso direccional",
+      "Tarea psicohigiénica"
+     ],
+     "x": "«Un especialista en el vínculo»."
+    },
+    {
+     "id": "el-q23",
+     "ty": "pregunta",
+     "c": "c-sistematica",
+     "p": 6,
+     "k": "espontaneo",
+     "q": "¿Cómo se llama el proceso de elección que se da por identificaciones con figuras del entorno, sin consulta?",
+     "o": [
+      "*Proceso espontáneo",
+      "OV sistemática",
+      "Proceso direccional",
+      "Duelo vocacional"
+     ],
+     "x": "El proceso espontáneo; la complejidad social lo dificulta y aumenta la consulta."
+    },
+    {
+     "id": "el-q24",
+     "ty": "pregunta",
+     "c": "c-sistematica",
+     "p": 6,
+     "k": "psicohigienica",
+     "q": "¿Qué tipo de tarea es la OV sistemática, que permite detectar patología y derivar?",
+     "o": [
+      "*Tarea psicohigiénica",
+      "Tarea terapéutica",
+      "Proceso espontáneo",
+      "Toma de decisión"
+     ],
+     "x": "Una tarea psicohigiénica."
+    },
+    {
+     "id": "el-o1",
+     "ty": "pregunta",
+     "c": "c-eleccion",
+     "p": 5,
+     "q": "¿Qué implica la toma de decisión, el acto en que culmina el proceso?",
+     "o": [
+      "*Renunciar a todo lo que no se elige",
+      "Terminar para siempre con las dudas",
+      "Dejar de lado la historia personal"
+     ],
+     "x": "Implica renunciar a todo lo que no se elige: por eso hay duelo."
+    },
+    {
+     "id": "el-o2",
+     "ty": "pregunta",
+     "c": "c-seudo",
+     "p": 5,
+     "q": "¿Qué es, en cambio, la identidad propia?",
+     "o": [
+      "*Síntesis, elaboración y sublimación",
+      "Una máscara bien lograda",
+      "La que espera la familia"
+     ],
+     "x": "La identidad propia es síntesis, elaboración y sublimación."
+    },
+    {
+     "id": "el-a1",
+     "ty": "afirmacion",
+     "c": "c-eleccion",
+     "p": 4,
+     "s": [
+      "=Para López Bonelli, elegir",
+      "es un proceso direccional",
+      "que puede acelerarse, detenerse o prolongarse."
+     ],
+     "x": "Se dirige al logro de una identidad vocacional-ocupacional expresada en roles."
+    },
+    {
+     "id": "el-a2",
+     "ty": "afirmacion",
+     "c": "c-eleccion",
+     "p": 5,
+     "tipo": "dato",
+     "s": [
+      "=Para López Bonelli, el proceso de elegir",
+      "culmina en la toma de decisión",
+      "*y termina al ingresar a la carrera."
+     ],
+     "fix": "No termina al ingresar: las crisis durante la carrera y en el egreso son esperables.",
+     "x": "La identidad vocacional no termina con el ingreso."
+    },
+    {
+     "id": "el-a3",
+     "ty": "afirmacion",
+     "c": "c-simismo",
+     "p": 4,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=López Bonelli toma de Super el «concepto de sí mismo»",
+      "*y, como él, lo apoya en la psicología diferencial."
+     ],
+     "fix": "Lo critica por depender de la psicología diferencial: ella lo liga a la identidad.",
+     "x": "Con O’Hara y Tiedeman: elegir es desarrollar una identidad profesional."
+    },
+    {
+     "id": "el-a4",
+     "ty": "afirmacion",
+     "c": "c-fantaseadas",
+     "p": 5,
+     "s": [
+      "=En las elecciones fantaseadas, de los 6 a los 11 años,",
+      "aparecen las primeras identificaciones",
+      "y rige el principio de placer."
+     ],
+     "x": "Se juegan roles: «es el dentista y el paciente»."
+    },
+    {
+     "id": "el-a5",
+     "ty": "afirmacion",
+     "c": "c-tentativo",
+     "p": 5,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=El período de Ginzberg en el que hay conciencia de la necesidad de decidir",
+      "*es el período tentativo."
+     ],
+     "fix": "Es el período realista; en el tentativo se reconocen intereses y algunas aptitudes.",
+     "x": "Realista: desde los 17 o 18 años."
+    },
+    {
+     "id": "el-a6",
+     "ty": "afirmacion",
+     "c": "c-realista",
+     "p": 5,
+     "s": [
+      "=El período de Ginzberg con subetapas de exploración, cristalización y especificación",
+      "es el período realista."
+     ],
+     "x": "Empieza a los 17 o 18 años."
+    },
+    {
+     "id": "el-a7",
+     "ty": "afirmacion",
+     "c": "c-duelo",
+     "p": 5,
+     "s": [
+      "=Para López Bonelli, en lo vocacional",
+      "se duela todo lo que no se elige",
+      "y de ahí viene la fantasía de hacer varias carreras."
+     ],
+     "x": "La escuela, los compañeros, las carreras no elegidas y la omnipotencia."
+    },
+    {
+     "id": "el-a8",
+     "ty": "afirmacion",
+     "c": "c-duelo",
+     "p": 5,
+     "tipo": "dato",
+     "s": [
+      "=Con Fernández Mouján, el duelo adolescente",
+      "*es un duelo puro, sin nada de renacer."
+     ],
+     "fix": "No es un duelo puro: se mezcla con un renacer.",
+     "x": "La crisis adolescente es ruptura y mutación."
+    },
+    {
+     "id": "el-a9",
+     "ty": "afirmacion",
+     "c": "c-idvoc",
+     "p": 5,
+     "tipo": "dato",
+     "s": [
+      "=La identidad vocacional",
+      "responde al por qué y al para qué de un rol",
+      "*y deja afuera las identificaciones."
+     ],
+     "fix": "Integra las identificaciones: desear ser médico es serlo «al estilo de alguien».",
+     "x": "Es la autopercepción a lo largo del tiempo en términos de roles ocupacionales."
+    },
+    {
+     "id": "el-a10",
+     "ty": "afirmacion",
+     "c": "c-negativa",
+     "p": 5,
+     "tipo": "concepto",
+     "s": [
+      "=La patología en la que se elige lo que otros valoran, como una máscara,",
+      "*es la identidad negativa."
+     ],
+     "fix": "Es la seudoidentidad; la identidad negativa es identificarse con lo más indeseable.",
+     "x": "Seudoidentidad: tapar la inferioridad."
+    },
+    {
+     "id": "el-a11",
+     "ty": "afirmacion",
+     "c": "c-negativa",
+     "p": 5,
+     "s": [
+      "=La patología en la que se fracasa como protesta, identificándose con lo más indeseable,",
+      "es la identidad negativa."
+     ],
+     "x": "Es identificación con el agresor."
+    },
+    {
+     "id": "el-a12",
+     "ty": "afirmacion",
+     "c": "c-seudo",
+     "p": 5,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=De las patologías de la identidad vocacional,",
+      "la identidad negativa y la seudoidentidad pueden ser transitorias",
+      "*y los desorientados crónicos también."
+     ],
+     "fix": "Los desorientados crónicos no pueden pasar a una actitud realista y necesitan tratamiento.",
+     "x": "Solo las dos primeras pueden ser transitorias."
+    },
+    {
+     "id": "el-a13",
+     "ty": "afirmacion",
+     "c": "c-sistematica",
+     "p": 6,
+     "s": [
+      "=La OV sistemática",
+      "tiene su centro en la entrevista",
+      "y planifica sus instrumentos caso por caso."
+     ],
+     "x": "Usa el método clínico: «aquí, ahora, conmigo»."
+    },
+    {
+     "id": "el-a14",
+     "ty": "afirmacion",
+     "c": "c-sistematica",
+     "p": 6,
+     "tipo": "dato",
+     "s": [
+      "=En la OV sistemática, si aparece patología,",
+      "*el orientador la trata en el mismo proceso."
+     ],
+     "fix": "Es una tarea psicohigiénica: permite detectarla y derivar.",
+     "x": "No es un tratamiento."
+    },
+    {
+     "id": "el-f1",
+     "ty": "formulario",
+     "c": "c-realista",
+     "p": 5,
+     "titulo": "Los períodos de Ginzberg",
+     "text": "De los 6 a los 11 años, las {0}; hasta los 17, el {1}; desde los 17 o 18, el {2}.",
+     "b": [
+      [
+       "*Elecciones fantaseadas",
+       "Período tentativo",
+       "Período realista"
+      ],
+      [
+       "*Período tentativo",
+       "Período realista",
+       "Elecciones fantaseadas"
+      ],
+      [
+       "*Período realista",
+       "Período tentativo",
+       "Elecciones fantaseadas"
+      ]
+     ],
+     "k": [
+      "c-fantaseadas",
+      "c-tentativo",
+      "c-realista"
+     ],
+     "x": "Fantaseadas, tentativo (o de proyectos) y realista."
+    },
+    {
+     "id": "el-f2",
+     "ty": "formulario",
+     "c": "c-seudo",
+     "p": 5,
+     "titulo": "Patologías de la identidad vocacional",
+     "text": "Fracasar como protesta es {0}; elegir lo que otros valoran, como una máscara, es {1}; no poder pasar a una actitud realista es propio de los {2}.",
+     "b": [
+      [
+       "*Identidad negativa",
+       "Seudoidentidad",
+       "Moratoria"
+      ],
+      [
+       "*Seudoidentidad",
+       "Identidad negativa",
+       "Duelo vocacional"
+      ],
+      [
+       "*Desorientados crónicos",
+       "Sentimientos de identidad",
+       "Proceso espontáneo"
+      ]
+     ],
+     "k": [
+      "c-negativa",
+      "c-seudo",
+      "desorientados"
+     ],
+     "x": "Identidad negativa, seudoidentidad y desorientados crónicos."
+    },
+    {
+     "id": "el-f3",
+     "ty": "formulario",
+     "c": "c-sistematica",
+     "p": 6,
+     "titulo": "Dos procesos",
+     "text": "El {0} se da por identificaciones con figuras del entorno; en la {1}, un psicólogo ayuda a elaborar los conflictos que impiden elegir.",
+     "b": [
+      [
+       "*Proceso espontáneo",
+       "Proceso direccional",
+       "Período tentativo"
+      ],
+      [
+       "*OV sistemática",
+       "Modalidad actuarial",
+       "Toma de decisión"
+      ]
+     ],
+     "k": [
+      "espontaneo",
+      "c-sistematica"
+     ],
+     "x": "Proceso espontáneo y OV sistemática."
+    },
+    {
+     "id": "el-c1",
+     "ty": "caso",
+     "p": 5,
+     "titulo": "Hijo de abogados",
+     "text": "En una familia de abogados, el hijo deja el colegio en quinto año, se lleva todas las materias a propósito y dice que va a hacer «lo que más les duela».",
+     "q": "¿Qué patología de la identidad vocacional muestra?",
+     "puerta": "c-negativa",
+     "puertas": [
+      "c-negativa",
+      "c-seudo",
+      "c-tentativo"
+     ],
+     "x": "Identidad negativa: identificarse con lo contrario de lo que la familia espera; fracasar como protesta."
+    },
+    {
+     "id": "el-c2",
+     "ty": "caso",
+     "p": 5,
+     "titulo": "La carrera más difícil",
+     "text": "Una chica se anota en la carrera que en su entorno consideran la más prestigiosa. Dice que no le interesa, pero que así nadie va a pensar que es menos que los demás.",
+     "q": "¿Qué patología de la identidad vocacional muestra?",
+     "puerta": "c-seudo",
+     "puertas": [
+      "c-seudo",
+      "c-negativa",
+      "c-duelo"
+     ],
+     "x": "Seudoidentidad: se elige lo que otros valoran para tapar la inferioridad."
+    },
+    {
+     "id": "el-c3",
+     "ty": "caso",
+     "p": 5,
+     "titulo": "Tres carreras a la vez",
+     "text": "Un chico de 18 años quiere anotarse en tres carreras al mismo tiempo: dice que no soporta la idea de dejar ninguna afuera.",
+     "q": "¿Qué no está pudiendo hacer?",
+     "puerta": "c-duelo",
+     "puertas": [
+      "c-duelo",
+      "c-fantaseadas",
+      "c-sistematica"
+     ],
+     "x": "Duelo vocacional: se duela todo lo que no se elige; de ahí la fantasía de hacer varias carreras."
+    },
+    {
+     "id": "el-p1",
+     "ty": "papeles",
+     "c": "c-tentativo",
+     "p": 5,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Clasificación",
+        "Períodos de Ginzberg"
+       ],
+       [
+        "Período",
+        "Tentativo o de proyectos"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Edad",
+        "*De los 6 a los 11 años"
+       ],
+       [
+        "Qué pasa",
+        "Se reconocen intereses y algunas aptitudes"
+       ]
+      ]
+     },
+     "fix": "El tentativo llega hasta los 17 años; de los 6 a los 11 son las elecciones fantaseadas.",
+     "x": "Fantaseadas: 6 a 11. Tentativo: hasta los 17. Realista: desde los 17 o 18."
+    },
+    {
+     "id": "el-p2",
+     "ty": "papeles",
+     "c": "c-idvoc",
+     "p": 5,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autora",
+        "López Bonelli"
+       ],
+       [
+        "Concepto",
+        "Identidad vocacional"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Definición declarada",
+      "campos": [
+       [
+        "Qué es",
+        "Autopercepción en términos de roles ocupacionales"
+       ],
+       [
+        "A qué responde",
+        "Al por qué y al para qué de un rol"
+       ]
+      ]
+     },
+     "x": "Integra las identificaciones."
+    },
+    {
+     "id": "el-r1",
+     "ty": "pregunta",
+     "c": "c-idvoc",
+     "p": 5,
+     "reserva": true,
+     "q": "¿Cuál es el riesgo, según López Bonelli, de una identidad mal resuelta?",
+     "o": [
+      "*Funcionar como algo al precio de dejar de ser alguien",
+      "Elegir demasiado tarde",
+      "Cambiar de carrera más de una vez"
+     ],
+     "x": "«Funcionar como algo al precio de dejar de ser alguien»."
+    },
+    {
+     "id": "el-r2",
+     "ty": "afirmacion",
+     "c": "c-eleccion",
+     "p": 4,
+     "tipo": "firma",
+     "reserva": true,
+     "s": [
+      "=Ver la elección como un hecho instantáneo al terminar la secundaria",
+      "*es la postura de López Bonelli."
+     ],
+     "fix": "Es la postura de Parsons, a la que López Bonelli se opone.",
+     "x": "Para ella, elegir es un proceso."
+    }
+   ]
+  },
+  {
+   "id": "u1-vocacion",
+   "title": "La vocación y lo vocacional",
+   "frase": "porque la vocación se construye",
+   "idea": "La vocación no está oculta ni se descubre: es una búsqueda, un «ser siendo». Y lo vocacional es un campo donde se cruzan lo subjetivo y lo social, que pide un paradigma crítico.",
+   "tramos": [
+    {
+     "title": "Qué es la vocación",
+     "conceptos": [
+      "c-vocatio",
+      "c-construida",
+      "c-horizonte",
+      "c-procesoacto",
+      "c-aspectos"
+     ]
+    },
+    {
+     "title": "Lo vocacional como campo",
+     "conceptos": [
+      "c-campo",
+      "c-transdisciplina",
+      "c-critico",
+      "c-metamorfosis",
+      "c-libre"
+     ]
+    }
+   ],
+   "conceptos": [
+    {
+     "id": "c-vocatio",
+     "name": "Vocatio y vocare",
+     "autor": "rascovan",
+     "d": "Vocatio es el llamado que viene de afuera; vocare, el llamado interno. El discurso religioso y el científico pensaron la vocación como algo oculto que había que descubrir.",
+     "ej": "Para la religión, un estado de vida al que Dios llama; para la ciencia, algo hereditario. Hoy es insostenible: nadie podía tener vocación por la «educación virtual» en el siglo XIX."
+    },
+    {
+     "id": "c-construida",
+     "name": "Vocación construida",
+     "autor": "rascovan",
+     "d": "La vocación se construye a lo largo de la vida, en los vínculos con los «objetos» de la realidad social (personas, actividades, lugares), por identificación.",
+     "ej": "«Un entramado complejo entre los deseos del sujeto y las posibilidades y ofertas del mundo sociocultural». Como llamado innato no existe; como búsqueda, todos podemos tenerla."
+    },
+    {
+     "id": "c-horizonte",
+     "name": "Metáfora del horizonte",
+     "autor": "rascovan",
+     "d": "La vocación como horizonte: siempre presente, observable y escurridizo, moviliza al sujeto aunque nunca lo alcance. «No es, es un ser siendo».",
+     "ej": "Va más allá de «descubrirla» o «construirla», que comparten un paradigma lineal y certero que supone la vocación como verdad."
+    },
+    {
+     "id": "c-procesoacto",
+     "name": "Proceso y acto",
+     "autor": "rascovan",
+     "d": "Elegir es un proceso (ligado a la historia, a experiencias y a modelos, que se arma y se desarma a veces de manera inconsciente) y un acto: la decisión en un momento y lugar.",
+     "ej": "Elegir es dejar afuera lo demás: tolerar lo que se deja y comprometerse con lo elegido."
+    },
+    {
+     "id": "c-aspectos",
+     "name": "Tres aspectos de la elección",
+     "autor": "rascovan",
+     "d": "En toda elección juegan el sujeto, la oferta de estudios y el contexto sociohistórico. Para clarificarlos hay que conocer la oferta y conocerse.",
+     "ej": "Hoy elegir es más difícil: la oferta casi se duplicó (un «mercado académico») y el trabajo cambia y excluye."
+    },
+    {
+     "id": "c-campo",
+     "name": "Lo vocacional como campo",
+     "autor": "rascovan",
+     "d": "Lo vocacional es un campo y no un objeto: en él se cruzan variables sociales, políticas, económicas, culturales y psicológicas, irreductibles a una sola disciplina.",
+     "ej": "Un nudo o una encrucijada. Tiene una perspectiva social (el contexto organiza el trabajo en cada época) y una subjetiva (la dialéctica del deseo)."
+    },
+    {
+     "id": "c-transdisciplina",
+     "name": "Transdisciplina",
+     "autor": "rascovan",
+     "d": "Noción de Ana María Fernández: atravesar un tema con distintos saberes sin unificarlos en una teoría total.",
+     "ej": "Abordar lo vocacional exige una «caja de herramientas» de saberes y una epistemología crítica."
+    },
+    {
+     "id": "c-critico",
+     "name": "Paradigma crítico",
+     "autor": "rascovan",
+     "d": "Articula siempre lo singular con lo colectivo, ubica lo vocacional en la Salud Mental Comunitaria y lo define por tres categorías: subjetividad, educación y trabajo.",
+     "ej": "Critica a la psicotécnica y a la clínica por recortar el problema en lo individual y tratar el contexto como «escenografía»."
+    },
+    {
+     "id": "c-metamorfosis",
+     "name": "Metamorfosis de la cuestión social",
+     "autor": "rascovan",
+     "d": "Con Castel: el derrumbe de la sociedad salarial que organizaba la vida alrededor del trabajo. Los problemas vocacionales están atravesados por incertidumbre, fragmentación, desocupación y precarización.",
+     "ej": "Terminar la secundaria es una crisis: cuesta entrar al mundo adulto y amenaza la exclusión."
+    },
+    {
+     "id": "c-libre",
+     "name": "Libre elección desmitificada",
+     "autor": "rascovan",
+     "d": "Hay que des-mistificar la «libre elección»: si solo se elige entre formatos prefabricados por el mercado, la libertad es fútil.",
+     "ej": "La OV debe abrir espacios para resistir creativamente roles sin sentido para el sujeto."
+    }
+   ],
+   "boletin": [
+    {
+     "title": "Qué es la vocación",
+     "p": 6,
+     "tramo": 1,
+     "cards": [
+      [
+       "[[vocatio|Vocatio]] es ==el llamado que viene de afuera==; [[vocare|vocare]], ==el llamado interno==.",
+       "El discurso religioso la pensó como un estado de vida al que Dios llama, y el científico, como algo hereditario: en los dos casos estaba oculta y había que descubrirla, algo hoy insostenible (nadie podía tener vocación por la «educación virtual» en el siglo XIX).",
+       {
+        "pregunta": {
+         "c": "c-vocatio",
+         "v": "Vocatio es el llamado interno y vocare, el llamado que viene de afuera.",
+         "ok": false,
+         "fix": "Al revés: vocatio es el llamado que viene de afuera; vocare, el llamado interno."
+        }
+       }
+      ],
+      [
+       "Para Rascovan la vocación ==se construye a lo largo de la vida==, en los vínculos con los «objetos» de la realidad social (personas, actividades, lugares), por identificación: es «un entramado complejo entre los deseos del sujeto y las posibilidades y ofertas del mundo sociocultural».",
+       "Como llamado innato hacia una única actividad, no existe; como [[busqueda|búsqueda]], todos podemos tenerla.",
+       {
+        "pregunta": {
+         "c": "c-construida",
+         "q": "Para Rascovan, ¿cómo se forma la vocación?",
+         "o": [
+          "*Se construye a lo largo de la vida, en los vínculos con los objetos de la realidad social",
+          "Se hereda",
+          "Se descubre con un test"
+         ],
+         "x": "Por identificación con personas, actividades y lugares."
+        }
+       }
+      ],
+      [
+       "Va un paso más allá: «descubrirla» y «construirla» comparten un paradigma lineal y certero que supone la vocación como verdad.",
+       "Propone la ==metáfora del horizonte==: siempre presente, observable y escurridizo, moviliza al sujeto aunque nunca lo alcance. La vocación «no es, es un [[ser_siendo|ser siendo]]»: un proceso de construcción-deconstrucción-reconstrucción de la subjetividad ligada al hacer, implicada en el deseo. La cátedra lo resume como un [[libertad|ejercicio de la libertad]].",
+       {
+        "pregunta": {
+         "c": "c-horizonte",
+         "v": "En la metáfora del horizonte, la vocación moviliza al sujeto aunque nunca la alcance.",
+         "ok": true,
+         "x": "El horizonte es siempre presente, observable y escurridizo."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Vocación y elección",
+     "p": 6,
+     "cards": [
+      [
+       "Pueden gustarnos muchas cosas, pero no podemos hacerlas todas: la vocación trae aparejada la elección, y elegir es dejar afuera lo demás (tolerar lo que se deja y comprometerse con lo elegido).",
+       "Elegir es ==un proceso==, ligado a la historia, a experiencias y a modelos, que se arma y se desarma a veces de manera inconsciente, ==y un acto==: la decisión en un momento y lugar.",
+       {
+        "pregunta": {
+         "c": "c-procesoacto",
+         "q": "Para Rascovan, ¿qué es el «acto» de elegir?",
+         "o": [
+          "*La decisión en un momento y lugar",
+          "El armado inconsciente de la elección",
+          "El ingreso a la carrera"
+         ],
+         "x": "Elegir es un proceso y un acto: la decisión en un momento y lugar."
+        }
+       }
+      ],
+      [
+       "Juegan ==tres aspectos: el sujeto, la oferta de estudios y el contexto sociohistórico==. Para clarificarlos hay que conocer la oferta y conocerse; cuando no se puede solo, entra el orientador.",
+       "Hoy elegir es más difícil porque la oferta casi se duplicó (un «[[mercado_academico|mercado académico]]») y el trabajo cambia y excluye.",
+       {
+        "pregunta": {
+         "c": "c-aspectos",
+         "v": "Los tres aspectos de la elección, para Rascovan, son el sujeto, la familia y la escuela.",
+         "ok": false,
+         "fix": "Son el sujeto, la oferta de estudios y el contexto sociohistórico."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "«Lo vocacional es un campo y no un objeto»",
+     "p": 7,
+     "tramo": 2,
+     "cards": [
+      [
+       "Es un campo porque en él ==se cruzan variables sociales, políticas, económicas, culturales y psicológicas, irreductibles a una sola disciplina==: un nudo o una encrucijada.",
+       {
+        "ul": [
+         "Una **perspectiva social**: el contexto organiza el trabajo en cada época («[[primer_orden|objetividad de primer orden]]», Bourdieu).",
+         "Una **perspectiva subjetiva**: lo vocacional se liga a la [[dialectica_deseo|dialéctica del deseo]]. «No hay un objeto necesario para un sujeto»: la búsqueda de objetos vocacionales es incesante y contingente."
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-campo",
+         "q": "¿Por qué lo vocacional es un campo y no un objeto?",
+         "o": [
+          "*Porque en él se cruzan variables irreductibles a una sola disciplina",
+          "Porque lo estudia solo la psicología",
+          "Porque hay un objeto necesario para cada sujeto"
+         ],
+         "x": "Variables sociales, políticas, económicas, culturales y psicológicas: un nudo o una encrucijada."
+        }
+       }
+      ],
+      [
+       "Abordarlo exige una «[[caja_herramientas|caja de herramientas]]» de saberes y una epistemología crítica, con la noción de ==transdisciplina== de Ana María Fernández: atravesar un tema con distintos saberes sin unificarlos en una teoría total.",
+       {
+        "pregunta": {
+         "c": "c-transdisciplina",
+         "v": "La transdisciplina busca unificar los distintos saberes en una teoría total.",
+         "ok": false,
+         "fix": "Atraviesa un tema con distintos saberes sin unificarlos en una teoría total."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Crítica a las modalidades y paradigma crítico",
+     "p": 7,
+     "cards": [
+      [
+       "La psicotécnica y la clínica, con todas sus diferencias, comparten un molde hegemónico: ==recortan el problema en lo individual y tratan el contexto como «[[escenografia|escenografía]]»==, no como «un contexto que se hace texto».",
+       "Rascovan adhiere a un ==paradigma crítico== que articula siempre lo singular con lo colectivo, ubica lo vocacional en la [[salud_mental|Salud Mental Comunitaria]] y lo define por tres categorías: [[tres_categorias|subjetividad, educación y trabajo]].",
+       "De Castoriadis toma la consigna «pensar lo que hacemos y saber lo que pensamos». La intervención se piensa por sectores (salud, educación, trabajo), tipos (psicológica, pedagógica, social) y niveles (individual, grupal, institucional, comunitario).",
+       {
+        "pregunta": {
+         "c": "c-critico",
+         "q": "¿Qué les critica Rascovan a la psicotécnica y a la clínica?",
+         "o": [
+          "*Que recortan el problema en lo individual y tratan el contexto como escenografía",
+          "Que usan demasiadas técnicas",
+          "Que articulan lo singular con lo colectivo"
+         ],
+         "x": "Comparten un molde hegemónico; el paradigma crítico articula lo singular con lo colectivo."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Las elecciones en tiempos de incertidumbre",
+     "p": 7,
+     "cards": [
+      [
+       "Los problemas vocacionales están atravesados por incertidumbre, fragmentación, desocupación y precarización: es la ==«metamorfosis de la cuestión social»== (Castel), el derrumbe de la [[sociedad_salarial|sociedad salarial]] que organizaba la vida alrededor del trabajo.",
+       "Terminar la secundaria es una crisis: cuesta entrar al mundo adulto y amenaza la exclusión, incluso a quienes todavía están adentro. La elección «es un hacer que va construyendo el ser»: decimos «soy ingeniero» y no «hago ingeniería».",
+       {
+        "pregunta": {
+         "c": "c-metamorfosis",
+         "v": "La «metamorfosis de la cuestión social» nombra el derrumbe de la sociedad salarial.",
+         "ok": true,
+         "x": "La sociedad salarial organizaba la vida alrededor del trabajo (Castel)."
+        }
+       }
+      ],
+      [
+       "Hay que ==des-mistificar la «libre elección»==: si solo se elige entre formatos prefabricados por el mercado, la libertad es fútil. La OV debe abrir espacios para resistir creativamente roles sin sentido para el sujeto.",
+       "La OV es un «invento» de la modernidad. En [[sentido_estricto|sentido estricto]], facilita la elección de objetos vocacionales; en [[sentido_amplio|sentido amplio]], ayuda a cada sujeto a reconocer su posición deseante para proyectarse.",
+       {
+        "pregunta": {
+         "c": "c-libre",
+         "q": "¿Cuándo es fútil la libertad de elegir, para Rascovan?",
+         "o": [
+          "*Si solo se elige entre formatos prefabricados por el mercado",
+          "Si se elige con ayuda de un orientador",
+          "Si se elige más de una carrera"
+         ],
+         "x": "Por eso hay que des-mistificar la «libre elección»."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "vo-q1",
+     "ty": "pregunta",
+     "c": "c-vocatio",
+     "p": 6,
+     "k": "vocatio",
+     "q": "¿Cómo se llama, en latín, el llamado que viene de afuera?",
+     "o": [
+      "*Vocatio",
+      "Vocare",
+      "Ser siendo",
+      "Búsqueda"
+     ],
+     "x": "Vocatio: el llamado que viene de afuera."
+    },
+    {
+     "id": "vo-q2",
+     "ty": "pregunta",
+     "c": "c-vocatio",
+     "p": 6,
+     "k": "vocare",
+     "q": "¿Cómo se llama, en latín, el llamado interno?",
+     "o": [
+      "*Vocare",
+      "Vocatio",
+      "Mercado académico",
+      "Ser siendo"
+     ],
+     "x": "Vocare: el llamado interno."
+    },
+    {
+     "id": "vo-q3",
+     "ty": "pregunta",
+     "c": "c-construida",
+     "p": 6,
+     "k": "c-construida",
+     "q": "¿Cómo se llama la idea de Rascovan de que la vocación se arma a lo largo de la vida, en los vínculos con personas, actividades y lugares?",
+     "o": [
+      "*Vocación construida",
+      "Vocatio y vocare",
+      "Metáfora del horizonte",
+      "Proceso y acto"
+     ],
+     "x": "Se construye por identificación con los «objetos» de la realidad social."
+    },
+    {
+     "id": "vo-q4",
+     "ty": "pregunta",
+     "c": "c-construida",
+     "p": 6,
+     "k": "busqueda",
+     "q": "Como llamado innato hacia una única actividad la vocación no existe; ¿como qué todos podemos tenerla?",
+     "o": [
+      "*Búsqueda",
+      "Vocatio",
+      "Mercado académico",
+      "Caja de herramientas"
+     ],
+     "x": "Como búsqueda, todos podemos tenerla."
+    },
+    {
+     "id": "vo-q5",
+     "ty": "pregunta",
+     "c": "c-horizonte",
+     "p": 6,
+     "k": "c-horizonte",
+     "q": "¿Qué metáfora propone Rascovan para la vocación: algo siempre presente, observable y escurridizo?",
+     "o": [
+      "*Metáfora del horizonte",
+      "Vocación construida",
+      "Dialéctica del deseo",
+      "Contexto como escenografía"
+     ],
+     "x": "El horizonte moviliza al sujeto aunque nunca lo alcance."
+    },
+    {
+     "id": "vo-q6",
+     "ty": "pregunta",
+     "c": "c-horizonte",
+     "p": 6,
+     "k": "ser_siendo",
+     "q": "Completá con las palabras de Rascovan: la vocación «no es, es un…».",
+     "o": [
+      "*Ser siendo",
+      "Vocare",
+      "Ejercicio de la libertad",
+      "Búsqueda"
+     ],
+     "x": "«No es, es un ser siendo»: construcción, deconstrucción y reconstrucción de la subjetividad ligada al hacer."
+    },
+    {
+     "id": "vo-q7",
+     "ty": "pregunta",
+     "c": "c-horizonte",
+     "p": 6,
+     "k": "libertad",
+     "q": "¿Cómo resume la cátedra la vocación entendida como un «ser siendo»?",
+     "o": [
+      "*Ejercicio de la libertad",
+      "Mercado académico",
+      "Sentido estricto",
+      "Vocatio"
+     ],
+     "x": "Como un ejercicio de la libertad."
+    },
+    {
+     "id": "vo-q8",
+     "ty": "pregunta",
+     "c": "c-procesoacto",
+     "p": 6,
+     "k": "c-procesoacto",
+     "q": "Para Rascovan, elegir se arma y se desarma a lo largo de la historia y, además, es la decisión en un momento y lugar. ¿Cómo se llaman esas dos caras?",
+     "o": [
+      "*Proceso y acto",
+      "Vocatio y vocare",
+      "Sentido estricto y amplio",
+      "Ruptura y mutación"
+     ],
+     "x": "Elegir es un proceso y un acto."
+    },
+    {
+     "id": "vo-q9",
+     "ty": "pregunta",
+     "c": "c-aspectos",
+     "p": 6,
+     "k": "c-aspectos",
+     "q": "¿Cómo llama Rascovan al sujeto, la oferta de estudios y el contexto sociohistórico, que juegan en toda elección?",
+     "o": [
+      "*Tres aspectos de la elección",
+      "Los tres campos",
+      "Subjetividad, educación y trabajo",
+      "Dos niveles de la clínica"
+     ],
+     "x": "Los tres aspectos: el sujeto, la oferta de estudios y el contexto sociohistórico."
+    },
+    {
+     "id": "vo-q10",
+     "ty": "pregunta",
+     "c": "c-aspectos",
+     "p": 6,
+     "k": "mercado_academico",
+     "q": "¿Cómo llama Rascovan a la oferta de estudios, que casi se duplicó?",
+     "o": [
+      "*Mercado académico",
+      "Sociedad salarial",
+      "Caja de herramientas",
+      "Sentido amplio"
+     ],
+     "x": "Un «mercado académico»."
+    },
+    {
+     "id": "vo-q11",
+     "ty": "pregunta",
+     "c": "c-campo",
+     "p": 7,
+     "k": "c-campo",
+     "q": "¿Cómo se llama la tesis de Rascovan de que en lo vocacional se cruzan variables irreductibles a una sola disciplina?",
+     "o": [
+      "*Lo vocacional como campo",
+      "Los tres campos",
+      "Paradigma crítico",
+      "Transdisciplina"
+     ],
+     "x": "«Lo vocacional es un campo y no un objeto»."
+    },
+    {
+     "id": "vo-q12",
+     "ty": "pregunta",
+     "c": "c-campo",
+     "p": 7,
+     "k": "dialectica_deseo",
+     "q": "En su perspectiva subjetiva, ¿a qué se liga lo vocacional?",
+     "o": [
+      "*Dialéctica del deseo",
+      "Objetividad de primer orden",
+      "Sociedad salarial",
+      "Mercado académico"
+     ],
+     "x": "A la dialéctica del deseo: «no hay un objeto necesario para un sujeto»."
+    },
+    {
+     "id": "vo-q13",
+     "ty": "pregunta",
+     "c": "c-campo",
+     "p": 7,
+     "k": "primer_orden",
+     "q": "¿Cómo llama Bourdieu a que el contexto organice el trabajo en cada época?",
+     "o": [
+      "*Objetividad de primer orden",
+      "Dialéctica del deseo",
+      "Metamorfosis de la cuestión social",
+      "Salud Mental Comunitaria"
+     ],
+     "x": "La «objetividad de primer orden»: es la perspectiva social del campo."
+    },
+    {
+     "id": "vo-q14",
+     "ty": "pregunta",
+     "c": "c-transdisciplina",
+     "p": 7,
+     "k": "c-transdisciplina",
+     "q": "¿Cómo se llama atravesar un tema con distintos saberes sin unificarlos en una teoría total?",
+     "o": [
+      "*Transdisciplina",
+      "Paradigma crítico",
+      "Caja de herramientas",
+      "Paradigma de la complejidad"
+     ],
+     "x": "Transdisciplina (Ana María Fernández)."
+    },
+    {
+     "id": "vo-q15",
+     "ty": "pregunta",
+     "c": "c-transdisciplina",
+     "p": 7,
+     "k": "caja_herramientas",
+     "q": "¿Qué exige abordar lo vocacional, junto con una epistemología crítica: una «… de saberes»?",
+     "o": [
+      "*Caja de herramientas",
+      "Sociedad salarial",
+      "Teoría total",
+      "Dialéctica del deseo"
+     ],
+     "x": "Una «caja de herramientas» de saberes."
+    },
+    {
+     "id": "vo-q16",
+     "ty": "pregunta",
+     "c": "c-critico",
+     "p": 7,
+     "k": "c-critico",
+     "q": "¿A qué paradigma adhiere Rascovan, que articula siempre lo singular con lo colectivo?",
+     "o": [
+      "*Paradigma crítico",
+      "Paradigma de la complejidad",
+      "Paradigma de la fragmentación",
+      "Modalidad clínica"
+     ],
+     "x": "El paradigma crítico."
+    },
+    {
+     "id": "vo-q17",
+     "ty": "pregunta",
+     "c": "c-critico",
+     "p": 7,
+     "k": "escenografia",
+     "q": "Según Rascovan, ¿cómo tratan el contexto la psicotécnica y la clínica?",
+     "o": [
+      "*Contexto como escenografía",
+      "Objetividad de primer orden",
+      "Caja de herramientas",
+      "Sentido amplio"
+     ],
+     "x": "Como «escenografía», no como «un contexto que se hace texto»."
+    },
+    {
+     "id": "vo-q18",
+     "ty": "pregunta",
+     "c": "c-critico",
+     "p": 7,
+     "k": "salud_mental",
+     "q": "¿Dónde ubica el paradigma crítico a lo vocacional?",
+     "o": [
+      "*Salud Mental Comunitaria",
+      "Sociedad salarial",
+      "Mercado académico",
+      "Psicología diferencial"
+     ],
+     "x": "En la Salud Mental Comunitaria."
+    },
+    {
+     "id": "vo-q19",
+     "ty": "pregunta",
+     "c": "c-critico",
+     "p": 7,
+     "k": "tres_categorias",
+     "q": "¿Por qué tres categorías define el paradigma crítico a lo vocacional?",
+     "o": [
+      "*Subjetividad, educación y trabajo",
+      "Sujeto, oferta y contexto",
+      "Salud, educación y trabajo",
+      "Estrategia, táctica y técnica"
+     ],
+     "x": "Subjetividad, educación y trabajo."
+    },
+    {
+     "id": "vo-q20",
+     "ty": "pregunta",
+     "c": "c-metamorfosis",
+     "p": 7,
+     "k": "c-metamorfosis",
+     "q": "¿Cómo llama Castel al derrumbe de la sociedad que organizaba la vida alrededor del trabajo?",
+     "o": [
+      "*Metamorfosis de la cuestión social",
+      "Desempleo estructural",
+      "Crisis de transmisión",
+      "Libre elección desmitificada"
+     ],
+     "x": "La «metamorfosis de la cuestión social»."
+    },
+    {
+     "id": "vo-q21",
+     "ty": "pregunta",
+     "c": "c-metamorfosis",
+     "p": 7,
+     "k": "sociedad_salarial",
+     "q": "¿Qué sociedad se derrumba en la «metamorfosis de la cuestión social»?",
+     "o": [
+      "*Sociedad salarial",
+      "Mercado académico",
+      "Salud Mental Comunitaria",
+      "Sistema educativo"
+     ],
+     "x": "La sociedad salarial."
+    },
+    {
+     "id": "vo-q22",
+     "ty": "pregunta",
+     "c": "c-libre",
+     "p": 7,
+     "k": "c-libre",
+     "q": "¿Cómo se llama la tarea de mostrar que elegir entre formatos prefabricados por el mercado es una libertad fútil?",
+     "o": [
+      "*Libre elección desmitificada",
+      "Mandato social irónico",
+      "Apuesta por el sujeto",
+      "Metáfora del horizonte"
+     ],
+     "x": "Des-mistificar la «libre elección»."
+    },
+    {
+     "id": "vo-q23",
+     "ty": "pregunta",
+     "c": "c-libre",
+     "p": 7,
+     "k": "sentido_amplio",
+     "q": "¿En qué sentido la OV ayuda a cada sujeto a reconocer su posición deseante para proyectarse?",
+     "o": [
+      "*Sentido amplio",
+      "Sentido estricto",
+      "Ser siendo",
+      "Vocare"
+     ],
+     "x": "En sentido amplio; en sentido estricto, facilita la elección de objetos vocacionales."
+    },
+    {
+     "id": "vo-q24",
+     "ty": "pregunta",
+     "c": "c-libre",
+     "p": 7,
+     "k": "sentido_estricto",
+     "q": "¿En qué sentido la OV facilita la elección de objetos vocacionales?",
+     "o": [
+      "*Sentido estricto",
+      "Sentido amplio",
+      "Vocatio",
+      "Búsqueda"
+     ],
+     "x": "En sentido estricto."
+    },
+    {
+     "id": "vo-o1",
+     "ty": "pregunta",
+     "c": "c-vocatio",
+     "p": 6,
+     "q": "¿Qué tenían en común el discurso religioso y el científico sobre la vocación?",
+     "o": [
+      "*Que estaba oculta y había que descubrirla",
+      "Que se construía con otros",
+      "Que era una búsqueda sin fin"
+     ],
+     "x": "En los dos casos estaba oculta y había que descubrirla, algo hoy insostenible."
+    },
+    {
+     "id": "vo-o2",
+     "ty": "pregunta",
+     "c": "c-aspectos",
+     "p": 6,
+     "q": "¿Qué dos acciones hacen falta para clarificar los tres aspectos de la elección?",
+     "o": [
+      "*Conocer la oferta y conocerse",
+      "Hacer un test y pedir consejo",
+      "Esperar y dejar que decida el azar"
+     ],
+     "x": "Conocer la oferta y conocerse; cuando no se puede solo, entra el orientador."
+    },
+    {
+     "id": "vo-a1",
+     "ty": "afirmacion",
+     "c": "c-vocatio",
+     "p": 6,
+     "s": [
+      "=Según Rascovan, para el discurso religioso y para el científico",
+      "la vocación estaba oculta",
+      "y había que descubrirla."
+     ],
+     "x": "Un estado de vida al que Dios llama, o algo hereditario."
+    },
+    {
+     "id": "vo-a2",
+     "ty": "afirmacion",
+     "c": "c-construida",
+     "p": 6,
+     "tipo": "dato",
+     "s": [
+      "=Para Rascovan, la vocación",
+      "se construye en los vínculos con los objetos de la realidad social",
+      "*y es un llamado innato hacia una única actividad."
+     ],
+     "fix": "Como llamado innato hacia una única actividad, no existe; como búsqueda, todos podemos tenerla.",
+     "x": "Es un entramado entre los deseos del sujeto y las ofertas del mundo sociocultural."
+    },
+    {
+     "id": "vo-a3",
+     "ty": "afirmacion",
+     "c": "c-horizonte",
+     "p": 6,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=Para Rascovan, «descubrir» y «construir» la vocación",
+      "*son paradigmas opuestos: uno lineal y el otro no."
+     ],
+     "fix": "Comparten un paradigma lineal y certero, que supone la vocación como verdad.",
+     "x": "Por eso propone la metáfora del horizonte."
+    },
+    {
+     "id": "vo-a4",
+     "ty": "afirmacion",
+     "c": "c-horizonte",
+     "p": 6,
+     "s": [
+      "=En la metáfora del horizonte, la vocación",
+      "es siempre presente, observable y escurridiza",
+      "y moviliza al sujeto aunque nunca la alcance."
+     ],
+     "x": "«No es, es un ser siendo»."
+    },
+    {
+     "id": "vo-a5",
+     "ty": "afirmacion",
+     "c": "c-procesoacto",
+     "p": 6,
+     "s": [
+      "=Para Rascovan, elegir",
+      "es dejar afuera lo demás:",
+      "tolerar lo que se deja y comprometerse con lo elegido."
+     ],
+     "x": "La vocación trae aparejada la elección."
+    },
+    {
+     "id": "vo-a6",
+     "ty": "afirmacion",
+     "c": "c-aspectos",
+     "p": 6,
+     "tipo": "dato",
+     "s": [
+      "=Para Rascovan, hoy elegir es más difícil",
+      "*porque la oferta de estudios se redujo a la mitad",
+      "y el trabajo cambia y excluye."
+     ],
+     "fix": "La oferta casi se duplicó: es un «mercado académico».",
+     "x": "Más oferta y un trabajo que cambia y excluye."
+    },
+    {
+     "id": "vo-a7",
+     "ty": "afirmacion",
+     "c": "c-campo",
+     "p": 7,
+     "s": [
+      "=Para Rascovan, lo vocacional es un campo",
+      "porque en él se cruzan variables sociales, políticas, económicas, culturales y psicológicas",
+      "irreductibles a una sola disciplina."
+     ],
+     "x": "Un nudo o una encrucijada."
+    },
+    {
+     "id": "vo-a8",
+     "ty": "afirmacion",
+     "c": "c-campo",
+     "p": 7,
+     "tipo": "dato",
+     "s": [
+      "=En la perspectiva subjetiva de lo vocacional,",
+      "*hay un objeto necesario para cada sujeto",
+      "y lo vocacional se liga a la dialéctica del deseo."
+     ],
+     "fix": "«No hay un objeto necesario para un sujeto»: la búsqueda es incesante y contingente.",
+     "x": "La búsqueda de objetos vocacionales es incesante y contingente."
+    },
+    {
+     "id": "vo-a9",
+     "ty": "afirmacion",
+     "c": "c-critico",
+     "p": 7,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=El paradigma que articula siempre lo singular con lo colectivo y ubica lo vocacional en la Salud Mental Comunitaria",
+      "*es el paradigma de la complejidad."
+     ],
+     "fix": "Es el paradigma crítico de Rascovan; el de la complejidad es el que toma Cibeira de Morin.",
+     "x": "Paradigma crítico: subjetividad, educación y trabajo."
+    },
+    {
+     "id": "vo-a10",
+     "ty": "afirmacion",
+     "c": "c-critico",
+     "p": 7,
+     "s": [
+      "=Para Rascovan, la psicotécnica y la clínica",
+      "recortan el problema en lo individual",
+      "y tratan el contexto como «escenografía»."
+     ],
+     "x": "Comparten un molde hegemónico."
+    },
+    {
+     "id": "vo-a11",
+     "ty": "afirmacion",
+     "c": "c-metamorfosis",
+     "p": 7,
+     "tipo": "dato",
+     "s": [
+      "=Para Rascovan, terminar la secundaria es una crisis",
+      "porque cuesta entrar al mundo adulto",
+      "*y la exclusión amenaza solo a quienes ya quedaron afuera."
+     ],
+     "fix": "Amenaza incluso a quienes todavía están adentro.",
+     "x": "Incertidumbre, fragmentación, desocupación y precarización."
+    },
+    {
+     "id": "vo-a12",
+     "ty": "afirmacion",
+     "c": "c-libre",
+     "p": 7,
+     "s": [
+      "=Para Rascovan, si solo se elige entre formatos prefabricados por el mercado,",
+      "la libertad es fútil."
+     ],
+     "x": "La OV debe abrir espacios para resistir creativamente roles sin sentido para el sujeto."
+    },
+    {
+     "id": "vo-a13",
+     "ty": "afirmacion",
+     "c": "c-transdisciplina",
+     "p": 7,
+     "tipo": "firma",
+     "s": [
+      "=La noción de transdisciplina que usa Rascovan",
+      "*es de Castoriadis."
+     ],
+     "fix": "Es de Ana María Fernández; de Castoriadis toma «pensar lo que hacemos y saber lo que pensamos».",
+     "x": "Transdisciplina: Ana María Fernández."
+    },
+    {
+     "id": "vo-f1",
+     "ty": "formulario",
+     "c": "c-vocatio",
+     "p": 6,
+     "titulo": "Dos llamados",
+     "text": "El llamado que viene de afuera es {0}; el llamado interno, {1}.",
+     "b": [
+      [
+       "*Vocatio",
+       "Vocare",
+       "Búsqueda"
+      ],
+      [
+       "*Vocare",
+       "Vocatio",
+       "Ser siendo"
+      ]
+     ],
+     "k": [
+      "vocatio",
+      "vocare"
+     ],
+     "x": "Vocatio: de afuera. Vocare: interno."
+    },
+    {
+     "id": "vo-f2",
+     "ty": "formulario",
+     "c": "c-libre",
+     "p": 7,
+     "titulo": "Dos sentidos de la OV",
+     "text": "En {0}, la OV facilita la elección de objetos vocacionales; en {1}, ayuda a cada sujeto a reconocer su posición deseante para proyectarse.",
+     "b": [
+      [
+       "*Sentido estricto",
+       "Sentido amplio",
+       "Proceso y acto"
+      ],
+      [
+       "*Sentido amplio",
+       "Sentido estricto",
+       "Ser siendo"
+      ]
+     ],
+     "k": [
+      "sentido_estricto",
+      "sentido_amplio"
+     ],
+     "x": "Estricto: elegir objetos vocacionales. Amplio: reconocer la posición deseante."
+    },
+    {
+     "id": "vo-f3",
+     "ty": "formulario",
+     "c": "c-critico",
+     "p": 7,
+     "titulo": "El paradigma crítico",
+     "text": "Ubica lo vocacional en la {0} y lo define por tres categorías: {1}.",
+     "b": [
+      [
+       "*Salud Mental Comunitaria",
+       "Psicología diferencial",
+       "Sociedad salarial"
+      ],
+      [
+       "*Subjetividad, educación y trabajo",
+       "Sujeto, oferta y contexto",
+       "Deseo, ley y transmisión"
+      ]
+     ],
+     "k": [
+      "salud_mental",
+      "tres_categorias"
+     ],
+     "x": "Salud Mental Comunitaria; subjetividad, educación y trabajo."
+    },
+    {
+     "id": "vo-c1",
+     "ty": "caso",
+     "p": 6,
+     "titulo": "El abuelo médico",
+     "text": "Un chico dice que quiere «descubrir de una vez» cuál es su vocación, porque en su familia aseguran que «se nace con eso» y que su abuelo «ya de chico era médico».",
+     "q": "¿Qué idea de la vocación trae?",
+     "puerta": "c-vocatio",
+     "puertas": [
+      "c-vocatio",
+      "c-horizonte",
+      "c-transdisciplina"
+     ],
+     "x": "La vocación como algo oculto que hay que descubrir (el discurso religioso o el científico): hoy insostenible."
+    },
+    {
+     "id": "vo-c2",
+     "ty": "caso",
+     "p": 7,
+     "titulo": "Cuatro opciones",
+     "text": "Una chica cuenta que «eligió libremente»: en su ciudad solo hay cuatro tecnicaturas cortas, y tomó la que tenía cupo.",
+     "q": "¿Qué pide revisar Rascovan?",
+     "puerta": "c-libre",
+     "puertas": [
+      "c-libre",
+      "c-horizonte",
+      "c-procesoacto"
+     ],
+     "x": "Des-mistificar la «libre elección»: elegir entre formatos prefabricados es una libertad fútil."
+    },
+    {
+     "id": "vo-p1",
+     "ty": "papeles",
+     "c": "c-aspectos",
+     "p": 6,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autor",
+        "Rascovan"
+       ],
+       [
+        "Tema",
+        "Tres aspectos de la elección"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Aspectos declarados",
+      "campos": [
+       [
+        "Primero",
+        "El sujeto"
+       ],
+       [
+        "Segundo",
+        "La oferta de estudios"
+       ],
+       [
+        "Tercero",
+        "*El resultado de los tests"
+       ]
+      ]
+     },
+     "fix": "El tercero es el contexto sociohistórico.",
+     "x": "El sujeto, la oferta de estudios y el contexto sociohistórico."
+    },
+    {
+     "id": "vo-p2",
+     "ty": "papeles",
+     "c": "c-campo",
+     "p": 7,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autor",
+        "Rascovan"
+       ],
+       [
+        "Tesis",
+        "Lo vocacional es un campo"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Dos perspectivas",
+      "campos": [
+       [
+        "Social",
+        "El contexto organiza el trabajo en cada época"
+       ],
+       [
+        "Subjetiva",
+        "Se liga a la dialéctica del deseo"
+       ]
+      ]
+     },
+     "x": "Perspectiva social (Bourdieu) y perspectiva subjetiva."
+    },
+    {
+     "id": "vo-r1",
+     "ty": "pregunta",
+     "c": "c-horizonte",
+     "p": 6,
+     "k": "c-horizonte",
+     "reserva": true,
+     "q": "¿Con qué imagen reemplaza Rascovan la idea de descubrir o construir la vocación?",
+     "o": [
+      "*Metáfora del horizonte",
+      "Mito de las razas",
+      "Vocación construida",
+      "Estatuto de lo azaroso"
+     ],
+     "x": "El horizonte: siempre presente y escurridizo."
+    },
+    {
+     "id": "vo-r2",
+     "ty": "afirmacion",
+     "c": "c-campo",
+     "p": 7,
+     "tipo": "concepto",
+     "reserva": true,
+     "nivel": 2,
+     "s": [
+      "=El cruce entre el sujeto, el sistema educativo y el mundo del trabajo en el que Cibeira ubica a la OV",
+      "*es «lo vocacional como campo»."
+     ],
+     "fix": "Eso son los tres campos de Cibeira; «lo vocacional como campo» es la tesis de Rascovan.",
+     "x": "Rascovan: un campo y no un objeto."
+    }
+   ]
+  },
+  {
+   "id": "u1-discapacidad",
+   "title": "OV y discapacidad",
+   "frase": "porque todo sujeto desea",
+   "idea": "La discapacidad no impide desear ni elegir. La OV trabaja para que el sujeto deje el lugar de objeto a cuidar: produce cortes simbólicos y despatologiza historias que no son destinos.",
+   "tramos": [
+    {
+     "title": "El sujeto con discapacidad",
+     "conceptos": [
+      "c-deseante",
+      "c-inaugural",
+      "c-veredictos",
+      "c-trasvasante",
+      "c-negativismo"
+     ]
+    },
+    {
+     "title": "Los seis puntos",
+     "conceptos": [
+      "c-tiempos",
+      "c-vacio",
+      "c-objeto",
+      "c-instancia",
+      "c-resistencias"
+     ]
+    },
+    {
+     "title": "Compromiso intelectual y autonomía",
+     "conceptos": [
+      "c-compromiso",
+      "c-empobrecimiento",
+      "c-cortes",
+      "c-pregfam",
+      "c-deficit"
+     ]
+    }
+   ],
+   "conceptos": [
+    {
+     "id": "c-deseante",
+     "name": "Sujeto deseante",
+     "autor": "rocha",
+     "d": "«La discapacidad no impide que una persona pueda desear ni tampoco elegir quién ser en la vida». Todo aquel que desea puede elegir. Desea porque fue deseado y hablado por otros: es el lenguaje el que le da un lugar.",
+     "ej": "Daniel idealiza Educación Física y, en un grupo pequeño, descubre Técnico en sonido: se escucha su deseo y no el veredicto."
+    },
+    {
+     "id": "c-inaugural",
+     "name": "Duelo familiar inaugural",
+     "autor": "rocha",
+     "d": "Al nacer, el hijo real reemplaza al soñado: es el duelo familiar inaugural. En la discapacidad adquirida, en cambio, el duelo es del propio sujeto y se reactiva en momentos culturales.",
+     "ej": "La madre es el agente de intermediación simbólica; si no habilita la metáfora paterna, el niño queda en un lugar «de puro real»."
+    },
+    {
+     "id": "c-veredictos",
+     "name": "Veredictos médicos",
+     "autor": "rocha",
+     "d": "Los veredictos médicos mal fundamentados se vuelven «enemigos de las posibilidades de construcción del futuro». El orientador debe «reconstruir, visualizar y despatologizar estas historias» para que no se vuelvan destinos prefijados.",
+     "ej": "Después del veredicto viene el recorrido por las instituciones: ¿escuela común o especial?, ¿centro de día?"
+    },
+    {
+     "id": "c-trasvasante",
+     "name": "Narcisismo trasvasante",
+     "autor": "rocha",
+     "d": "Con Bleichmar (vía Silberkasten): para que el cuerpo se vuelva propio, la madre debe ceder algo de sí. De eso depende que el sujeto quede como objeto a cuidar o pueda advenir como objeto de deseo.",
+     "ej": "Si la madre no cede, el hijo queda como objeto a cuidar."
+    },
+    {
+     "id": "c-negativismo",
+     "name": "Negativismo",
+     "autor": "rocha",
+     "d": "El heredero de los obstáculos para salir del Edipo (Silberkasten): «no quiere», «no puede».",
+     "ej": "Los obstáculos: la dificultad para un proyecto identificatorio a futuro, las necesidades autoconservativas, la imposibilidad del «asesinato» del padre y la falta de grupo de pertenencia."
+    },
+    {
+     "id": "c-tiempos",
+     "name": "Múltiples tiempos de elección",
+     "autor": "rocha",
+     "d": "Punto 1: no hay «un momento» de la elección, sino múltiples tiempos no institucionalizados, según el grado de discapacidad, la estructuración subjetiva, la función familiar y la historia institucional.",
+     "ej": "La pregunta por el futuro aparece sin una edad determinada, no «a los 18»."
+    },
+    {
+     "id": "c-vacio",
+     "name": "Vacío formal",
+     "autor": "rocha",
+     "d": "Punto 2: para el pasaje a la adultez no hay rito ni espacio instituido. Pesan la sobreprotección y los imaginarios de infantilización, caridad y lástima.",
+     "ej": "No hay un «fin de la secundaria» que marque el paso al mundo adulto."
+    },
+    {
+     "id": "c-objeto",
+     "name": "Objeto a cuidar",
+     "autor": "rocha",
+     "d": "Punto 4: el deseo suele quedar obturado, porque el sujeto ocupó el lugar de objeto a cuidar.",
+     "ej": "Se le compra ropa o se lo anota en talleres sin consultarle. La madre de Emilia «habla por ella»."
+    },
+    {
+     "id": "c-instancia",
+     "name": "Instancia crítica",
+     "autor": "rocha",
+     "d": "Punto 5: la OV es una instancia crítica de los lugares cristalizados, a favor de los derechos y deseos de estas personas.",
+     "ej": "Cuestiona que alguien quede fijado en el lugar del que «no puede»."
+    },
+    {
+     "id": "c-resistencias",
+     "name": "Resistencias de la familia",
+     "autor": "rocha",
+     "d": "Punto 6: trabajar con la familia es parte de la tarea; hay que prever resistencias cuando el joven cambia de posición subjetiva (Mannoni).",
+     "ej": "Cuando el joven empieza a decidir por sí mismo, la familia puede frenar el proceso."
+    },
+    {
+     "id": "c-compromiso",
+     "name": "OV con compromiso intelectual",
+     "autor": "rocha",
+     "d": "«Una práctica que apuesta a un proceso de elaboración psíquica», paso necesario para las transiciones al mundo adulto. No siempre apunta a elegir un objeto vocacional: sirve de eslabón hacia la autonomía. No prioriza lo diagnóstico ni lo orgánico, sino la causalidad psíquica y social.",
+     "ej": "Punto 3: el foco se dirige a la orientación ocupacional y a construir el «ser adulto» sobre las posibilidades reales."
+    },
+    {
+     "id": "c-empobrecimiento",
+     "name": "Empobrecimiento del futuro",
+     "autor": "rocha",
+     "d": "Hay un empobrecimiento imaginario del futuro: el déficit hace que prevalezca lo actual y se posterga el «vector futuro».",
+     "ej": "Se habla de lo que el joven hace hoy, no de lo que podría llegar a ser."
+    },
+    {
+     "id": "c-cortes",
+     "name": "Cortes simbólicos",
+     "autor": "rocha",
+     "d": "La OV produce cortes simbólicos que no se dan naturalmente en sus vidas: una «chance histórica» para subvertir posiciones cristalizadas.",
+     "ej": "El orientador apunta a un desmantelamiento de la discapacidad a través del grupo y, después, a construir algo desde el propio deseo."
+    },
+    {
+     "id": "c-pregfam",
+     "name": "La pregunta de la familia",
+     "autor": "rocha",
+     "d": "Con discapacidad intelectual, la pregunta de la OV es «¿Qué será de él cuando ya no estemos?»: no tiene edad determinada, se enuncia por el «¿podrá hacer?» y la formula la familia.",
+     "ej": "Sin discapacidad, la pregunta es «¿Después del secundario qué?», a los 18, por el «hacer», y la formula el sujeto."
+    },
+    {
+     "id": "c-deficit",
+     "name": "Discurso del déficit",
+     "autor": "rocha",
+     "d": "El discurso que produce el saber médico-psiquiátrico y que el orientador debe deconstruir. Al colectivo de la discapacidad la sociedad le otorga identidades selladas.",
+     "ej": "Como la identidad sellada del «desocupado»."
+    }
+   ],
+   "boletin": [
+    {
+     "title": "El sujeto con discapacidad es un sujeto deseante",
+     "p": 8,
+     "tramo": 1,
+     "cards": [
+      [
+       {
+        "quote": "La discapacidad no impide que una persona pueda desear ni tampoco elegir quién ser en la vida."
+       },
+       "==Todo aquel que desea puede elegir==, y es mejor que lo haga desde su propio deseo. Desea porque fue deseado y hablado por otros: es el lenguaje el que le da un lugar.",
+       {
+        "pregunta": {
+         "c": "c-deseante",
+         "v": "Para Rocha, la persona con discapacidad desea porque fue deseada y hablada por otros.",
+         "ok": true,
+         "x": "Es el lenguaje el que le da un lugar."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La estructura subjetiva",
+     "p": 8,
+     "cards": [
+      [
+       "La discapacidad no causa al sujeto, pero deja [[huellas|huellas]]: inscripciones psíquicas que pueden aparecer como síntomas o rasgos de carácter.",
+       "Al nacer, el hijo real reemplaza al soñado: es el ==duelo familiar inaugural==. La madre es el [[intermediacion|agente de intermediación simbólica]]; si no habilita la metáfora paterna, el niño queda en un lugar «de [[puro_real|puro real]]».",
+       {
+        "pregunta": {
+         "c": "c-inaugural",
+         "q": "¿Qué es el duelo familiar inaugural?",
+         "o": [
+          "*El que se hace porque el hijo real reemplaza al soñado",
+          "El del propio sujeto por lo que perdió",
+          "El de terminar la escuela"
+         ],
+         "x": "Al nacer, el hijo real reemplaza al soñado."
+        }
+       }
+      ],
+      [
+       "Los ==veredictos médicos mal fundamentados== se vuelven «enemigos de las posibilidades de construcción del futuro». Después viene el recorrido por las instituciones (¿escuela común o especial?, ¿centro de día?).",
+       "El orientador debe «reconstruir, visualizar y [[despatologizar|despatologizar]] estas historias» para que no se vuelvan destinos prefijados.",
+       {
+        "pregunta": {
+         "c": "c-veredictos",
+         "v": "Frente a los veredictos médicos, el orientador debe tomarlos como el límite de lo que el joven puede proyectar.",
+         "ok": false,
+         "fix": "Debe «reconstruir, visualizar y despatologizar estas historias» para que no se vuelvan destinos prefijados."
+        }
+       }
+      ],
+      [
+       "==Narcisismo trasvasante== (Bleichmar, vía Silberkasten): para que el cuerpo se vuelva propio, la madre debe ceder algo de sí. De eso depende que el sujeto quede como objeto a cuidar o pueda advenir como [[objeto_deseo|objeto de deseo]].",
+       {
+        "pregunta": {
+         "c": "c-trasvasante",
+         "q": "En el narcisismo trasvasante, ¿qué tiene que pasar para que el cuerpo se vuelva propio?",
+         "o": [
+          "*La madre debe ceder algo de sí",
+          "El médico debe dar un veredicto",
+          "El hijo debe separarse del grupo"
+         ],
+         "x": "De eso depende que quede como objeto a cuidar o advenga como objeto de deseo."
+        }
+       }
+      ],
+      [
+       "Obstáculos para salir del Edipo (Silberkasten): la dificultad para un [[proyecto_identificatorio|proyecto identificatorio]] a futuro, con el «No» como corsé del yo; las necesidades autoconservativas, que impiden abandonar el objeto; la imposibilidad del «asesinato» del padre (Winnicott), y la falta de grupo de pertenencia.",
+       "Su heredero es el ==negativismo== («no quiere», «no puede»).",
+       {
+        "pregunta": {
+         "c": "c-negativismo",
+         "v": "El negativismo es el heredero de los obstáculos para salir del Edipo.",
+         "ok": true,
+         "x": "«No quiere», «no puede»."
+        }
+       }
+      ],
+      [
+       "**Congénita o adquirida**: en la [[adquirida|adquirida]] ==el duelo es del propio sujeto== y se reactiva en momentos culturales (escolaridad, adolescencia, fin de la secundaria, ingreso al trabajo). No cuesta lo mismo construirse con la discapacidad que adquirirla después.",
+       {
+        "pregunta": {
+         "q": "En la discapacidad adquirida, ¿de quién es el duelo?",
+         "o": [
+          "*Del propio sujeto",
+          "De la familia, al nacer",
+          "Del orientador"
+         ],
+         "x": "Y se reactiva en momentos culturales: escolaridad, adolescencia, fin de la secundaria, ingreso al trabajo."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Seis puntos de la OV con personas con discapacidad",
+     "p": 8,
+     "tramo": 2,
+     "cards": [
+      [
+       "A diferencia de la [[terapia_ocupacional|Terapia Ocupacional]], que trabaja en el eje rehabilitativo, la OV apunta al desarrollo del ser mediante la producción de subjetividad.",
+       "**1. El momento de la elección**: no hay «un momento», sino ==múltiples tiempos no institucionalizados==, según el grado de discapacidad, la estructuración subjetiva, la función familiar y la historia institucional.",
+       {
+        "pregunta": {
+         "c": "c-tiempos",
+         "v": "Para Rocha, con discapacidad hay un momento institucionalizado de la elección: el fin de la secundaria.",
+         "ok": false,
+         "fix": "No hay «un momento», sino múltiples tiempos no institucionalizados."
+        }
+       }
+      ],
+      [
+       "**2. El pasaje a la adultez**: no hay rito ni espacio instituido (==un «vacío formal»==); pesan la [[sobreproteccion|sobreprotección]] y los imaginarios de infantilización, caridad y lástima.",
+       {
+        "pregunta": {
+         "c": "c-vacio",
+         "q": "¿Qué es el «vacío formal»?",
+         "o": [
+          "*Que no hay rito ni espacio instituido para el pasaje a la adultez",
+          "Que falta un diagnóstico preciso",
+          "Que la familia no acompaña"
+         ],
+         "x": "Pesan la sobreprotección y los imaginarios de infantilización, caridad y lástima."
+        }
+       }
+      ],
+      [
+       "**3. El foco del proceso**: con compromiso intelectual, se dirige a la orientación ocupacional y a construir el «ser adulto» sobre las posibilidades reales.",
+       "**4. El lugar del deseo**: suele quedar obturado, porque ==el sujeto ocupó el lugar de objeto a cuidar== (se le compra ropa o se lo anota en talleres sin consultarle).",
+       {
+        "pregunta": {
+         "c": "c-objeto",
+         "v": "El deseo suele quedar obturado porque el sujeto ocupó el lugar de objeto a cuidar.",
+         "ok": true,
+         "x": "Se le compra ropa o se lo anota en talleres sin consultarle."
+        }
+       }
+      ],
+      [
+       "**5.** La OV como ==instancia crítica de los lugares cristalizados== y a favor de los derechos y deseos de estas personas.",
+       {
+        "pregunta": {
+         "c": "c-instancia",
+         "q": "¿De qué es instancia crítica la OV?",
+         "o": [
+          "*De los lugares cristalizados",
+          "De los tests de inteligencia",
+          "De la escuela común"
+         ],
+         "x": "A favor de los derechos y deseos de estas personas."
+        }
+       }
+      ],
+      [
+       "**6. El lugar de la familia**: trabajar con ella es parte de la tarea; ==hay que prever resistencias cuando el joven cambia de posición subjetiva== (Mannoni).",
+       {
+        "pregunta": {
+         "c": "c-resistencias",
+         "v": "Para Rocha, la familia queda afuera del proceso de orientación.",
+         "ok": false,
+         "fix": "Trabajar con ella es parte de la tarea, y hay que prever resistencias cuando el joven cambia de posición subjetiva."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "OV con compromiso intelectual",
+     "p": 9,
+     "tramo": 3,
+     "cards": [
+      [
+       "Es «una práctica que ==apuesta a un proceso de [[elaboracion|elaboración psíquica]]==», paso necesario para las transiciones al mundo adulto. No siempre apunta a elegir un objeto vocacional: sirve de eslabón hacia la autonomía.",
+       "No prioriza lo diagnóstico ni lo orgánico, sino la [[causalidad|causalidad psíquica y social]].",
+       {
+        "pregunta": {
+         "c": "c-compromiso",
+         "q": "La OV con compromiso intelectual, ¿apunta siempre a elegir un objeto vocacional?",
+         "o": [
+          "*No: sirve de eslabón hacia la autonomía",
+          "Sí: una carrera o un oficio",
+          "Sí: el que indique el diagnóstico"
+         ],
+         "x": "Apuesta a un proceso de elaboración psíquica."
+        }
+       }
+      ],
+      [
+       "Hay un ==empobrecimiento imaginario del futuro==: el déficit hace que prevalezca lo actual y se posterga el «[[vector_futuro|vector futuro]]».",
+       {
+        "pregunta": {
+         "c": "c-empobrecimiento",
+         "v": "En el empobrecimiento imaginario del futuro prevalece lo actual y se posterga el «vector futuro».",
+         "ok": true,
+         "x": "El déficit hace que prevalezca lo actual."
+        }
+       }
+      ],
+      [
+       "La OV produce ==cortes simbólicos== que no se dan naturalmente en sus vidas: una «[[chance|chance histórica]]» para subvertir posiciones cristalizadas.",
+       "El proyecto autónomo depende menos del cociente intelectual que del lugar en el discurso materno, en la familia y en el otro social (Mannoni). El orientador apunta a un [[desmantelamiento|desmantelamiento de la discapacidad]] a través del grupo y, después, a construir algo desde el propio deseo. Muchas veces se trabaja en lo anterior a la elección.",
+       {
+        "pregunta": {
+         "c": "c-cortes",
+         "q": "Según Mannoni, ¿de qué depende más el proyecto autónomo?",
+         "o": [
+          "*Del lugar en el discurso materno, en la familia y en el otro social",
+          "Del cociente intelectual",
+          "Del tipo de escuela"
+         ],
+         "x": "Depende menos del cociente intelectual que de ese lugar."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La pregunta en OV",
+     "p": 9,
+     "cards": [
+      [
+       {
+        "cmp": {
+         "cols": [
+          "Sin discapacidad",
+          "Con discapacidad intelectual"
+         ],
+         "rows": [
+          [
+           "La pregunta",
+           "¿Después del secundario qué?",
+           "¿Qué será de él cuando ya no estemos?"
+          ],
+          [
+           "Cuándo",
+           "Generalmente a los 18 años",
+           "Sin edad determinada"
+          ],
+          [
+           "El enunciado",
+           "Por el «hacer»",
+           "Por el «¿podrá hacer?»"
+          ],
+          [
+           "Quién la formula",
+           "El sujeto",
+           "La familia"
+          ]
+         ]
+        }
+       },
+       "Lo común es la preocupación por el futuro; lo distinto es que ==el sujeto pierde el protagonismo==. Para sostener este trabajo hace falta el deseo de hacer algo por el otro.",
+       {
+        "pregunta": {
+         "c": "c-pregfam",
+         "q": "Con discapacidad intelectual, ¿quién formula la pregunta de la OV?",
+         "o": [
+          "*La familia",
+          "El sujeto",
+          "La escuela"
+         ],
+         "x": "«¿Qué será de él cuando ya no estemos?»: el sujeto pierde el protagonismo."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Identidad, autonomía y casos",
+     "p": 9,
+     "cards": [
+      [
+       "Bauman piensa la identidad como algo no cerrado; Rascovan prefiere hablar de subjetividad, que se conforma con otros. Al colectivo de la discapacidad la sociedad le otorga [[selladas|identidades selladas]], como la del «desocupado», y el orientador debe deconstruir el ==«discurso del déficit»== que produce el saber médico-psiquiátrico.",
+       "La autonomía se analiza por la posición en la fantasmática familiar, los trayectos que den herramientas y el papel del Estado y de la sociedad.",
+       {
+        "pregunta": {
+         "c": "c-deficit",
+         "v": "El «discurso del déficit» lo produce el saber médico-psiquiátrico, y el orientador debe deconstruirlo.",
+         "ok": true,
+         "x": "La sociedad le otorga a este colectivo identidades selladas."
+        }
+       }
+      ],
+      [
+       {
+        "kase": {
+         "name": "Daniel, 17 años",
+         "meta": "Agenesia del cuerpo calloso",
+         "text": "Idealiza Educación Física; la madre «no lo ve» y en la familia falta reconocer los límites. Un dispositivo de grupo pequeño («cartel») le permite descubrir Técnico en sonido."
+        }
+       },
+       {
+        "kase": {
+         "name": "Emilia, 23 años",
+         "meta": "Parálisis cerebral",
+         "text": "Estudia una carrera que responde al deseo materno, y la madre «habla por ella»; la orientación virtual le da un espacio propio y la conecta con la pintura y con conseguir un trabajo."
+        }
+       },
+       "Los dos casos muestran lo central de Rocha: ==escuchar el deseo del sujeto y no el veredicto ni el mandato familiar==.",
+       {
+        "pregunta": {
+         "q": "¿Qué muestran los casos de Daniel y Emilia?",
+         "o": [
+          "*Que hay que escuchar el deseo del sujeto, y no el veredicto ni el mandato familiar",
+          "Que el diagnóstico define el proyecto",
+          "Que la familia sabe qué le conviene"
+         ],
+         "x": "Deseo propio frente al familiar; límites sin destino prefijado."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "di-q1",
+     "ty": "pregunta",
+     "c": "c-deseante",
+     "p": 8,
+     "k": "c-deseante",
+     "q": "Para Rocha, ¿qué es ante todo la persona con discapacidad, ya que puede desear y elegir quién ser?",
+     "o": [
+      "*Sujeto deseante",
+      "Objeto a cuidar",
+      "Objeto de deseo",
+      "Identidades selladas"
+     ],
+     "x": "Un sujeto deseante: todo aquel que desea puede elegir."
+    },
+    {
+     "id": "di-q2",
+     "ty": "pregunta",
+     "c": "c-inaugural",
+     "p": 8,
+     "k": "c-inaugural",
+     "q": "¿Cómo se llama el duelo que ocurre porque, al nacer, el hijo real reemplaza al soñado?",
+     "o": [
+      "*Duelo familiar inaugural",
+      "Duelo vocacional",
+      "Discapacidad adquirida",
+      "Narcisismo trasvasante"
+     ],
+     "x": "El duelo familiar inaugural."
+    },
+    {
+     "id": "di-q3",
+     "ty": "pregunta",
+     "c": "c-inaugural",
+     "p": 8,
+     "k": "intermediacion",
+     "q": "¿Qué función cumple la madre, según Rocha, que puede habilitar o no la metáfora paterna?",
+     "o": [
+      "*Agente de intermediación simbólica",
+      "Objeto a cuidar",
+      "Especialista en el vínculo",
+      "Instancia crítica"
+     ],
+     "x": "Es el agente de intermediación simbólica."
+    },
+    {
+     "id": "di-q4",
+     "ty": "pregunta",
+     "c": "c-inaugural",
+     "p": 8,
+     "k": "puro_real",
+     "q": "Si la madre no habilita la metáfora paterna, ¿en qué lugar queda el niño: «de…»?",
+     "o": [
+      "*Puro real",
+      "Objeto de deseo",
+      "Vacío formal",
+      "Sujeto deseante"
+     ],
+     "x": "En un lugar «de puro real»."
+    },
+    {
+     "id": "di-q5",
+     "ty": "pregunta",
+     "c": "c-inaugural",
+     "p": 8,
+     "k": "huellas",
+     "q": "La discapacidad no causa al sujeto, pero deja inscripciones psíquicas. ¿Cómo las llama Rocha?",
+     "o": [
+      "*Huellas",
+      "Veredictos médicos",
+      "Cortes simbólicos",
+      "Negativismo"
+     ],
+     "x": "Huellas: pueden aparecer como síntomas o rasgos de carácter."
+    },
+    {
+     "id": "di-q6",
+     "ty": "pregunta",
+     "c": "c-veredictos",
+     "p": 8,
+     "k": "c-veredictos",
+     "q": "¿Qué se vuelve «enemigo de las posibilidades de construcción del futuro» cuando está mal fundamentado?",
+     "o": [
+      "*Veredictos médicos",
+      "Cortes simbólicos",
+      "Resistencias de la familia",
+      "Negativismo"
+     ],
+     "x": "Los veredictos médicos mal fundamentados."
+    },
+    {
+     "id": "di-q7",
+     "ty": "pregunta",
+     "c": "c-veredictos",
+     "p": 8,
+     "k": "despatologizar",
+     "q": "El orientador debe «reconstruir, visualizar y…» estas historias. ¿Qué falta?",
+     "o": [
+      "*Despatologizar",
+      "Diagnosticar",
+      "Rehabilitar",
+      "Derivar"
+     ],
+     "x": "Despatologizar, para que no se vuelvan destinos prefijados."
+    },
+    {
+     "id": "di-q8",
+     "ty": "pregunta",
+     "c": "c-trasvasante",
+     "p": 8,
+     "k": "c-trasvasante",
+     "q": "¿Cómo se llama la idea de que, para que el cuerpo se vuelva propio, la madre debe ceder algo de sí?",
+     "o": [
+      "*Narcisismo trasvasante",
+      "Reordenamiento narcisista",
+      "Contrato narcisista",
+      "Negativismo"
+     ],
+     "x": "Narcisismo trasvasante (Bleichmar, vía Silberkasten)."
+    },
+    {
+     "id": "di-q9",
+     "ty": "pregunta",
+     "c": "c-trasvasante",
+     "p": 8,
+     "k": "objeto_deseo",
+     "q": "Si la madre cede algo de sí, ¿como qué puede advenir el sujeto, en lugar de quedar como objeto a cuidar?",
+     "o": [
+      "*Objeto de deseo",
+      "Puro real",
+      "Sujeto Supuesto Saber",
+      "Huellas"
+     ],
+     "x": "Puede advenir como objeto de deseo."
+    },
+    {
+     "id": "di-q10",
+     "ty": "pregunta",
+     "c": "c-negativismo",
+     "p": 8,
+     "k": "c-negativismo",
+     "q": "¿Cómo se llama el heredero de los obstáculos para salir del Edipo: «no quiere», «no puede»?",
+     "o": [
+      "*Negativismo",
+      "Identidad negativa",
+      "Vacío formal",
+      "Discurso del déficit"
+     ],
+     "x": "El negativismo."
+    },
+    {
+     "id": "di-q11",
+     "ty": "pregunta",
+     "c": "c-negativismo",
+     "p": 8,
+     "k": "proyecto_identificatorio",
+     "q": "¿Para qué proyecto a futuro hay dificultad, según el primero de los obstáculos para salir del Edipo?",
+     "o": [
+      "*Proyecto identificatorio",
+      "Proyecto autónomo",
+      "Vector futuro",
+      "Objeto de deseo"
+     ],
+     "x": "Para un proyecto identificatorio a futuro, con el «No» como corsé del yo."
+    },
+    {
+     "id": "di-q12",
+     "ty": "pregunta",
+     "c": "c-inaugural",
+     "p": 8,
+     "k": "adquirida",
+     "q": "¿En qué tipo de discapacidad el duelo es del propio sujeto y se reactiva en momentos culturales?",
+     "o": [
+      "*Discapacidad adquirida",
+      "Discapacidad congénita",
+      "Discapacidad intelectual",
+      "Agenesia"
+     ],
+     "x": "En la adquirida: no cuesta lo mismo construirse con la discapacidad que adquirirla después."
+    },
+    {
+     "id": "di-q13",
+     "ty": "pregunta",
+     "c": "c-tiempos",
+     "p": 8,
+     "k": "c-tiempos",
+     "q": "Punto 1: en lugar de «un momento» de la elección, ¿qué hay?",
+     "o": [
+      "*Múltiples tiempos de elección",
+      "Vacío formal",
+      "Cortes simbólicos",
+      "Período realista"
+     ],
+     "x": "Múltiples tiempos no institucionalizados."
+    },
+    {
+     "id": "di-q14",
+     "ty": "pregunta",
+     "c": "c-tiempos",
+     "p": 8,
+     "k": "terapia_ocupacional",
+     "q": "¿Qué disciplina trabaja en el eje rehabilitativo, a diferencia de la OV?",
+     "o": [
+      "*Terapia Ocupacional",
+      "Psicología diferencial",
+      "Salud Mental Comunitaria",
+      "Psicotécnica"
+     ],
+     "x": "La Terapia Ocupacional; la OV apunta al desarrollo del ser mediante la producción de subjetividad."
+    },
+    {
+     "id": "di-q15",
+     "ty": "pregunta",
+     "c": "c-vacio",
+     "p": 8,
+     "k": "c-vacio",
+     "q": "Punto 2: ¿cómo llama Rocha a que no haya rito ni espacio instituido para el pasaje a la adultez?",
+     "o": [
+      "*Vacío formal",
+      "Empobrecimiento del futuro",
+      "Múltiples tiempos de elección",
+      "Crisis de transmisión"
+     ],
+     "x": "Un «vacío formal»."
+    },
+    {
+     "id": "di-q16",
+     "ty": "pregunta",
+     "c": "c-vacio",
+     "p": 8,
+     "k": "sobreproteccion",
+     "q": "En el pasaje a la adultez pesan los imaginarios de infantilización, caridad y lástima, y además la…",
+     "o": [
+      "*Sobreprotección",
+      "Elaboración psíquica",
+      "Terapia Ocupacional",
+      "Chance histórica"
+     ],
+     "x": "La sobreprotección."
+    },
+    {
+     "id": "di-q17",
+     "ty": "pregunta",
+     "c": "c-objeto",
+     "p": 9,
+     "k": "c-objeto",
+     "q": "Punto 4: ¿qué lugar ocupó el sujeto, que hace que su deseo quede obturado?",
+     "o": [
+      "*Objeto a cuidar",
+      "Objeto de deseo",
+      "Sujeto deseante",
+      "Instancia crítica"
+     ],
+     "x": "El lugar de objeto a cuidar."
+    },
+    {
+     "id": "di-q18",
+     "ty": "pregunta",
+     "c": "c-instancia",
+     "p": 9,
+     "k": "c-instancia",
+     "q": "Punto 5: ¿qué es la OV respecto de los lugares cristalizados?",
+     "o": [
+      "*Instancia crítica",
+      "Vacío formal",
+      "Tarea psicohigiénica",
+      "Discurso del déficit"
+     ],
+     "x": "Una instancia crítica, a favor de los derechos y deseos de estas personas."
+    },
+    {
+     "id": "di-q19",
+     "ty": "pregunta",
+     "c": "c-resistencias",
+     "p": 9,
+     "k": "c-resistencias",
+     "q": "Punto 6: ¿qué hay que prever cuando el joven cambia de posición subjetiva?",
+     "o": [
+      "*Resistencias de la familia",
+      "Veredictos médicos",
+      "Cortes simbólicos",
+      "Negativismo"
+     ],
+     "x": "Resistencias de la familia (Mannoni)."
+    },
+    {
+     "id": "di-q20",
+     "ty": "pregunta",
+     "c": "c-resistencias",
+     "p": 9,
+     "k": "posicion_subjetiva",
+     "q": "¿Qué cambia en el joven, que puede despertar las resistencias de la familia?",
+     "o": [
+      "*Posición subjetiva",
+      "Cociente intelectual",
+      "Diagnóstico",
+      "Vector futuro"
+     ],
+     "x": "Su posición subjetiva."
+    },
+    {
+     "id": "di-q21",
+     "ty": "pregunta",
+     "c": "c-compromiso",
+     "p": 9,
+     "k": "ser_adulto",
+     "q": "Punto 3: el foco se dirige a la orientación ocupacional y a construir, sobre las posibilidades reales, el…",
+     "o": [
+      "*Ser adulto",
+      "Ser siendo",
+      "Objeto de deseo",
+      "Proyecto identificatorio"
+     ],
+     "x": "El «ser adulto»."
+    },
+    {
+     "id": "di-q22",
+     "ty": "pregunta",
+     "c": "c-compromiso",
+     "p": 9,
+     "k": "c-compromiso",
+     "q": "¿Cómo se llama la práctica que «apuesta a un proceso de elaboración psíquica» y sirve de eslabón hacia la autonomía?",
+     "o": [
+      "*OV con compromiso intelectual",
+      "OV sistemática",
+      "Terapia Ocupacional",
+      "Instancia crítica"
+     ],
+     "x": "La OV con compromiso intelectual."
+    },
+    {
+     "id": "di-q23",
+     "ty": "pregunta",
+     "c": "c-compromiso",
+     "p": 9,
+     "k": "elaboracion",
+     "q": "¿A qué proceso apuesta la OV con compromiso intelectual?",
+     "o": [
+      "*Elaboración psíquica",
+      "Rehabilitación",
+      "Medición de aptitudes",
+      "Chance histórica"
+     ],
+     "x": "A un proceso de elaboración psíquica."
+    },
+    {
+     "id": "di-q24",
+     "ty": "pregunta",
+     "c": "c-compromiso",
+     "p": 9,
+     "k": "causalidad",
+     "q": "La OV con compromiso intelectual no prioriza lo diagnóstico ni lo orgánico. ¿Qué prioriza?",
+     "o": [
+      "*Causalidad psíquica y social",
+      "Cociente intelectual",
+      "Eje rehabilitativo",
+      "Veredictos médicos"
+     ],
+     "x": "La causalidad psíquica y social."
+    },
+    {
+     "id": "di-q25",
+     "ty": "pregunta",
+     "c": "c-empobrecimiento",
+     "p": 9,
+     "k": "c-empobrecimiento",
+     "q": "¿Cómo se llama el efecto del déficit por el que prevalece lo actual?",
+     "o": [
+      "*Empobrecimiento del futuro",
+      "Vacío formal",
+      "Negativismo",
+      "Discurso del déficit"
+     ],
+     "x": "Empobrecimiento imaginario del futuro."
+    },
+    {
+     "id": "di-q26",
+     "ty": "pregunta",
+     "c": "c-empobrecimiento",
+     "p": 9,
+     "k": "vector_futuro",
+     "q": "¿Qué se posterga cuando hay empobrecimiento imaginario del futuro?",
+     "o": [
+      "*Vector futuro",
+      "Ser adulto",
+      "Proyecto identificatorio",
+      "Posición subjetiva"
+     ],
+     "x": "El «vector futuro»."
+    },
+    {
+     "id": "di-q27",
+     "ty": "pregunta",
+     "c": "c-cortes",
+     "p": 9,
+     "k": "c-cortes",
+     "q": "¿Qué produce la OV que no se da naturalmente en la vida de estas personas?",
+     "o": [
+      "*Cortes simbólicos",
+      "Veredictos médicos",
+      "Identidades selladas",
+      "Resistencias de la familia"
+     ],
+     "x": "Cortes simbólicos."
+    },
+    {
+     "id": "di-q28",
+     "ty": "pregunta",
+     "c": "c-cortes",
+     "p": 9,
+     "k": "chance",
+     "q": "¿Cómo llama Rocha a la oportunidad de subvertir posiciones cristalizadas que dan los cortes simbólicos?",
+     "o": [
+      "*Chance histórica",
+      "Vector futuro",
+      "Vacío formal",
+      "Instancia crítica"
+     ],
+     "x": "Una «chance histórica»."
+    },
+    {
+     "id": "di-q29",
+     "ty": "pregunta",
+     "c": "c-cortes",
+     "p": 9,
+     "k": "desmantelamiento",
+     "q": "¿A qué apunta primero el orientador, a través del grupo, antes de construir algo desde el propio deseo?",
+     "o": [
+      "*Desmantelamiento de la discapacidad",
+      "Discurso del déficit",
+      "Eje rehabilitativo",
+      "Diagnóstico diferencial"
+     ],
+     "x": "A un desmantelamiento de la discapacidad."
+    },
+    {
+     "id": "di-q30",
+     "ty": "pregunta",
+     "c": "c-pregfam",
+     "p": 9,
+     "k": "c-pregfam",
+     "q": "¿Cómo se llama, en el mapa, la pregunta «¿Qué será de él cuando ya no estemos?»?",
+     "o": [
+      "*La pregunta de la familia",
+      "Resistencias de la familia",
+      "Vacío formal",
+      "Duelo familiar inaugural"
+     ],
+     "x": "Con discapacidad intelectual, la pregunta la formula la familia."
+    },
+    {
+     "id": "di-q31",
+     "ty": "pregunta",
+     "c": "c-deficit",
+     "p": 9,
+     "k": "c-deficit",
+     "q": "¿Qué discurso, que produce el saber médico-psiquiátrico, debe deconstruir el orientador?",
+     "o": [
+      "*Discurso del déficit",
+      "Veredictos médicos",
+      "Negativismo",
+      "Instancia crítica"
+     ],
+     "x": "El «discurso del déficit»."
+    },
+    {
+     "id": "di-q32",
+     "ty": "pregunta",
+     "c": "c-deficit",
+     "p": 9,
+     "k": "selladas",
+     "q": "¿Qué le otorga la sociedad al colectivo de la discapacidad, como al «desocupado»?",
+     "o": [
+      "*Identidades selladas",
+      "Cortes simbólicos",
+      "Huellas",
+      "Chance histórica"
+     ],
+     "x": "Identidades selladas."
+    },
+    {
+     "id": "di-o1",
+     "ty": "pregunta",
+     "c": "c-pregfam",
+     "p": 9,
+     "q": "Con discapacidad intelectual, ¿cómo se enuncia la pregunta por el futuro?",
+     "o": [
+      "*Por el «¿podrá hacer?»",
+      "Por el «hacer»",
+      "Por el «¿qué carrera?»"
+     ],
+     "x": "Sin discapacidad, por el «hacer»; con discapacidad intelectual, por el «¿podrá hacer?»."
+    },
+    {
+     "id": "di-o2",
+     "ty": "pregunta",
+     "c": "c-deficit",
+     "p": 9,
+     "q": "¿Por qué tres cosas se analiza la autonomía?",
+     "o": [
+      "*La posición en la fantasmática familiar, los trayectos y el papel del Estado y la sociedad",
+      "El diagnóstico médico, el cociente intelectual y la edad cronológica del joven",
+      "El tipo de escuela a la que fue, los talleres que hizo y el centro de día"
+     ],
+     "x": "La posición en la fantasmática familiar, los trayectos que den herramientas y el papel del Estado y de la sociedad."
+    },
+    {
+     "id": "di-o3",
+     "ty": "pregunta",
+     "c": "c-tiempos",
+     "p": 8,
+     "q": "¿De qué depende cada uno de los múltiples tiempos de elección?",
+     "o": [
+      "*Del grado de discapacidad, la estructuración subjetiva, la función familiar y la historia institucional",
+      "De la edad cronológica, que marca cuándo le toca elegir a cada persona",
+      "Del calendario escolar, que fija el momento de la elección para todos"
+     ],
+     "x": "Por eso son tiempos no institucionalizados."
+    },
+    {
+     "id": "di-a1",
+     "ty": "afirmacion",
+     "c": "c-deseante",
+     "p": 8,
+     "s": [
+      "=Para Rocha, la discapacidad",
+      "no impide desear",
+      "ni elegir quién ser en la vida."
+     ],
+     "x": "Todo aquel que desea puede elegir."
+    },
+    {
+     "id": "di-a2",
+     "ty": "afirmacion",
+     "c": "c-deseante",
+     "p": 8,
+     "tipo": "dato",
+     "s": [
+      "=Para Rocha, la discapacidad",
+      "*causa al sujeto",
+      "y deja huellas que pueden aparecer como síntomas o rasgos de carácter."
+     ],
+     "fix": "No causa al sujeto, pero deja huellas.",
+     "x": "Huellas: inscripciones psíquicas."
+    },
+    {
+     "id": "di-a3",
+     "ty": "afirmacion",
+     "c": "c-inaugural",
+     "p": 8,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=En la discapacidad adquirida",
+      "*el duelo es de la familia, al nacer el hijo,",
+      "y se reactiva en momentos culturales."
+     ],
+     "fix": "En la adquirida el duelo es del propio sujeto; el de la familia al nacer es el duelo inaugural.",
+     "x": "Se reactiva en la escolaridad, la adolescencia, el fin de la secundaria y el ingreso al trabajo."
+    },
+    {
+     "id": "di-a4",
+     "ty": "afirmacion",
+     "c": "c-veredictos",
+     "p": 8,
+     "s": [
+      "=Los veredictos médicos mal fundamentados",
+      "se vuelven enemigos de las posibilidades de construcción del futuro",
+      "y el orientador debe despatologizar esas historias."
+     ],
+     "x": "Para que no se vuelvan destinos prefijados."
+    },
+    {
+     "id": "di-a5",
+     "ty": "afirmacion",
+     "c": "c-trasvasante",
+     "p": 8,
+     "tipo": "concepto",
+     "s": [
+      "=La idea de que la madre debe ceder algo de sí para que el cuerpo del hijo se vuelva propio",
+      "*es el negativismo."
+     ],
+     "fix": "Es el narcisismo trasvasante; el negativismo es el heredero de los obstáculos para salir del Edipo.",
+     "x": "Narcisismo trasvasante: Bleichmar, vía Silberkasten."
+    },
+    {
+     "id": "di-a6",
+     "ty": "afirmacion",
+     "c": "c-negativismo",
+     "p": 8,
+     "s": [
+      "=El heredero de los obstáculos para salir del Edipo, el «no quiere», «no puede»,",
+      "es el negativismo."
+     ],
+     "x": "Silberkasten."
+    },
+    {
+     "id": "di-a7",
+     "ty": "afirmacion",
+     "c": "c-tiempos",
+     "p": 8,
+     "tipo": "dato",
+     "s": [
+      "=A diferencia de la Terapia Ocupacional, la OV",
+      "*trabaja en el eje rehabilitativo",
+      "y parte de que no hay «un momento» de la elección."
+     ],
+     "fix": "La que trabaja en el eje rehabilitativo es la Terapia Ocupacional; la OV apunta al desarrollo del ser.",
+     "x": "Mediante la producción de subjetividad."
+    },
+    {
+     "id": "di-a8",
+     "ty": "afirmacion",
+     "c": "c-vacio",
+     "p": 8,
+     "s": [
+      "=En el pasaje a la adultez de las personas con discapacidad",
+      "no hay rito ni espacio instituido",
+      "y pesan la sobreprotección y la infantilización."
+     ],
+     "x": "Un «vacío formal»."
+    },
+    {
+     "id": "di-a9",
+     "ty": "afirmacion",
+     "c": "c-objeto",
+     "p": 9,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=El lugar que ocupó el sujeto cuando se le compra ropa o se lo anota en talleres sin consultarle",
+      "*es el de objeto de deseo."
+     ],
+     "fix": "Es el de objeto a cuidar; advenir como objeto de deseo es lo contrario.",
+     "x": "Por eso su deseo queda obturado."
+    },
+    {
+     "id": "di-a10",
+     "ty": "afirmacion",
+     "c": "c-instancia",
+     "p": 9,
+     "s": [
+      "=Para Rocha, la OV",
+      "es una instancia crítica de los lugares cristalizados",
+      "a favor de los derechos y deseos de estas personas."
+     ],
+     "x": "Es el punto 5."
+    },
+    {
+     "id": "di-a11",
+     "ty": "afirmacion",
+     "c": "c-resistencias",
+     "p": 9,
+     "tipo": "dato",
+     "s": [
+      "=Cuando el joven cambia de posición subjetiva,",
+      "*la familia siempre acompaña el cambio."
+     ],
+     "fix": "Hay que prever resistencias de la familia (Mannoni).",
+     "x": "Trabajar con la familia es parte de la tarea."
+    },
+    {
+     "id": "di-a12",
+     "ty": "afirmacion",
+     "c": "c-compromiso",
+     "p": 9,
+     "tipo": "dato",
+     "s": [
+      "=La OV con compromiso intelectual",
+      "apuesta a un proceso de elaboración psíquica",
+      "*y prioriza lo diagnóstico y lo orgánico."
+     ],
+     "fix": "No prioriza lo diagnóstico ni lo orgánico, sino la causalidad psíquica y social.",
+     "x": "Sirve de eslabón hacia la autonomía."
+    },
+    {
+     "id": "di-a13",
+     "ty": "afirmacion",
+     "c": "c-empobrecimiento",
+     "p": 9,
+     "s": [
+      "=En el empobrecimiento imaginario del futuro,",
+      "el déficit hace que prevalezca lo actual",
+      "y se posterga el «vector futuro»."
+     ],
+     "x": "Rocha."
+    },
+    {
+     "id": "di-a14",
+     "ty": "afirmacion",
+     "c": "c-cortes",
+     "p": 9,
+     "tipo": "dato",
+     "nivel": 2,
+     "s": [
+      "=Según Mannoni, el proyecto autónomo",
+      "*depende sobre todo del cociente intelectual."
+     ],
+     "fix": "Depende menos del cociente intelectual que del lugar en el discurso materno, en la familia y en el otro social.",
+     "x": "Por eso la OV produce cortes simbólicos."
+    },
+    {
+     "id": "di-a15",
+     "ty": "afirmacion",
+     "c": "c-cortes",
+     "p": 9,
+     "s": [
+      "=Los cortes simbólicos que produce la OV",
+      "no se dan naturalmente en la vida de estas personas",
+      "y son una «chance histórica» para subvertir posiciones cristalizadas."
+     ],
+     "x": "Rocha."
+    },
+    {
+     "id": "di-a16",
+     "ty": "afirmacion",
+     "c": "c-pregfam",
+     "p": 9,
+     "tipo": "dato",
+     "s": [
+      "=Con discapacidad intelectual, la pregunta «¿Qué será de él cuando ya no estemos?»",
+      "no tiene edad determinada",
+      "*y la formula el propio sujeto."
+     ],
+     "fix": "La formula la familia: el sujeto pierde el protagonismo.",
+     "x": "Se enuncia por el «¿podrá hacer?»."
+    },
+    {
+     "id": "di-a17",
+     "ty": "afirmacion",
+     "c": "c-deficit",
+     "p": 9,
+     "s": [
+      "=El «discurso del déficit»",
+      "lo produce el saber médico-psiquiátrico",
+      "y el orientador debe deconstruirlo."
+     ],
+     "x": "Al colectivo se le otorgan identidades selladas."
+    },
+    {
+     "id": "di-f1",
+     "ty": "formulario",
+     "c": "c-trasvasante",
+     "p": 8,
+     "titulo": "Dos lugares",
+     "text": "Según ceda o no la madre algo de sí, el sujeto puede advenir como {0} o quedar como {1}.",
+     "b": [
+      [
+       "*Objeto de deseo",
+       "Objeto a cuidar",
+       "Puro real"
+      ],
+      [
+       "*Objeto a cuidar",
+       "Objeto de deseo",
+       "Sujeto deseante"
+      ]
+     ],
+     "k": [
+      "objeto_deseo",
+      "c-objeto"
+     ],
+     "x": "Objeto de deseo u objeto a cuidar: narcisismo trasvasante."
+    },
+    {
+     "id": "di-f2",
+     "ty": "formulario",
+     "c": "c-vacio",
+     "p": 8,
+     "titulo": "Puntos 1 y 2",
+     "text": "No hay «un momento» de la elección, sino {0}; y para el pasaje a la adultez hay un {1}.",
+     "b": [
+      [
+       "*Múltiples tiempos de elección",
+       "Cortes simbólicos",
+       "Veredictos médicos"
+      ],
+      [
+       "*Vacío formal",
+       "Vector futuro",
+       "Proyecto identificatorio"
+      ]
+     ],
+     "k": [
+      "c-tiempos",
+      "c-vacio"
+     ],
+     "x": "Múltiples tiempos no institucionalizados y un «vacío formal»."
+    },
+    {
+     "id": "di-f3",
+     "ty": "formulario",
+     "c": "c-cortes",
+     "p": 9,
+     "titulo": "Lo que produce la OV",
+     "text": "La OV produce {0}, una {1} para subvertir posiciones cristalizadas.",
+     "b": [
+      [
+       "*Cortes simbólicos",
+       "Veredictos médicos",
+       "Identidades selladas"
+      ],
+      [
+       "*Chance histórica",
+       "Instancia crítica",
+       "Elaboración psíquica"
+      ]
+     ],
+     "k": [
+      "c-cortes",
+      "chance"
+     ],
+     "x": "Cortes simbólicos: una «chance histórica»."
+    },
+    {
+     "id": "di-f4",
+     "ty": "formulario",
+     "c": "c-veredictos",
+     "p": 8,
+     "titulo": "La tarea frente a los veredictos",
+     "text": "El orientador debe reconstruir, visualizar y {0} estas historias, para que no se vuelvan destinos prefijados.",
+     "b": [
+      [
+       "*Despatologizar",
+       "Diagnosticar",
+       "Rehabilitar"
+      ]
+     ],
+     "k": [
+      "despatologizar"
+     ],
+     "x": "«Reconstruir, visualizar y despatologizar estas historias»."
+    },
+    {
+     "id": "di-c1",
+     "ty": "caso",
+     "p": 10,
+     "titulo": "Emilia",
+     "text": "Tiene 23 años y parálisis cerebral. Estudia una carrera que responde al deseo de su madre, que en las entrevistas contesta por ella.",
+     "q": "¿Qué lugar viene ocupando?",
+     "puerta": "c-objeto",
+     "puertas": [
+      "c-objeto",
+      "c-tiempos",
+      "c-empobrecimiento"
+     ],
+     "x": "Objeto a cuidar: la madre «habla por ella» y su deseo queda obturado."
+    },
+    {
+     "id": "di-c2",
+     "ty": "caso",
+     "p": 8,
+     "titulo": "El informe",
+     "text": "A los padres de un nene les dijeron: «No va a poder aprender nada; no pierdan tiempo con la escuela». Quince años después, siguen organizando su vida alrededor de esa frase.",
+     "q": "¿Qué tiene que despatologizar el orientador?",
+     "puerta": "c-veredictos",
+     "puertas": [
+      "c-veredictos",
+      "c-vacio",
+      "c-resistencias"
+     ],
+     "x": "Veredictos médicos mal fundamentados: enemigos de las posibilidades de construcción del futuro."
+    },
+    {
+     "id": "di-c3",
+     "ty": "caso",
+     "p": 9,
+     "titulo": "Un cambio en casa",
+     "text": "Desde que va al taller de orientación, una joven empezó a decir qué quiere hacer los sábados. Los padres avisan que «está rara» y que quizás convenga suspender.",
+     "q": "¿Qué hay que prever?",
+     "puerta": "c-resistencias",
+     "puertas": [
+      "c-resistencias",
+      "c-negativismo",
+      "c-veredictos"
+     ],
+     "x": "Resistencias de la familia cuando el joven cambia de posición subjetiva (Mannoni)."
+    },
+    {
+     "id": "di-p1",
+     "ty": "papeles",
+     "c": "c-pregfam",
+     "p": 9,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autor",
+        "Rocha"
+       ],
+       [
+        "Cuadro",
+        "La pregunta en OV, con discapacidad intelectual"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Pregunta declarada",
+      "campos": [
+       [
+        "La pregunta",
+        "¿Qué será de él cuando ya no estemos?"
+       ],
+       [
+        "Cuándo",
+        "*Generalmente a los 18 años"
+       ],
+       [
+        "Quién la formula",
+        "La familia"
+       ]
+      ]
+     },
+     "fix": "No tiene edad determinada; «a los 18» es la pregunta sin discapacidad.",
+     "x": "Sin edad determinada, por el «¿podrá hacer?», y la formula la familia."
+    },
+    {
+     "id": "di-p2",
+     "ty": "papeles",
+     "c": "c-compromiso",
+     "p": 9,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autor",
+        "Rocha"
+       ],
+       [
+        "Práctica",
+        "OV con compromiso intelectual"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Apuesta a",
+        "Un proceso de elaboración psíquica"
+       ],
+       [
+        "Prioriza",
+        "La causalidad psíquica y social"
+       ]
+      ]
+     },
+     "x": "No siempre apunta a elegir un objeto vocacional."
+    },
+    {
+     "id": "di-p3",
+     "ty": "papeles",
+     "c": "c-inaugural",
+     "p": 8,
+     "tipo": "dato",
+     "nivel": 2,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autor",
+        "Rocha"
+       ],
+       [
+        "Tema",
+        "Congénita o adquirida"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Duelos declarados",
+      "campos": [
+       [
+        "Congénita",
+        "Duelo familiar inaugural: el hijo real reemplaza al soñado"
+       ],
+       [
+        "Adquirida",
+        "*No hay duelo: el sujeto ya estaba constituido"
+       ]
+      ]
+     },
+     "fix": "En la adquirida el duelo es del propio sujeto y se reactiva en momentos culturales.",
+     "x": "No cuesta lo mismo construirse con la discapacidad que adquirirla después."
+    },
+    {
+     "id": "di-r1",
+     "ty": "pregunta",
+     "c": "c-cortes",
+     "p": 9,
+     "k": "c-cortes",
+     "reserva": true,
+     "q": "¿Con qué operación la OV les da a las personas con discapacidad una «chance histórica»?",
+     "o": [
+      "*Cortes simbólicos",
+      "Veredictos médicos",
+      "Vacío formal",
+      "Duelo vocacional"
+     ],
+     "x": "Con cortes simbólicos que no se dan naturalmente en sus vidas."
+    },
+    {
+     "id": "di-r2",
+     "ty": "afirmacion",
+     "c": "c-pregfam",
+     "p": 9,
+     "reserva": true,
+     "s": [
+      "=Según Rocha, en la pregunta de la OV con discapacidad intelectual",
+      "lo común con la otra es la preocupación por el futuro",
+      "y lo distinto, que el sujeto pierde el protagonismo."
+     ],
+     "x": "La formula la familia."
+    },
+    {
+     "id": "di-r3",
+     "ty": "caso",
+     "p": 9,
+     "reserva": true,
+     "titulo": "Daniel",
+     "text": "Tiene 17 años. En el centro al que va, todos hablan de las actividades que hace esta semana; nadie le preguntó nunca qué se imagina haciendo dentro de unos años.",
+     "q": "¿Qué muestra?",
+     "puerta": "c-empobrecimiento",
+     "puertas": [
+      "c-empobrecimiento",
+      "c-resistencias",
+      "c-trasvasante"
+     ],
+     "x": "Empobrecimiento imaginario del futuro: prevalece lo actual y se posterga el «vector futuro»."
+    }
+   ]
+  },
+  {
+   "id": "u1-vulnerabilizados",
+   "title": "Sujetos vulnerabilizados",
+   "frase": "porque no todos eligen igual",
+   "idea": "Con jóvenes desafiliados y con personas trans, orientar no empieza por una carrera: empieza por reconocer un sujeto de derechos y por deconstruir lo que parece inevitable.",
+   "tramos": [
+    {
+     "title": "Jóvenes desafiliados (Suárez)",
+     "conceptos": [
+      "c-desafiliacion",
+      "c-meritocratico",
+      "c-fraterna"
+     ]
+    },
+    {
+     "title": "Sujetos trans (Gullco)",
+     "conceptos": [
+      "c-diferencia",
+      "c-multiplicidad",
+      "c-impensables"
+     ]
+    }
+   ],
+   "conceptos": [
+    {
+     "id": "c-desafiliacion",
+     "name": "Desafiliación",
+     "autor": "suarez",
+     "d": "Con Castel: el daño que dejaron las políticas neoliberales, con desocupación y ruptura del lazo social. Los jóvenes más vulnerables quedan por fuera del sistema, sin la moratoria social que supone la adolescencia.",
+     "ej": "Son la tercera generación de desempleados: no vieron a sus padres trabajar de forma estable y viven la escuela como un lugar ajeno."
+    },
+    {
+     "id": "c-meritocratico",
+     "name": "Discurso meritocrático",
+     "autor": "suarez",
+     "d": "El discurso que convierte los derechos no cumplidos de estos jóvenes en fracasos personales.",
+     "ej": "No pueden imaginarse en un trabajo distinto del de su entorno, que suele ser precario, y lo viven como culpa propia."
+    },
+    {
+     "id": "c-fraterna",
+     "name": "Posición fraterna",
+     "autor": "suarez",
+     "d": "La posición desde la que el orientador arma estrategias de ligadura: hecha de confianza, responsabilidad y afecto (Duschatzky). Tiene que dejarse interpelar y saber esperar, sin caer en el furor sanandi.",
+     "ej": "En el Programa Envión, elegir puede ser volver a la escuela, armar un currículum o animarse a un estudio superior."
+    },
+    {
+     "id": "c-diferencia",
+     "name": "Lógica de la diferencia",
+     "autor": "gullco",
+     "d": "Lógica binaria, atributiva y jerárquica, que produce una «diferencia desigualada» (Ana María Fernández): ubica al diferente como inferior, peligroso o enfermo.",
+     "ej": "Pensar que las personas trans tienen un único destino, por fuera del saber y del reconocimiento social."
+    },
+    {
+     "id": "c-multiplicidad",
+     "name": "Lógica de la multiplicidad",
+     "autor": "gullco",
+     "d": "La propuesta de Gullco: pensar lo diverso como abundancia de formas de ser y no como patología.",
+     "ej": "El Bachillerato Popular Trans «Mocha Celis»: entre el 40 y el 50 % de quienes egresan son personas trans con inserción universitaria."
+    },
+    {
+     "id": "c-impensables",
+     "name": "Los impensables",
+     "autor": "gullco",
+     "d": "Hay personas a las que ni se les ocurre consultar por su futuro, porque está entre sus impensables. La tarea es repreguntar por los sentidos y deconstruir lo que parece inevitable.",
+     "ej": "Como decía Bourdieu, para dominar el futuro hay que controlar el presente."
+    }
+   ],
+   "boletin": [
+    {
+     "title": "Jóvenes desafiliados",
+     "p": 10,
+     "tramo": 1,
+     "cards": [
+      [
+       "Suárez parte del daño que dejaron las políticas neoliberales: desocupación, ruptura del lazo social y lo que Castel llama ==desafiliación==.",
+       "Los jóvenes más vulnerables son la [[tercera_generacion|tercera generación de desempleados]]: no vieron a sus padres trabajar de forma estable y viven la escuela como un lugar ajeno.",
+       {
+        "pregunta": {
+         "c": "c-desafiliacion",
+         "q": "¿Quiénes son, para Suárez, los jóvenes más vulnerables?",
+         "o": [
+          "*La tercera generación de desempleados",
+          "Los que cambian de carrera",
+          "Los hijos de profesionales"
+         ],
+         "x": "No vieron a sus padres trabajar de forma estable y viven la escuela como un lugar ajeno."
+        }
+       }
+      ],
+      [
+       "Cargan con un ==discurso meritocrático que convierte sus derechos no cumplidos en fracasos personales==.",
+       "Quedan por fuera del sistema, sin la [[moratoria_social|moratoria social]] que supone la adolescencia y sin poder imaginarse en un trabajo distinto del de su entorno, que suele ser precario.",
+       {
+        "pregunta": {
+         "c": "c-meritocratico",
+         "v": "El discurso meritocrático convierte los derechos no cumplidos de estos jóvenes en fracasos personales.",
+         "ok": true,
+         "x": "Además quedan sin la moratoria social que supone la adolescencia."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La experiencia del Envión y la posición del orientador",
+     "p": 10,
+     "cards": [
+      [
+       "El [[envion|Programa Envión]] es un programa de inclusión para jóvenes en contextos de vulnerabilidad. Ahí orientar no empieza por elegir una carrera: hay que reconocer al joven como [[sujeto_derechos|sujeto de derechos]] y no como beneficiario pasivo de un plan, y trabajar las representaciones que le cierran caminos.",
+       {
+        "pregunta": {
+         "q": "En el Envión, ¿por dónde empieza la orientación?",
+         "o": [
+          "*Por reconocer al joven como sujeto de derechos",
+          "Por elegir una carrera",
+          "Por una batería de tests"
+         ],
+         "x": "No como beneficiario pasivo de un plan."
+        }
+       }
+      ],
+      [
+       "Hay que armar [[ligadura|estrategias de ligadura]] desde una ==posición fraterna, hecha de confianza, responsabilidad y afecto== (Duschatzky). El orientador tiene que dejarse interpelar y saber esperar, sin caer en el [[furor|furor sanandi]].",
+       "Elegir puede ser volver a la escuela, armar un currículum o animarse a un estudio superior: se trata de abrir caminos que el joven creía vedados.",
+       {
+        "pregunta": {
+         "c": "c-fraterna",
+         "v": "La posición fraterna está hecha de confianza, responsabilidad y afecto.",
+         "ok": true,
+         "x": "Desde ahí se arman estrategias de ligadura (Duschatzky)."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "De la lógica de la diferencia a la multiplicidad",
+     "p": 10,
+     "tramo": 2,
+     "cards": [
+      [
+       "Gullco parte de la caída de los discursos totalizadores: la relación lineal entre sexo, género y elección de objeto solo se sostiene desde la [[heteronorma|heteronorma]], y las identidades no son fijas.",
+       "La [[ley_genero|Ley de Identidad de Género]] reconoce la identidad de género tal como cada persona la siente, sin exigir diagnósticos ni cirugías, pero la desigualdad sigue: la autora señala que el promedio de vida de la población travesti es de 40 años.",
+       {
+        "pregunta": {
+         "q": "¿Qué exige la Ley de Identidad de Género para reconocer la identidad de una persona?",
+         "o": [
+          "*Nada: ni diagnósticos ni cirugías",
+          "Un diagnóstico",
+          "Una cirugía"
+         ],
+         "x": "La reconoce tal como cada persona la siente."
+        }
+       }
+      ],
+      [
+       "La ==lógica de la diferencia (binaria, atributiva y jerárquica)== produce una «[[desigualada|diferencia desigualada]]» (Ana María Fernández), que ubica al diferente como inferior, peligroso o enfermo.",
+       {
+        "pregunta": {
+         "c": "c-diferencia",
+         "v": "La lógica de la diferencia piensa lo diverso como abundancia de formas de ser.",
+         "ok": false,
+         "fix": "Eso es la lógica de la multiplicidad. La de la diferencia es binaria, atributiva y jerárquica, y ubica al diferente como inferior, peligroso o enfermo."
+        }
+       }
+      ],
+      [
+       "Gullco propone la ==lógica de la multiplicidad: pensar lo diverso como abundancia de formas de ser y no como patología==.",
+       {
+        "pregunta": {
+         "c": "c-multiplicidad",
+         "q": "¿Cómo piensa lo diverso la lógica de la multiplicidad?",
+         "o": [
+          "*Como abundancia de formas de ser",
+          "Como una patología",
+          "Como una jerarquía"
+         ],
+         "x": "Y no como patología."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "La experiencia del Mocha Celis y la posición del orientador",
+     "p": 11,
+     "cards": [
+      [
+       "La experiencia es un proceso de OV en el Bachillerato Popular Trans «[[mocha|Mocha Celis]]», con talleres y entrevistas individuales. De ahí sale la posición del orientador: quien elige es el sujeto, y ningún test lo hace en su lugar.",
+       "La propia práctica puede esconder prejuicios sobre las trayectorias posibles, y hay personas a las que ni se les ocurre consultar por su futuro porque está entre sus ==impensables==: como decía Bourdieu, para dominar el futuro hay que controlar el presente.",
+       {
+        "pregunta": {
+         "c": "c-impensables",
+         "q": "¿Por qué hay personas a las que ni se les ocurre consultar por su futuro?",
+         "o": [
+          "*Porque está entre sus impensables",
+          "Porque ya eligieron",
+          "Porque no hay orientadores"
+         ],
+         "x": "Para dominar el futuro hay que controlar el presente (Bourdieu)."
+        }
+       }
+      ],
+      [
+       "La existencia misma del bachillerato discute que el único destino de las personas trans esté por fuera del saber y del reconocimiento social: entre el 40 y el 50 % de quienes egresan son personas trans con inserción universitaria.",
+       "La tarea es ==repreguntar por los sentidos y deconstruir lo que parece inevitable==.",
+       {
+        "pregunta": {
+         "c": "c-impensables",
+         "v": "Para Gullco, la tarea del orientador es aceptar como un dato lo que parece inevitable.",
+         "ok": false,
+         "fix": "Es repreguntar por los sentidos y deconstruir lo que parece inevitable."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "title": "Para el examen · Unidad 1",
+     "p": 11,
+     "cards": [
+      [
+       {
+        "rows": [
+         {
+          "a": "¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo?",
+          "c": "Elegir pone en juego a un sujeto deseante atravesado por su contexto. Definí la OVO con Cibeira, contrastá actuarial y clínica, y cerrá con el paradigma crítico de Rascovan."
+         },
+         {
+          "a": "★ «Lo vocacional es un campo y no un objeto»",
+          "c": "Cruce de variables, caja de herramientas, perspectiva social (Bourdieu) y subjetiva (no hay un objeto necesario); subjetividad, educación y trabajo."
+         },
+         {
+          "a": "★ Actuarial vs. clínica. ¿Qué crítica les hace Rascovan a las dos?",
+          "c": "Del «cuánto puntaje tiene» al «quién es y cómo elige»; ==las dos recortan lo individual y tratan el contexto como escenografía==."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-critico",
+         "q": "¿Qué crítica les hace Rascovan a la modalidad actuarial y a la clínica?",
+         "o": [
+          "*Las dos recortan lo individual y tratan el contexto como escenografía",
+          "Las dos usan demasiados tests y casi ninguna entrevista",
+          "Las dos le dan demasiado lugar al contexto social"
+         ],
+         "x": "Por eso propone el paradigma crítico."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "★ ¿Qué es la vocación para Rascovan?",
+          "c": "Vocatio y vocare; descubrir y construir comparten un paradigma lineal; búsqueda, horizonte, «un ser siendo»."
+         },
+         {
+          "a": "★ Cibeira: campos, paradigma y trabajo",
+          "c": "Los tres campos, la complejidad (Morin y Prigogine), el desempleo estructural y la posición ética."
+         },
+         {
+          "a": "★ Los cuatro períodos de Germain. ¿Dónde se ubica López Bonelli?",
+          "c": "Del examen psicotécnico a lo sociológico; ==ella, en los dos últimos==."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-enfoque",
+         "v": "López Bonelli se ubica en los dos primeros períodos de Germain.",
+         "ok": false,
+         "fix": "En los dos últimos."
+        }
+       }
+      ],
+      [
+       {
+        "rows": [
+         {
+          "a": "★ ¿Por qué la elección es un proceso?",
+          "c": "Ginzberg, duelo (==«elegir es renunciar»==), identidad vocacional, seudoidentidad e identidad negativa; para Rascovan, proceso y acto."
+         },
+         {
+          "a": "★ OVO y discapacidad",
+          "c": "Sujeto deseante, veredictos, despatologizar, los seis puntos, la pregunta que formula la familia, cortes simbólicos. Aplicalo a Daniel o a Emilia: deseo propio frente al familiar, límites sin destino prefijado."
+         },
+         {
+          "a": "OVO con sujetos vulnerabilizados",
+          "c": "Suárez: sujeto de derechos, ligadura, espera. Gullco: lógica de la multiplicidad, «impensables», deconstruir lo que parece inevitable."
+         }
+        ]
+       },
+       {
+        "pregunta": {
+         "c": "c-duelo",
+         "q": "¿Con qué frase se resume el duelo de toda elección?",
+         "o": [
+          "*«Elegir es renunciar»",
+          "«Elegir es acertar»",
+          "«Elegir es obedecer»"
+         ],
+         "x": "Por eso la elección es un proceso."
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "encuentros": [
+    {
+     "id": "vu-q1",
+     "ty": "pregunta",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "k": "c-desafiliacion",
+     "q": "¿Cómo llama Castel a quedar por fuera del sistema, con desocupación y ruptura del lazo social?",
+     "o": [
+      "*Desafiliación",
+      "Discurso meritocrático",
+      "Moratoria social",
+      "Diferencia desigualada"
+     ],
+     "x": "Desafiliación."
+    },
+    {
+     "id": "vu-q2",
+     "ty": "pregunta",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "k": "tercera_generacion",
+     "q": "¿Cómo llama Suárez a los jóvenes que no vieron a sus padres trabajar de forma estable?",
+     "o": [
+      "*Tercera generación de desempleados",
+      "Desorientados crónicos",
+      "Sujeto de derechos",
+      "Los impensables"
+     ],
+     "x": "La tercera generación de desempleados."
+    },
+    {
+     "id": "vu-q3",
+     "ty": "pregunta",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "k": "moratoria_social",
+     "q": "¿Qué les falta a estos jóvenes, que la adolescencia supone?",
+     "o": [
+      "*Moratoria social",
+      "Furor sanandi",
+      "Estrategias de ligadura",
+      "Heteronorma"
+     ],
+     "x": "La moratoria social."
+    },
+    {
+     "id": "vu-q4",
+     "ty": "pregunta",
+     "c": "c-meritocratico",
+     "p": 10,
+     "k": "c-meritocratico",
+     "q": "¿Qué discurso convierte los derechos no cumplidos de estos jóvenes en fracasos personales?",
+     "o": [
+      "*Discurso meritocrático",
+      "Discurso del déficit",
+      "Lógica de la diferencia",
+      "Desafiliación"
+     ],
+     "x": "El discurso meritocrático."
+    },
+    {
+     "id": "vu-q5",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "k": "c-fraterna",
+     "q": "¿Desde qué posición, hecha de confianza, responsabilidad y afecto, trabaja el orientador en el Envión?",
+     "o": [
+      "*Posición fraterna",
+      "Posición subjetiva",
+      "Instancia crítica",
+      "Apuesta por el sujeto"
+     ],
+     "x": "Posición fraterna (Duschatzky)."
+    },
+    {
+     "id": "vu-q6",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "k": "ligadura",
+     "q": "¿Qué estrategias arma el orientador desde la posición fraterna?",
+     "o": [
+      "*Estrategias de ligadura",
+      "Cortes simbólicos",
+      "Furor sanandi",
+      "Moratoria social"
+     ],
+     "x": "Estrategias de ligadura."
+    },
+    {
+     "id": "vu-q7",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "k": "furor",
+     "q": "¿En qué no debe caer el orientador, que tiene que saber esperar?",
+     "o": [
+      "*Furor sanandi",
+      "Posición fraterna",
+      "Desafiliación",
+      "Heteronorma"
+     ],
+     "x": "En el furor sanandi."
+    },
+    {
+     "id": "vu-q8",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "k": "sujeto_derechos",
+     "q": "En el Envión, ¿como qué hay que reconocer al joven, y no como beneficiario pasivo de un plan?",
+     "o": [
+      "*Sujeto de derechos",
+      "Objeto a cuidar",
+      "Tercera generación de desempleados",
+      "Sujeto deseante"
+     ],
+     "x": "Como sujeto de derechos."
+    },
+    {
+     "id": "vu-q9",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "k": "envion",
+     "q": "¿Cómo se llama el programa de inclusión para jóvenes en contextos de vulnerabilidad donde trabaja Suárez?",
+     "o": [
+      "*Programa Envión",
+      "Mocha Celis",
+      "JOVUN",
+      "DOV de la UBA"
+     ],
+     "x": "El Programa Envión."
+    },
+    {
+     "id": "vu-q10",
+     "ty": "pregunta",
+     "c": "c-diferencia",
+     "p": 10,
+     "k": "c-diferencia",
+     "q": "¿Qué lógica, binaria, atributiva y jerárquica, ubica al diferente como inferior, peligroso o enfermo?",
+     "o": [
+      "*Lógica de la diferencia",
+      "Lógica de la multiplicidad",
+      "Heteronorma",
+      "Discurso meritocrático"
+     ],
+     "x": "La lógica de la diferencia."
+    },
+    {
+     "id": "vu-q11",
+     "ty": "pregunta",
+     "c": "c-diferencia",
+     "p": 10,
+     "k": "desigualada",
+     "q": "¿Qué produce la lógica de la diferencia, según Ana María Fernández?",
+     "o": [
+      "*Diferencia desigualada",
+      "Identidades selladas",
+      "Desafiliación",
+      "Los impensables"
+     ],
+     "x": "Una «diferencia desigualada»."
+    },
+    {
+     "id": "vu-q12",
+     "ty": "pregunta",
+     "c": "c-diferencia",
+     "p": 10,
+     "k": "heteronorma",
+     "q": "¿Desde dónde, solamente, se sostiene la relación lineal entre sexo, género y elección de objeto?",
+     "o": [
+      "*Heteronorma",
+      "Lógica de la multiplicidad",
+      "Ley de Identidad de Género",
+      "Moratoria social"
+     ],
+     "x": "Desde la heteronorma."
+    },
+    {
+     "id": "vu-q13",
+     "ty": "pregunta",
+     "c": "c-multiplicidad",
+     "p": 10,
+     "k": "c-multiplicidad",
+     "q": "¿Qué lógica propone Gullco, que piensa lo diverso como abundancia de formas de ser?",
+     "o": [
+      "*Lógica de la multiplicidad",
+      "Lógica de la diferencia",
+      "Paradigma de la complejidad",
+      "Posición fraterna"
+     ],
+     "x": "La lógica de la multiplicidad."
+    },
+    {
+     "id": "vu-q14",
+     "ty": "pregunta",
+     "c": "c-multiplicidad",
+     "p": 11,
+     "k": "mocha",
+     "q": "¿Cómo se llama el Bachillerato Popular Trans donde se hizo el proceso de OV?",
+     "o": [
+      "*Mocha Celis",
+      "Programa Envión",
+      "JOVUN",
+      "APORA"
+     ],
+     "x": "El «Mocha Celis»."
+    },
+    {
+     "id": "vu-q15",
+     "ty": "pregunta",
+     "c": "c-multiplicidad",
+     "p": 10,
+     "k": "ley_genero",
+     "q": "¿Qué ley reconoce la identidad de género tal como cada persona la siente, sin exigir diagnósticos ni cirugías?",
+     "o": [
+      "*Ley de Identidad de Género",
+      "Heteronorma",
+      "Lógica de la diferencia",
+      "Programa Envión"
+     ],
+     "x": "La Ley de Identidad de Género."
+    },
+    {
+     "id": "vu-q16",
+     "ty": "pregunta",
+     "c": "c-impensables",
+     "p": 11,
+     "k": "c-impensables",
+     "q": "¿Cómo llama Gullco a aquello que a una persona ni se le ocurre, como consultar por su propio futuro?",
+     "o": [
+      "*Los impensables",
+      "Diferencia desigualada",
+      "Identidades selladas",
+      "Desafiliación"
+     ],
+     "x": "Los impensables."
+    },
+    {
+     "id": "vu-o1",
+     "ty": "pregunta",
+     "c": "c-fraterna",
+     "p": 10,
+     "q": "En el Envión, ¿qué puede ser «elegir»?",
+     "o": [
+      "*Volver a la escuela, armar un currículum o animarse a un estudio superior",
+      "Rendir un test de aptitudes y recibir el informe con la carrera indicada",
+      "Aceptar el trabajo del entorno, aunque sea precario, y no pensar en otro"
+     ],
+     "x": "Se trata de abrir caminos que el joven creía vedados."
+    },
+    {
+     "id": "vu-o2",
+     "ty": "pregunta",
+     "c": "c-impensables",
+     "p": 11,
+     "q": "En el Mocha Celis, ¿quién elige?",
+     "o": [
+      "*El sujeto: ningún test lo hace en su lugar",
+      "El orientador, con los tests",
+      "La institución"
+     ],
+     "x": "Quien elige es el sujeto."
+    },
+    {
+     "id": "vu-a1",
+     "ty": "afirmacion",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "s": [
+      "=Para Suárez, los jóvenes más vulnerables",
+      "son la tercera generación de desempleados",
+      "y viven la escuela como un lugar ajeno."
+     ],
+     "x": "No vieron a sus padres trabajar de forma estable."
+    },
+    {
+     "id": "vu-a2",
+     "ty": "afirmacion",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "tipo": "dato",
+     "s": [
+      "=Los jóvenes desafiliados, según Suárez,",
+      "quedan por fuera del sistema",
+      "*y disponen de una larga moratoria social."
+     ],
+     "fix": "Quedan sin la moratoria social que supone la adolescencia.",
+     "x": "Y sin poder imaginarse en un trabajo distinto del de su entorno."
+    },
+    {
+     "id": "vu-a3",
+     "ty": "afirmacion",
+     "c": "c-meritocratico",
+     "p": 10,
+     "tipo": "concepto",
+     "s": [
+      "=El discurso que convierte los derechos no cumplidos de estos jóvenes en fracasos personales",
+      "*es el discurso del déficit."
+     ],
+     "fix": "Es el discurso meritocrático (Suárez); el del déficit es el del saber médico-psiquiátrico (Rocha).",
+     "x": "Discurso meritocrático."
+    },
+    {
+     "id": "vu-a4",
+     "ty": "afirmacion",
+     "c": "c-fraterna",
+     "p": 10,
+     "s": [
+      "=En el Envión, el orientador",
+      "arma estrategias de ligadura desde una posición fraterna",
+      "y tiene que saber esperar."
+     ],
+     "x": "Sin caer en el furor sanandi."
+    },
+    {
+     "id": "vu-a5",
+     "ty": "afirmacion",
+     "c": "c-fraterna",
+     "p": 10,
+     "tipo": "dato",
+     "s": [
+      "=En el Envión, orientar",
+      "*empieza por elegir una carrera",
+      "y busca abrir caminos que el joven creía vedados."
+     ],
+     "fix": "No empieza por elegir una carrera: empieza por reconocer al joven como sujeto de derechos.",
+     "x": "Y no como beneficiario pasivo de un plan."
+    },
+    {
+     "id": "vu-a6",
+     "ty": "afirmacion",
+     "c": "c-diferencia",
+     "p": 10,
+     "s": [
+      "=La lógica de la diferencia",
+      "es binaria, atributiva y jerárquica",
+      "y ubica al diferente como inferior, peligroso o enfermo."
+     ],
+     "x": "Produce una «diferencia desigualada»."
+    },
+    {
+     "id": "vu-a7",
+     "ty": "afirmacion",
+     "c": "c-multiplicidad",
+     "p": 10,
+     "tipo": "concepto",
+     "nivel": 2,
+     "s": [
+      "=La lógica que piensa lo diverso como abundancia de formas de ser y no como patología",
+      "*es la lógica de la diferencia."
+     ],
+     "fix": "Es la lógica de la multiplicidad, la que propone Gullco.",
+     "x": "La de la diferencia ubica al diferente como inferior."
+    },
+    {
+     "id": "vu-a8",
+     "ty": "afirmacion",
+     "c": "c-multiplicidad",
+     "p": 10,
+     "s": [
+      "=La lógica que piensa lo diverso como abundancia de formas de ser",
+      "es la lógica de la multiplicidad."
+     ],
+     "x": "Gullco."
+    },
+    {
+     "id": "vu-a9",
+     "ty": "afirmacion",
+     "c": "c-impensables",
+     "p": 11,
+     "tipo": "dato",
+     "s": [
+      "=Para Gullco, en un proceso de OV",
+      "*es el test el que termina eligiendo",
+      "y la práctica puede esconder prejuicios sobre las trayectorias posibles."
+     ],
+     "fix": "Quien elige es el sujeto, y ningún test lo hace en su lugar.",
+     "x": "Hay que repreguntar por los sentidos."
+    },
+    {
+     "id": "vu-a10",
+     "ty": "afirmacion",
+     "c": "c-impensables",
+     "p": 11,
+     "s": [
+      "=Para Gullco, la tarea del orientador",
+      "es repreguntar por los sentidos",
+      "y deconstruir lo que parece inevitable."
+     ],
+     "x": "El futuro puede estar entre los impensables de una persona."
+    },
+    {
+     "id": "vu-f1",
+     "ty": "formulario",
+     "c": "c-multiplicidad",
+     "p": 10,
+     "titulo": "Dos lógicas",
+     "text": "La {0} ubica al diferente como inferior, peligroso o enfermo; la {1} piensa lo diverso como abundancia de formas de ser.",
+     "b": [
+      [
+       "*Lógica de la diferencia",
+       "Lógica de la multiplicidad",
+       "Posición fraterna"
+      ],
+      [
+       "*Lógica de la multiplicidad",
+       "Lógica de la diferencia",
+       "Heteronorma"
+      ]
+     ],
+     "k": [
+      "c-diferencia",
+      "c-multiplicidad"
+     ],
+     "x": "De la lógica de la diferencia a la de la multiplicidad."
+    },
+    {
+     "id": "vu-f2",
+     "ty": "formulario",
+     "c": "c-fraterna",
+     "p": 10,
+     "titulo": "El orientador en el Envión",
+     "text": "Reconoce al joven como {0}, arma {1} y sabe esperar, sin caer en el {2}.",
+     "b": [
+      [
+       "*Sujeto de derechos",
+       "Objeto a cuidar",
+       "Beneficiario"
+      ],
+      [
+       "*Estrategias de ligadura",
+       "Cortes simbólicos",
+       "Veredictos"
+      ],
+      [
+       "*Furor sanandi",
+       "Discurso meritocrático",
+       "Vacío formal"
+      ]
+     ],
+     "k": [
+      "sujeto_derechos",
+      "ligadura",
+      "furor"
+     ],
+     "x": "Sujeto de derechos, estrategias de ligadura, sin furor sanandi."
+    },
+    {
+     "id": "vu-c1",
+     "ty": "caso",
+     "p": 10,
+     "titulo": "Un pibe del barrio",
+     "text": "Tiene 19 años y dejó la escuela. Dice: «Si no llegué a nada es porque no me esforcé; acá el que quiere, puede». En su casa nadie tuvo nunca un trabajo en blanco.",
+     "q": "¿Qué discurso carga?",
+     "puerta": "c-meritocratico",
+     "puertas": [
+      "c-meritocratico",
+      "c-impensables",
+      "c-multiplicidad"
+     ],
+     "x": "Discurso meritocrático: convierte sus derechos no cumplidos en un fracaso personal."
+    },
+    {
+     "id": "vu-c2",
+     "ty": "caso",
+     "p": 11,
+     "titulo": "Una alumna del bachillerato",
+     "text": "En un taller le preguntan qué le gustaría estudiar. Se ríe: «Nunca lo pensé. Para nosotras eso no existía».",
+     "q": "¿Dónde estaba su futuro?",
+     "puerta": "c-impensables",
+     "puertas": [
+      "c-impensables",
+      "c-meritocratico",
+      "c-fraterna"
+     ],
+     "x": "Entre sus impensables: la tarea es repreguntar y deconstruir lo que parece inevitable."
+    },
+    {
+     "id": "vu-p1",
+     "ty": "papeles",
+     "c": "c-diferencia",
+     "p": 10,
+     "tipo": "dato",
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autora",
+        "Gullco"
+       ],
+       [
+        "Concepto",
+        "Lógica de la diferencia"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Cómo es",
+        "Binaria, atributiva y jerárquica"
+       ],
+       [
+        "Al diferente",
+        "*Lo piensa como una forma más de ser"
+       ]
+      ]
+     },
+     "fix": "Lo ubica como inferior, peligroso o enfermo: una «diferencia desigualada».",
+     "x": "Pensarlo como una forma más de ser es la lógica de la multiplicidad."
+    },
+    {
+     "id": "vu-p2",
+     "ty": "papeles",
+     "c": "c-fraterna",
+     "p": 10,
+     "a": {
+      "titulo": "Ficha de referencia",
+      "fijo": true,
+      "campos": [
+       [
+        "Autora",
+        "Suárez"
+       ],
+       [
+        "Concepto",
+        "Posición fraterna"
+       ]
+      ]
+     },
+     "b": {
+      "titulo": "Rasgos declarados",
+      "campos": [
+       [
+        "Está hecha de",
+        "Confianza, responsabilidad y afecto"
+       ],
+       [
+        "Sirve para",
+        "Armar estrategias de ligadura"
+       ]
+      ]
+     },
+     "x": "Duschatzky."
+    },
+    {
+     "id": "vu-r1",
+     "ty": "pregunta",
+     "c": "c-multiplicidad",
+     "p": 11,
+     "reserva": true,
+     "q": "¿Qué discute la existencia misma del Mocha Celis?",
+     "o": [
+      "*Que el único destino de las personas trans esté por fuera del saber y del reconocimiento social",
+      "Que haga falta una ley para reconocer la identidad de género de cada persona",
+      "Que la orientación vocacional tenga algo para ofrecerles a las personas trans"
+     ],
+     "x": "Entre el 40 y el 50 % de quienes egresan son personas trans con inserción universitaria."
+    },
+    {
+     "id": "vu-r2",
+     "ty": "afirmacion",
+     "c": "c-desafiliacion",
+     "p": 10,
+     "tipo": "firma",
+     "reserva": true,
+     "s": [
+      "=La noción de desafiliación que toma Suárez",
+      "*es de Bourdieu."
+     ],
+     "fix": "Es de Castel.",
+     "x": "Castel: desafiliación y «metamorfosis de la cuestión social»."
+    }
+   ]
   }
+ ],
+ "glosario": {
+  "campo_intervencion": {
+   "w": "Campo de intervención",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Lo que es la OVO para Cibeira: un campo especializado de intervención cuyo objetivo es generar las mejores condiciones para realizar una elección."
+  },
+  "mejores_condiciones": {
+   "w": "Mejores condiciones para elegir",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Lo que la OVO busca generar: no elige por el otro, sino que facilita el despliegue subjetivo."
+  },
+  "humanizacion": {
+   "w": "Ética de la humanización",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Desde ella la OVO delimita sus tareas, a la vez que toma la demanda social."
+  },
+  "nivel_subjetivo": {
+   "w": "Nivel subjetivo",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Uno de los dos niveles de la clínica de la OVO: deseos, expectativas e intereses."
+  },
+  "nivel_informacion": {
+   "w": "Nivel de la información",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Uno de los dos niveles de la clínica de la OVO: oferta y demanda del sistema educativo y del mundo laboral."
+  },
+  "sistema_educativo": {
+   "w": "Sistema educativo",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Uno de los tres campos que atraviesan la OVO, junto con el sujeto y el mundo del trabajo."
+  },
+  "mundo_trabajo": {
+   "w": "Mundo del trabajo",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Uno de los tres campos que atraviesan la OVO. La globalización y el neocapitalismo instalaron en él el desempleo estructural."
+  },
+  "insercion": {
+   "w": "Inserción en lo social",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "La elección es «el punto crucial de inserción en lo social», porque la OV está en el cruce del sujeto, la escuela y el trabajo."
+  },
+  "reordenamiento": {
+   "w": "Reordenamiento narcisista",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "El momento en que elige el adolescente: oscila entre omnipotencia e impotencia y puede imaginar el futuro, pero no pensarlo midiendo riesgos."
+  },
+  "duelo_autoridad": {
+   "w": "Duelo por la autoridad de los padres",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "Se complica cuando los padres están debilitados por el desempleo o la pobreza."
+  },
+  "ley_simbolica": {
+   "w": "Ley simbólica",
+   "a": "Cibeira",
+   "p": 2,
+   "d": "La que anuda el deseo a la ley social. La escuela media no la sostiene: es la crisis de transmisión."
+  },
+  "contrato": {
+   "w": "Contrato narcisista",
+   "a": "Aulagnier",
+   "p": 2,
+   "d": "Se revisa en la adolescencia."
+  },
+  "fragmentacion": {
+   "w": "Paradigma de la fragmentación",
+   "a": "Morin",
+   "p": 3,
+   "d": "Dividir el todo y superespecializar. Morin le opone el paradigma de la complejidad."
+  },
+  "incertidumbre": {
+   "w": "Principio de incertidumbre",
+   "a": "Prigogine",
+   "p": 3,
+   "d": "Los sistemas complejos siguen rumbos imprevisibles."
+  },
+  "identificaciones": {
+   "w": "Identificaciones",
+   "a": "Cibeira",
+   "p": 3,
+   "d": "El sujeto cambia el lugar que le fue asignado dejando caer unas identificaciones para asumir otras."
+  },
+  "orientacion_proceso": {
+   "w": "Orientación proceso",
+   "a": "López Bonelli",
+   "p": 3,
+   "d": "La orientación centrada en la elaboración de la identidad vocacional. Reemplaza, en todo el mundo, a la orientación examen."
+  },
+  "mito_razas": {
+   "w": "Mito de las razas",
+   "a": "Platón",
+   "p": 3,
+   "d": "Antecedente de la orientación: oro, plata, bronce y hierro según la función social de cada uno."
+  },
+  "examen_ingenios": {
+   "w": "Examen de ingenios",
+   "a": "Huarte de San Juan",
+   "p": 3,
+   "d": "Obra que López Bonelli toma como antecedente de la orientación."
+  },
+  "diferencias": {
+   "w": "Psicología de las diferencias individuales",
+   "a": "López Bonelli",
+   "p": 3,
+   "d": "La base del período psicotécnico y de la modalidad actuarial: afán de objetividad y medición."
+  },
+  "perfiles": {
+   "w": "Perfiles profesiográficos",
+   "a": "López Bonelli",
+   "p": 3,
+   "d": "Instrumento del segundo período de Germain, junto con los inventarios de personalidad."
+  },
+  "aqui_ahora": {
+   "w": "Aquí y ahora",
+   "a": "López Bonelli",
+   "p": 3,
+   "d": "Donde trabaja el método clínico en el período dinámico."
+  },
+  "dinamica_grupal": {
+   "w": "Dinámica grupal",
+   "a": "López Bonelli",
+   "p": 3,
+   "d": "Instrumento del período sociológico, junto con la orientación a grupos."
+  },
+  "puntaje": {
+   "w": "Puntaje",
+   "a": "Bohoslavsky",
+   "p": 3,
+   "d": "El centro de la modalidad actuarial: medir aptitudes, intereses y rasgos."
+  },
+  "esclarecimiento": {
+   "w": "Esclarecimiento",
+   "a": "Bohoslavsky",
+   "p": 3,
+   "d": "El centro de la modalidad clínica, a través de la entrevista."
+  },
+  "dov": {
+   "w": "DOV de la UBA",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Departamento de Orientación Vocacional de la UBA: ahí nace la modalidad clínica en los años sesenta. Bohoslavsky integraba ese equipo."
+  },
+  "jovun": {
+   "w": "JOVUN",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Red de servicios de OV de las universidades nacionales."
+  },
+  "evolutivo": {
+   "w": "Enfoque evolutivo",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "La elección es un proceso continuo que empieza en la infancia y sigue en una orientación permanente."
+  },
+  "psicodinamico": {
+   "w": "Enfoque psicodinámico",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Explica la conducta por motivos conscientes e inconscientes."
+  },
+  "psicosocial": {
+   "w": "Enfoque interactivo y psicosocial",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "La relación individuo-medio forma la identidad y las imágenes profesionales."
+  },
+  "hipotesis_proyectiva": {
+   "w": "Hipótesis proyectiva",
+   "a": "Rapaport",
+   "p": 4,
+   "d": "Cada uno lleva a la prueba su mundo propio. Desde ella usa los tests López Bonelli."
+  },
+  "estrategia": {
+   "w": "Estrategia",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "El para qué."
+  },
+  "tactica": {
+   "w": "Táctica",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Las reglas concretas."
+  },
+  "tecnica": {
+   "w": "Técnica",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Los procedimientos."
+  },
+  "direccional": {
+   "w": "Proceso direccional",
+   "a": "López Bonelli",
+   "p": 4,
+   "d": "Lo que es elegir: un proceso que puede acelerarse, detenerse o prolongarse, dirigido al logro de una identidad vocacional-ocupacional."
+  },
+  "toma_decision": {
+   "w": "Toma de decisión",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "El acto en que culmina el proceso de elegir, en un momento y lugar. Implica renunciar a todo lo que no se elige."
+  },
+  "principio_placer": {
+   "w": "Principio de placer",
+   "a": "Ginzberg",
+   "p": 5,
+   "d": "Rige en el período de las elecciones fantaseadas (6 a 11 años)."
+  },
+  "moratoria": {
+   "w": "Moratoria",
+   "a": "Erikson",
+   "p": 5,
+   "d": "El tiempo de espera de la adolescencia; se asocia al período tentativo."
+  },
+  "subetapas": {
+   "w": "Exploración, cristalización y especificación",
+   "a": "Ginzberg",
+   "p": 5,
+   "d": "Las tres subetapas del período realista."
+  },
+  "ruptura_mutacion": {
+   "w": "Ruptura y mutación",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "Lo que es la crisis adolescente: ruptura (pérdida y duelo) y mutación (reorganización)."
+  },
+  "varias_carreras": {
+   "w": "Fantasía de hacer varias carreras",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "Aparece porque en lo vocacional se duela todo lo que no se elige, incluida la omnipotencia."
+  },
+  "sentimientos_identidad": {
+   "w": "Sentimientos de identidad",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "Unidad, coherencia, continuidad y mismidad."
+  },
+  "mismidad": {
+   "w": "Mismidad",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "Sentimiento de identidad: reconocerse y ser reconocido."
+  },
+  "agresor": {
+   "w": "Identificación con el agresor",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "Lo que es la identidad negativa."
+  },
+  "desorientados": {
+   "w": "Desorientados crónicos",
+   "a": "López Bonelli",
+   "p": 5,
+   "d": "No pueden pasar a una actitud realista y necesitan tratamiento. Tercera patología de la identidad vocacional."
+  },
+  "espontaneo": {
+   "w": "Proceso espontáneo",
+   "a": "López Bonelli",
+   "p": 6,
+   "d": "La elección que se da por identificaciones con figuras del entorno. La complejidad social lo dificulta."
+  },
+  "especialista_vinculo": {
+   "w": "Especialista en el vínculo",
+   "a": "Bleger",
+   "p": 6,
+   "d": "Lo que es el psicólogo en el proceso sistemático de OV."
+  },
+  "psicohigienica": {
+   "w": "Tarea psicohigiénica",
+   "a": "López Bonelli",
+   "p": 6,
+   "d": "Lo que es la OV sistemática: si aparece patología, permite detectarla y derivar."
+  },
+  "vocatio": {
+   "w": "Vocatio",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "El llamado que viene de afuera."
+  },
+  "vocare": {
+   "w": "Vocare",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "El llamado interno."
+  },
+  "busqueda": {
+   "w": "Búsqueda",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "Como llamado innato hacia una única actividad la vocación no existe; como búsqueda, todos podemos tenerla."
+  },
+  "ser_siendo": {
+   "w": "Ser siendo",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "La vocación «no es, es un ser siendo»: construcción, deconstrucción y reconstrucción de la subjetividad ligada al hacer."
+  },
+  "libertad": {
+   "w": "Ejercicio de la libertad",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "Como resume la cátedra la vocación entendida como un «ser siendo»."
+  },
+  "mercado_academico": {
+   "w": "Mercado académico",
+   "a": "Rascovan",
+   "p": 6,
+   "d": "La oferta de estudios, que casi se duplicó."
+  },
+  "primer_orden": {
+   "w": "Objetividad de primer orden",
+   "a": "Bourdieu",
+   "p": 7,
+   "d": "El contexto organiza el trabajo en cada época: es la perspectiva social de lo vocacional."
+  },
+  "dialectica_deseo": {
+   "w": "Dialéctica del deseo",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "A ella se liga lo vocacional en su perspectiva subjetiva: «no hay un objeto necesario para un sujeto»."
+  },
+  "caja_herramientas": {
+   "w": "Caja de herramientas",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "Los saberes que exige abordar lo vocacional, junto con una epistemología crítica."
+  },
+  "escenografia": {
+   "w": "Contexto como escenografía",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "Como tratan el contexto la psicotécnica y la clínica, en lugar de «un contexto que se hace texto»."
+  },
+  "salud_mental": {
+   "w": "Salud Mental Comunitaria",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "Donde el paradigma crítico ubica a lo vocacional."
+  },
+  "tres_categorias": {
+   "w": "Subjetividad, educación y trabajo",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "Las tres categorías con que el paradigma crítico define lo vocacional."
+  },
+  "sociedad_salarial": {
+   "w": "Sociedad salarial",
+   "a": "Castel",
+   "p": 7,
+   "d": "La que organizaba la vida alrededor del trabajo; su derrumbe es la «metamorfosis de la cuestión social»."
+  },
+  "sentido_estricto": {
+   "w": "Sentido estricto",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "La OV en sentido estricto: facilita la elección de objetos vocacionales."
+  },
+  "sentido_amplio": {
+   "w": "Sentido amplio",
+   "a": "Rascovan",
+   "p": 7,
+   "d": "La OV en sentido amplio: ayuda a cada sujeto a reconocer su posición deseante para proyectarse."
+  },
+  "huellas": {
+   "w": "Huellas",
+   "a": "Rocha",
+   "p": 8,
+   "d": "Inscripciones psíquicas que deja la discapacidad, que no causa al sujeto: pueden aparecer como síntomas o rasgos de carácter."
+  },
+  "intermediacion": {
+   "w": "Agente de intermediación simbólica",
+   "a": "Rocha",
+   "p": 8,
+   "d": "La madre. Si no habilita la metáfora paterna, el niño queda en un lugar «de puro real»."
+  },
+  "puro_real": {
+   "w": "Puro real",
+   "a": "Rocha",
+   "p": 8,
+   "d": "El lugar en que queda el niño si la madre no habilita la metáfora paterna."
+  },
+  "despatologizar": {
+   "w": "Despatologizar",
+   "a": "Rocha",
+   "p": 8,
+   "d": "Lo que el orientador debe hacer con las historias marcadas por veredictos: «reconstruir, visualizar y despatologizar»."
+  },
+  "objeto_deseo": {
+   "w": "Objeto de deseo",
+   "a": "Rocha",
+   "p": 8,
+   "d": "Como puede advenir el sujeto si la madre cede algo de sí; lo contrario de quedar como objeto a cuidar."
+  },
+  "proyecto_identificatorio": {
+   "w": "Proyecto identificatorio",
+   "a": "Silberkasten",
+   "p": 8,
+   "d": "La dificultad para armarlo a futuro es el primero de los obstáculos para salir del Edipo, con el «No» como corsé del yo."
+  },
+  "adquirida": {
+   "w": "Discapacidad adquirida",
+   "a": "Rocha",
+   "p": 8,
+   "d": "En ella el duelo es del propio sujeto y se reactiva en momentos culturales (escolaridad, adolescencia, fin de la secundaria, ingreso al trabajo)."
+  },
+  "terapia_ocupacional": {
+   "w": "Terapia Ocupacional",
+   "a": "Rocha",
+   "p": 8,
+   "d": "Trabaja en el eje rehabilitativo; la OV, en cambio, apunta al desarrollo del ser mediante la producción de subjetividad."
+  },
+  "sobreproteccion": {
+   "w": "Sobreprotección",
+   "a": "Rocha",
+   "p": 8,
+   "d": "Pesa en el pasaje a la adultez, junto con los imaginarios de infantilización, caridad y lástima."
+  },
+  "posicion_subjetiva": {
+   "w": "Posición subjetiva",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Cuando el joven la cambia, hay que prever resistencias de la familia."
+  },
+  "ser_adulto": {
+   "w": "Ser adulto",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Lo que el proceso busca construir sobre las posibilidades reales (punto 3)."
+  },
+  "elaboracion": {
+   "w": "Elaboración psíquica",
+   "a": "Rocha",
+   "p": 9,
+   "d": "El proceso al que apuesta la OV con compromiso intelectual."
+  },
+  "causalidad": {
+   "w": "Causalidad psíquica y social",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Lo que prioriza la OV con compromiso intelectual, en lugar de lo diagnóstico y lo orgánico."
+  },
+  "vector_futuro": {
+   "w": "Vector futuro",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Lo que se posterga cuando el déficit hace que prevalezca lo actual."
+  },
+  "chance": {
+   "w": "Chance histórica",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Lo que dan los cortes simbólicos: la oportunidad de subvertir posiciones cristalizadas."
+  },
+  "desmantelamiento": {
+   "w": "Desmantelamiento de la discapacidad",
+   "a": "Rocha",
+   "p": 9,
+   "d": "A lo que apunta primero el orientador, a través del grupo, antes de construir algo desde el propio deseo."
+  },
+  "selladas": {
+   "w": "Identidades selladas",
+   "a": "Rocha",
+   "p": 9,
+   "d": "Las que la sociedad le otorga al colectivo de la discapacidad, como la del «desocupado»."
+  },
+  "tercera_generacion": {
+   "w": "Tercera generación de desempleados",
+   "a": "Suárez",
+   "p": 10,
+   "d": "Los jóvenes más vulnerables: no vieron a sus padres trabajar de forma estable."
+  },
+  "moratoria_social": {
+   "w": "Moratoria social",
+   "a": "Suárez",
+   "p": 10,
+   "d": "La que supone la adolescencia y de la que quedan afuera los jóvenes desafiliados."
+  },
+  "envion": {
+   "w": "Programa Envión",
+   "a": "Suárez",
+   "p": 10,
+   "d": "Programa de inclusión para jóvenes en contextos de vulnerabilidad."
+  },
+  "sujeto_derechos": {
+   "w": "Sujeto de derechos",
+   "a": "Suárez",
+   "p": 10,
+   "d": "Como hay que reconocer al joven, y no como beneficiario pasivo de un plan."
+  },
+  "ligadura": {
+   "w": "Estrategias de ligadura",
+   "a": "Suárez",
+   "p": 10,
+   "d": "Las que arma el orientador desde una posición fraterna (Duschatzky)."
+  },
+  "furor": {
+   "w": "Furor sanandi",
+   "a": "Suárez",
+   "p": 10,
+   "d": "En lo que no debe caer el orientador: tiene que dejarse interpelar y saber esperar."
+  },
+  "heteronorma": {
+   "w": "Heteronorma",
+   "a": "Gullco",
+   "p": 10,
+   "d": "Solo desde ella se sostiene la relación lineal entre sexo, género y elección de objeto."
+  },
+  "ley_genero": {
+   "w": "Ley de Identidad de Género",
+   "a": "Gullco",
+   "p": 10,
+   "d": "Reconoce la identidad de género tal como cada persona la siente, sin exigir diagnósticos ni cirugías."
+  },
+  "desigualada": {
+   "w": "Diferencia desigualada",
+   "a": "Ana María Fernández",
+   "p": 10,
+   "d": "Lo que produce la lógica de la diferencia: ubica al diferente como inferior, peligroso o enfermo."
+  },
+  "mocha": {
+   "w": "Mocha Celis",
+   "a": "Gullco",
+   "p": 11,
+   "d": "Bachillerato Popular Trans donde se hizo el proceso de OV, con talleres y entrevistas individuales."
+  }
+ },
+ "pares": [
+  [
+   "c-complejidad",
+   "c-azar",
+   "la complejidad es el paradigma (ver la multidimensionalidad de lo real); lo azaroso es lo que ese paradigma pide tener en cuenta en una elección"
+  ],
+  [
+   "c-transmision",
+   "c-desempleo",
+   "la crisis de transmisión es de la escuela (no sostiene la ley simbólica); el desempleo estructural es del mundo del trabajo"
+  ],
+  [
+   "c-niveles",
+   "c-campos",
+   "los niveles son dos y son de la clínica (lo subjetivo y la información); los campos son tres y es donde se ubica la OV (sujeto, escuela y trabajo)"
+  ],
+  [
+   "c-actuarial",
+   "c-clinica",
+   "la actuarial se parapeta en los puntajes («cuánto puntaje tiene y qué elige») y aconseja; la clínica, en la pregunta por «quién es y cómo elige», y no aconseja"
+  ],
+  [
+   "c-dinamico",
+   "c-sociologico",
+   "el dinámico atiende a las motivaciones conscientes e inconscientes (proyectivas y entrevista); el sociológico suma los condicionamientos socioeconómicos y culturales (dinámica grupal)"
+  ],
+  [
+   "c-psicotecnico",
+   "c-historia",
+   "el psicotécnico mide (tests, estadística); el de la historia personal estudia la personalidad (inventarios, perfiles profesiográficos)"
+  ],
+  [
+   "c-metodo",
+   "c-clinica",
+   "el método clínico es la estrategia particularizante de López Bonelli; la modalidad clínica es una de las dos del esquema de Bohoslavsky"
+  ],
+  [
+   "c-negativa",
+   "c-seudo",
+   "en la identidad negativa se elige lo contrario de lo que la familia espera (fracasar como protesta); en la seudoidentidad, lo que otros valoran (una máscara)"
+  ],
+  [
+   "c-tentativo",
+   "c-realista",
+   "en el tentativo se reconocen intereses pero cuesta imaginarse a futuro; en el realista hay conciencia de la necesidad de decidir"
+  ],
+  [
+   "c-psicotecnico",
+   "c-fantaseadas",
+   "los períodos de Germain son de la historia de la OV (psicotécnico, historia personal, dinámico, sociológico); los de Ginzberg, de la elección de cada persona (fantaseadas, tentativo, realista)"
+  ],
+  [
+   "c-eleccion",
+   "c-sistematica",
+   "la elección como proceso es lo que hace quien elige; la OV sistemática es el proceso de consulta con un profesional"
+  ],
+  [
+   "c-construida",
+   "c-horizonte",
+   "«construir» la vocación todavía supone que es una verdad a la que se llega; el horizonte moviliza aunque nunca se alcance"
+  ],
+  [
+   "c-campo",
+   "c-campos",
+   "los tres campos (Cibeira) son el sujeto, la escuela y el trabajo, donde se ubica la OV; «lo vocacional como campo» (Rascovan) es un cruce de variables irreductible a una disciplina"
+  ],
+  [
+   "c-critico",
+   "c-complejidad",
+   "el paradigma de la complejidad (Morin, en Cibeira) pide ver la multidimensionalidad de lo real; el paradigma crítico (Rascovan) articula lo singular con lo colectivo"
+  ],
+  [
+   "c-procesoacto",
+   "c-eleccion",
+   "los dos dicen que elegir es un proceso; Rascovan subraya que además es un acto, y López Bonelli, que se dirige a una identidad vocacional"
+  ],
+  [
+   "c-libre",
+   "c-ironico",
+   "el mandato social irónico (Cibeira) es la exigencia de elegir libremente con opciones escasas; desmitificar la libre elección (Rascovan) es la tarea de la OV frente a eso"
+  ],
+  [
+   "c-aspectos",
+   "c-campos",
+   "los tres aspectos (Rascovan) son de cada elección: sujeto, oferta y contexto; los tres campos (Cibeira) son donde se ubica la OV: sujeto, escuela y trabajo"
+  ],
+  [
+   "c-objeto",
+   "c-deseante",
+   "objeto a cuidar es el lugar en que suele quedar (otros deciden por él); sujeto deseante es lo que es y lo que la OV busca que pueda ejercer"
+  ],
+  [
+   "c-inaugural",
+   "c-duelo",
+   "el duelo familiar inaugural (Rocha) es de la familia, por el hijo soñado; el duelo vocacional (López Bonelli) es de quien elige, por lo que deja"
+  ],
+  [
+   "c-vacio",
+   "c-tiempos",
+   "el vacío formal es la falta de un rito para el pasaje a la adultez; los múltiples tiempos, que no hay un único momento de la elección"
+  ],
+  [
+   "c-negativismo",
+   "c-negativa",
+   "el negativismo (Rocha) es el «no quiere, no puede», heredero de los obstáculos del Edipo; la identidad negativa (López Bonelli) es elegir lo contrario de lo que la familia espera"
+  ],
+  [
+   "c-pregfam",
+   "c-resistencias",
+   "la pregunta de la familia es «¿qué será de él cuando ya no estemos?»; las resistencias aparecen cuando el joven cambia de posición"
+  ],
+  [
+   "c-veredictos",
+   "c-deficit",
+   "los veredictos son lo que se le dijo a esa familia; el discurso del déficit es el saber médico-psiquiátrico que los produce"
+  ],
+  [
+   "c-cortes",
+   "c-instancia",
+   "la instancia crítica es lo que la OV es frente a los lugares cristalizados; los cortes simbólicos son lo que produce para subvertirlos"
+  ],
+  [
+   "c-diferencia",
+   "c-multiplicidad",
+   "la lógica de la diferencia jerarquiza (el diferente es inferior, peligroso o enfermo); la de la multiplicidad ve abundancia de formas de ser"
+  ],
+  [
+   "c-meritocratico",
+   "c-deficit",
+   "el discurso meritocrático (Suárez) culpa al joven de lo que es un derecho no cumplido; el discurso del déficit (Rocha) es el del saber médico-psiquiátrico sobre la discapacidad"
+  ],
+  [
+   "c-desafiliacion",
+   "c-metamorfosis",
+   "las dos son de Castel: la metamorfosis de la cuestión social es el derrumbe de la sociedad salarial; la desafiliación, quedar por fuera del lazo social"
+  ],
+  [
+   "c-fraterna",
+   "c-apuesta",
+   "la apuesta por el sujeto (Cibeira) es la posición ética general; la posición fraterna (Suárez) es cómo se trabaja con jóvenes desafiliados: confianza, responsabilidad y afecto"
+  ]
+ ],
+ "relaciones": [
+  [
+   "c-campos",
+   "c-ironico",
+   "en el cruce de los campos, al sujeto se le exige elegir libremente con opciones escasas"
+  ],
+  [
+   "c-complejidad",
+   "c-azar",
+   "si la elección expresa posibilidades y no certidumbres, lo azaroso cuenta"
+  ],
+  [
+   "c-desempleo",
+   "c-apuesta",
+   "frente a un sistema que excluye, la OV no puede ser neutral"
+  ],
+  [
+   "c-psicotecnico",
+   "c-actuarial",
+   "comparten la psicología de las diferencias individuales y la medición"
+  ],
+  [
+   "c-dinamico",
+   "c-clinica",
+   "comparten el método clínico y la entrevista"
+  ],
+  [
+   "c-exproc",
+   "c-clinica",
+   "el pasaje del examen al proceso es el de la actuarial a la clínica"
+  ],
+  [
+   "c-eleccion",
+   "c-idvoc",
+   "el proceso de elegir se dirige al logro de la identidad vocacional"
+  ],
+  [
+   "c-eleccion",
+   "c-duelo",
+   "elegir es renunciar a lo que no se elige"
+  ],
+  [
+   "c-idvoc",
+   "c-seudo",
+   "la seudoidentidad es una falla de la identidad vocacional"
+  ],
+  [
+   "c-sistematica",
+   "c-idvoc",
+   "la OV sistemática ayuda a elaborar la identidad vocacional"
+  ],
+  [
+   "c-vocatio",
+   "c-construida",
+   "Rascovan opone la vocación construida a la vocación oculta que se descubre"
+  ],
+  [
+   "c-construida",
+   "c-horizonte",
+   "el horizonte va un paso más allá de la construcción"
+  ],
+  [
+   "c-campo",
+   "c-transdisciplina",
+   "un campo irreductible a una disciplina pide transdisciplina"
+  ],
+  [
+   "c-critico",
+   "c-clinica",
+   "el paradigma crítico le reprocha a la clínica recortar el problema en lo individual"
+  ],
+  [
+   "c-metamorfosis",
+   "c-libre",
+   "con la sociedad salarial derrumbada, la libre elección es un mito"
+  ],
+  [
+   "c-trasvasante",
+   "c-objeto",
+   "si la madre no cede algo de sí, el sujeto queda como objeto a cuidar"
+  ],
+  [
+   "c-veredictos",
+   "c-empobrecimiento",
+   "un veredicto que se vuelve destino empobrece el futuro"
+  ],
+  [
+   "c-objeto",
+   "c-pregfam",
+   "cuando el sujeto es objeto a cuidar, la pregunta por su futuro la formula la familia"
+  ],
+  [
+   "c-compromiso",
+   "c-cortes",
+   "la OV con compromiso intelectual produce los cortes simbólicos"
+  ],
+  [
+   "c-deseante",
+   "c-apuesta",
+   "escuchar el deseo del sujeto y no el veredicto es apostar por el sujeto"
+  ],
+  [
+   "c-desafiliacion",
+   "c-meritocratico",
+   "a quien quedó afuera, el discurso meritocrático le dice que es su culpa"
+  ],
+  [
+   "c-diferencia",
+   "c-impensables",
+   "una diferencia desigualada vuelve impensable el propio futuro"
+  ],
+  [
+   "c-impensables",
+   "c-cortes",
+   "deconstruir lo que parece inevitable, como subvertir posiciones cristalizadas"
+  ]
+ ]
 });

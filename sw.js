@@ -1,5 +1,5 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-aduana-2.1.0';
+var CACHE = 'ovo-estudio-3.0.0';
 var CORE = [
   "./",
   "./index.html",
@@ -12,48 +12,22 @@ var CORE = [
   "./content/curso.js",
   "./content/tema.js",
   "./content/viajeros.js",
-  "./content/zona-u1.js",
-  "./content/zona-u4.js",
   "./content/zona1.js",
   "./content/zona2.js",
-  "./fonts/ibm-plex-serif-latin-400-italic.woff2",
-  "./fonts/ibm-plex-serif-latin-400-normal.woff2",
-  "./fonts/ibm-plex-serif-latin-600-normal.woff2",
-  "./fonts/pixelify-sans-latin-400-normal.woff2",
-  "./fonts/pixelify-sans-latin-600-normal.woff2",
-  "./fonts/saira-stencil-one-latin-400-normal.woff2",
-  "./fonts/share-tech-mono-latin-400-normal.woff2",
+  "./content/zona3.js",
+  "./content/zona4.js",
+  "./fonts/atkinson-hyperlegible-latin-400-normal.woff2",
+  "./fonts/atkinson-hyperlegible-latin-700-normal.woff2",
+  "./fonts/eb-garamond-latin-400-italic.woff2",
+  "./fonts/eb-garamond-latin-400-normal.woff2",
+  "./fonts/eb-garamond-latin-600-normal.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-64.png"
 ];
 /* Las imágenes de los viajeros pesan más: se guardan aparte para no frenar la instalación. */
-var ART = [
-  "./img/viajeros/pasan/01.webp",
-  "./img/viajeros/pasan/02.webp",
-  "./img/viajeros/pasan/03.webp",
-  "./img/viajeros/pasan/04.webp",
-  "./img/viajeros/pasan/05.webp",
-  "./img/viajeros/pasan/06.webp",
-  "./img/viajeros/pasan/07.webp",
-  "./img/viajeros/pasan/08.webp",
-  "./img/viajeros/pasan/09.webp",
-  "./img/viajeros/pasan/10.webp",
-  "./img/viajeros/pasan/11.webp",
-  "./img/viajeros/pasan/12.webp",
-  "./img/viajeros/consultan/01.webp",
-  "./img/viajeros/consultan/02.webp",
-  "./img/viajeros/consultan/03.webp",
-  "./img/viajeros/consultan/04.webp",
-  "./img/viajeros/consultan/05.webp",
-  "./img/viajeros/consultan/06.webp",
-  "./img/viajeros/casos/01.webp",
-  "./img/viajeros/casos/02.webp",
-  "./img/viajeros/casos/03.webp",
-  "./img/escena/cerrada.webp",
-  "./img/escena/abierta.webp"
-];
+var ART = [];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

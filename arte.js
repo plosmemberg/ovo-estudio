@@ -92,7 +92,7 @@
     document.documentElement.classList.add(ILU ? 'ilustrado' : 'pixel');
     var root = document.documentElement;
     Object.keys(css).forEach(function (k) { root.style.setProperty(k, css[k]); });
-    var zones = ['z1', 'z2', 'z3', 'z4'].map(function (z) { return '.zc-' + z + '{--zc:' + ZONE[z][3] + ';--zd:' + ZONE[z][1] + ';--zt:' + ZONE[z][0] + '}'; }).join('');
+    var zones = ['z1', 'z2', 'z3', 'z4'].map(function (z) { return '.zc-' + z + '{--zc:' + ZONE[z][3] + ';--zm:' + ZONE[z][2] + ';--zd:' + ZONE[z][1] + ';--zt:' + ZONE[z][0] + '}'; }).join('');
     var st = document.createElement('style');
     st.id = 'tema';
     st.textContent = faces + zones;

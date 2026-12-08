@@ -1,14 +1,14 @@
 {
-  "name": "OVO · Destinos",
+  "name": "OVO",
   "short_name": "OVO",
-  "description": "Estudiá OVO atendiendo la ventanilla 7 del Puesto de Destinos: cada sector es una unidad y cada turno, un tema.",
+  "description": "Estudiá OVO con el mapa conceptual a la vista: leés, respondés y se encienden los conceptos.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0d0e0d",
-  "theme_color": "#0d0e0d",
+  "background_color": "#0a0d16",
+  "theme_color": "#0a0d16",
   "icons": [
     {
       "src": "icons/icon-192.png",

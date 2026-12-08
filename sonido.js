@@ -278,6 +278,8 @@
       var b = filtro(c, 'lowpass', 650, 0.7); b.connect(G.fx);
       [110, 116.5].forEach(function (f) { var o = osc(c, 'square', f), g = gan(c, 0); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.02); g.gain.setValueAtTime(0.07, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42); o.connect(g); g.connect(b); o.start(t); o.stop(t + 0.45); });
     },
+    // una estrella que se enciende en el mapa (formato Estudio): un arpegio corto hacia arriba
+    estrella: function (c, G, t) { [1568, 2093, 2637, 3136].forEach(function (f, i) { tono(c, G.fx, 'sine', f, f, t + i * 0.07, 0.6, 0.03); tono(c, G.fxVerb, 'sine', f, f, t + i * 0.07, 0.9, 0.028); }); },
     memo: function (c, G, t) { FX.papel(c, G, t); [2093, 3136].forEach(function (f, i) { tono(c, G.fx, 'sine', f, f, t + 0.16, 0.9 - i * 0.3, 0.06 / (i + 1)); tono(c, G.fxVerb, 'sine', f, f, t + 0.16, 0.9, 0.04 / (i + 1)); }); },
     // el tubo que se prende titilando (la misma curva que la animación «enciende») y el que se apaga
     enciende: function (c, G, t) {

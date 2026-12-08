@@ -1,36 +1,40 @@
-# OVO · Destinos
+# OVO
 
-Juego para estudiar Orientación Vocacional y Ocupacional. Funciona en el navegador del celular y de la compu, se instala como una app y anda sin internet. No usa IA ni cuentas: todo queda en tu dispositivo.
+App para estudiar Orientación Vocacional y Ocupacional. Funciona en el navegador del celular y de la compu, se instala como una app y anda sin internet. No usa IA ni cuentas: todo queda en tu dispositivo.
 
-Atendés la ventanilla 7 del Puesto de Destinos. El apunte es el reglamento: cada sector es una unidad y cada turno, un tema.
+Estudiás con el mapa conceptual siempre a la vista. Cada unidad tiene su color: arriba, la pregunta que responde; de ella salen sus temas, y al entrar a un tema aparecen sus conceptos.
 
-## Cómo se juega
+## Cómo se usa
 
-- **Cada turno empieza con la circular**: la lectura del tema, sin apuro: el reloj todavía no corre.
-- **Después abrís la ventanilla.** El turno va de 9 a 15 y cada atención lleva media hora. Llegan cinco tipos de encuentro: dos desde el principio y uno más por cada turno que aprobás.
-  - **Preguntas:** alguien te consulta y le respondés.
-  - **Afirmaciones:** alguien declara algo para pasar. Si es correcto, aprobás; si algo está mal, tocás esa parte (lo subrayado es lo que se puede marcar) y rechazás.
-  - **Formularios incompletos:** completás los huecos.
-  - **Casos:** alguien trae una situación y lo mandás a la compuerta del concepto que corresponde.
-  - **Dos papeles:** el primero es la ficha de referencia; si un campo del segundo la contradice, lo marcás y rechazás.
-- **La dificultad sube dentro de cada turno**: primero opciones y verdadero o falso, después formularios, casos y papeles, y al final preguntas que se responden escribiendo y eligiendo del glosario. En las auditorías y en los repasos se escribe siempre.
-- **Confianza:** sube con cada acierto y baja el doble con cada error. Si a las 15 está arriba de la línea, aprobás el turno (alcanza con acertar 10 de 12); si se vacía antes, te degradan y lo repetís.
-- **El reglamento** guarda todo lo que leíste. Durante el turno, cada consulta te cuesta media hora.
-- **Lo que fallás vuelve** en los turnos siguientes.
-- **Para pasar de sector**, aprobá todos sus turnos y la auditoría: mezcla todos los temas y se hace sin reglamento. Si la aprobás, te dan la habilitación para el siguiente.
-- Los turnos y los sectores que ya destrabaste se pueden volver a jugar. Con todos los sectores destrabados se abre la **inspección general**.
+- **Cada tema empieza con la lectura**: se lee de a una página y, al pie de cada una, hay una pregunta sobre lo que acabás de leer. Si acertás, el concepto queda fijado en el mapa; si no, la pregunta vuelve al final de la lectura. Estas preguntas no cuentan.
+- **Después viene la ronda**: de 12 a 20 preguntas, según el tema, y al menos la mitad se responde escribiendo. Hay cinco tipos: dos desde el principio y uno más por cada tema que aprobás.
+  - **Preguntas:** elegís o escribís la respuesta.
+  - **Afirmaciones:** si es correcta, elegís «Verdadero»; si algo está mal, tocás esa parte (lo subrayado es lo que se puede marcar) y elegís «Falso».
+  - **Textos con huecos:** completás los huecos.
+  - **Casos:** una situación concreta; elegís el concepto que la explica.
+  - **Dos fichas:** la primera es la de referencia; si un campo de la segunda la contradice, lo marcás y elegís «Falso».
+- **La dificultad sube dentro de cada ronda**: primero lo de temas anteriores y los errores más finos, después textos con huecos, casos y fichas, y al final preguntas que se responden escribiendo y eligiendo del glosario. En las integradoras y en los repasos se escribe siempre.
+- **Los temas largos se leen por tramos**, cada uno con sus preguntas; la ronda viene una sola vez, al terminar de leer el tema, y tiene de 12 a 20 preguntas según el tema.
+- **Con 3 errores, la ronda se repite** (en las más largas, con uno o dos más). Si terminás con menos, aprobás el tema y se abre el siguiente.
+- **Se repasa por niveles**: cada tema aprobado, cada unidad y, al final, toda la materia tienen su ronda para repetirla cuando quieras.
+- **El apunte** guarda todo lo que leíste. Durante la ronda se puede abrir una sola vez.
+- **El mapa** muestra cada concepto apagado, leído, fijado (acertaste su pregunta al leer) o dominado (lo acertaste en una ronda). Tocá un tema para acercarte y un concepto ya
+  leído para ver su ficha: definición, ejemplo y con qué se confunde. Mientras escribís una respuesta, el mapa esconde los nombres de ese tema.
+- **Lo que fallás vuelve** en los temas siguientes.
+- **Para pasar de unidad**, aprobá todos sus temas y la integradora: mezcla todos los temas y se hace sin apunte.
+- Los temas y las unidades que ya abriste se pueden volver a hacer. Con todas las unidades aprobadas se abre el **repaso final**.
 
 ## En la compu o con el celular acostado
 
-Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. En la compu o una tablet acostada, la escena ocupa toda la pantalla: los papeles aparecen en el medio, debajo de quien te los trae, y al costado queda lo que se consulta (lo que vas a leer, la planilla del turno o el plano). En el celular parado, la escena queda arriba y el papel abajo; con el celular acostado, la escena a la izquierda y el papel a la derecha. Si girás el celular, cambia en el momento.
+Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. En la compu o una tablet acostada, lo que leés y respondés queda a la izquierda y el mapa, a la derecha. En el celular parado, el mapa queda arriba; con el celular acostado, a la izquierda. Si girás el celular, cambia en el momento.
 
-En la compu se puede jugar con el teclado:
+En la compu se puede usar con el teclado:
 
-- **Enter:** el botón principal (Seguir, Responder, Que pase el siguiente…).
-- **A** y **D:** los sellos «Aprobado» y «Denegado».
-- **1 a 9:** las opciones y las compuertas, en orden.
-- **M:** el reglamento. **Esc:** cerrar o volver.
-- **Flechas:** las páginas de la circular.
+- **Enter:** el botón principal (Seguir, Responder, Siguiente…).
+- **V** y **F:** «Verdadero» y «Falso», también en las preguntas de la lectura.
+- **1 a 9:** las opciones, en orden.
+- **M:** el apunte. **Esc:** cerrar o volver.
+- **Flechas:** las páginas de la lectura.
 
 ## El sonido
 
@@ -39,13 +43,13 @@ La música y los efectos se arman en el momento, sin descargas, y empiezan con e
 ## Subirla a GitHub Pages
 
 1. Entrá a github.com con tu cuenta (o creá una).
-2. Arriba a la derecha, **+ → New repository**. Nombre: por ejemplo `ovo-aduana`. Dejalo en **Public** y tocá **Create repository**.
+2. Arriba a la derecha, **+ → New repository**. Nombre: por ejemplo `ovo-estudio`. Dejalo en **Public** y tocá **Create repository**.
 3. En el repositorio nuevo, tocá **uploading an existing file** (o **Add file → Upload files**).
-4. Arrastrá **todo el contenido** de la carpeta `ovo-aduana`: los archivos y las carpetas `content`, `fonts`, `icons` e `img`.
+4. Arrastrá **todo el contenido** de la carpeta `ovo-estudio`: los archivos y las carpetas `content`, `fonts`, `icons` e `img`.
    Ojo: `index.html` tiene que quedar suelto en la raíz del repositorio, no dentro de otra carpeta.
 5. Tocá **Commit changes**.
 6. Andá a **Settings → Pages**. En *Build and deployment* elegí **Deploy from a branch**, rama **main** y carpeta **/ (root)**. Tocá **Save**.
-7. En uno o dos minutos aparece arriba la dirección, del estilo `https://TU-USUARIO.github.io/ovo-aduana/`.
+7. En uno o dos minutos aparece arriba la dirección, del estilo `https://TU-USUARIO.github.io/ovo-estudio/`.
 
 Con una cuenta gratuita, el repositorio tiene que ser público: cualquiera con la dirección puede abrir la app (tu progreso no, ese queda en tu dispositivo).
 
@@ -71,7 +75,6 @@ Abrí `index.html` con doble clic. Todo funciona menos la instalación y el modo
 - `index.html`, `app.css`, `app.js`, `arte.js`, `pixel.js`: la app (el motor).
 - `content/curso.js`: la app, sus zonas (unidades) y los autores.
 - `content/zona*.js`: los temas de cada zona, con su boletín, sus encuentros y el glosario.
-- `content/tema.js`: la estética (colores, tipografías, fondo) y el lore del puesto.
-- `content/viajeros.js` e `img/viajeros/`: las imágenes de quienes llegan a la ventanilla.
+- `content/tema.js`: el formato y la estética (colores y tipografías).
 - `sw.js` y `manifest.webmanifest`: lo que permite instalarla y usarla sin conexión.
 - `fonts/`: tipografías con licencia libre SIL OFL (licencias incluidas).
