@@ -9,10 +9,11 @@ Atendés la ventanilla 7 del Puesto de Destinos. El apunte es el reglamento: cad
 - **Cada turno empieza con la circular**: la lectura del tema, sin apuro: el reloj todavía no corre.
 - **Después abrís la ventanilla.** El turno va de 9 a 15 y cada atención lleva media hora. Llegan cinco tipos de encuentro: dos desde el principio y uno más por cada turno que aprobás.
   - **Preguntas:** alguien te consulta y le respondés.
-  - **Afirmaciones:** alguien declara algo para pasar. Si es correcto, aprobás; si algo está mal, tocás esa parte y rechazás.
+  - **Afirmaciones:** alguien declara algo para pasar. Si es correcto, aprobás; si algo está mal, tocás esa parte (lo subrayado es lo que se puede marcar) y rechazás.
   - **Formularios incompletos:** completás los huecos.
   - **Casos:** alguien trae una situación y lo mandás a la compuerta del concepto que corresponde.
-  - **Dos papeles:** tienen que coincidir; si un campo contradice al otro, lo marcás y rechazás.
+  - **Dos papeles:** el primero es la ficha de referencia; si un campo del segundo la contradice, lo marcás y rechazás.
+- **La dificultad sube dentro de cada turno**: primero opciones y verdadero o falso, después formularios, casos y papeles, y al final preguntas que se responden escribiendo y eligiendo del glosario. En las auditorías y en los repasos se escribe siempre.
 - **Confianza:** sube con cada acierto y baja el doble con cada error. Si a las 15 está arriba de la línea, aprobás el turno (alcanza con acertar 10 de 12); si se vacía antes, te degradan y lo repetís.
 - **El reglamento** guarda todo lo que leíste. Durante el turno, cada consulta te cuesta media hora.
 - **Lo que fallás vuelve** en los turnos siguientes.
@@ -21,7 +22,7 @@ Atendés la ventanilla 7 del Puesto de Destinos. El apunte es el reglamento: cad
 
 ## En la compu o con el celular acostado
 
-Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. Si es más ancha que alta (la compu, una tablet o el celular acostado), el puesto queda a la izquierda y los papeles a la derecha; si es más alta, como en el celular parado, el puesto queda arriba. Si girás el celular, cambia en el momento.
+Es la misma app y la misma dirección: se acomoda sola a la forma de la pantalla. Si es más ancha que alta (la compu, una tablet o el celular acostado), la escena queda a la izquierda y los papeles a la derecha; si es más alta, como en el celular parado, la escena queda arriba. Si girás el celular, cambia en el momento.
 
 En la compu se puede jugar con el teclado:
 

@@ -11,23 +11,38 @@
   var KEY = (APP.id || 'aduana') + '-aduana-v1';
 
   /* ───────────── reglas (se pueden ajustar en CURSO.reglas) ───────────── */
-  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1 }, CURSO.reglas || {});
+  // golpes: la vida más alta de una criatura (género mazmorra)
+  // escribirDesde: desde qué atención del turno las preguntas con glosario se escriben (en integradoras y repasos, siempre)
+  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1, escribirDesde: 4, golpes: 3 }, CURSO.reglas || {});
   var TIPOS = ['pregunta', 'afirmacion', 'formulario', 'caso', 'papeles'];
 
-  /* ───────────── vocabulario (lo pone el tema; esto es lo de una aduana neutra) ───────────── */
-  var N = assign({ zona: 'Zona', jornada: 'Jornada', confianza: 'Confianza', integradora: 'Jornada integradora', permiso: 'Permiso',
+  /* ───────────── el género: aduana (una ventanilla) o mazmorra (un dungeon crawler) ─────────────
+     El contenido es el mismo. En la mazmorra cada criatura es un concepto, con una barra de vida de 2 o 3 golpes:
+     cada acierto es un golpe y cada error, un zarpazo; si sobrevive, se escapa y vuelve. El reloj es una antorcha
+     y abajo a la derecha está el plano del piso, que es el mapa conceptual de la unidad. */
+  var MZ = T.genero === 'mazmorra';
+
+  /* ───────────── vocabulario (lo pone el tema; esto es lo de una aduana o una mazmorra neutras) ───────────── */
+  var N = assign(MZ ? { zona: 'Piso', jornada: 'Incursión', confianza: 'Coraje', integradora: 'Cámara del guardián', permiso: 'Llave',
+    manual: 'Grimorio', boletin: 'Pergamino', puerta: 'Puerta', aprobar: 'Cierto', rechazar: 'Falso', glosario: 'Glosario',
+    repasoFinal: 'Descenso final', ventanilla: 'puerta' } : { zona: 'Zona', jornada: 'Jornada', confianza: 'Confianza', integradora: 'Jornada integradora', permiso: 'Permiso',
     manual: 'Manual', boletin: 'Boletín', puerta: 'Puerta', aprobar: 'Aprobado', rechazar: 'Rechazado', glosario: 'Glosario',
     repasoFinal: 'Repaso final', ventanilla: 'ventanilla' }, L.nombres || {});
-  var G = assign({ zona: 'f', jornada: 'f', confianza: 'f', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
-  var PL = assign({}, L.plurales || {});
-  var PUESTO = L.puesto || 'La aduana';
+  var G = assign(MZ ? { zona: 'm', jornada: 'f', confianza: 'm', integradora: 'f', permiso: 'f', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }
+    : { zona: 'f', jornada: 'f', confianza: 'f', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
+  var PL = assign(MZ ? { jornada: 'incursiones', integradora: 'cámaras del guardián', permiso: 'llaves', repasoFinal: 'descensos finales' } : {}, L.plurales || {});
+  var PUESTO = L.puesto || (MZ ? 'La mazmorra' : 'La aduana');
   // «de la Estación…», «del Paso…»: el nombre del puesto en medio de una oración
   function dePuesto() { return /^El /.test(PUESTO) ? 'del ' + PUESTO.slice(3) : /^La /.test(PUESTO) ? 'de la ' + PUESTO.slice(3) : /^Los /.test(PUESTO) ? 'de los ' + PUESTO.slice(4) : /^Las /.test(PUESTO) ? 'de las ' + PUESTO.slice(4) : 'de ' + PUESTO; }
   function unMent(t) { var m = MENT[t] || 'mentiroso'; return /^(un|una) /.test(m) ? m : 'un ' + m; }
   function sinArt(m) { return m.replace(/^(un|una) /, ''); }
-  var CARGO = L.cargo || 'Inspección';
-  var AUTORIDAD = L.autoridad || 'La Dirección de Pasos';
-  var ROL = {
+  var CARGO = L.cargo || (MZ ? 'Expedición' : 'Inspección');
+  var AUTORIDAD = L.autoridad || (MZ ? 'El Gremio de Cartógrafos' : 'La Dirección de Pasos');
+  var ROL = MZ ? (function () {
+    // en la mazmorra todos los que llegan son criaturas (el tema las nombra en roles.criaturas)
+    var cr = assign({ nombre: 'Criaturas', uno: 'una criatura', saludo: ['Nadie pasa sin responderme.', '¿Cuánto sabés, en realidad?', 'Esta sala es mía.', 'Te estaba esperando.'] }, (L.roles || {}).criaturas || (L.roles || {}).pasan || {});
+    return { pasan: cr, consultan: cr, casos: cr, criaturas: cr };
+  })() : {
     pasan: assign({ nombre: 'Viajeros', uno: 'un viajero', saludo: ['Buenas. Traigo mi declaración.', 'Acá tiene mis papeles.', 'Vengo a cruzar. Revise, por favor.', 'Me dijeron que pase por acá.'] }, (L.roles || {}).pasan || {}),
     consultan: assign({ nombre: 'Consultantes', uno: 'alguien que consulta', saludo: ['Disculpe, ¿me aclara una cosa?', 'Tengo una duda sobre el reglamento.', 'Antes de seguir, necesito saber algo.'] }, (L.roles || {}).consultan || {}),
     casos: assign({ nombre: 'Extraviados', uno: 'alguien que no sabe adónde ir', saludo: ['No sé por dónde seguir.', 'Me perdí. ¿Adónde me corresponde ir?', 'Le cuento lo que me pasa.'] }, (L.roles || {}).casos || {})
@@ -37,8 +52,10 @@
     var a = norm(N.aprobar).charAt(0), r = norm(N.rechazar).charAt(0);
     return (!/^[a-z]{2}$/.test(a + r) || a === r || a === 'm' || r === 'm') ? { aprobar: 'a', rechazar: 'r' } : { aprobar: a, rechazar: r };
   })();
-  // el sonido (sonido.js): música según la pantalla y efectos de lo que pasa
-  function sfx(n, v, d) { if (window.SONIDO) SONIDO.efecto(n, v, d); }
+  // el sonido (sonido.js): música según la pantalla y efectos de lo que pasa (en la mazmorra, la antorcha, la reja
+  // y las criaturas en vez del tubo, la persiana y el portero)
+  var SFX_MZ = { enciende: 'antorcha', apaga: 'apagon', 'persiana-sube': 'reja-sube', 'persiana-baja': 'reja-baja', timbre: 'grunido' };
+  function sfx(n, v, d) { if (window.SONIDO) SONIDO.efecto(MZ ? SFX_MZ[n] || n : n, v, d); }
   function botonSonido() {
     if (!window.SONIDO || !SONIDO.disponible) return '';
     var e = SONIDO.estado(), on = e.musica || e.efectos;
@@ -49,8 +66,8 @@
     return (e.hayMusica ? '<button class="btn" data-act="son-musica" aria-pressed="' + e.musica + '">' + icon(e.musica ? 'sound' : 'mute') + ' Música: ' + (e.musica ? 'sí' : 'no') + '</button>' : '') +
       '<button class="btn" data-act="son-efectos" aria-pressed="' + e.efectos + '">' + icon(e.efectos ? 'sound' : 'mute') + ' Efectos: ' + (e.efectos ? 'sí' : 'no') + '</button>';
   }
-  var MENT = assign({ firma: 'falsificador de firmas', concepto: 'confundido', dato: 'contrabandista' }, L.mentirosos || {});
-  var MENTP = assign({ firma: 'falsificadores de firmas', concepto: 'confundidos', dato: 'contrabandistas' }, L.mentirososPlural || {});
+  var MENT = assign(MZ ? { firma: 'suplantador', concepto: 'cambiaformas', dato: 'mímico' } : { firma: 'falsificador de firmas', concepto: 'confundido', dato: 'contrabandista' }, L.mentirosos || {});
+  var MENTP = assign(MZ ? { firma: 'suplantadores', concepto: 'cambiaformas', dato: 'mímicos' } : { firma: 'falsificadores de firmas', concepto: 'confundidos', dato: 'contrabandistas' }, L.mentirososPlural || {});
   function lo(k) { return (G[k] === 'm' ? 'el ' : 'la ') + min1(N[k]); }
   function al(k) { return (G[k] === 'm' ? 'al ' : 'a la ') + min1(N[k]); }
   function del(k) { return (G[k] === 'm' ? 'del ' : 'de la ') + min1(N[k]); }
@@ -63,12 +80,25 @@
   function prox(k) { return (G[k] === 'm' ? 'el próximo ' : 'la próxima ') + min1(N[k]); }
   function min1(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function may1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // lo que cambia de palabras entre los dos géneros
+  var VB = MZ ? { imp: 'Superá', part: 'superad', pas: 'Superaste', sin: 'Sin superar' } : { imp: 'Aprobá', part: 'aprobad', pas: 'Aprobaste', sin: 'Sin aprobar' };
+  var TX = MZ ? {
+    bien: 'Le diste', mal: 'Zarpazo', sigue: 'Otro golpe', avanza: 'Avanzar', escapo: 'Seguir', cierra: 'Salir de la mazmorra',
+    abrir: 'Entrar', irTurno: 'Entrar', salir: '¿Salís de la mazmorra? Esta ' + 'incursión no cuenta.', quedarse: 'Seguir adentro',
+    costo: 'un tramo de antorcha', costoCorto: '1 tramo', parte: 'Crónica', manualTab: 'Pergaminos', sellarForm: 'Completar', huecoForm: 'Inscripción'
+  } : {
+    bien: 'Correcto', mal: 'Multa', sigue: 'Que pase el siguiente', avanza: 'Que pase el siguiente', escapo: 'Que pase el siguiente', cierra: 'Cerrar ' + lo('ventanilla'),
+    abrir: 'Abrir ' + lo('ventanilla'), irTurno: 'Ir al turno', salir: '¿Dejás ' + lo('ventanilla') + '? Lo de hoy no cuenta.', quedarse: 'Seguir atendiendo',
+    costo: 'media hora', costoCorto: '30 min', parte: 'Parte del día', manualTab: 'Reglamento', sellarForm: 'Sellar el formulario', huecoForm: 'Formulario'
+  };
+  if (MZ) TX.salir = '¿Salís de la mazmorra? Esta ' + min1(N.jornada) + ' no cuenta.';
 
   /* ───────────── utilidades ───────────── */
   function assign(a) { for (var i = 1; i < arguments.length; i++) { var b = arguments[i] || {}; for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; } return a; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function star(t) { return String(Array.isArray(t) ? t[0] : t).charAt(0) === '*'; }
-  function clean(t) { t = String(Array.isArray(t) ? t[0] : t); return t.charAt(0) === '*' ? t.slice(1) : t; }
+  function clean(t) { t = String(Array.isArray(t) ? t[0] : t); return t.charAt(0) === '*' || t.charAt(0) === '=' ? t.slice(1) : t; }
+  function fijo(t) { return String(t).charAt(0) === '='; }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -100,14 +130,15 @@
   function indexar() {
     (CURSO.zonas || []).forEach(function (z, zi) {
       var d = (CURSO.data || {})[z.id];
-      var zo = { id: z.id, num: z.num || zi + 1, title: z.title, idea: z.idea || '', ok: !!d, temas: [], color: 'z' + ((zi % 4) + 1), i: zi };
+      var zo = { id: z.id, num: z.num || zi + 1, title: z.title, idea: z.idea || '', ok: !!d, temas: [], color: 'z' + ((zi % 4) + 1), i: zi, conceptos: [], relaciones: [] };
       I.zonas.push(zo); I.zona[z.id] = zo;
       if (!d) return;
       assign(I.glos, d.glosario || {});
+      zo.relaciones = d.relaciones || [];   // opcional: [idA, idB, 'cómo se relacionan'] (pasillos de más en el plano)
       (d.temas || []).forEach(function (t, ti) {
         var to = { id: t.id, title: t.title, idea: t.idea || '', zona: z.id, n: ti, conceptos: t.conceptos || [], boletin: t.boletin || [], items: [], reservados: [] };
         zo.temas.push(to); I.tema[t.id] = to; I.temas.push(to);
-        to.conceptos.forEach(function (c) { I.concepto[c.id] = assign({}, c, { tema: t.id, zona: z.id }); });
+        to.conceptos.forEach(function (c) { I.concepto[c.id] = assign({}, c, { tema: t.id, zona: z.id, n: zo.conceptos.length }); zo.conceptos.push(c.id); });
         (t.encuentros || []).forEach(function (it) {
           if (!it || !it.id || TIPOS.indexOf(it.ty) < 0) return;
           it._tema = t.id; it._zona = z.id;
@@ -133,30 +164,37 @@
 
   /* ───────────── estado guardado ───────────── */
   var S;
-  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, final: 0 }; }
+  // salas: en la mazmorra, cada concepto visto (v) y vencido (d); con eso se revela el plano del piso
+  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, salas: {}, final: 0 }; }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
     if (!S || S.v !== 1) S = nuevo();
-    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos', 'salas'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin lugar: sigue en memoria */ } }
 
   /* ───────────── progreso ───────────── */
-  function aprobadas() { return I.temas.filter(function (t) { return S.temas[t.id] && S.temas[t.id].ok; }).length; }
+  // un tema cuenta como hecho si se aprobó o si su zona ya tiene el permiso: si el contenido cambia (un tema que se
+  // parte en dos, por ejemplo), lo ganado no se pierde; la zona sigue hecha y sus temas quedan abiertos para repasar
+  function temaHecho(t) { return temaAprobado(t) || permiso(I.zona[t.zona]); }
+  function aprobadas() { return I.temas.filter(temaHecho).length; }
   function tiposDesbloqueados() { return TIPOS.slice(0, Math.min(TIPOS.length, 2 + aprobadas())); }
   function tiposPresentados() { return TIPOS.filter(function (ty, i) { return i < 2 || S.tipos[ty]; }); }
-  function zonaAbierta(z) { if (!z.ok) return false; if (z.i === 0) return true; var prev = I.zonas[z.i - 1]; return !!(S.zonas[prev.id] && S.zonas[prev.id].permiso); }
+  // una zona se abre con el permiso de la anterior; y sigue abierta si ya tiene progreso (por si se agregan zonas antes)
+  function zonaAbierta(z) { if (!z.ok) return false; if (z.i === 0) return true; var prev = I.zonas[z.i - 1]; return !!(S.zonas[prev.id] && S.zonas[prev.id].permiso) || zonaConProgreso(z); }
+  function zonaConProgreso(z) { return !!(S.zonas[z.id] && S.zonas[z.id].permiso) || z.temas.some(function (t) { return !!(S.temas[t.id] && S.temas[t.id].ok); }); }
   function temaAprobado(t) { return !!(S.temas[t.id] && S.temas[t.id].ok); }
-  function temaAbierto(t) { var z = I.zona[t.zona]; if (!zonaAbierta(z)) return false; return t.n === 0 || temaAprobado(z.temas[t.n - 1]); }
-  function integradoraAbierta(z) { return zonaAbierta(z) && z.temas.length > 0 && z.temas.every(temaAprobado); }
+  function temaAbierto(t) { var z = I.zona[t.zona]; if (!zonaAbierta(z)) return false; return permiso(z) || t.n === 0 || temaAprobado(z.temas[t.n - 1]); }
+  function integradoraAbierta(z) { return zonaAbierta(z) && z.temas.length > 0 && z.temas.every(temaHecho); }
   function permiso(z) { return !!(S.zonas[z.id] && S.zonas[z.id].permiso); }
   function finalAbierto() { var zs = I.zonas.filter(function (z) { return z.ok; }); return zs.length > 0 && zs.every(permiso); }
   function siguientePaso() {
     for (var i = 0; i < I.zonas.length; i++) {
       var z = I.zonas[i];
       if (!zonaAbierta(z)) break;
+      if (permiso(z)) continue;   // zona hecha: lo que sigue está más adelante
       for (var k = 0; k < z.temas.length; k++) if (!temaAprobado(z.temas[k])) return { tipo: 'tema', tema: z.temas[k], zona: z };
-      if (!permiso(z)) return { tipo: 'integradora', zona: z };
+      return { tipo: 'integradora', zona: z };
     }
     if (finalAbierto()) return { tipo: 'final' };
     return null;
@@ -169,15 +207,26 @@
   }
 
   /* ───────────── memos (los avisos del juego) ───────────── */
-  var MEMO = {
+  var MEMO;
+  MEMO = {
     bienvenida: function () { return 'Desde hoy atendés ' + lo('ventanilla') + ' ' + dePuesto() + '. Cada ' + min1(N.jornada) + ' empieza con ' + lo('boletin') + ': es la parte del reglamento que rige ese día. Lee' + pron('boletin') + ' con calma, que el reloj todavía no corre.'; },
     formulario: function () { return 'A partir de hoy llegan ' + min1(ROL.pasan.nombre) + ' con formularios incompletos. Completá los huecos con lo que dice el reglamento antes de sellar.'; },
     caso: function () { return 'A partir de hoy llegan ' + min1(ROL.casos.nombre) + ': traen una situación concreta y no saben adónde ir. Mandalos ' + al('puerta') + ' del concepto que corresponde.'; },
-    papeles: function () { return 'A partir de hoy algunos ' + min1(ROL.pasan.nombre) + ' traen dos papeles, y tienen que coincidir. Si un campo contradice al otro, tocalo y sellá ' + N.rechazar.toUpperCase() + '.'; },
+    papeles: function () { return 'A partir de hoy algunos ' + min1(ROL.pasan.nombre) + ' traen dos papeles: una ficha de referencia y lo que declaran. Si un campo de la declaración contradice la ficha o el reglamento, tocalo y sellá ' + N.rechazar.toUpperCase() + '.'; },
     integradora: function (z) { return 'Completaste ' + todos('jornada') + ' ' + del('zona') + ' ' + roman(z.num) + '. Para pasar ' + aSig('zona') + ' te toca ' + lo('integradora') + ': mezcla todos sus temas y ' + lo('manual') + ' queda cerrado mientras atendés.'; },
     permiso: function (z) { var sg = I.zonas[z.i + 1]; return 'Aprobaste ' + lo('integradora') + ' ' + del('zona') + ' ' + roman(z.num) + '. Se te otorga ' + lo('permiso') + (sg && sg.ok ? ' para trabajar en ' + lo('zona') + ' ' + roman(sg.num) + '.' : '.'); },
     final: function () { return 'Completaste ' + todos('zona') + '. Se habilita ' + lo('repasoFinal') + ': ' + min1(ROL.pasan.nombre) + ' de cualquier ' + min1(N.zona) + ', con lo que más fallaste primero.'; },
     degradacion: function () { return 'Tu ' + min1(N.confianza) + ' se vació. Te degradaron por hoy: repetís ' + lo('jornada') + ' desde ' + lo('boletin') + '.'; }
+  };
+  if (MZ) MEMO = {
+    bienvenida: function () { return 'Desde hoy recorrés ' + min1(PUESTO) + '. Cada ' + min1(N.jornada) + ' empieza con ' + lo('boletin') + ': es la parte del apunte que rige esa ala. Lee' + pron('boletin') + ' con calma, que la antorcha todavía no se consume.'; },
+    formulario: function () { return 'Desde ahora, algunas criaturas traen inscripciones con huecos. Completalos con lo que dice el apunte: si quedan bien, es un golpe.'; },
+    caso: function () { return 'Desde ahora, algunas criaturas te cuentan una situación. Elegí ' + lo('puerta') + ' del concepto que corresponde: si acertás, es un golpe.'; },
+    papeles: function () { return 'Desde ahora, algunas criaturas traen dos inscripciones: una de referencia y otra que tiene que coincidir con ella. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '.'; },
+    integradora: function (z) { return 'Superaste ' + todos('jornada') + ' ' + del('zona') + ' ' + roman(z.num) + '. Te espera ' + lo('integradora') + ': mezcla todos los temas ' + del('zona') + ' y ' + lo('manual') + ' queda cerrad' + ao('manual') + ' mientras peleás.'; },
+    permiso: function (z) { var sg = I.zonas[z.i + 1]; return 'Superaste ' + lo('integradora') + ' ' + del('zona') + ' ' + roman(z.num) + '. Te ganaste ' + lo('permiso') + (sg && sg.ok ? ' para bajar ' + al('zona') + ' ' + roman(sg.num) + '.' : '.'); },
+    final: function () { return 'Recorriste ' + todos('zona') + '. Se abre ' + lo('repasoFinal') + ': criaturas de cualquier ' + min1(N.zona) + ', primero las que más se te escaparon.'; },
+    degradacion: function () { return 'Tu ' + min1(N.confianza) + ' se vació y tuviste que huir. Repetís ' + lo('jornada') + ' desde ' + lo('boletin') + '.'; }
   };
   function memoTexto(k, arg) { var t = (L.memos || {})[k]; if (typeof t === 'function') return t(arg); if (typeof t === 'string') return t; return MEMO[k](arg); }
   var colaMemos = [];
@@ -186,7 +235,7 @@
     var m = colaMemos[0]; if (!m) return;
     sfx('memo');
     S.memos[m.k + (m.arg && m.arg.id ? ':' + m.arg.id : '')] = Date.now(); guardar();
-    capa('<div class="memo" role="dialog" aria-label="Memo"><div class="mh"><span>MEMO</span><small>De: ' + esc(AUTORIDAD) + '<br>Para: ' + esc(CARGO) + ' · ' + esc(PUESTO) + '</small></div><p>' + fmt(memoTexto(m.k, m.arg)) + '</p><div class="firma">' + esc(AUTORIDAD) + '</div><button class="btn pri" data-act="memo-ok">Entendido</button></div>', 'velo-memo');
+    capa('<div class="memo" role="dialog" aria-label="Memo"><div class="mh"><span>' + (MZ ? 'MENSAJE' : 'MEMO') + '</span><small>De: ' + esc(AUTORIDAD) + '<br>Para: ' + esc(CARGO) + ' · ' + esc(PUESTO) + '</small></div><p>' + fmt(memoTexto(m.k, m.arg)) + '</p><div class="firma">' + esc(AUTORIDAD) + '</div><button class="btn pri" data-act="memo-ok">Entendido</button></div>', 'velo-memo');
   }
   function memoOk() { var m = colaMemos.shift(); cerrarCapa(); if (m && m.despues) m.despues(); if (colaMemos.length) mostrarMemo(); }
   function memoVisto(k) { return !!S.memos[k]; }
@@ -242,7 +291,7 @@
     if (!s || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return null;
     var r = s.getBoundingClientRect(), c = s.cloneNode(true);
     c.classList.remove('abre'); c.classList.add('cierra');
-    [].forEach.call(c.querySelectorAll('.ventana, .globo'), function (n) { n.parentNode.removeChild(n); });
+    [].forEach.call(c.querySelectorAll('.ventana, .globo, .cria, .vidacr, .plano-mini'), function (n) { n.parentNode.removeChild(n); });
     var w = document.createElement('div');
     w.className = 'cortina';
     w.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
@@ -261,9 +310,15 @@
     var extra = (v && v.dice ? '<div class="globo">' + esc(v.dice) + '</div>' : '') + (opts.cartel ? '<div class="cartel">' + esc(opts.cartel) + '</div>' : '');
     var key = esc((opts.k || V.pantalla) + '|' + (opts.cls || '') + '|' + (opts.abierta ? 'a' : 'c'));
     var E = CURSO.escena;
+    // la mazmorra sin imágenes: la sala la dibuja arte.js (prendida y apagada), con la puerta donde corresponde
+    var dibujada = MZ && !(E && (E.abierta || E.cerrada)) && window.ART && ART.mazmorra;
+    if (dibujada) E = { abierta: ART.mazmorra(true), cerrada: ART.mazmorra(false), aspecto: 1.6, pixel: true };
     if (E && (E.abierta || E.cerrada)) {
       // el puesto con las imágenes de la persona: la cerrada abajo, la abierta encima; el viajero aparece en la ventanilla
-      var TE = T.escena || {}, w = TE.ventana || [0.3, 0.12, 0.7, 0.86], px = E.pixel ? ' px' : '';
+      // (en la mazmorra, la criatura se para delante de la puerta, sin recorte, y arriba lleva su barra de vida)
+      var TE = assign({}, T.escena || {}), px = E.pixel ? ' px' : '';
+      if (dibujada) { TE.ventana = ART.puertaMazmorra; TE.persiana = null; TE.antorchas = TE.antorchas || ART.antorchasMazmorra; TE.luz = TE.luz || 'antorcha'; TE.polvo = false; }
+      var w = TE.ventana || [0.3, 0.12, 0.7, 0.86];
       var ab = E.abierta || E.cerrada, ce = E.cerrada || E.abierta;
       var asp = E.aspecto || 1.5, forma = opts.cls === 'small' ? '' : ' style="aspect-ratio:' + asp + ';--asp:' + asp + '"';
       var vent = 'left:' + (w[0] * 100) + '%;top:' + (w[1] * 100) + '%;width:' + ((w[2] - w[0]) * 100) + '%;height:' + ((w[3] - w[1]) * 100) + '%;--alto:' + (TE.alto || 1);
@@ -275,12 +330,21 @@
       var luz = opts.abierta ? (TE.tubo ? '<i class="tubo" style="' + rect(TE.tubo) + '"></i>' : '') +
         (hz ? '<i class="haz" style="' + rect(w) + ';--haz:' + esc(hz.color || '#dfe6ee') + ';--fuerza:' + (hz.fuerza || 0.4) + ';--hx:' + ((hz.x === undefined ? 0.5 : hz.x) * 100) + '%"></i>' : '') +
         (TE.polvo !== false ? '<div class="polvo" style="' + rect([w[0], w[1], w[2], w[1] + (w[3] - w[1]) * 0.7]) + '">' + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<i style="left:' + (8 + k * 13 + (k % 2) * 5) + '%;top:' + (12 + (k * 37) % 70) + '%;animation-delay:-' + (k * 1.7) + 's;animation-duration:' + (7 + (k % 3) * 2) + 's"></i>'; }).join('') + '</div>' : '') +
+        (TE.antorchas ? TE.antorchas.map(function (a, k) { return '<i class="llama" style="left:' + (a[0] * 100) + '%;top:' + (a[1] * 100) + '%;animation-delay:-' + (k * 0.37) + 's"></i>'; }).join('') : '') +
+        (TE.brasas ? '<div class="brasas">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { var ants = TE.antorchas && TE.antorchas.length ? TE.antorchas : [[0.15, 0.4], [0.85, 0.4]], a = ants[k % ants.length]; return '<i style="left:' + (a[0] * 100 + (k * 7 % 9) - 4) + '%;top:' + (a[1] * 100 + 2) + '%;animation-delay:-' + (k * 1.3) + 's;animation-duration:' + (4 + (k % 3) * 1.4) + 's"></i>'; }).join('') + '</div>' : '') +
         '<i class="sombra"></i>' : '';
-      return '<section class="scene foto' + (opts.cls ? ' ' + opts.cls : '') + (opts.abierta ? ' abierta' : '') + (opts.abre ? ' abre' : '') + ' luz-' + esc(TE.luz || 'quieta') + '" data-k="' + key + '"' + forma + '>' +
+      var cria = '';
+      if (MZ && v) {
+        var cx = (w[0] + w[2]) / 2 * 100, alto = (w[3] - w[1]) * (TE.alto || 1);
+        cria = '<div class="cria ' + (v.estado || 'entra') + '" style="left:' + cx + '%;bottom:' + ((1 - w[3]) * 100) + '%;height:' + (alto * 100) + '%"><img class="' + (v.px ? 'px ' : '') + 'retrato" src="' + esc(v.src) + '" alt="' + esc(v.alt || '') + '"><i class="tajo"></i></div>';
+        if (v.vida) { var pips = ''; for (var k = 0; k < v.vida; k++) pips += '<i' + (k < v.quedan ? ' class="on"' : '') + '></i>'; cria += '<div class="vidacr" style="left:' + cx + '%;top:' + Math.max(1, (w[3] - alto) * 100 - 8) + '%" role="meter" aria-label="Vida de la criatura" aria-valuemin="0" aria-valuemax="' + v.vida + '" aria-valuenow="' + v.quedan + '">' + pips + '</div>'; }
+      }
+      var plano = opts.plano ? '<button class="plano-mini" data-act="plano" aria-label="Plano ' + esc(del('zona')) + '">' + opts.plano + '</button>' : '';
+      return '<section class="scene foto' + (MZ ? ' mz' : '') + (opts.cls ? ' ' + opts.cls : '') + (opts.abierta ? ' abierta' : '') + (opts.abre ? ' abre' : '') + ' luz-' + esc(TE.luz || 'quieta') + '" data-k="' + key + '"' + forma + '>' +
         '<img class="bg' + px + '" src="' + esc(ce) + '" alt="">' +
         (opts.abierta ? '<img class="bg on' + px + '" src="' + esc(ab) + '" alt="">' : '') +
-        (v ? '<div class="ventana" style="' + vent + '">' + vjHTML + '</div>' : '') +
-        luz + extra + '</section>';
+        (v && !MZ ? '<div class="ventana" style="' + vent + '">' + vjHTML + '</div>' : '') +
+        luz + cria + extra + plano + '</section>';
     }
     var bg = window.ART ? ART.escena(140, 78, 11) : '';
     var filaSrc = window.ART ? ART.fila(140, 34, 5 + (opts.paso || 0)) : '';
@@ -321,19 +385,81 @@
       var ab = temaAbierto(t), ok = temaAprobado(t), st = S.temas[t.id] || {};
       return '<button class="jcard' + (ok ? ' hecha' : ab ? '' : ' cerrada') + '" data-act="tema" data-t="' + t.id + '"' + (ab || ok ? '' : ' disabled') + '>' +
         '<span class="jn">' + esc(N.jornada) + ' ' + (t.n + 1) + '</span><b>' + esc(t.title) + '</b>' + (t.idea ? '<span class="ji">' + esc(t.idea) + '</span>' : '') +
-        '<span class="js">' + (ok ? icon('check', 'mini') + ' Aprobad' + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? 'Sin aprobar · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' Aprobá ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + '</span></button>';
+        '<span class="js">' + (ok ? icon('check', 'mini') + ' ' + may1(VB.part) + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? VB.sin + ' · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' ' + VB.imp + ' ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + '</span></button>';
     }).join('');
     var ia = integradoraAbierta(z), pe = permiso(z), zs = S.zonas[z.id] || {};
     var integ = '<button class="jcard integ' + (pe ? ' hecha' : ia ? '' : ' cerrada') + '" data-act="integradora" data-z="' + z.id + '"' + (ia ? '' : ' disabled') + '>' +
       '<span class="jn">' + esc(N.integradora) + '</span><b>' + esc('Todos los temas ' + del('zona') + ', sin ' + min1(N.manual)) + '</b>' +
-      '<span class="js">' + (pe ? icon('check', 'mini') + ' ' + esc(N.permiso) + ' otorgad' + ao('permiso') : ia ? (zs.intentos ? 'Sin aprobar · ' + zs.intentos + (zs.intentos > 1 ? ' intentos' : ' intento') : 'Disponible: da ' + lo('permiso')) : icon('lock', 'mini') + ' Aprobá ' + todos('jornada')) + '</span></button>';
+      '<span class="js">' + (pe ? icon('check', 'mini') + ' ' + esc(N.permiso) + (MZ ? ' ganad' : ' otorgad') + ao('permiso') : ia ? (zs.intentos ? VB.sin + ' · ' + zs.intentos + (zs.intentos > 1 ? ' intentos' : ' intento') : 'Disponible: da ' + lo('permiso')) : icon('lock', 'mini') + ' ' + VB.imp + ' ' + todos('jornada')) + '</span></button>';
     var rep = ia ? '<button class="btn" data-act="repaso-zona" data-z="' + z.id + '">' + icon('search') + ' Repasar ' + esc(lo('zona')) + ' complet' + ao('zona') + '</button>' : '';
+    // en la mazmorra, el plano del piso arriba de las incursiones: el mapa conceptual de la unidad, lo recorrido a la vista
+    var plano = MZ ? '<button class="plano-card" data-act="plano" data-z="' + z.id + '">' + planoSVG(z, null) + '<span>' + icon('map', 'mini') + ' Plano ' + esc(del('zona')) + ' · tocalo para verlo grande</span></button>' : '';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.zona) + ' ' + roman(z.num) + '</p><h1>' + esc(z.title) + '</h1></div></header>' +
-      lado({ cartel: N.zona + ' ' + roman(z.num) }) + '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
+      lado({ cartel: N.zona + ' ' + roman(z.num) }) + '<main class="scroll zona zc-' + z.color + '">' + (z.idea ? '<p class="idea">' + esc(z.idea) + '</p>' : '') + plano + '<div class="jornadas">' + js + integ + '</div>' + (rep ? '<div class="pie">' + rep + '</div>' : '') + '</main>';
+  }
+
+  /* ── el plano del piso (mazmorra): el mapa conceptual de la unidad, dibujado como una mazmorra ──
+     Cada tema es un ala (una columna) y cada concepto, una sala; los pasillos siguen el orden del apunte en zigzag,
+     de un ala a la siguiente, y al final está la cámara del guardián (la integradora). Las relaciones que el contenido
+     declare (zona.relaciones) son pasillos de más. Se ve lo recorrido: las alas sin visitar quedan en sombra. */
+  // un ala se ve si ya la recorriste o si está abierta (se ven sus salas, sin nombre hasta que encontrás la criatura)
+  function temaVisitado(t) { var st = S.temas[t.id]; return !!(st && (st.leido || st.intentos || st.ok)) || !!(J && J.tema === t.id) || temaAbierto(t); }
+  function estadoSala(cid) { var s = S.salas[cid]; return !s ? 'nueva' : s.d ? 'vencida' : 'vista'; }
+  function planoSVG(z, aqui, grande) {
+    if (!z || !z.temas.length) return '';
+    var filas = Math.max.apply(null, z.temas.map(function (t) { return Math.max(1, t.conceptos.length); }));
+    var CW = 22, CH = 20, PX = 14, PY = 9, R2 = grande ? 6 : 6.5;
+    var pos = {}, salas = '', pas = '', ult = null;
+    var linea = function (pts, vis) { return '<polyline class="pas' + (vis ? '' : ' oculta') + '" points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '"/>'; };
+    z.temas.forEach(function (t, ci) {
+      var vis = temaVisitado(t);
+      t.conceptos.forEach(function (c, j) {
+        var fila = ci % 2 ? filas - 1 - j : j, x = PX + ci * CW + CW / 2, y = PY + fila * CH + CH / 2;
+        pos[c.id] = [x, y];
+        if (ult) pas += linea(ult[0][0] === x || ult[0][1] === y ? [ult[0], [x, y]] : [ult[0], [x, ult[0][1]], [x, y]], ult[1] && vis);
+        ult = [[x, y], vis];
+        var st = vis ? estadoSala(c.id) : 'oculta', nom = vis && st !== 'nueva' ? (I.concepto[c.id] || {}).name || '' : '';
+        salas += '<rect class="sala ' + st + (c.id === aqui ? ' aqui' : '') + '" x="' + (x - R2) + '" y="' + (y - R2) + '" width="' + (R2 * 2) + '" height="' + (R2 * 2) + '"><title>' + esc(nom || '¿?') + '</title></rect>';
+      });
+    });
+    (z.relaciones || []).forEach(function (r) { var a = pos[r[0]], b = pos[r[1]]; if (a && b && estadoSala(r[0]) !== 'nueva' && estadoSala(r[1]) !== 'nueva') pas += '<line class="rel" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"><title>' + esc(r[2] || '') + '</title></line>'; });
+    // la entrada y la cámara del guardián
+    var x0 = PX - 9, y0 = PY + CH / 2, gx = PX + z.temas.length * CW + CW / 2, gy = ult ? ult[0][1] : y0, zs = S.zonas[z.id] || {};
+    var gst = permiso(z) ? 'vencida' : zs.intentos ? 'vista' : integradoraAbierta(z) ? 'nueva' : 'oculta';
+    if (ult) pas += linea([ult[0], [gx, gy]], gst !== 'oculta');
+    var ent = '<path class="entrada" d="M' + (x0 - 3) + ' ' + (y0 - 4) + 'L' + (x0 + 3) + ' ' + y0 + 'L' + (x0 - 3) + ' ' + (y0 + 4) + 'Z"/>' + (pos[(z.temas[0].conceptos[0] || {}).id] ? linea([[x0 + 3, y0], pos[z.temas[0].conceptos[0].id]], true) : '');
+    var guard = '<rect class="sala guardian ' + gst + (aqui === 'guardian' ? ' aqui' : '') + '" x="' + (gx - 8.5) + '" y="' + (gy - 8.5) + '" width="17" height="17"><title>' + esc(N.integradora) + '</title></rect>' +
+      '<path class="llave' + (gst === 'vencida' ? ' on' : '') + '" d="M' + (gx - 3.5) + ' ' + (gy - 2) + 'a2.2 2.2 0 1 0 0.01 0M' + (gx - 1.3) + ' ' + (gy - 2) + 'h5.6M' + (gx + 2.6) + ' ' + (gy - 2) + 'v2.6"/>';
+    var W = PX * 2 + (z.temas.length + 1) * CW, H = PY * 2 + filas * CH;
+    return '<svg class="plano' + (grande ? ' grande' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Plano ' + esc(del('zona')) + ' ' + roman(z.num) + '">' + pas + ent + salas + guard + '</svg>';
+  }
+  function abrirPlano(zid) {
+    var z = I.zona[zid] || I.zona[V.zona] || (J && I.zona[J.zona]) || I.zonas[0];
+    var aqui = J && J.e && V.pantalla === 'turno' ? J.e.c : null;
+    var lista = z.temas.map(function (t) {
+      if (!temaVisitado(t)) return '<li class="ala oculta"><b>' + esc(N.jornada) + ' ' + (t.n + 1) + '</b> · sin explorar</li>';
+      return '<li class="ala"><b>' + esc(N.jornada) + ' ' + (t.n + 1) + ' · ' + esc(t.title) + '</b><ul>' + t.conceptos.map(function (c) {
+        var st = estadoSala(c.id);
+        return '<li class="' + st + (c.id === aqui ? ' aqui' : '') + '"><i></i>' + (st === 'nueva' ? 'Sala sin explorar' : esc(c.name)) + (st === 'vencida' ? ' <small>vencida</small>' : st === 'vista' ? ' <small>se escapó</small>' : '') + '</li>';
+      }).join('') + '</ul></li>';
+    }).join('');
+    capa('<div class="hojam" role="dialog" aria-label="Plano"><div class="mhd"><b>' + icon('map') + ' Plano ' + esc(del('zona')) + ' ' + roman(z.num) + '</b><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll">' +
+      '<div class="plano-grande">' + planoSVG(z, aqui, true) + '</div><p class="leyenda"><span class="l vencida"><i></i>vencida</span><span class="l vista"><i></i>se escapó</span><span class="l nueva"><i></i>sin explorar</span></p>' +
+      '<p class="ayuda">Cada ala es un tema y cada sala, un concepto, en el orden del apunte. Al final, ' + esc(lo('integradora')) + '.</p><ul class="alas">' + lista + '</ul></div></div>', 'velo-hoja');
   }
 
   /* ── prólogo y cómo se juega ── */
   function paginasPrologo() {
+    if (MZ) {
+      var loreM = (L.prologo || ['Bajaste a ' + min1(PUESTO) + '. Cada criatura que te cruza es un concepto de ' + (APP.materia || 'la materia') + ': lo que se sabe, lo que se confunde y lo que alguien quiere colar.']).map(function (t) { return { t: t }; });
+      return loreM.concat([
+        { h: 'Cada ' + min1(N.jornada) + ', un tema', t: 'Empieza con ' + lo('boletin') + ', la parte del apunte que rige esa ala. Lee' + pron('boletin') + ' con calma: la antorcha todavía no se consume. ' + may1(lo('manual')) + ' guarda todo lo que ya leíste.' },
+        { h: 'Las criaturas', t: 'Cada criatura es un concepto y aguanta dos o tres golpes. Te desafía: si acertás, le pegás; si te equivocás, te pega. Cuando afirma algo, si todo es correcto elegís ' + N.aprobar.toUpperCase() + '; si algo está mal, tocás esa parte y elegís ' + N.rechazar.toUpperCase() + '. Si no la vencés, se escapa y vuelve más adelante.' },
+        { h: 'La antorcha y ' + lo('confianza'), t: 'La antorcha dura ' + R.slots + ' tramos: cada respuesta consume uno, y consultar ' + lo('manual') + ' también. Cada golpe que das sube tu ' + min1(N.confianza) + ' y cada zarpazo ' + pron('confianza') + ' baja el doble. Si cuando se apaga la antorcha está arriba de la línea, superás ' + lo('jornada') + '; si se vacía, huís y ' + pron('jornada') + ' repetís.' },
+        { h: 'El plano', t: 'Abajo a la derecha está el plano ' + del('zona') + ': cada ala es un tema y cada sala, un concepto, en el orden del apunte. Se revela a medida que recorrés y marca las criaturas que venciste. Tocalo para verlo grande.' },
+        { h: 'Cómo se avanza', t: 'Cada ' + min1(N.zona) + ' es una unidad. Con ' + todos('jornada') + ' superad' + ao('jornada') + 's te toca ' + lo('integradora') + ', sin ' + min1(N.manual) + ': si l' + ao('integradora') + ' superás, te ganás ' + lo('permiso') + ' para ' + sig('zona') + '. Al final se abre ' + lo('repasoFinal') + '.' }
+      ]);
+    }
     var lore = (L.prologo || ['Te asignaron ' + PUESTO + '. Por tu ' + N.ventanilla + ' pasa todo lo que dice el reglamento de ' + (APP.materia || 'la materia') + ': lo que se sabe, lo que se confunde y lo que alguien quiere colar.']).map(function (t) { return { t: t }; });
     var reglas = [
       { h: 'Cada ' + min1(N.jornada) + ', un tema', t: 'Empieza con ' + lo('boletin') + ', la parte del reglamento que rige ese día. Lee' + pron('boletin') + ' con calma: el reloj todavía no corre. ' + may1(lo('manual')) + ' guarda todo lo que ya leíste.' },
@@ -361,14 +487,15 @@
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.boletin) + ' · ' + esc(N.jornada) + ' ' + (t.n + 1) + '</p><h1>' + esc(t.title) + '</h1></div><button class="ib" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon('book') + '</button></header>' +
       lado({}) + '<main class="scroll boletin"><article class="hoja lectura">' + cuerpo + '</article>' +
       '<div class="dots">' + pags.map(function (_, k) { return '<i' + (k === i ? ' class="on"' : k < i ? ' class="ya"' : '') + '></i>'; }).join('') + '</div></main>' +
-      '<footer class="acciones">' + (i > 0 ? '<button class="btn" data-act="bol-ant">Anterior</button>' : (leido ? '<button class="btn" data-act="bol-abrir">Ir al turno</button>' : '<span></span>')) +
-      (last ? '<button class="btn pri" data-act="bol-abrir">Abrir ' + esc(lo('ventanilla')) + '</button>' : '<button class="btn pri" data-act="bol-sig">Seguir</button>') + '</footer>';
+      '<footer class="acciones">' + (i > 0 ? '<button class="btn" data-act="bol-ant">Anterior</button>' : (leido ? '<button class="btn" data-act="bol-abrir">' + esc(TX.irTurno) + '</button>' : '<span></span>')) +
+      (last ? '<button class="btn pri" data-act="bol-abrir">' + esc(TX.abrir) + '</button>' : '<button class="btn pri" data-act="bol-sig">Seguir</button>') + '</footer>';
   }
 
   /* ───────────── la jornada ───────────── */
   var J = null;
   function nuevaJornada(modo, opts) {
-    J = assign({ modo: modo, slot: 0, barra: R.arranque, cola: [], i: 0, hechos: [], manual: 0, fin: null, cur: null, recientes: [], usados: {} }, opts || {});
+    J = assign({ modo: modo, slot: 0, barra: R.arranque, cola: [], i: 0, hechos: [], manual: 0, fin: null, cur: null, recientes: [], usados: {},
+      salieron: {}, antes: {}, e: null, vencidas: [], escapadas: [] }, opts || {});
     armarCola();
   }
   function itemsDe(lista, tipos) { return lista.filter(function (it) { return tipos.indexOf(it.ty) >= 0; }); }
@@ -378,7 +505,7 @@
     if (J.modo === 'tema') {
       tipos = tiposDesbloqueados();
       var t = I.tema[J.tema];
-      pool = shuffle(itemsDe(t.items, tipos)).sort(function (a, b) { return (a.nivel || 1) - (b.nivel || 1); });
+      pool = shuffle(itemsDe(t.items, tipos));
       var vig = Object.keys(S.vig).map(function (id) { return I.item[id]; }).filter(function (it) { return it && it._tema !== t.id && tipos.indexOf(it.ty) >= 0 && zonaAbierta(I.zona[it._zona]); });
       antes = shuffle(vig).slice(0, R.deAntes);
       if (antes.length < R.deAntes) {
@@ -392,16 +519,17 @@
       tipos = tiposPresentados();
       var z = I.zona[J.zona], res = [], resto = [];
       z.temas.forEach(function (o) { res = res.concat(itemsDe(o.reservados, tipos)); resto = resto.concat(itemsDe(o.items, tipos)); });
-      pool = shuffle(res).concat(shuffle(resto));
+      pool = rampa(shuffle(res).concat(shuffle(resto)), R.slots);
     } else if (J.modo === 'zona') {
       tipos = tiposPresentados();
       var zz = I.zona[J.zona], todos = [];
       zz.temas.forEach(function (o) { todos = todos.concat(itemsDe(o.items, tipos)); });
-      pool = todos.sort(function (a, b) { return peso(b) - peso(a); });
+      pool = rampa(todos.sort(function (a, b) { return peso(b) - peso(a); }), R.slots);
     } else {
       tipos = tiposPresentados();
-      pool = Object.keys(I.item).map(function (k) { return I.item[k]; }).filter(function (it) { return tipos.indexOf(it.ty) >= 0; }).sort(function (a, b) { return peso(b) - peso(a); });
+      pool = rampa(Object.keys(I.item).map(function (k) { return I.item[k]; }).filter(function (it) { return tipos.indexOf(it.ty) >= 0; }).sort(function (a, b) { return peso(b) - peso(a); }), R.slots);
     }
+    if (J.modo === 'tema') pool = rampa(pool, R.slots - antes.length);
     J.pool = pool.map(function (it) { return it.id; });
     var cola = [], guias = {};
     // la primera jornada viene guiada: una declaración verdadera, una consulta y una falsa
@@ -416,9 +544,35 @@
     (J.nuevos || []).forEach(function (ty) { var it = pool.filter(function (x) { return x.ty === ty && cola.indexOf(x.id) < 0; })[0]; if (it) { cola.push(it.id); guias[it.id] = ty; } });
     var resto2 = pool.filter(function (it) { return cola.indexOf(it.id) < 0; }).map(function (it) { return it.id; });
     // los de antes, repartidos entre los del día
-    antes.forEach(function (it, k) { if (resto2.indexOf(it.id) < 0 && cola.indexOf(it.id) < 0) { var pos = Math.min(resto2.length, 2 + k * 4 + Math.floor(Math.random() * 3)); resto2.splice(pos, 0, it.id); } });
+    antes.forEach(function (it, k) { if (resto2.indexOf(it.id) < 0 && cola.indexOf(it.id) < 0) { var pos = Math.min(resto2.length, Math.round(R.slots / 3) + k * 2); resto2.splice(pos, 0, it.id); J.antes[it.id] = 1; } });
     J.cola = cola.concat(resto2);
     J.guias = guias;
+  }
+  /* la dificultad sube dentro de la jornada, no entre zonas: primero reconocer (afirmaciones y preguntas con
+     opciones), después aplicar y cotejar (formularios, casos, dos papeles y errores sutiles) y al final escribir
+     (preguntas y huecos con k, que se responden escribiendo del glosario). De la lista, en su orden de prioridad,
+     toma n repartidos en tres tramos (lo que falte en uno lo completan los otros) y deja el resto atrás. */
+  function escribe(it) { return it.ty === 'pregunta' ? !!it.k : it.ty === 'formulario' ? (it.k || []).some(Boolean) : false; }
+  function dificultad(it) {
+    if (escribe(it)) return 3 + ((it.nivel || 1) > 1 ? 0.5 : 0);
+    return ({ afirmacion: 1, pregunta: 1, caso: 2, papeles: 2, formulario: 2 }[it.ty] || 1.5) + ((it.nivel || 1) > 1 ? 1 : 0);
+  }
+  // toma k de la lista alternando los tipos (uno de cada tipo antes de repetir), para que haya variedad en cada tramo
+  function tomar(lista, k) {
+    var porTipo = {}, orden = [], out = [];
+    lista.forEach(function (it) { var t = it.ty + (escribe(it) ? '+' : ''); if (!porTipo[t]) { porTipo[t] = []; orden.push(t); } porTipo[t].push(it); });
+    while (out.length < k && orden.some(function (t) { return porTipo[t].length; })) orden.forEach(function (t) { if (out.length < k && porTipo[t].length) out.push(porTipo[t].shift()); });
+    return out;
+  }
+  function rampa(lista, n) {
+    var tramos = [[], [], []];
+    lista.forEach(function (it) { var d = dificultad(it); tramos[d < 1.5 ? 0 : d < 2.5 ? 1 : 2].push(it); });
+    var c = Math.round(n / 3), cuota = [n - 2 * c, c, c], elegidos = [];
+    for (var b = 0; b < 3; b++) elegidos[b] = tomar(tramos[b], cuota[b]);
+    var quedan = function (b) { return tramos[b].filter(function (it) { return elegidos[b].indexOf(it) < 0; }); };
+    var falta = n - elegidos[0].length - elegidos[1].length - elegidos[2].length;
+    [1, 2, 0].forEach(function (b) { if (falta > 0) { var mas = tomar(quedan(b), falta); elegidos[b] = elegidos[b].concat(mas); falta -= mas.length; } });
+    return elegidos[0].concat(elegidos[1], elegidos[2], shuffle(quedan(0).concat(quedan(1), quedan(2))));
   }
   function esFalsa(it) {
     if (it.ty === 'afirmacion') return (it.s || []).some(star);
@@ -439,9 +593,11 @@
   function presentar() {
     var id = proximoId(), it = I.item[id];
     J.recientes.push(id); if (J.recientes.length > 4) J.recientes.shift();
+    J.salieron[id] = 1;
     var rol = it.ty === 'pregunta' ? 'consultan' : it.ty === 'caso' ? 'casos' : 'pasan';
     var guia = J.guias[id] || null;
-    var c = { id: id, it: it, rol: rol, guia: guia, fase: 'atiende', viajero: viajero(rol), dice: pick(ROL[rol].saludo) };
+    var nueva = MZ ? encuentro(id, it, guia) : true;
+    var c = { id: id, it: it, rol: rol, guia: guia, fase: 'atiende', viajero: MZ ? J.e.img : viajero(rol), dice: nueva ? pick(ROL[rol].saludo) : null };
     if (it.ty === 'pregunta') {
       c.modoG = usaGlosario(it, it.k);
       c.orden = shuffle(it.o.map(function (_, k) { return k; }));
@@ -454,13 +610,61 @@
     } else { c.marca = null; }
     J.cur = c;
     if (guia && TIPOS.indexOf(guia) >= 2) { S.tipos[guia] = Date.now(); guardar(); }
-    sfx('timbre', null, J.abrio ? 0.1 : 2.0); sfx('papel', null, 0.25);
+    if (nueva) sfx('timbre', null, J.abrio ? 0.1 : 2.0);
+    sfx('papel', null, 0.25);
   }
+  /* ── la mazmorra: cada criatura es un concepto ──
+     Una criatura nueva toma el concepto del encuentro que toca y suma, de la cola (o del tema de ese concepto),
+     otros encuentros del mismo concepto: tantos golpes como R.golpes (2 si viene de antes, 1 si es guiada), sin pasar
+     lo que queda de antorcha. Los que se suman no pueden ser los que tienen por respuesta el nombre del concepto
+     (un caso, o una pregunta o un formulario cuya respuesta es ese concepto): después del primer golpe sería obvio. */
+  function conceptoDe(it) { return it.c || it.puerta || ('tema:' + it._tema); }
+  function base(s) { return norm(clean(s)).replace(/^(el|la|los|las|lo|un|una) /, ''); }
+  function revela(it, cid) {
+    if (it.ty === 'caso') return true;
+    var co = I.concepto[cid], nom = co ? base(co.name) : null;
+    var igual = function (t) { return !!nom && base(t) === nom; };
+    if (it.ty === 'pregunta') return it.k === cid || (!!it.k && !!I.glos[it.k] && igual(I.glos[it.k].w || '')) || (it.o || []).some(function (o) { return star(o) && igual(o); });
+    if (it.ty === 'formulario') return [].concat(it.k || []).indexOf(cid) >= 0 || (it.b || []).some(function (b) { return b.some(function (o) { return star(o) && igual(o); }); });
+    return false;
+  }
+  function encuentro(id, it, guia) {
+    var e = J.e;
+    if (e && J.i < e.ini + e.n) { e.k = J.i - e.ini; return false; }   // la misma criatura: un golpe más
+    var cid = conceptoDe(it), quiere = guia ? 1 : J.antes[id] ? Math.min(2, R.golpes) : R.golpes;
+    var n = Math.max(1, Math.min(quiere, guia ? 1 : R.slots - J.slot)), extra = [];
+    if (n > 1) {
+      var sirve = function (x) { return !!x && x.id !== id && conceptoDe(x) === cid && !J.guias[x.id] && !revela(x, cid) && extra.indexOf(x.id) < 0; };
+      for (var p = J.i + 1; p < J.cola.length && extra.length < n - 1; p++) if (sirve(I.item[J.cola[p]])) extra.push(J.cola[p]);
+      var co = I.concepto[cid];
+      if (extra.length < n - 1 && co) {
+        var tipos = J.modo === 'tema' ? tiposDesbloqueados() : tiposPresentados();
+        var mas = shuffle(itemsDe(I.tema[co.tema].items, tipos)).filter(function (x) { return sirve(x) && !J.salieron[x.id]; });
+        extra = extra.concat(mas.slice(0, n - 1 - extra.length).map(function (x) { return x.id; }));
+      }
+      extra.forEach(function (x) { var q = J.cola.indexOf(x, J.i + 1); if (q > 0) J.cola.splice(q, 1); });
+      J.cola.splice.apply(J.cola, [J.i + 1, 0].concat(extra));
+    }
+    n = 1 + extra.length;
+    J.e = { ini: J.i, n: n, k: 0, c: cid, vida: n, guia: !!guia, golpes: 0, fin: false, num: (J.ne = (J.ne || 0) + 1), img: criaturaDe(cid) };
+    if (!guia) { var s = S.salas[cid] || (S.salas[cid] = { v: 0, d: 0 }); s.v++; }
+    return true;
+  }
+  // la imagen de la criatura: la misma para el mismo concepto (de img/criaturas, en orden dentro del piso),
+  // o una dibujada con el concepto de semilla
+  function semilla(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function criaturaDe(cid) {
+    var VJ = CURSO.viajeros || {}, lista = (VJ.criaturas || []).length ? VJ.criaturas : [].concat(VJ.pasan || [], VJ.consultan || [], VJ.casos || []);
+    var co = I.concepto[cid], z = co ? I.zona[co.zona] : null;
+    if (lista.length) return { src: lista[((co ? co.n : semilla(cid)) + (z ? z.i * 5 : 0)) % lista.length], px: CURSO.viajerosPixel !== false, alt: ROL.criaturas.uno };
+    return { src: window.ART ? ART.criatura(semilla(cid)) : '', px: true, alt: ROL.criaturas.uno };
+  }
+  // escribir del glosario: después de acertarla una vez, desde la mitad del turno, y siempre en integradoras y repasos
   function usaGlosario(it, k) {
-    if (!k) return false;
+    if (!k || !(I.glos[k] || I.concepto[k])) return false;
+    if (J && (J.modo !== 'tema' || J.slot >= R.escribirDesde)) return true;
     var s = S.items[it.id] || {};
-    if ((s.ok || 0) < R.glosarioDesde) return false;
-    return !!(I.glos[k] || I.concepto[k]);
+    return (s.ok || 0) >= R.glosarioDesde;
   }
   var ultimos = {};
   function viajero(rol) {
@@ -487,6 +691,8 @@
   }
   function relojHTML() {
     var ticks = ''; for (var k = 0; k < R.slots; k++) ticks += '<i' + (k < J.slot ? ' class="ya"' : '') + '></i>';
+    // en la mazmorra, la antorcha: los tramos que quedan
+    if (MZ) return '<div class="reloj antorcha" aria-label="Antorcha: quedan ' + Math.max(0, R.slots - J.slot) + ' tramos">' + icon('torch') + '<b>' + Math.max(0, R.slots - J.slot) + '</b><span class="ticks">' + ticks + '</span></div>';
     return '<div class="reloj">' + icon('clock') + '<b>' + hora(J.slot) + '</b><span class="ticks">' + ticks + '</span></div>';
   }
   function tituloTurno() {
@@ -499,20 +705,34 @@
     var c = J.cur, cerrado = J.modo === 'integradora';
     var top = '<header id="top" class="turno"><button class="ib" data-act="volver" aria-label="Salir">' + icon('x') + '</button>' +
       '<div class="tt"><p>' + esc(tituloTurno()) + '</p>' + relojHTML() + barraHTML() + '</div>' +
-      botonSonido() + '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : '30 min') + '</small></button></header>';
+      botonSonido() + '<button class="ib man' + (cerrado ? ' off' : '') + '" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon(cerrado ? 'lock' : 'book') + '<small>' + (cerrado ? 'cerrado' : TX.costoCorto) + '</small></button></header>';
     var v = c ? { src: c.viajero.src, px: c.viajero.px, alt: c.viajero.alt, dice: c.fase === 'atiende' ? c.dice : null, sale: c.fase === 'resuelto' ? (c.salida || 'pasa') : null } : null;
     var abre = !J.abrio; J.abrio = true;
     if (abre) { sfx('enciende'); sfx('persiana-sube', null, 1.0); }
-    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: 'turno:' + J.i + ':' + (c ? c.id + ':' + c.fase : '-') }) + '<main class="turno"><section class="desk scroll">' + (c ? escritorio(c) : '') + '</section></main>';
+    // en la mazmorra la escena es la misma mientras dura la criatura: los golpes se animan sin volver a dibujarla
+    var k = MZ ? 'turno:c' + (J.e ? J.e.num : 0) : 'turno:' + J.i + ':' + (c ? c.id + ':' + c.fase : '-');
+    if (MZ && v && J.e) { v.vida = J.e.n; v.quedan = J.e.vida; v.sale = null; }
+    var plano = MZ && J.zona ? planoSVG(I.zona[J.zona], J.e ? J.e.c : null) : MZ && J.e && I.concepto[J.e.c] ? planoSVG(I.zona[I.concepto[J.e.c].zona], J.e.c) : '';
+    return top + lado({ viajero: v, paso: J.i, abierta: true, abre: abre, k: k, plano: plano }) + '<main class="turno"><section class="desk scroll">' + (c ? escritorio(c) : '') + '</section></main>';
   }
-  var GUIA = {
+  var GUIA;
+  GUIA = {
     verdadera: function () { return 'Quiere pasar y declara algo. Comparalo con ' + lo('boletin') + ': si todo es correcto, sellá ' + N.aprobar.toUpperCase() + '.'; },
     pregunta: function () { return 'Viene a consultarte. Elegí la respuesta correcta y tocá Responder.'; },
-    falsa: function () { return 'Algo de esta declaración está mal. Tocá la parte falsa y sellá ' + N.rechazar.toUpperCase() + '.'; },
+    falsa: function () { return 'Algo de esta declaración está mal. Tocá la parte falsa (lo subrayado se puede marcar) y sellá ' + N.rechazar.toUpperCase() + '.'; },
     formulario: function () { return 'Le faltan datos al formulario. Tocá cada hueco, elegí lo que corresponde y sellá.'; },
     caso: function () { return 'No sabe adónde ir. Leé su situación y mandalo ' + al('puerta') + ' del concepto que corresponde.'; },
-    papeles: function () { return 'Estos dos papeles tienen que coincidir. Si un campo contradice al otro, tocalo y sellá ' + N.rechazar.toUpperCase() + '; si coinciden, sellá ' + N.aprobar.toUpperCase() + '.'; },
+    papeles: function () { return 'El primero es la ficha de referencia. Si un campo del segundo la contradice (o contradice el reglamento), tocalo y sellá ' + N.rechazar.toUpperCase() + '; si coinciden, sellá ' + N.aprobar.toUpperCase() + '.'; },
     manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero cada consulta te cuesta media hora del turno.'; }
+  };
+  if (MZ) GUIA = {
+    verdadera: function () { return 'La criatura afirma algo. Comparalo con ' + lo('boletin') + ': si todo es correcto, elegí ' + N.aprobar.toUpperCase() + ' y le pegás.'; },
+    pregunta: function () { return 'Te desafía con una pregunta. Elegí la respuesta correcta y tocá Responder: si acertás, le pegás.'; },
+    falsa: function () { return 'Esta criatura miente en algo. Tocá la parte falsa (lo subrayado se puede marcar) y elegí ' + N.rechazar.toUpperCase() + '.'; },
+    formulario: function () { return 'La inscripción tiene huecos. Tocá cada uno, elegí lo que corresponde y completala.'; },
+    caso: function () { return 'Te cuenta una situación. Elegí ' + lo('puerta') + ' del concepto que corresponde.'; },
+    papeles: function () { return 'La primera inscripción es la de referencia. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '; si coinciden, ' + N.aprobar.toUpperCase() + '.'; },
+    manual: function () { return 'Si dudás, podés abrir ' + lo('manual') + ' (arriba a la derecha), pero cada consulta te cuesta un tramo de antorcha. Abajo, a la derecha de la escena, está el plano ' + del('zona') + '.'; }
   };
   function nota(texto, aparte) { return '<div class="nota">' + icon('letter') + '<p>' + fmt(texto) + (aparte ? ' <em>' + esc(aparte) + '</em>' : '') + '</p></div>'; }
   function escritorio(c) {
@@ -531,12 +751,12 @@
   function sellos(c, puedeRechazar) {
     return '<div class="sellos"><button class="sello ok" data-act="aprobar">' + icon('check') + ' ' + esc(N.aprobar) + tecla(TECLA.aprobar) + '</button>' +
       '<button class="sello no" data-act="rechazar"' + (puedeRechazar ? '' : ' disabled') + '>' + icon('x') + ' ' + esc(N.rechazar) + tecla(TECLA.rechazar) + '</button></div>' +
-      (puedeRechazar ? '' : '<p class="ayuda">Para sellar ' + esc(N.rechazar.toUpperCase()) + ', primero tocá la parte que está mal.</p>');
+      (puedeRechazar ? '' : '<p class="ayuda">Para ' + (MZ ? 'elegir ' : 'sellar ') + esc(N.rechazar.toUpperCase()) + ', primero tocá la parte que está mal.</p>');
   }
   function tecla(t) { return '<kbd class="tecla" aria-hidden="true">' + esc(t.toUpperCase()) + '</kbd>'; }
   function estampa(c) { return c.fase === 'resuelto' ? '<div class="estampa ' + (c.ok ? 'si' : 'no') + '">' + esc(c.estampa) + '</div>' : ''; }
   function dPregunta(c, res) {
-    var it = c.it, h = '<article class="papel consulta">' + estampa(c) + '<div class="ph">Consulta</div><p class="q">' + fmt(it.q) + '</p>';
+    var it = c.it, h = '<article class="papel consulta">' + estampa(c) + '<div class="ph">' + (MZ ? 'Pregunta' : 'Consulta') + '</div><p class="q">' + fmt(it.q) + '</p>';
     if (c.modoG) {
       if (res) h += '<p class="resp">Respondiste: <b>' + esc(c.txt || '—') + '</b></p>';
       else h += glosarioInput(c.txt, c.sel) ;
@@ -564,10 +784,11 @@
   }
   function dAfirmacion(c, res) {
     var it = c.it, mal = (it.s || []).findIndex(star);
-    var h = '<article class="papel declaracion">' + estampa(c) + '<div class="ph">Declaración</div><p class="decl">' + it.s.map(function (s, k) {
+    var h = '<article class="papel declaracion">' + estampa(c) + '<div class="ph">' + (MZ ? 'Afirmación' : 'Declaración') + '</div><p class="decl">' + it.s.map(function (s, k) {
       var cls = 'seg';
       if (res) { if (k === mal) cls += ' falsa'; else if (k === c.marca) cls += ' marcada-mal'; }
       else if (k === c.marca) cls += ' marcada';
+      if (fijo(s)) return '<span class="seg fijo">' + fmt(clean(s)) + '</span>';   // de qué se habla: no se marca
       return '<button class="' + cls + '" data-act="marca" data-k="' + k + '"' + (res ? ' disabled' : '') + '>' + fmt(clean(s)) + '</button>';
     }).join(' ') + '</p></article>';
     if (!res) h += sellos(c, c.marca !== null);
@@ -575,7 +796,7 @@
   }
   function dFormulario(c, res) {
     var it = c.it, partes = String(it.text || '').split(/(\{\d+\})/);
-    var h = '<article class="papel formulario">' + estampa(c) + '<div class="ph">' + esc(it.titulo || 'Formulario') + '</div><p class="form">' + partes.map(function (p) {
+    var h = '<article class="papel formulario">' + estampa(c) + '<div class="ph">' + esc(it.titulo || TX.huecoForm) + '</div><p class="form">' + partes.map(function (p) {
       var m = p.match(/^\{(\d+)\}$/);
       if (!m) return fmt(p);
       var k = +m[1], hu = c.huecos[k], b = it.b[k], txt = hu.g ? hu.txt : hu.sel !== null ? clean(b[hu.sel]) : '';
@@ -589,7 +810,7 @@
       h += '<div class="elegir"><p class="ayuda">Hueco ' + (c.activo + 1) + ' de ' + c.huecos.length + ':</p>' +
         (hu.g ? glosarioInput(hu.txt, hu.gsel) : '<div class="opciones">' + hu.orden.map(function (j) { return '<button class="op' + (hu.sel === j ? ' sel' : '') + '" data-act="hop" data-k="' + j + '">' + fmt(clean(b[j])) + '</button>'; }).join('') + '</div>') + '</div>';
       var listo = c.huecos.every(function (x) { return x.g ? !!x.gsel : x.sel !== null; });
-      h += '<div class="acciones"><button class="btn pri" data-act="sellar"' + (listo ? '' : ' disabled') + '>' + icon('stamp') + ' Sellar el formulario</button></div>';
+      h += '<div class="acciones"><button class="btn pri" data-act="sellar"' + (listo ? '' : ' disabled') + '>' + icon(MZ ? 'sword' : 'stamp') + ' ' + esc(TX.sellarForm) + '</button></div>';
     }
     return h;
   }
@@ -612,8 +833,10 @@
     ['a', 'b'].forEach(function (d) { (it[d] && it[d].campos || []).forEach(function (cp, k) { if (star(cp[1])) { malDoc = d; malK = k; } }); });
     var doc = function (d) {
       var D = it[d] || { campos: [] };
-      return '<article class="papel doc">' + (d === 'b' ? estampa(c) : '') + '<div class="ph">' + esc(D.titulo || (d === 'a' ? 'Documento' : 'Declaración')) + '</div><dl>' + D.campos.map(function (cp, k) {
+      return '<article class="papel doc' + (D.fijo ? ' ficha' : '') + '">' + (d === 'b' ? estampa(c) : '') + '<div class="ph">' + esc(D.titulo || (MZ ? (d === 'a' ? 'Primera inscripción' : 'Segunda inscripción') : (d === 'a' ? 'Documento' : 'Declaración'))) + '</div><dl>' + D.campos.map(function (cp, k) {
         var m = d + k, cls = 'campo';
+        // el papel fijo es la ficha de referencia: no se marca (el error, si hay, está en el otro)
+        if (D.fijo) return '<div class="campo fijo"><dt>' + esc(cp[0]) + '</dt><dd>' + fmt(clean(cp[1])) + '</dd></div>';
         if (res) { if (d === malDoc && k === malK) cls += ' falsa'; else if (m === c.marca) cls += ' marcada-mal'; }
         else if (m === c.marca) cls += ' marcada';
         return '<button class="' + cls + '" data-act="marca" data-k="' + m + '"' + (res ? ' disabled' : '') + '><dt>' + esc(cp[0]) + '</dt><dd>' + fmt(clean(cp[1])) + '</dd></button>';
@@ -627,12 +850,13 @@
   /* ── responder ── */
   function resolver(accion) {
     var c = J.cur, it = c.it, ok = false, falsa = esFalsa(it), msg = '', detalle = '';
+    var golpe = function () { return ok ? 'Golpe' : 'Zarpazo'; };   // la estampa, en la mazmorra
     if (it.ty === 'pregunta') {
       if (c.modoG) ok = esLaClave(c.sel, it.k);
       else ok = c.sel !== null && star(it.o[c.sel]);
       var correcta = clean(it.o.filter(star)[0] || '');
-      msg = ok ? 'Correcto.' : 'Multa: la respuesta era «' + correcta + '».';
-      c.estampa = ok ? 'Respondido' : 'Multa';
+      msg = ok ? TX.bien + '.' : TX.mal + ': la respuesta era «' + correcta + '».';
+      c.estampa = MZ ? golpe() : ok ? 'Respondido' : 'Multa';
     } else if (it.ty === 'afirmacion' || it.ty === 'papeles') {
       var malIdx = it.ty === 'afirmacion' ? (it.s || []).findIndex(star) : null, malKey = null;
       if (it.ty === 'papeles') ['a', 'b'].forEach(function (d) { (it[d] && it[d].campos || []).forEach(function (cp, k) { if (star(cp[1])) malKey = d + k; }); });
@@ -640,28 +864,38 @@
       if (accion === 'aprobar') ok = !falsa;
       else ok = falsa && c.marca === objetivo;
       var ment = unMent(it.tipo);
-      if (accion === 'aprobar') msg = ok ? 'Correcto: ' + (it.ty === 'papeles' ? 'los papeles coinciden.' : 'la declaración era verdadera.') : 'Multa: dejaste pasar a ' + ment + '.';
-      else if (!falsa) msg = 'Multa: ' + (it.ty === 'papeles' ? 'los papeles coincidían.' : 'la declaración era verdadera.');
-      else if (ok) msg = 'Bien visto: era ' + ment + '.';
-      else msg = 'Multa: era falsa, pero el error estaba en otra parte.';
+      if (MZ) {
+        if (accion === 'aprobar') msg = ok ? 'Le diste: ' + (it.ty === 'papeles' ? 'las dos coinciden.' : 'era cierto.') : 'Zarpazo: te engañó ' + ment + '.';
+        else if (!falsa) msg = 'Zarpazo: ' + (it.ty === 'papeles' ? 'las dos coincidían.' : 'era cierto.');
+        else if (ok) msg = 'Lo desenmascaraste: era ' + ment + '.';
+        else msg = 'Zarpazo: era falso, pero el error estaba en otra parte.';
+      } else {
+        if (accion === 'aprobar') msg = ok ? 'Correcto: ' + (it.ty === 'papeles' ? 'los papeles coinciden.' : 'la declaración era verdadera.') : 'Multa: dejaste pasar a ' + ment + '.';
+        else if (!falsa) msg = 'Multa: ' + (it.ty === 'papeles' ? 'los papeles coincidían.' : 'la declaración era verdadera.');
+        else if (ok) msg = 'Bien visto: era ' + ment + '.';
+        else msg = 'Multa: era falsa, pero el error estaba en otra parte.';
+      }
       if (falsa && it.fix) detalle = it.fix;
-      c.estampa = accion === 'aprobar' ? N.aprobar : N.rechazar;
+      c.estampa = MZ ? golpe() : accion === 'aprobar' ? N.aprobar : N.rechazar;
       c.salida = accion === 'aprobar' ? 'pasa' : 'vuelve';
       c.accion = accion;
     } else if (it.ty === 'formulario') {
       ok = c.huecos.every(function (hu, k) { return huecoOk(it, k, hu); });
-      msg = ok ? 'Formulario en regla.' : 'Multa: el formulario quedó mal completado.';
-      c.estampa = ok ? 'Sellado' : 'Multa';
+      msg = MZ ? (ok ? 'Le diste: la inscripción quedó completa.' : 'Zarpazo: la inscripción quedó mal completada.') : ok ? 'Formulario en regla.' : 'Multa: el formulario quedó mal completado.';
+      c.estampa = MZ ? golpe() : ok ? 'Sellado' : 'Multa';
     } else if (it.ty === 'caso') {
       ok = c.sel === it.puerta;
-      msg = ok ? 'Bien derivado.' : 'Multa: le correspondía «' + ((I.concepto[it.puerta] || {}).name || it.puerta) + '».';
-      c.estampa = ok ? 'Derivado' : 'Multa';
+      msg = ok ? (MZ ? 'Le diste: era esa ' + min1(N.puerta) + '.' : 'Bien derivado.') : TX.mal + ': le correspondía «' + ((I.concepto[it.puerta] || {}).name || it.puerta) + '».';
+      c.estampa = MZ ? golpe() : ok ? 'Derivado' : 'Multa';
       c.salida = 'pasa';
     }
     c.ok = ok; c.msg = msg; c.detalle = detalle; c.fase = 'resuelto';
-    if (accion === 'aprobar' || accion === 'rechazar' || accion === 'sellar') sfx('sello', accion === 'rechazar' ? 'no' : 'si');
-    else if (accion === 'derivar') sfx('sello', 'puerta');
-    sfx(ok ? 'bien' : 'mal', null, accion === 'responder' ? 0 : 0.2);
+    if (MZ) { sfx(ok ? 'golpe' : 'zarpazo'); sfx(ok ? 'bien' : 'mal', null, 0.2); }
+    else {
+      if (accion === 'aprobar' || accion === 'rechazar' || accion === 'sellar') sfx('sello', accion === 'rechazar' ? 'no' : 'si');
+      else if (accion === 'derivar') sfx('sello', 'puerta');
+      sfx(ok ? 'bien' : 'mal', null, accion === 'responder' ? 0 : 0.2);
+    }
     if (!c.salida) c.salida = ok ? 'pasa' : 'vuelve';
     // tiempo, confianza y registro
     if (!c.guia) J.slot += 1;
@@ -672,6 +906,16 @@
     if (!ok) S.vig[it.id] = Date.now(); else if (S.vig[it.id] && !c.guia) delete S.vig[it.id];
     J.hechos.push({ id: it.id, ok: ok, guia: !!c.guia, falsa: falsa, tipo: it.tipo || null, accion: c.accion || null });
     if (c.guia === 'falsa') S.guias.inicio = Date.now();
+    // la criatura: el golpe o el zarpazo; si se queda sin vida cae, y si terminan sus golpes con vida, se escapa
+    if (MZ && J.e) {
+      var e = J.e;
+      if (ok) { e.vida = Math.max(0, e.vida - 1); e.golpes++; }
+      e.fin = J.i >= e.ini + e.n - 1 || J.slot >= R.slots || J.barra <= 0;
+      var huye = e.fin && e.vida > 0 && J.barra > 0;
+      c.anim = ok ? (e.vida === 0 ? 'golpe cae' : 'golpe') : (huye ? 'ataca huye' : 'ataca');
+      if (ok && e.vida === 0) { sfx('cae', null, 0.45); if (!e.guia) { (S.salas[e.c] || (S.salas[e.c] = { v: 1, d: 0 })).d++; J.vencidas.push(e.c); } }
+      else if (huye) { sfx('huye', null, 0.85); if (!e.guia) J.escapadas.push(e.c); }
+    }
     guardar();
     render();
   }
@@ -680,8 +924,15 @@
     var det = c.detalle ? '<p class="fix">' + fmt(c.detalle) + '</p>' : '';
     var fin = J.barra <= 0 || J.slot >= R.slots;
     var ver = (!c.ok && J.modo !== 'integradora') ? '<button class="btn" data-act="ver-regla">' + icon('book') + ' Ver en ' + esc(lo('manual')) + '</button>' : '';
-    return '<div class="dev ' + (c.ok ? 'bien' : 'mal') + '"><b>' + (c.ok ? icon('check') : icon('x')) + ' ' + esc(c.msg) + '</b>' + det + x +
-      '<div class="acciones">' + ver + '<button class="btn pri" data-act="siguiente">' + (fin ? 'Cerrar ' + esc(lo('ventanilla')) : 'Que pase el siguiente') + '</button></div></div>';
+    var sigue = fin ? TX.cierra : !MZ ? TX.sigue : J.e && !J.e.fin ? TX.sigue : J.e && J.e.vida === 0 ? TX.avanza : TX.escapo;
+    // en la mazmorra, al terminar con una criatura se dice qué concepto era
+    var cierre = '';
+    if (MZ && J.e && J.e.fin && J.e.c === conceptoDe(it)) {
+      var nom = (I.concepto[J.e.c] || {}).name;
+      if (nom) cierre = '<p class="cria-fin ' + (J.e.vida === 0 ? 'cae' : 'huye') + '">' + (J.e.vida === 0 ? icon('sword', 'mini') + ' Venciste a «' + esc(nom) + '».' : 'Se escapó «' + esc(nom) + '»' + (J.barra > 0 ? ': va a volver.' : '.')) + '</p>';
+    }
+    return '<div class="dev ' + (c.ok ? 'bien' : 'mal') + '"><b>' + (c.ok ? icon('check') : icon('x')) + ' ' + esc(c.msg) + '</b>' + det + x + cierre +
+      '<div class="acciones">' + ver + '<button class="btn pri" data-act="siguiente">' + esc(sigue) + '</button></div></div>';
   }
   function siguiente() {
     if (J.barra <= 0) return terminar('degradado');
@@ -732,14 +983,20 @@
     var bien = hechos.filter(function (h) { return h.ok; }).length, mal = hechos.length - bien;
     var titulo, sub, cls;
     var repaso = J.modo === 'zona' || J.modo === 'final';
-    if (J.fin === 'degradado') { titulo = 'Te degradaron'; sub = 'Tu ' + min1(N.confianza) + ' se vació antes de hora. Repetís ' + lo(J.modo === 'integradora' ? 'integradora' : 'jornada') + '.'; cls = 'mal'; }
-    else if (repaso) { titulo = 'Repaso terminado'; sub = J.barra >= R.linea ? 'Cerraste arriba de la línea.' : 'Cerraste abajo de la línea: lo fallado vuelve primero la próxima vez.'; cls = J.barra >= R.linea ? 'bien' : 'medio'; }
-    else if (J.aprobada) { titulo = J.modo === 'integradora' ? may1(lo('integradora')) + ' aprobad' + ao('integradora') : N.jornada + ' aprobad' + ao('jornada'); sub = J.modo === 'integradora' ? 'Se te otorga ' + lo('permiso') + '.' : 'Cerraste arriba de la línea.'; cls = 'bien'; }
-    else { titulo = 'No llegaste a la línea'; sub = 'A las ' + hora(R.slots) + ' tu ' + min1(N.confianza) + ' estaba abajo de la línea. Repetís ' + lo(J.modo === 'integradora' ? 'integradora' : 'jornada') + '.'; cls = 'medio'; }
+    var cual = lo(J.modo === 'integradora' ? 'integradora' : 'jornada'), cuando = MZ ? 'Cuando se apagó la antorcha' : 'A las ' + hora(R.slots);
+    if (J.fin === 'degradado') { titulo = MZ ? 'Tuviste que huir' : 'Te degradaron'; sub = 'Tu ' + min1(N.confianza) + ' se vació antes ' + (MZ ? 'de que se apagara la antorcha' : 'de hora') + '. Repetís ' + cual + '.'; cls = 'mal'; }
+    else if (repaso) { titulo = 'Repaso terminado'; sub = J.barra >= R.linea ? (MZ ? 'Saliste' : 'Cerraste') + ' arriba de la línea.' : (MZ ? 'Saliste' : 'Cerraste') + ' abajo de la línea: lo fallado vuelve primero la próxima vez.'; cls = J.barra >= R.linea ? 'bien' : 'medio'; }
+    else if (J.aprobada) { titulo = J.modo === 'integradora' ? may1(lo('integradora')) + ' ' + VB.part + ao('integradora') : N.jornada + ' ' + VB.part + ao('jornada'); sub = J.modo === 'integradora' ? (MZ ? 'Te ganaste ' : 'Se te otorga ') + lo('permiso') + '.' : (MZ ? 'Saliste' : 'Cerraste') + ' arriba de la línea.'; cls = 'bien'; }
+    else { titulo = 'No llegaste a la línea'; sub = cuando + ' tu ' + min1(N.confianza) + ' estaba abajo de la línea. Repetís ' + cual + '.'; cls = 'medio'; }
     var atrap = {}, pasados = {};
     hechos.forEach(function (h) { if (h.falsa && h.tipo) { if (h.ok) atrap[h.tipo] = (atrap[h.tipo] || 0) + 1; else if (h.accion === 'aprobar') pasados[h.tipo] = (pasados[h.tipo] || 0) + 1; } });
     var lista = function (o) { return Object.keys(o).map(function (k) { return o[k] + ' ' + (o[k] === 1 ? sinArt(MENT[k]) : MENTP[k]); }).join(', '); };
-    var ment = (Object.keys(atrap).length ? '<p>' + icon('check', 'mini') + ' Atrapaste: ' + esc(lista(atrap)) + '.</p>' : '') + (Object.keys(pasados).length ? '<p>' + icon('x', 'mini') + ' Se te pasaron: ' + esc(lista(pasados)) + '.</p>' : '');
+    var ment = (Object.keys(atrap).length ? '<p>' + icon('check', 'mini') + (MZ ? ' Desenmascaraste: ' : ' Atrapaste: ') + esc(lista(atrap)) + '.</p>' : '') + (Object.keys(pasados).length ? '<p>' + icon('x', 'mini') + (MZ ? ' Te engañaron: ' : ' Se te pasaron: ') + esc(lista(pasados)) + '.</p>' : '');
+    // en la mazmorra: qué criaturas (conceptos) cayeron y cuáles se escaparon
+    var nombres = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k && I.concepto[c]; }).map(function (c) { return '<li>' + esc(I.concepto[c].name) + '</li>'; }).join(''); };
+    // una que se escapó y después cayó en la misma incursión cuenta solo como vencida
+    var escaparon = MZ ? J.escapadas.filter(function (c) { return J.vencidas.indexOf(c) < 0; }) : [];
+    var bestiario = MZ && (J.vencidas.length || escaparon.length) ? '<div class="bloque bestiario">' + (J.vencidas.length ? '<h4>' + icon('sword', 'mini') + ' Venciste a</h4><ul>' + nombres(J.vencidas) + '</ul>' : '') + (escaparon.length ? '<h4>Se escaparon (vuelven)</h4><ul class="escapadas">' + nombres(escaparon) + '</ul>' : '') + '</div>' : '';
     var fallados = hechos.filter(function (h) { return !h.ok; }).map(function (h) { return h.id; }).filter(function (id, k, a) { return a.indexOf(id) === k; });
     var flojos = '';
     if (J.modo === 'integradora' && !J.aprobada) {
@@ -756,13 +1013,15 @@
     else if (repaso) botones += '<button class="btn pri" data-act="repetir">Otro repaso</button>';
     botones += '<button class="btn" data-act="a-zona">' + (J.zona || J.tema ? 'Volver ' + esc(al('zona')) : 'Volver al inicio') + '</button>';
     var nuevoTipo = J.desbloqueo ? '<p class="nuevo">' + icon('letter', 'mini') + ' Desde ' + esc(prox('jornada')) + ' llega un tipo nuevo de encuentro.</p>' : '';
-    return '<header id="top"><div class="tt"><p>Parte del día · ' + esc(tituloTurno()) + '</p><h1>' + esc(titulo) + '</h1></div></header>' +
+    var unicas = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k; }).length; };
+    var cifras = MZ ? [[unicas(J.vencidas), 'vencidas'], [bien, 'golpes'], [mal, 'zarpazos'], [J.manual, 'consultas']] : [[hechos.length, 'atendidos'], [bien, 'aciertos'], [mal, 'errores'], [J.manual, 'consultas']];
+    return '<header id="top"><div class="tt"><p>' + esc(TX.parte) + ' · ' + esc(tituloTurno()) + '</p><h1>' + esc(titulo) + '</h1></div></header>' +
       lado({}) + '<main class="scroll parte"><div class="res ' + cls + '"><p>' + esc(sub) + '</p>' + barraHTML() + '</div>' +
-      '<div class="cifras"><div><b>' + hechos.length + '</b><span>atendidos</span></div><div><b>' + bien + '</b><span>aciertos</span></div><div><b>' + mal + '</b><span>errores</span></div><div><b>' + J.manual + '</b><span>consultas</span></div></div>' +
-      (ment ? '<div class="bloque ment">' + ment + '</div>' : '') + nuevoTipo + flojos + fl + '</main><footer class="acciones col">' + botones + '</footer>';
+      '<div class="cifras">' + cifras.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
+      bestiario + (ment ? '<div class="bloque ment">' + ment + '</div>' : '') + nuevoTipo + flojos + fl + '</main><footer class="acciones col">' + botones + '</footer>';
   }
   function resumenHTML(it) {
-    if (it.ty === 'afirmacion') return it.s.map(function (s) { return star(s) ? '<del>' + esc(clean(s)) + '</del>' : esc(s); }).join(' ');
+    if (it.ty === 'afirmacion') return it.s.map(function (s) { return star(s) ? '<del>' + esc(clean(s)) + '</del>' : esc(clean(s)); }).join(' ');
     if (it.ty === 'papeles') { var out = []; ['a', 'b'].forEach(function (d) { (it[d] && it[d].campos || []).forEach(function (cp) { if (star(cp[1])) out.push(esc(cp[0]) + ': <del>' + esc(clean(cp[1])) + '</del>'); }); }); return esc(resumen(it)) + (out.length ? ' · ' + out.join(' · ') : ''); }
     return esc(resumen(it));
   }
@@ -799,7 +1058,7 @@
         return '<h4>' + esc(N.zona) + ' ' + roman(z.num) + ' · ' + esc(z.title) + '</h4>' + z.temas.filter(function (t) { return leidos.indexOf(t) >= 0; }).map(function (t) { return '<button class="mitem" data-act="man-tema" data-t="' + t.id + '">' + icon('book', 'mini') + ' ' + esc(t.title) + '</button>'; }).join('');
       }).join('') : '<p class="vacio">Todavía no leíste ningún ' + esc(min1(N.boletin)) + '. Lo que leas queda acá.</p>';
     }
-    capa('<div class="hojam" role="dialog" aria-label="' + esc(N.manual) + '"><div class="mhd"><div class="tabs"><button class="' + (tab === 'reglamento' ? 'on' : '') + '" data-act="man-tab" data-tab="reglamento">Reglamento</button><button class="' + (tab === 'glosario' ? 'on' : '') + '" data-act="man-tab" data-tab="glosario">' + esc(N.glosario) + '</button></div><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll">' + cuerpo + '</div></div>', 'velo-hoja');
+    capa('<div class="hojam" role="dialog" aria-label="' + esc(N.manual) + '"><div class="mhd"><div class="tabs"><button class="' + (tab === 'reglamento' ? 'on' : '') + '" data-act="man-tab" data-tab="reglamento">' + esc(TX.manualTab) + '</button><button class="' + (tab === 'glosario' ? 'on' : '') + '" data-act="man-tab" data-tab="glosario">' + esc(N.glosario) + '</button></div><button class="ib" data-act="capa-cerrar" aria-label="Cerrar">' + icon('x') + '</button></div><div class="mbody scroll">' + cuerpo + '</div></div>', 'velo-hoja');
     V.manualTema = tid || null;
     if (sec !== undefined && sec !== null) setTimeout(function () { var e = document.getElementById('msec-' + sec); if (e) e.scrollIntoView({ block: 'start' }); }, 30);
   }
@@ -816,7 +1075,7 @@
     if (desdeTurno && J && V.pantalla === 'turno') {
       if (J.modo === 'integradora') { capa('<div class="dlg"><p>' + esc(may1(lo('manual'))) + ' está cerrad' + ao('manual') + ' durante ' + esc(lo('integradora')) + '.</p><div class="acciones"><button class="btn pri" data-act="capa-cerrar">Entendido</button></div></div>'); return; }
       if (J.cur && J.cur.fase === 'resuelto') { V.manualTab = 'reglamento'; manual(J.cur.it._tema); return; }
-      confirmar('Consultar ' + lo('manual') + ' te cuesta **media hora** del turno (ahora son las ' + hora(J.slot) + '). ¿Lo abrís?', 'Abrir (30 min)', 'Mejor no', function () {
+      confirmar('Consultar ' + lo('manual') + ' te cuesta **' + TX.costo + '**' + (MZ ? ' (te quedan ' + Math.max(0, R.slots - J.slot) + ')' : ' del turno (ahora son las ' + hora(J.slot) + ')') + '. ¿L' + ao('manual') + ' abrís?', 'Abrir (' + TX.costoCorto + ')', 'Mejor no', function () {
         J.slot += 1; J.manual += 1;
         render();
         V.manualTab = 'reglamento';
@@ -877,7 +1136,7 @@
   function volver() {
     if (layer.className === 'on') { if (V.pantalla === 'turno' && layer.querySelector('.memo')) return; cerrarCapa(); return; }
     if (V.pantalla === 'turno') {
-      confirmar('¿Dejás ' + lo('ventanilla') + '? Lo de hoy no cuenta.', 'Salir', 'Seguir atendiendo', function () { var z = J.zona; J = null; if (z) ir('zona', { zona: z }); else ir('inicio'); });
+      confirmar(TX.salir, 'Salir', TX.quedarse, function () { var z = J.zona; J = null; if (z) ir('zona', { zona: z }); else ir('inicio'); });
       return;
     }
     if (V.pantalla === 'boletin' || V.pantalla === 'parte') { if (V.zona) ir('zona'); else ir('inicio'); return; }
@@ -933,6 +1192,7 @@
       case 'man-indice': manual(null); break;
       case 'ver-regla': V.manualTab = 'reglamento'; manual(c.it._tema); break;
       case 'ajustes': ajustes(); break;
+      case 'plano': sfx('pagina'); abrirPlano(b.getAttribute('data-z') || (J && J.zona) || V.zona); break;
       case 'capa-cerrar': cerrarCapa(); break;
       case 'confirmar': var fn = V.confirmar; V.confirmar = null; cerrarCapa(); if (fn) fn(); break;
       case 'memo-ok': memoOk(); break;
@@ -1017,6 +1277,24 @@
     var d = app.querySelector('.desk');
     if (d && J && J.cur && J.cur.fase === 'resuelto') { var dv = d.querySelector('.dev'); if (dv) setTimeout(function () { dv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
     else if (d && J && J.cur && J.cur.fase === 'atiende' && V.ultimoDesk !== J.cur.id) { d.scrollTop = 0; V.ultimoDesk = J.cur.id; }
+    if (MZ) animarCriatura();
+  }
+  // la mazmorra: la escena sigue en pantalla mientras dura la criatura; acá se le pone la vida que le queda y se
+  // anima lo que pasó (golpe, zarpazo, cae, se escapa), una sola vez por respuesta
+  function animarCriatura() {
+    var sc = app.querySelector('.scene'), c = J && J.cur, e = J && J.e;
+    if (!sc || !c || !e) return;
+    var bar = sc.querySelector('.vidacr');
+    if (bar) { [].forEach.call(bar.children, function (p, k) { p.className = k < e.vida ? 'on' : ''; }); bar.setAttribute('aria-valuenow', e.vida); }
+    if (c.fase !== 'resuelto') { var cr0 = sc.querySelector('.cria'); if (cr0 && e.k > 0) cr0.classList.remove('golpe', 'ataca'); return; }
+    if (c.animada) return;
+    c.animada = true;
+    var g = sc.querySelector('.globo'); if (g) g.parentNode.removeChild(g);
+    var cr = sc.querySelector('.cria'); if (!cr || !c.anim) return;
+    cr.classList.remove('entra', 'golpe', 'ataca', 'cae', 'huye'); void cr.offsetWidth;
+    c.anim.split(' ').forEach(function (a) { cr.classList.add(a); });
+    if (/ataca/.test(c.anim)) { sc.classList.remove('herido'); void sc.offsetWidth; sc.classList.add('herido'); }
+    if (e.fin) { var pl = sc.querySelector('.plano-mini'); if (pl) { var z = I.zona[J.zona] || (I.concepto[e.c] && I.zona[I.concepto[e.c].zona]); if (z) pl.innerHTML = planoSVG(z, e.c); } }
   }
 
   /* ───────────── arranque ───────────── */
@@ -1063,7 +1341,7 @@
         if (it.ty === 'afirmacion') obj = it.s.findIndex(star);
         else ['a', 'b'].forEach(function (d) { (it[d].campos || []).forEach(function (cp, k) { if (star(cp[1])) obj = d + k; }); });
         if (falsa) { if (bien) { c.marca = obj; resolver('rechazar'); } else resolver('aprobar'); }
-        else { if (bien) resolver('aprobar'); else { c.marca = it.ty === 'afirmacion' ? 0 : 'a0'; resolver('rechazar'); } }
+        else { if (bien) resolver('aprobar'); else { c.marca = it.ty === 'afirmacion' ? it.s.findIndex(function (x) { return !fijo(x); }) : (it.a && it.a.fijo ? 'b0' : 'a0'); resolver('rechazar'); } }
       } else if (it.ty === 'formulario') {
         c.huecos.forEach(function (hu, k) {
           if (hu.g) { var hc = I.candidatos.filter(function (x) { return x.ids.indexOf('g:' + hu.g) >= 0 || x.ids.indexOf('c:' + hu.g) >= 0; })[0]; hu.gsel = bien && hc ? hc.id : 'x:nada'; hu.txt = bien && hc ? hc.w : 'nada'; }

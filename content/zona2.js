@@ -10,9 +10,9 @@ CURSO.addZona({
       title: 'El orientador y su encuadre',
       idea: 'Las cuatro hipótesis, la disociación instrumental y el encuadre: la posición técnica del orientador.',
       conceptos: [
-        { id: 'c-hipotesis', name: 'Las cuatro hipótesis', autor: 'bohoslavsky' },
+        { id: 'c-hipotesis', name: 'Las elecciones del orientador', autor: 'bohoslavsky' },
         { id: 'c-disociacion', name: 'Disociación instrumental', autor: 'bohoslavsky' },
-        { id: 'c-encuadre', name: 'El encuadre', autor: 'bohoslavsky' }
+        { id: 'c-encuadre', name: 'Encuadre', autor: 'bohoslavsky' }
       ],
       boletin: [
         {
@@ -128,10 +128,9 @@ CURSO.addZona({
           c: 'c-hipotesis',
           p: 18,
           s: [
-            'El encuadre es depósito del meta-Yo',
-            '*solo del entrevistado:',
-            'puede alojar los aspectos más maduros',
-            'o volverse un “no-Yo” clivado.'
+            '=Según Bohoslavsky, el encuadre',
+            '*es depósito del meta-Yo solo del entrevistado',
+            'y puede volverse un “no-Yo” clivado de la personalidad.'
           ],
           tipo: 'dato',
           fix: 'Es depósito del meta-Yo del entrevistado y también del psicólogo.',
@@ -165,9 +164,10 @@ CURSO.addZona({
           id: 'id-a7',
           ty: 'afirmacion',
           s: [
-            'Según Bohoslavsky,',
-            'la modalidad clínica solo es operativa',
-            'si la identidad del orientador está establecida.'
+            '=La modalidad clínica',
+            'articula estrategia, táctica, técnica e ideología',
+            'y solo es operativa si la identidad del orientador está establecida,',
+            'según Bohoslavsky.'
           ],
           c: 'c-encuadre',
           p: 19,
@@ -177,23 +177,77 @@ CURSO.addZona({
           id: 'id-a8',
           ty: 'afirmacion',
           s: [
-            'Para Bohoslavsky,',
-            'el orientador tiene la fantasía latente',
-            'de proseguir, a través de los adolescentes, las carreras que abandonó.'
+            '=Según Bohoslavsky, el orientador',
+            'tiene la fantasía latente de proseguir, a través de los adolescentes,',
+            'las carreras que abandonó.'
           ],
           c: 'c-hipotesis',
           p: 18,
           x: 'Si la reconoce, es instrumental; si no, provoca actuaciones que simbiotizan la relación.'
         },
         {
+          id: 'id-r1',
+          ty: 'pregunta',
+          c: 'c-encuadre',
+          p: 19,
+          k: 'seudoidentidad_prof',
+          q: '¿Cómo se llama reemplazar la identidad por un encuadre no esclarecido, como hacer entrevistas de 50 minutos sin pensar si sirven en ese campo?',
+          o: ['*Seudoidentidad profesional', 'Disociación instrumental', 'Identificación simbiótica', 'Meta-Yo'],
+          x: 'Con Bleger, el encuadre puede volverse una adicción si no se analiza.'
+        },
+        {
+          id: 'id-r2',
+          ty: 'pregunta',
+          c: 'c-hipotesis',
+          p: 18,
+          k: 'meta_yo',
+          q: 'Con Bleger, ¿de qué es depósito el encuadre, tanto del entrevistado como del psicólogo?',
+          o: ['*Meta-Yo', 'Seudoidentidad profesional', 'Identificación simbiótica', 'Disociación instrumental'],
+          x: 'Puede alojar sus aspectos más maduros o volverse un «no-Yo» clivado de su personalidad.'
+        },
+        {
+          id: 'id-r3',
+          ty: 'pregunta',
+          c: 'c-hipotesis',
+          p: 18,
+          k: 'simbiotica',
+          q: '¿Cómo se llama la forma en que se manifiesta la dificultad de asumir el rol profesional, según la tercera hipótesis?',
+          o: ['*Identificación simbiótica', 'Disociación instrumental', 'Meta-Yo', 'Seudoidentidad profesional'],
+          x: 'Tiene distintas formas: son los vínculos patológicos.'
+        },
+        {
+          id: 'id-r5',
+          ty: 'pregunta',
+          c: 'c-encuadre',
+          p: 19,
+          k: 'modalidad_clinica',
+          q: '¿Cómo se llama la modalidad que articula estrategia, táctica, técnica e ideología, y solo es operativa si la identidad del orientador está establecida?',
+          o: ['*Modalidad clínica', 'Encuadre', 'Disociación instrumental', 'Seudoidentidad profesional'],
+          x: 'La estrategia es clínica cuando sintetiza ver, pensar y actuar (Ulloa); la táctica es el encuadre.'
+        },
+        {
+          id: 'id-v1',
+          ty: 'afirmacion',
+          c: 'c-disociacion',
+          p: 18,
+          s: [
+            '=Con Bleger, poder entrar y salir, observar y dejar de observar, conectarse y desconectarse',
+            'es la disociación instrumental del psicólogo.'
+          ],
+          x: 'Debe ser porosa: identificarse con el otro y, a la vez, tomar distancia.'
+        },
+        {
           id: 'id-a9',
           ty: 'afirmacion',
-          s: ['Según Bohoslavsky,', '*el actor', 'necesita identificarse con el otro y, a la vez, tomar distancia.'],
+          s: [
+            '=Según Bohoslavsky, quien necesita identificarse con el otro y, a la vez, tomar distancia',
+            '*es el actor.'
+          ],
           reserva: true,
           tipo: 'concepto',
           c: 'c-disociacion',
           p: 18,
-          fix: 'Ese es el psicólogo; el actor puede serlo todo porque no renuncia a identificaciones.',
+          fix: 'Es el psicólogo; el actor puede serlo todo porque no renuncia a identificaciones.',
           x: 'Disociación instrumental: con Bleger, debe ser porosa.'
         },
         {
@@ -210,9 +264,9 @@ CURSO.addZona({
           id: 'id-a1',
           ty: 'afirmacion',
           s: [
-            'Según Bohoslavsky,',
-            'lo que convierte al conflicto del orientador en obstáculo o en ventaja',
-            'es el grado de claridad con que lo percibe.'
+            '=Según Bohoslavsky, lo que convierte al conflicto del orientador en obstáculo o en ventaja',
+            'no es su tipo',
+            'sino el grado de claridad con que lo percibe.'
           ],
           c: 'c-hipotesis',
           p: 18,
@@ -222,9 +276,10 @@ CURSO.addZona({
           id: 'id-a2',
           ty: 'afirmacion',
           s: [
-            '*Según Rocha,',
-            'el encuadre es un conjunto de reglas de juego',
-            'que se mantiene fijo para que aparezcan las reglas latentes del entrevistado.'
+            '=El encuadre,',
+            'un conjunto de reglas de juego que se mantiene fijo',
+            'para que aparezcan las reglas latentes del entrevistado,',
+            '*es una idea de Rocha.'
           ],
           tipo: 'firma',
           c: 'c-encuadre',
@@ -235,7 +290,11 @@ CURSO.addZona({
         {
           id: 'id-a4',
           ty: 'afirmacion',
-          s: ['Para Bohoslavsky,', 'el psicólogo necesita identificarse con el otro', '*sin tomar nunca distancia.'],
+          s: [
+            '=Según Bohoslavsky, en la disociación instrumental',
+            'el psicólogo necesita identificarse con el otro',
+            '*sin tomar nunca distancia.'
+          ],
           tipo: 'dato',
           c: 'c-disociacion',
           p: 18,
@@ -260,7 +319,8 @@ CURSO.addZona({
           puerta: 'c-disociacion',
           puertas: ['c-disociacion', 'c-encuadre', 'c-hipotesis'],
           p: 18,
-          x: 'Falla la disociación instrumental por falta de identificación: comprender exige asumir el cuadro de referencias interno del otro (Rogers).'
+          x: 'Falla la disociación instrumental por falta de identificación: comprender exige asumir el cuadro de referencias interno del otro (Rogers).',
+          q: '¿Qué le falla?'
         },
         {
           id: 'id-p2',
@@ -269,6 +329,7 @@ CURSO.addZona({
           p: 19,
           a: {
             titulo: 'Ficha',
+            fijo: true,
             campos: [['Concepto', 'Encuadre'], ['Para Bohoslavsky', 'Un conjunto de reglas de juego']]
           },
           b: {
@@ -292,7 +353,7 @@ CURSO.addZona({
       conceptos: [
         { id: 'c-reparacion', name: 'Reparación', autor: 'bohoslavsky' },
         { id: 'c-vinculos', name: 'Vínculos patológicos', autor: 'bohoslavsky' },
-        { id: 'c-omnipotencia', name: 'Identidad y omnipotencia', autor: 'bohoslavsky' }
+        { id: 'c-omnipotencia', name: 'Identidad profesional', autor: 'bohoslavsky' }
       ],
       boletin: [
         {
@@ -393,7 +454,8 @@ CURSO.addZona({
           p: 19,
           q: 'El orientador se suma al adolescente para criticar a sus padres y a la facultad. ¿Qué vínculo es?',
           o: ['*Complot', 'Simbiosis', 'Paralizador', 'Desvalorizador'],
-          x: 'Complot: el orientador hace alianza contra los otros.'
+          x: 'Complot: el orientador hace alianza contra los otros.',
+          k: 'complot'
         },
         {
           id: 'boh-7.6',
@@ -422,10 +484,8 @@ CURSO.addZona({
           id: 'id-a3',
           ty: 'afirmacion',
           s: [
-            'Según Bohoslavsky,',
-            '*en la simbiosis',
-            'el psicólogo se une al adolescente',
-            'para criticar a padres, profesores o la facultad.'
+            '=Según Bohoslavsky, cuando el psicólogo se une al adolescente para criticar a padres, profesores o la facultad,',
+            '*el vínculo es una simbiosis.'
           ],
           tipo: 'concepto',
           c: 'c-vinculos',
@@ -437,7 +497,7 @@ CURSO.addZona({
           id: 'id-a5',
           ty: 'afirmacion',
           s: [
-            'Para Bohoslavsky,',
+            '=Según Bohoslavsky,',
             'toda elección supone una renuncia,',
             'y el orientador intenta reparar ayudando al adolescente a elegir.'
           ],
@@ -448,12 +508,16 @@ CURSO.addZona({
         {
           id: 'id-a6',
           ty: 'afirmacion',
-          s: ['Según Bohoslavsky,', 'la compulsión de curar', '*es una forma de reparación auténtica.'],
-          tipo: 'dato',
+          s: [
+            '=Según Bohoslavsky, la compulsión de curar',
+            'vuelve terapéutica una situación psicoprofiláctica',
+            '*y es una forma de reparación auténtica.'
+          ],
+          tipo: 'concepto',
           nivel: 2,
           c: 'c-reparacion',
           p: 19,
-          fix: 'Es una seudorreparación: vuelve terapéutica una situación psicoprofiláctica.',
+          fix: 'Es una seudorreparación; la reparación auténtica supone sublimación y claridad sobre el rol.',
           x: 'La reparación auténtica supone sublimación y claridad sobre el rol.'
         },
         {
@@ -464,7 +528,8 @@ CURSO.addZona({
           titulo: 'Formulario de reparación',
           text: 'La reparación {0} supone sublimación y claridad sobre el rol; la {1} puede ser maníaca, compulsiva o melancólica.',
           b: [['*auténtica', 'maníaca', 'compulsiva'], ['*seudorreparación', 'reparación auténtica', 'sublimación']],
-          x: 'Reparación auténtica (depresiva) y seudorreparación.'
+          x: 'Reparación auténtica (depresiva) y seudorreparación.',
+          k: [null, 'seudorreparacion']
         },
         {
           id: 'id-c1',
@@ -474,7 +539,119 @@ CURSO.addZona({
           puerta: 'c-vinculos',
           puertas: ['c-vinculos', 'c-reparacion', 'c-encuadre', 'c-disociacion'],
           p: 19,
-          x: 'Es un escotoma: un punto ciego de la propia historia del orientador, una de las formas de vínculo patológico.'
+          x: 'Es un escotoma: un punto ciego de la propia historia del orientador, una de las formas de vínculo patológico.',
+          q: '¿Qué le pasa en el vínculo con el joven?'
+        },
+        {
+          id: 'id-r8',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'parasitosis',
+          q: 'El orientador demora innecesariamente el final para que el joven «termine perfectamente bien». ¿Qué vínculo patológico es?',
+          o: ['*Parasitosis', 'Complot', 'Simbiosis', 'Vínculo paralizador'],
+          x: 'Es una forma de identificación simbiótica con el adolescente.'
+        },
+        {
+          id: 'id-r9',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'simbiosis',
+          q: 'El orientador actúa como si se estuviera orientando a sí mismo. ¿Qué vínculo patológico es?',
+          o: ['*Simbiosis', 'Complot', 'Parasitosis', 'Escotoma'],
+          x: 'Es una forma de identificación simbiótica con el adolescente.'
+        },
+        {
+          id: 'id-r10',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'escotoma',
+          q: 'Una ex profesora no concibe que alguien sea feliz en la docencia. ¿Cómo se llama ese punto ciego de la propia historia?',
+          o: ['*Escotoma', 'Vínculo desvalorizador', 'Complot', 'Seudorreparación'],
+          x: 'Es uno de los vínculos patológicos.'
+        },
+        {
+          id: 'id-r11',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'paralizador',
+          q: 'El orientador actúa como un padre castrador que «corta las alas», por ejemplo pidiendo volver a verlo una vez por mes. ¿Qué vínculo es?',
+          o: ['*Vínculo paralizador', 'Vínculo idealizador', 'Vínculo desvalorizador', 'Parasitosis'],
+          x: 'Es uno de los vínculos patológicos.'
+        },
+        {
+          id: 'id-r12',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'idealizador',
+          q: '«Es genial, le va a ir excelente»: el orientador deposita en esa carrera proyectos propios abandonados. ¿Qué vínculo es?',
+          o: ['*Vínculo idealizador', 'Vínculo desvalorizador', 'Vínculo paralizador', 'Simbiosis'],
+          x: 'Es uno de los vínculos patológicos.'
+        },
+        {
+          id: 'id-r13',
+          ty: 'pregunta',
+          c: 'c-vinculos',
+          p: 19,
+          k: 'desvalorizador',
+          q: 'El orientador cree que el adolescente «se mueve en círculos» y no ve sus avances. ¿Qué vínculo es?',
+          o: ['*Vínculo desvalorizador', 'Vínculo idealizador', 'Parasitosis', 'Escotoma'],
+          x: 'Es uno de los vínculos patológicos.'
+        },
+        {
+          id: 'id-r14',
+          ty: 'pregunta',
+          c: 'c-reparacion',
+          p: 19,
+          k: 'seudorreparacion',
+          q: '¿Cómo se llama la reparación maníaca, compulsiva o melancólica, como la compulsión de curar?',
+          o: ['*Seudorreparación', 'Reparación', 'Simbiosis', 'Vínculo idealizador'],
+          x: 'La reparación auténtica (depresiva) supone sublimación y claridad sobre el rol.'
+        },
+        {
+          id: 'id-r15',
+          ty: 'pregunta',
+          c: 'c-reparacion',
+          p: 19,
+          k: 'moratoria',
+          q: 'Quien elige la OV elige como depositarios a adolescentes «entre paréntesis» respecto del rol ocupacional. ¿En qué momento están, según Erikson?',
+          o: ['*Moratoria', 'Seudorreparación', 'Identificación simbiótica', 'Escotoma'],
+          x: 'Están en plena moratoria.'
+        },
+        {
+          id: 'id-r16',
+          ty: 'pregunta',
+          c: 'c-omnipotencia',
+          p: 20,
+          k: 'baluarte',
+          q: 'Si la omnipotencia no se integra, el saber deja de funcionar como ECRO y se ritualiza. ¿En qué se vuelve la profesión, según Baranger?',
+          o: ['*Baluarte', 'Moratoria', 'Seudoidentidad profesional', 'Escotoma'],
+          x: '«Ni impotencia ni omnipotencia, sino potencia».'
+        },
+        {
+          id: 'id-r17',
+          ty: 'pregunta',
+          c: 'c-omnipotencia',
+          p: 20,
+          k: 'c-omnipotencia',
+          q: 'Coherencia interna con ambigüedad externa, es decir, disponibilidad: ¿qué caracteriza esto cuando es segura, según Bohoslavsky?',
+          o: ['*Identidad profesional', 'Disociación instrumental', 'Seudoidentidad profesional', 'Encuadre'],
+          x: 'Se falla por distancia excesiva («modalidad microscópica») o por proximidad excesiva («macroscópica»).'
+        },
+        {
+          id: 'id-v2',
+          ty: 'afirmacion',
+          c: 'c-vinculos',
+          p: 19,
+          s: [
+            '=Según Bohoslavsky, cuando el orientador demora innecesariamente el final para que el joven «termine perfectamente bien»,',
+            'el vínculo es una parasitosis.'
+          ],
+          x: 'Es una forma de identificación simbiótica con el adolescente.'
         },
         {
           id: 'id-c3',
@@ -483,9 +660,10 @@ CURSO.addZona({
           titulo: 'El orientador que no suelta',
           text: 'Demora innecesariamente el final de la orientación para que el joven «termine perfectamente bien».',
           puerta: 'c-vinculos',
-          puertas: ['c-vinculos', 'c-omnipotencia', 'c-reparacion'],
+          puertas: ['c-vinculos', 'c-encuadre', 'c-disociacion'],
           p: 19,
-          x: 'Es parasitosis, una forma de identificación simbiótica.'
+          x: 'Es parasitosis, una forma de identificación simbiótica.',
+          q: '¿Qué le pasa en el vínculo con el joven?'
         },
         {
           id: 'id-p1',
@@ -493,7 +671,7 @@ CURSO.addZona({
           c: 'c-vinculos',
           p: 19,
           tipo: 'concepto',
-          a: { titulo: 'Vínculo observado', campos: [['Nombre', 'Idealizador'], ['Autor', 'Bohoslavsky']] },
+          a: { titulo: 'Vínculo observado', fijo: true, campos: [['Nombre', 'Idealizador'], ['Autor', 'Bohoslavsky']] },
           b: {
             titulo: 'Descripción',
             campos: [['Qué hace', '*Cree que el adolescente «se mueve en círculos» y no ve sus avances']]
@@ -507,10 +685,9 @@ CURSO.addZona({
           c: 'c-reparacion',
           p: 19,
           s: [
-            'Para Bohoslavsky,',
-            'la compulsión de curar',
-            'vuelve terapéutica una situación psicoprofiláctica:',
-            '«si lo ayudo a elegir, lo curo».'
+            '=Según Bohoslavsky, en la compulsión de curar,',
+            'el orientador piensa «si lo ayudo a elegir, lo curo»',
+            'y vuelve terapéutica una situación psicoprofiláctica.'
           ],
           x: 'Es una forma de seudorreparación, no de reparación auténtica.'
         },
@@ -522,11 +699,10 @@ CURSO.addZona({
           tipo: 'concepto',
           nivel: 2,
           s: [
-            'Según Bohoslavsky,',
-            '*en el vínculo idealizador',
-            'el orientador actúa como un padre castrador que «corta las alas».'
+            '=Según Bohoslavsky, cuando el orientador actúa como un padre castrador que «corta las alas»,',
+            '*el vínculo es idealizador.'
           ],
-          fix: 'Ese es el vínculo paralizador. En el idealizador, el orientador deposita en esa carrera proyectos propios abandonados.',
+          fix: 'Es el vínculo paralizador; en el idealizador, el orientador deposita en esa carrera proyectos propios abandonados.',
           x: 'Idealizador: «Es genial, le va a ir excelente». Paralizador: el padre castrador que corta las alas.'
         },
         {
@@ -549,8 +725,7 @@ CURSO.addZona({
           c: 'c-omnipotencia',
           p: 20,
           s: [
-            'Para Bohoslavsky,',
-            'una identidad profesional segura',
+            '=Según Bohoslavsky, una identidad profesional segura',
             'combina coherencia interna con ambigüedad externa,',
             'es decir, disponibilidad.'
           ],
@@ -564,10 +739,10 @@ CURSO.addZona({
       idea: 'Antes que la técnica, el deseo de estar ahí; y una posición que no es neutral.',
       conceptos: [
         { id: 'c-sensibilidad', name: 'Sensibilidad antes que capacitación', autor: 'rocha' },
-        { id: 'c-mirar', name: 'Una posición de escucha', autor: 'rocha' },
-        { id: 'c-tarea', name: 'La tarea no se agota al decidir', autor: 'rocha' },
-        { id: 'c-compromiso', name: 'Compromiso contra las injusticias', autor: 'catedra' },
-        { id: 'c-converge', name: 'Lo que converge en la ética', autor: 'catedra' }
+        { id: 'c-mirar', name: 'Posición de escucha', autor: 'rocha' },
+        { id: 'c-tarea', name: 'Tareas del orientador', autor: 'rocha' },
+        { id: 'c-compromiso', name: 'Ética de Guichard', autor: 'catedra' },
+        { id: 'c-converge', name: 'Posición ética', autor: 'catedra' }
       ],
       boletin: [
         {
@@ -714,7 +889,7 @@ CURSO.addZona({
           id: 'et-a7',
           ty: 'afirmacion',
           s: [
-            'Para Rocha,',
+            '=Según Rocha, con el deseo del orientador como motor,',
             'hay que estar convencido de que estos sujetos pueden subvertir sus posiciones,',
             'sin la ilusión de que todo cambiará.'
           ],
@@ -725,15 +900,75 @@ CURSO.addZona({
         {
           id: 'et-a8',
           ty: 'afirmacion',
-          s: ['Según Cibeira,', 'la OV no es neutral:', 'apuesta por el sujeto.'],
+          s: ['=Según Cibeira,', 'la OV no es neutral:', 'apuesta por el sujeto.'],
           c: 'c-converge',
           p: 21,
           x: 'Es una de las ideas que convergen en la posición ética.'
         },
         {
+          id: 'et-r1',
+          ty: 'pregunta',
+          c: 'c-mirar',
+          p: 20,
+          k: 'contratransferencia',
+          q: 'La poca circulación de la palabra, el aburrimiento y las resistencias familiares generan en el orientador sentimientos que pueden hacer peligrar el proceso. ¿Cómo se llama esto, con Mannoni?',
+          o: [
+            '*Contratransferencia',
+            'Tres momentos de la intervención grupal',
+            'Aprender a mirar',
+            'Sentirnos habilitados'
+          ],
+          x: 'Rocha la cuenta entre lo que pasa en el rol como posición de escucha.'
+        },
+        {
+          id: 'et-r2',
+          ty: 'pregunta',
+          c: 'c-mirar',
+          p: 20,
+          k: 'c-mirar',
+          q: 'Para Rocha, el buen rol es «estar ahí» en las escenas grupales para devolverlas en el momento justo. ¿Qué posición es?',
+          o: ['*Posición de escucha', 'Aprender a mirar', 'Sentirnos habilitados', 'Posición ética'],
+          x: 'El buen rol es una buena posición de escucha.'
+        },
+        {
+          id: 'et-r3',
+          ty: 'pregunta',
+          c: 'c-compromiso',
+          p: 21,
+          k: 'c-compromiso',
+          q: '«Un compromiso y una actitud a favor de la superación de las injusticias sociales»: ¿con qué idea cierra la cátedra la unidad?',
+          o: ['*Ética de Guichard', 'Posición ética', 'Tareas del orientador', 'Sentirnos habilitados'],
+          x: 'Guichard: el objetivo del orientador ya no puede ser indicar al joven la profesión que podrá ejercer.'
+        },
+        {
+          id: 'et-r4',
+          ty: 'pregunta',
+          c: 'c-converge',
+          p: 21,
+          k: 'c-converge',
+          q: 'No neutral, sin garantías y sin aconsejar: ¿qué posición reúne las ideas de Cibeira, Rascovan, Ferrari y Bohoslavsky?',
+          o: ['*Posición ética', 'Ética de Guichard', 'Posición de escucha', 'Tareas del orientador'],
+          x: 'La OV apuesta por el sujeto, des-mistifica la «libre elección», no da garantías y no aconseja.'
+        },
+        {
+          id: 'et-v1',
+          ty: 'afirmacion',
+          c: 'c-mirar',
+          p: 20,
+          s: [
+            '=Para Rocha, los sentimientos que despiertan la poca circulación de la palabra, el aburrimiento y las resistencias familiares',
+            'son la contratransferencia.'
+          ],
+          x: 'Con Mannoni: pueden hacer peligrar el proceso.'
+        },
+        {
           id: 'et-a9',
           ty: 'afirmacion',
-          s: ['Según Rocha,', 'el buen rol es una buena posición de escucha', 'y de «estar ahí» en las escenas grupales.'],
+          s: [
+            '=Según Rocha, el buen rol',
+            'es una buena posición de escucha',
+            'y de «estar ahí» en las escenas grupales.'
+          ],
           reserva: true,
           c: 'c-mirar',
           p: 20,
@@ -753,9 +988,10 @@ CURSO.addZona({
           id: 'et-a1',
           ty: 'afirmacion',
           s: [
-            'Según Rocha,',
+            '=Frente a jóvenes con discapacidad,',
             'no es más importante la capacitación teórico-técnica',
-            'que la necesidad de ser sensibles a la realidad del otro.'
+            'que la necesidad de ser sensibles a la realidad del otro,',
+            'según Rocha.'
           ],
           c: 'c-sensibilidad',
           p: 20,
@@ -764,7 +1000,11 @@ CURSO.addZona({
         {
           id: 'et-a2',
           ty: 'afirmacion',
-          s: ['Para Rocha,', 'antes de trabajar con jóvenes con discapacidad', '*hay que esperar a estar preparados.'],
+          s: [
+            '=Según Rocha, para trabajar con jóvenes con discapacidad',
+            'primero hace falta el deseo de estar ahí con ese otro',
+            '*y antes de empezar hay que esperar a estar preparados.'
+          ],
           tipo: 'dato',
           c: 'c-sensibilidad',
           p: 20,
@@ -775,36 +1015,38 @@ CURSO.addZona({
           id: 'et-a3',
           ty: 'afirmacion',
           s: [
-            '*Según Bohoslavsky,',
-            'el objetivo del orientador ya no puede ser indicar al joven',
-            'la profesión que podrá ejercer unos años más tarde.'
+            '=Para la cátedra, con Guichard, el objetivo del orientador',
+            '*es indicar al joven la profesión que podrá ejercer unos años más tarde',
+            'y su tarea exige un compromiso a favor de la superación de las injusticias sociales.'
           ],
-          tipo: 'firma',
+          tipo: 'dato',
           c: 'c-compromiso',
           p: 21,
-          fix: 'Es de Guichard, con quien la cátedra cierra la unidad.',
+          fix: 'Ese ya no puede ser su objetivo: su tarea exige un compromiso a favor de la superación de las injusticias sociales.',
           x: 'Guichard: un compromiso a favor de la superación de las injusticias sociales.'
         },
         {
           id: 'et-a4',
           ty: 'afirmacion',
           s: [
-            'Para Rocha,',
-            '*la contratransferencia',
-            'consiste en observar al grupo, sentir y «vibrar» con un orientado',
-            'y devolver al grupo lo que se sintió.'
+            '=Para Rocha, observar al grupo, sentir y «vibrar» con un orientado, y devolver al grupo lo que se sintió',
+            '*es la contratransferencia.'
           ],
           tipo: 'concepto',
           nivel: 2,
           c: 'c-mirar',
           p: 20,
-          fix: 'Esos son los tres momentos de la intervención grupal (a partir de Nasio); la contratransferencia son los sentimientos que despiertan el aburrimiento o las resistencias.',
+          fix: 'Son los tres momentos de la intervención grupal (a partir de Nasio); la contratransferencia son los sentimientos que despiertan la poca circulación de la palabra, el aburrimiento o las resistencias (Mannoni).',
           x: 'Tres momentos: observar, sentir y devolver.'
         },
         {
           id: 'et-a5',
           ty: 'afirmacion',
-          s: ['Para Rocha,', 'la tarea del orientador', 'no se agota cuando el sujeto decide.'],
+          s: [
+            '=Según Rocha, la tarea del orientador',
+            'no se agota cuando el sujeto decide:',
+            'en lo colectivo, incluye incidir en las políticas públicas.'
+          ],
           c: 'c-tarea',
           p: 21,
           x: 'En lo colectivo: investigar, incidir en las políticas públicas y participar en la lucha por los derechos.'
@@ -812,12 +1054,12 @@ CURSO.addZona({
         {
           id: 'et-a6',
           ty: 'afirmacion',
-          s: ['Según la cátedra,', 'la clínica esclarece, refleja y señala,', '*y también aconseja.'],
+          s: ['=Según Bohoslavsky, la clínica', 'esclarece, refleja y señala', '*y también aconseja.'],
           tipo: 'dato',
           nivel: 2,
           c: 'c-converge',
           p: 21,
-          fix: 'La clínica «esclarece, refleja, señala, pero no aconseja» (Bohoslavsky).',
+          fix: 'La clínica «esclarece, refleja, señala, pero no aconseja».',
           x: 'Lo que converge en la posición ética: no neutral, sin garantías ni consejos.'
         },
         {
@@ -848,7 +1090,8 @@ CURSO.addZona({
           puerta: 'c-sensibilidad',
           puertas: ['c-sensibilidad', 'c-tarea', 'c-compromiso'],
           p: 20,
-          x: 'Rocha: primero hace falta el deseo de estar ahí con ese otro; se trata de «sentirnos habilitados», no de esperar a estar preparados.'
+          x: 'Rocha: primero hace falta el deseo de estar ahí con ese otro; se trata de «sentirnos habilitados», no de esperar a estar preparados.',
+          q: '¿Qué le diría Rocha?'
         },
         {
           id: 'et-c2',
@@ -856,9 +1099,10 @@ CURSO.addZona({
           titulo: 'Un coordinador que analiza',
           text: 'En el taller analiza a cada joven como un caso clínico, tomando notas, y nunca se acerca a escuchar lo que le pasa al grupo.',
           puerta: 'c-mirar',
-          puertas: ['c-mirar', 'c-sensibilidad', 'c-converge'],
+          puertas: ['c-mirar', 'c-sensibilidad', 'c-tarea'],
           p: 20,
-          x: 'Aprender a mirar (Skliar): hay miradas científicas que solo analizan; se busca un equilibrio, ni muy cerca ni muy lejos.'
+          x: 'Aprender a mirar (Skliar): hay miradas científicas que solo analizan; se busca un equilibrio, ni muy cerca ni muy lejos.',
+          q: '¿Qué le falta a su rol?'
         },
         {
           id: 'et-c3',
@@ -869,14 +1113,19 @@ CURSO.addZona({
           puerta: 'c-compromiso',
           puertas: ['c-compromiso', 'c-tarea', 'c-sensibilidad'],
           p: 21,
-          x: 'Guichard: el objetivo del orientador ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde.'
+          x: 'Guichard: el objetivo del orientador ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde.',
+          q: '¿Qué idea discute su objetivo?'
         },
         {
           id: 'et-p1',
           ty: 'papeles',
           c: 'c-mirar',
           p: 20,
-          a: { titulo: 'Ficha', campos: [['Autor', 'Rocha'], ['Concepto', 'El rol como posición de escucha']] },
+          a: {
+            titulo: 'Ficha',
+            fijo: true,
+            campos: [['Autor', 'Rocha'], ['Concepto', 'El rol como posición de escucha']]
+          },
           b: {
             titulo: 'Definición',
             campos: [
@@ -891,17 +1140,18 @@ CURSO.addZona({
           ty: 'papeles',
           c: 'c-converge',
           p: 21,
-          tipo: 'firma',
+          tipo: 'dato',
           a: {
             titulo: 'Lo que converge en la ética',
+            fijo: true,
             campos: [['Cibeira', 'La OV no es neutral: apuesta por el sujeto'], ['Ferrari', 'No dar garantías']]
           },
           b: {
-            titulo: 'Atribución declarada',
-            campos: [['Idea', 'La clínica esclarece, refleja, señala, pero no aconseja'], ['Autor', '*Ferrari']]
+            titulo: 'La clínica, según Bohoslavsky',
+            campos: [['Qué hace', 'Esclarece, refleja y señala'], ['¿Aconseja?', '*Sí, cuando el joven lo pide']]
           },
-          fix: 'Esa frase es de Bohoslavsky; Ferrari aporta «no dar garantías».',
-          x: 'Cibeira, Rascovan, Ferrari y Bohoslavsky convergen en la posición ética.'
+          fix: 'La clínica «esclarece, refleja, señala, pero no aconseja».',
+          x: 'Lo que converge en la posición ética: la OV no es neutral, no da garantías y no aconseja.'
         }
       ]
     }
@@ -954,6 +1204,90 @@ CURSO.addZona({
       a: 'Rocha',
       p: 20,
       d: 'Observar al grupo sin perder las individualidades; sentir y “vibrar” con lo que vive un orientado; devolver al grupo lo que se sintió y entendió.'
+    },
+    meta_yo: {
+      w: 'Meta-Yo',
+      a: 'Bohoslavsky, con Bleger',
+      p: 18,
+      d: 'El encuadre es depósito del meta-Yo del entrevistado y también del psicólogo: puede alojar sus aspectos más maduros o volverse un «no-Yo» clivado de su personalidad.'
+    },
+    paradoja_comediante: {
+      w: 'La paradoja del comediante',
+      a: 'Diderot',
+      p: 18,
+      d: 'El actor puede serlo todo porque no renuncia a identificaciones; el psicólogo, en cambio, necesita identificarse y, a la vez, tomar distancia.'
+    },
+    modalidad_clinica: {
+      w: 'Modalidad clínica',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Articula estrategia (clínica cuando sintetiza ver, pensar y actuar, según Ulloa), táctica (el encuadre), técnica (sobre todo la entrevista) e ideología. Solo es operativa si la identidad del orientador está establecida.'
+    },
+    complot: {
+      w: 'Complot',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Vínculo patológico: el psicólogo se une al adolescente para criticar a padres, profesores o la facultad.'
+    },
+    parasitosis: {
+      w: 'Parasitosis',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Vínculo patológico: demora innecesariamente el final para que el joven «termine perfectamente bien».'
+    },
+    simbiosis: {
+      w: 'Simbiosis',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Vínculo patológico: el orientador actúa como si se estuviera orientando a sí mismo.'
+    },
+    escotoma: {
+      w: 'Escotoma',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Vínculo patológico: un punto ciego de la propia historia del orientador (una ex profesora que no concibe que alguien sea feliz en la docencia).'
+    },
+    desvalorizador: {
+      w: 'Vínculo desvalorizador',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'El orientador cree que el adolescente «se mueve en círculos» y no ve sus avances.'
+    },
+    idealizador: {
+      w: 'Vínculo idealizador',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: '«Es genial, le va a ir excelente»: el orientador deposita en esa carrera proyectos propios abandonados.'
+    },
+    paralizador: {
+      w: 'Vínculo paralizador',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'El orientador actúa como un padre castrador que «corta las alas» (por ejemplo, pide volver a verlo una vez por mes).'
+    },
+    seudorreparacion: {
+      w: 'Seudorreparación',
+      a: 'Bohoslavsky',
+      p: 19,
+      d: 'Reparación maníaca, compulsiva o melancólica; por ejemplo, la compulsión de curar, que vuelve terapéutica una situación psicoprofiláctica («si lo ayudo a elegir, lo curo»).'
+    },
+    moratoria: {
+      w: 'Moratoria',
+      a: 'Erikson',
+      p: 19,
+      d: 'El momento de los adolescentes que están «entre paréntesis» respecto del rol ocupacional: quien elige la OV los elige como depositarios.'
+    },
+    baluarte: {
+      w: 'Baluarte',
+      a: 'Baranger',
+      p: 20,
+      d: 'En lo que se vuelve la profesión si la omnipotencia no se integra: el saber deja de funcionar como ECRO (Pichon-Rivière) y se ritualiza.'
+    },
+    contratransferencia: {
+      w: 'Contratransferencia',
+      a: 'Rocha, con Mannoni',
+      p: 20,
+      d: 'Los sentimientos que despiertan en el orientador la poca circulación de la palabra, el aburrimiento y las resistencias familiares, y que pueden hacer peligrar el proceso.'
     }
   }
 });

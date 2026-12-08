@@ -20,7 +20,9 @@ CURSO.tema = {
   },
   zonas: {
     z1: ['#10161f', '#1f2c3d', '#3a5170', '#8fa6c4'],
-    z2: ['#24160e', '#4c2e1c', '#8a5634', '#d1a07c']
+    z2: ['#24160e', '#4c2e1c', '#8a5634', '#d1a07c'],
+    z3: ['#0f1a16', '#1f3a30', '#3d6b58', '#8fbfa6'],
+    z4: ['#1a1420', '#36293f', '#66507a', '#b19cc4']
   },
   fuentes: {
     titulo: { familia: 'Share Tech Mono', archivo: 'share-tech-mono', pesos: [400] },

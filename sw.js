@@ -1,5 +1,5 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-aduana-1.0.0';
+var CACHE = 'ovo-aduana-2.0.0';
 var CORE = [
   "./",
   "./index.html",
@@ -12,6 +12,8 @@ var CORE = [
   "./content/curso.js",
   "./content/tema.js",
   "./content/viajeros.js",
+  "./content/zona-u1.js",
+  "./content/zona-u4.js",
   "./content/zona1.js",
   "./content/zona2.js",
   "./fonts/ibm-plex-serif-latin-400-italic.woff2",

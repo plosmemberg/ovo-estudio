@@ -307,6 +307,223 @@
   }
 
 
+  /* ---------- género mazmorra, mientras no hay imágenes: la sala y las criaturas, dibujadas ---------- */
+  // La sala: 240 x 150 en perspectiva, con dos antorchas en las paredes y una puerta al fondo, que es por donde llega
+  // la criatura (en el tema, como escena.ventana). Prendida: antorchas encendidas, reja arriba. Apagada: a oscuras,
+  // reja baja. El motor las usa como las dos imágenes del puesto, así la reja sube y baja como la persiana.
+  var SW = 240, SH = 150, VX = 120, VY = 66;
+  var FONDO = [60, 16, 180, 118], HUECO = [99, 38, 141, 118], ANTORCHAS = [[31, 58], [209, 58]];
+  function salaMazmorra(prendida) {
+    var p = new PB(SW, SH), R = rng(91);
+    var rampa = [C.void, C.stone0, C.stone1, C.stone2, C.stone3, C.stone4];
+    var frio = C.sky[Math.min(2, C.sky.length - 1)];
+    var vari = {};   // variación de cada bloque de piedra
+    function v(k) { if (vari[k] === undefined) vari[k] = R() * 0.9 - 0.45; return vari[k]; }
+    function luz(x, y) {
+      if (!prendida) return 0.2 + 0.08 * (1 - y / SH);
+      var l = 0.2;
+      ANTORCHAS.forEach(function (a) { var d = Math.hypot(x - a[0], (y - a[1]) * 1.1); l += 1.05 / (1 + Math.pow(d / 40, 2)); });
+      return Math.min(1.3, l);
+    }
+    function tinta(nivel, x, y) {
+      var L = luz(x, y), val = nivel * (0.3 + 0.78 * L), b = (BAY[y & 3][x & 3] + 0.5) / 16 - 0.5;
+      var i = Math.max(0, Math.min(5, Math.round(val + b * 0.95)));
+      var c = rampa[i];
+      if (!prendida) return mix(c, frio, 0.3);
+      return L > 0.5 ? mix(c, C.flame, Math.min(0.3, (L - 0.5) * 0.42)) : c;
+    }
+    // piedra en bloques: u a lo largo, w a lo alto (en píxeles de la pared del fondo)
+    function bloque(u, w, largo, alto, semilla) {
+      var fila = Math.floor(w / alto), du = (fila % 2) * largo / 2, col = Math.floor((u + du) / largo);
+      var fu = ((u + du) % largo + largo) % largo, fw = ((w % alto) + alto) % alto;
+      if (fu < 1 || fw < 1) return 1;                               // junta
+      var n = 3.1 + v(semilla + ':' + fila + ':' + col);
+      if (fw < 2) n += 0.7; else if (fw >= alto - 1) n -= 0.6;      // canto de arriba con luz, de abajo en sombra
+      return n;
+    }
+    for (var y = 0; y < SH; y++) for (var x = 0; x < SW; x++) {
+      var dx = x + 0.5 - VX, dy = y + 0.5 - VY, n, s;
+      if (x >= FONDO[0] && x < FONDO[2] && y >= FONDO[1] && y < FONDO[3]) {
+        n = bloque(x, y - FONDO[1], 16, 8, 'f');
+      } else if (dx < 0 && Math.abs(dy * (FONDO[0] - VX) / dx) <= (dy < 0 ? VY - FONDO[1] : FONDO[3] - VY) && x < FONDO[0]) {
+        s = (FONDO[0] - VX) / dx;                                   // pared izquierda
+        n = bloque(1 / s * 60, dy * s + VY - FONDO[1], 14, 8, 'i') - (1 - s) * 0.9;
+      } else if (dx > 0 && Math.abs(dy * (FONDO[2] - VX) / dx) <= (dy < 0 ? VY - FONDO[1] : FONDO[3] - VY) && x >= FONDO[2]) {
+        s = (FONDO[2] - VX) / dx;                                   // pared derecha
+        n = bloque(1 / s * 60, dy * s + VY - FONDO[1], 14, 8, 'd') - (1 - s) * 0.9;
+      } else if (dy < 0) {
+        s = (FONDO[1] - VY) / dy;                                   // techo: vigas
+        var z = 1 / s;
+        n = ((z * 4) % 1) < 0.28 ? 1.6 : 0.9;
+      } else {
+        s = (FONDO[3] - VY) / dy;                                   // piso: losas
+        var u = dx * s + VX, zz = 1 / s;
+        n = bloque(u, zz * 40, 24, 9, 'p') - 0.4;
+      }
+      p.set(x, y, tinta(n, x, y));
+    }
+    // el marco de la puerta: jambas, dintel y clave, de piedra más clara
+    var mx0 = HUECO[0] - 5, mx1 = HUECO[2] + 5, my0 = HUECO[1] - 7;
+    for (y = my0; y < HUECO[3]; y++) for (x = mx0; x < mx1; x++) {
+      if (x >= HUECO[0] && x < HUECO[2] && y >= HUECO[1]) continue;
+      var nb = y < HUECO[1] ? bloque(x - mx0 + 3, y - my0, 11, 7, 'm') + 0.6 : bloque(y - my0, x < HUECO[0] ? x - mx0 : mx1 - x, 9, 5, 'j') + 0.5;
+      if (x === mx0 || x === mx1 - 1) nb -= 1.2;
+      p.set(x, y, tinta(nb, x, y));
+    }
+    for (y = my0 - 3; y < HUECO[1]; y++) for (x = VX - 5; x < VX + 5; x++) p.set(x, y, tinta(4.2 - (x === VX - 5 || x === VX + 4 ? 1 : 0) - (y === my0 - 3 ? -0.6 : 0), x, y));
+    // adentro de la puerta: oscuro, con escalones que bajan
+    for (y = HUECO[1]; y < HUECO[3]; y++) for (x = HUECO[0]; x < HUECO[2]; x++) {
+      var prof = (HUECO[3] - y) / (HUECO[3] - HUECO[1]);
+      var esc = y > HUECO[3] - 22 && ((HUECO[3] - y) % 6 === 0) ? 0.5 * (1 - prof) : 0;
+      var cc = esc && prendida ? mix(C.void, C.stone1, esc) : C.void;
+      p.set(x, y, cc);
+    }
+    // telarañas en los rincones de arriba
+    [[FONDO[0] + 1, 1], [FONDO[2] - 2, -1]].forEach(function (t) {
+      for (var k = 0; k < 9; k++) { p.set(t[0] + t[1] * k, FONDO[1] + 1 + Math.floor(k * 0.4), mix(C.stone3, C.bone3, 0.3)); p.set(t[0] + t[1] * Math.floor(k * 0.5), FONDO[1] + 1 + k, mix(C.stone3, C.bone3, 0.3)); }
+      for (var j = 3; j < 9; j += 3) for (var i = 0; i <= j; i++) p.set(t[0] + t[1] * (j - i), FONDO[1] + 1 + Math.round(i * 0.9), mix(C.stone2, C.bone3, 0.25));
+    });
+    // huesos en el piso
+    [[72, 131], [168, 136]].forEach(function (h, k) {
+      var hc = prendida ? mix(C.bone2, C.flame, 0.15) : mix(C.bone4, frio, 0.4);
+      p.rect(h[0], h[1], 7, 1, hc); p.set(h[0] - 1, h[1] - 1, hc); p.set(h[0] - 1, h[1] + 1, hc); p.set(h[0] + 7, h[1] - 1, hc); p.set(h[0] + 7, h[1] + 1, hc);
+      if (k === 0) { p.disc(h[0] + 12, h[1] - 1, 2.6, hc); p.set(h[0] + 11, h[1] - 1, C.void); p.set(h[0] + 13, h[1] - 1, C.void); }
+    });
+    // las antorchas: soporte de hierro, mango y llama (apagadas, solo la punta quemada)
+    ANTORCHAS.forEach(function (a) {
+      var ax = a[0], ay = a[1], hierro = prendida ? C.stone1 : C.stone0;
+      p.rect(ax - 2, ay + 6, 5, 2, hierro); p.rect(ax - 1, ay + 8, 3, 3, hierro);
+      p.rect(ax, ay - 1, 2, 9, prendida ? mix(C.ember, C.void, 0.45) : mix(C.ember, C.void, 0.75));
+      if (prendida) {
+        p.inside(function (X, Y) { var t = (ay - Y) / 9; return t >= 0 && t <= 1 && Math.abs(X - ax - 1) <= 3.2 * Math.sin(Math.PI * Math.min(1, t * 1.15 + 0.08)) * (1 - t * 0.35); }, C.ember);
+        p.inside(function (X, Y) { var t = (ay - Y) / 7; return t >= 0 && t <= 1 && Math.abs(X - ax - 1) <= 2.1 * Math.sin(Math.PI * Math.min(1, t * 1.1 + 0.1)) * (1 - t * 0.3); }, C.flame);
+        p.inside(function (X, Y) { var t = (ay - 1 - Y) / 4; return t >= 0 && t <= 1 && Math.abs(X - ax - 1) <= 1.1 * Math.sin(Math.PI * Math.min(1, t + 0.15)); }, C.flame2);
+      } else { p.rect(ax, ay - 2, 2, 2, C.void); }
+    });
+    // la reja (solo abajo): barrotes de hierro con puntas
+    if (!prendida) {
+      var hie = mix(C.stone3, frio, 0.2), hie2 = mix(C.stone4, frio, 0.15);
+      for (x = HUECO[0] + 2; x < HUECO[2] - 1; x += 6) {
+        p.rect(x, HUECO[1], 2, HUECO[3] - HUECO[1] - 2, hie); p.rect(x, HUECO[1], 1, HUECO[3] - HUECO[1] - 2, hie2);
+        p.set(x, HUECO[3] - 2, hie2); p.set(x + 1, HUECO[3] - 2, hie);
+      }
+      for (y = HUECO[1] + 8; y < HUECO[3] - 6; y += 16) { p.rect(HUECO[0], y, HUECO[2] - HUECO[0], 2, hie); p.rect(HUECO[0], y, HUECO[2] - HUECO[0], 1, hie2); }
+    }
+    // viñeta: los bordes se pierden en lo oscuro
+    p.each(function (x, y, c) { var d = Math.hypot((x - VX) / VX, (y - VY) / (SH * 0.62)); return d > 0.82 && ((BAY[y & 3][x & 3] + 0.5) / 16) < (d - 0.82) * 1.6 ? mix(c, C.void, 0.55) : c; });
+    return p;
+  }
+
+  // Una criatura por concepto (la semilla sale del id): bestia, espectro, ojo, gólem o sombra, con su paleta.
+  // 70 x 80, de frente y simétrica; los ojos brillan y un borde de luz la separa de lo oscuro de la puerta.
+  function criatura(seed) {
+    var h = ((seed >>> 0) ^ 0x9e3779b9) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); h = (h ^ (h >>> 16)) >>> 0;
+    var R = rng(h), K = 1.25, W = 56, H = 64, cx = W / 2;
+    R(); R();
+    var p = new PB(Math.round(W * K), Math.round(H * K));
+    var tipos = ['bestia', 'espectro', 'ojo', 'golem', 'sombra'], tipo = tipos[Math.floor(R() * tipos.length)];
+    var pals = [ZONE.z1, ZONE.z2, ZONE.z3, ZONE.z4, [C.stone0, C.stone1, C.stone2, C.stone3], [C.blood0, C.blood1, C.blood2, C.blood3], [C.gold0, C.gold1, C.gold2, C.gold3]];
+    var zz = [ZONE.z1, ZONE.z2, ZONE.z3, ZONE.z4][Math.floor(R() * 4)];
+    var pal = tipo === 'sombra' ? [C.void, mix(C.stone0, zz[1], 0.5), mix(C.stone1, zz[2], 0.5), mix(C.stone3, zz[3], 0.55)] : pals[Math.floor(R() * pals.length)];
+    var ojos = [C.flame2, C.flame, C.blood3, '#d6ecff', ZONE.z3[3], C.gold4][Math.floor(R() * 6)];
+    var hueso = mix(C.bone, pal[3], 0.25);
+    function seg(x, y, x0, y0, x1, y1) { var vx = x1 - x0, vy = y1 - y0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (y - y0) * vy) / (vx * vx + vy * vy))); return [Math.hypot(x - x0 - vx * t, y - y0 - vy * t), t]; }
+    function caja(x, y, x0, y0, x1, y1, r) { var qx = Math.max(x0 + r - x, 0, x - (x1 - r)), qy = Math.max(y0 + r - y, 0, y - (y1 - r)); return Math.hypot(qx, qy) <= r; }
+    // forma(x, y) → 0 nada, 1 cuerpo, 2 hueco oscuro, 3 brillo de ojos, 4 hueso o cuerno, 5 blanco del ojo, 6 pupila, 7 dientes
+    var f;
+    if (tipo === 'bestia') {
+      var rx = 11 + R() * 4, ry = 11 + R() * 3, ty = 37, hy = 19 + R() * 2, hr = 7 + R() * 2, cuernos = R() < 0.8, cl = 5 + R() * 5;
+      f = function (x, y) {
+        var X = Math.abs(x - cx);
+        if (Math.hypot(X - 2.2, y - (hy - 0.5)) <= 1.3 && y < hy) return 3;
+        if (y > hy + 3 && y < hy + 5.2 && X < 4) return (Math.floor(x) % 2 && y < hy + 4.2) ? 7 : 2;
+        if (cuernos) { var c = seg(X, y, hr * 0.55, hy - hr * 0.55, hr + cl * 0.7, hy - hr - cl); if (c[0] <= 2.6 - c[1] * 1.8) return 4; }
+        if (Math.hypot(X, y - hy) <= hr || Math.hypot(X / rx, (y - ty) / ry) <= 1 || (X < hr * 0.7 && y > hy && y < ty)) return 1;
+        var b = seg(X, y, rx * 0.8, ty - ry * 0.55, rx + 6, ty + 9); if (b[0] <= 3.6) return 1;
+        if (seg(X, y, rx + 6, ty + 9, rx + 7.5, ty + 13)[0] <= 1) return 4;
+        if (seg(X, y, 6, ty + ry * 0.6, 7.5, 61)[0] <= 4.2) return 1;
+        return 0;
+      };
+    } else if (tipo === 'espectro') {
+      var fase = R() * 6, ancho = 14 + R() * 4;
+      f = function (x, y) {
+        var X = Math.abs(x - cx), hw = y < 22 ? Math.sqrt(Math.max(0, 81 - (y - 15) * (y - 15))) + 0.5 : 9.5 + (ancho - 9.5) * Math.min(1, (y - 22) / 28);
+        var borde = 51 + 3.5 * Math.sin(x * 0.8 + fase) + 2 * Math.sin(x * 1.9);
+        if (Math.hypot((X) / 5.5, (y - 16) / 5) <= 1) return Math.hypot(X - 2.1, y - 16.5) <= 1.2 ? 3 : 2;
+        var m = seg(X, y, 9, 26, 15.5, 41); if (m[0] <= 3.4) return 1;
+        if (seg(X, y, 15.5, 41, 17, 45)[0] <= 0.9 || seg(X, y, 15, 41.5, 15, 46)[0] <= 0.8) return 4;
+        if (y >= 6 && y <= borde && X <= hw) return ((BAY[Math.floor(y) & 3][Math.floor(x) & 3] + 0.5) / 16) < (y - 40) / 18 ? 0 : 1;
+        return 0;
+      };
+    } else if (tipo === 'ojo') {
+      var r0 = 13 + R() * 3, cy = 25, pupR = R() < 0.5, nt = 4 + Math.floor(R() * 3), puas = 5 + Math.floor(R() * 3);
+      f = function (x, y) {
+        var X = Math.abs(x - cx), d = Math.hypot(x - cx, y - cy), ang = Math.atan2(y - cy, x - cx);
+        if (Math.hypot(x - cx, y - (cy - 2)) <= 7.5) { var di = Math.hypot(x - cx, y - (cy - 2)); return di <= 1.6 || (pupR && Math.abs(x - cx) < 0.8 && di < 3.6) ? 6 : di <= 4 ? 3 : 5; }
+        if (y > cy + 6 && y < cy + 8.5 && X < 6) return y < cy + 7.4 && Math.floor(x) % 2 ? 7 : 2;
+        if (d <= r0) return 1;
+        if (y < cy) { var a = (ang + Math.PI) / Math.PI * puas, fa = Math.abs((a % 1) - 0.5); if (d <= r0 + 5 * (1 - fa * 2.4) && fa < 0.38) return 4; }
+        for (var k = 0; k < nt; k++) {
+          var tx = cx + (k - (nt - 1) / 2) * (r0 * 1.5 / nt);
+          if (y > cy + r0 * 0.6 && y < 61) { var t = (y - cy - r0 * 0.6) / (61 - cy - r0 * 0.6), w = 2.8 * (1 - t) + 0.6; if (Math.abs(x - tx - 2.6 * Math.sin(t * 7 + k * 1.7) * t) <= w / 1.4) return 1; }
+        }
+        return 0;
+      };
+    } else if (tipo === 'golem') {
+      var grietas = []; for (var g = 0, gy = 24; g < 3; g++, gy += 6) grietas.push([gy + R() * 2, 2 + R() * 8]);
+      f = function (x, y) {
+        var X = Math.abs(x - cx);
+        if (y >= 13 && y < 14.5 && X >= 1.5 && X < 4.5) return 3;
+        if (caja(x, y, cx - 6.5, 7, cx + 6.5, 20, 2.5)) return 1;
+        if (caja(x, y, cx - 13.5, 20, cx + 13.5, 44, 4)) {
+          for (var q = 0; q < grietas.length; q++) if (Math.abs(y - grietas[q][0] - Math.abs(X - grietas[q][1]) * 0.45) < 0.6 && X < grietas[q][1] + 6) return 3;
+          return (Math.abs(y - 32) < 0.5 || Math.abs(X - 6.5) < 0.5) ? 2 : 1;
+        }
+        if (caja(X, y, 14, 19, 21, 42, 3) || caja(X, y, 13.5, 40, 22.5, 50, 3.5)) return 1;
+        if (caja(X, y, 3.5, 43, 11.5, 62, 2)) return 1;
+        return 0;
+      };
+    } else {
+      // sombra: alta y flaca, de brazos larguísimos, con una sonrisa que brilla
+      var brazo = 49 + R() * 7, capucha = R() < 0.55;
+      f = function (x, y) {
+        var X = Math.abs(x - cx);
+        if (Math.hypot(X - 2, y - 10) <= 0.9) return 3;
+        if (y > 12.6 && y < 13.8 && X < 3.6) return 7;
+        if (capucha && y < 13 && Math.hypot(X, y - 9.5) <= 7.4 && Math.hypot(X, y - 10) > 5.3) return 1;
+        if (Math.hypot(X, y - 10) <= 5.4) return 1;
+        var hw = 3.6 + (y - 15) / 45 * 4.8 + (y > 54 ? Math.abs(Math.sin(x * 1.7)) * 1.6 : 0);
+        if (y >= 15 && y <= 61 && X <= hw) return 1;
+        if (seg(X, y, 3.5, 17.5, 9.5, 21)[0] <= 2.3) return 1;
+        if (seg(X, y, 9.5, 21, 15.5, brazo)[0] <= 1.7) return 1;
+        for (var k = -1; k <= 1; k++) if (seg(X, y, 15.5, brazo, 15.5 + k * 2.1, brazo + 6)[0] <= 0.7) return 4;
+        return 0;
+      };
+    }
+    // color por pixel, con luz de arriba a la izquierda y trama
+    var M = [];
+    for (var py = 0; py < p.h; py++) for (var px = 0; px < p.w; px++) M[py * p.w + px] = f((px + 0.5) / K, (py + 0.5) / K);
+    var at = function (px, py) { return px < 0 || py < 0 || px >= p.w || py >= p.h ? 0 : M[py * p.w + px]; };
+    for (py = 0; py < p.h; py++) for (px = 0; px < p.w; px++) {
+      var m = at(px, py); if (!m) continue;
+      var c;
+      if (m === 1 || m === 4) {
+        var l = 0.62 - py / p.h * 0.55 + (cx * K - px) / p.w * 0.35 + ((BAY[py & 3][px & 3] + 0.5) / 16 - 0.5) * 0.3;
+        var ramp = m === 4 ? [mix(hueso, C.void, 0.55), mix(hueso, C.void, 0.3), hueso, mix(hueso, '#ffffff', 0.25)] : pal;
+        c = ramp[Math.max(1, Math.min(3, Math.round(1 + l * 2.4)))];
+        if (!at(px, py - 1) || !at(px - 1, py)) c = mix(ramp[3], '#ffffff', m === 4 ? 0.3 : 0.12);   // borde de luz
+      } else if (m === 2) c = C.void;
+      else if (m === 3) c = ojos;
+      else if (m === 5) c = mix(C.bone, '#ffffff', 0.4);
+      else if (m === 6) c = C.void;
+      else c = mix(C.bone, pal[3], 0.15);
+      p.set(px, py, c);
+    }
+    p.outline(mix(pal[0], C.void, 0.5));
+    return p;
+  }
+
   /* ---------- estilo ilustrado: los mismos dibujos, con formas suaves (lienzo común, sin pixel) ---------- */
   function rgba(c, a) { var h = hx(c); return 'rgba(' + h[0] + ',' + h[1] + ',' + h[2] + ',' + a + ')'; }
   function lienzo(w, h) { var cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; }
@@ -406,6 +623,11 @@
     mostrador: function (w, h) { return ILU ? suave('mos:' + w, function () { return mostradorSuave(w * 4, h * 4); }).src : sized('mos:' + w + 'x' + h, function () { return mostrador(w, h); }).src; },
     fila: function (w, h, seed) { return ILU ? suave('fila:' + (seed || 3), function () { return filaSuave(w * 4, h * 4, seed); }).src : sized('fila:' + w + 'x' + h + ':' + (seed || 3), function () { return fila(w, h, seed); }).src; },
     silueta: function (seed, rol) { return ILU ? suave('sil:' + seed + ':' + rol, function () { return siluetaSuave(seed, rol); }).src : sized('sil:' + seed + ':' + rol, function () { return silueta(seed, rol); }).src; },
+    // género mazmorra sin imágenes: la sala (prendida o apagada), dónde está la puerta y una criatura por semilla
+    mazmorra: function (prendida) { return sized('maz:' + (prendida ? 1 : 0), function () { return salaMazmorra(prendida); }).src; },
+    puertaMazmorra: [HUECO[0] / SW, HUECO[1] / SH, HUECO[2] / SW, HUECO[3] / SH],
+    antorchasMazmorra: ANTORCHAS.map(function (a) { return [a[0] / SW, a[1] / SH]; }),
+    criatura: function (seed) { return sized('cri:' + seed, function () { return criatura(seed); }).src; },
     sello: function (lit, size) { return ILU ? suave('sello:' + (lit ? 1 : 0) + ':' + (size || 256), function () { return selloSuave(lit, size); }) : sized('sello:' + (lit ? 1 : 0), function () { return sello(lit); }); }
   };
 })();

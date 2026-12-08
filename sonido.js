@@ -1,6 +1,6 @@
 /* Sonido del puesto: música generativa y efectos, sintetizados en el navegador con Web Audio (sin archivos de audio:
    no pesa y funciona sin conexión).
-   tema.sonido = { musica: 'neon' | 'calma' | 'ninguna', volumen: 0.8, lluvia: true, zumbido: true, efectos: true }
+   tema.sonido = { musica: 'neon' | 'calma' | 'cripta' | 'ninguna', volumen: 0.8, lluvia: true, zumbido: true, fuego: true, efectos: true }
    (todo opcional; tema.sonido = false lo apaga). Quien juega prende y apaga la música y los efectos en Ajustes o con
    el parlante de la cabecera (queda guardado en el dispositivo).
    app.js avisa la pantalla (SONIDO.escena) y lo que pasa (SONIDO.efecto); el audio arranca con el primer toque, como
@@ -28,6 +28,19 @@
       pad: { tipo: 'sawtooth', voces: 3, desafino: 9, corte: 1150, vol: 0.05 },
       bajo: 0.13, bronce: [15, 32], campanas: [6, 13], lluvia: 0.04, zumbido: 0.0095, reverb: 5.5, brillo: 3600
     },
+    // la cripta (género mazmorra): colchones graves en menor, campanas lejanas, gotas que caen y el fuego de las antorchas
+    cripta: {
+      acordes: {
+        am: [33, [45, 52, 57, 60], ['f', 'dm', 'e']],
+        f: [29, [45, 48, 53, 57], ['am', 'dm', 'e']],
+        dm: [26, [45, 50, 53, 57], ['am', 'e', 'bb']],
+        e: [28, [44, 47, 52, 56], ['am', 'f']],
+        bb: [34, [46, 50, 53, 58], ['am', 'dm']]
+      },
+      inicio: 'am', dur: [14, 22],
+      pad: { tipo: 'sawtooth', voces: 2, desafino: 7, corte: 760, vol: 0.06 },
+      bajo: 0.15, bronce: null, campanas: [9, 18], campanaOct: 12, lluvia: 0, goteo: 0.05, fuego: 0.03, zumbido: 0, reverb: 7, brillo: 2400
+    },
     // más tibia: colchones suaves y campanas, sin bronces ni lluvia
     calma: {
       acordes: {
@@ -46,10 +59,10 @@
   var E = ESTILOS[CFG.musica || 'calma'] || null;   // sin estilo elegido, la tibia
   // cuánto suena cada capa según la pantalla: leer pide menos; el turno, todo (con el zumbido del tubo prendido)
   var MEZCLA = {
-    menu: { pad: 0.85, bronce: 0.6, campana: 0.9, lluvia: 0.7, zumbido: 0 },
-    lectura: { pad: 0.6, bronce: 0.3, campana: 0.55, lluvia: 0.6, zumbido: 0 },
-    turno: { pad: 1, bronce: 1, campana: 1, lluvia: 1, zumbido: 1 },
-    parte: { pad: 0.9, bronce: 0.8, campana: 0.9, lluvia: 0.8, zumbido: 0 }
+    menu: { pad: 0.85, bronce: 0.6, campana: 0.9, lluvia: 0.7, zumbido: 0, goteo: 0.8, fuego: 0 },
+    lectura: { pad: 0.6, bronce: 0.3, campana: 0.55, lluvia: 0.6, zumbido: 0, goteo: 0.6, fuego: 0 },
+    turno: { pad: 1, bronce: 1, campana: 1, lluvia: 1, zumbido: 1, goteo: 1, fuego: 1 },
+    parte: { pad: 0.9, bronce: 0.8, campana: 0.9, lluvia: 0.8, zumbido: 0, goteo: 0.8, fuego: 0 }
   };
 
   /* ───────── piezas ───────── */
@@ -68,6 +81,12 @@
   function gotas(c) {
     var n = c.sampleRate * 4, b = c.createBuffer(2, n, c.sampleRate);
     for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch), y = 0; for (var i = 0; i < n; i++) { y = y * 0.82 + (Math.random() < 0.0016 ? (Math.random() * 2 - 1) : 0); d[i] = y; } }
+    return b;
+  }
+  // chispas: chasquidos más seguidos y más secos que las gotas (el fuego de una antorcha)
+  function chispas(c) {
+    var n = c.sampleRate * 3, b = c.createBuffer(2, n, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch), y = 0; for (var i = 0; i < n; i++) { y = y * 0.55 + (Math.random() < 0.0045 ? (Math.random() * 2 - 1) * (0.4 + Math.random()) : 0); d[i] = y; } }
     return b;
   }
   function impulso(c, seg, caida) {
@@ -139,7 +158,7 @@
       }
       if (E.campanas) while (M.campana < M.t + dur) {
         var k = 1 + Math.floor(Math.random() * 3);
-        for (var j = 0; j < k; j++) campana(c, G.campana, pick(notas) + 24, M.campana + j * 0.38, 0.055);
+        for (var j = 0; j < k; j++) campana(c, G.campana, pick(notas) + (E.campanaOct || 24), M.campana + j * 0.38, 0.055);
         M.campana += rnd(E.campanas[0], E.campanas[1]);
       }
       M.t += dur; M.ac = pick(A[2]);
@@ -155,7 +174,7 @@
     G.master.connect(comp); comp.connect(c.destination);
     G.musica = gan(c, 0); G.musica.connect(G.master);
     G.efectos = gan(c, 0); G.efectos.connect(G.master);
-    ['pad', 'bronce', 'campana', 'lluvia', 'zumbido'].forEach(function (k) { G[k] = gan(c, 0); });
+    ['pad', 'bronce', 'campana', 'lluvia', 'zumbido', 'goteo', 'fuego'].forEach(function (k) { G[k] = gan(c, 0); });
     if (E) {
       var verb = c.createConvolver(), vlp = filtro(c, 'lowpass', E.brillo, 0.3), vout = gan(c, 0.9);
       verb.buffer = impulso(c, E.reverb, 2.8); verb.connect(vlp); vlp.connect(vout); vout.connect(G.musica);
@@ -183,6 +202,23 @@
         zb.connect(zf); zf.connect(G.zumbido); zs.connect(zsg); zsg.connect(G.zumbido); zb.start(0); zs.start(0);
       }
       G.zumbido.connect(G.musica);
+      // la cripta: gotas que caen lejos (con mucha reverberación) y el fuego de las antorchas
+      if (E.goteo) {
+        var gt = c.createBufferSource(), gtb = filtro(c, 'bandpass', 2100, 1.1), gtg = gan(c, 1.2);
+        gt.buffer = gotas(c); gt.loop = true; gt.playbackRate.value = 0.55; gt.connect(gtb); gtb.connect(gtg); gtg.connect(G.goteo); gtg.connect(envio);
+        var vi = c.createBufferSource(), vlp2 = filtro(c, 'lowpass', 240, 0.6), vg = gan(c, 0.5), vlfo = osc(c, 'sine', 0.05), vlg = gan(c, 0.3);
+        vi.buffer = ruido(c); vi.loop = true; vi.connect(vlp2); vlp2.connect(vg); vg.connect(G.goteo); vlfo.connect(vlg); vlg.connect(vg.gain);
+        gt.start(0); vi.start(0, 0.7); vlfo.start(0);
+      }
+      G.goteo.connect(G.musica);
+      if (E.fuego) {
+        var fc = c.createBufferSource(), fhp = filtro(c, 'highpass', 1300, 0.6), fcg = gan(c, 0.9);
+        fc.buffer = chispas(c); fc.loop = true; fc.connect(fhp); fhp.connect(fcg); fcg.connect(G.fuego);
+        var fb = c.createBufferSource(), flp = filtro(c, 'lowpass', 380, 0.5), fbg = gan(c, 0.7), flfo = osc(c, 'sine', 0.31), flg = gan(c, 0.35);
+        fb.buffer = ruido(c); fb.loop = true; fb.connect(flp); flp.connect(fbg); fbg.connect(G.fuego); flfo.connect(flg); flg.connect(fbg.gain);
+        fc.start(0); fb.start(0, 1.9); flfo.start(0);
+      }
+      G.fuego.connect(G.musica);
     }
     G.fx = gan(c, 1); G.fx.connect(G.efectos);
     var sala = c.createConvolver(), salaOut = gan(c, 0.45);
@@ -190,7 +226,8 @@
     return G;
   }
   function aplicarEscena(c, G, nombre, t) {
-    var m = MEZCLA[nombre] || MEZCLA.menu, base = { pad: 1, bronce: 1, campana: 1, lluvia: E && CFG.lluvia !== false ? E.lluvia : 0, zumbido: E && CFG.zumbido !== false ? E.zumbido : 0 };
+    var m = MEZCLA[nombre] || MEZCLA.menu, base = { pad: 1, bronce: 1, campana: 1, lluvia: E && CFG.lluvia !== false ? E.lluvia : 0, zumbido: E && CFG.zumbido !== false ? E.zumbido : 0,
+      goteo: E && E.goteo ? E.goteo : 0, fuego: E && E.fuego && CFG.fuego !== false ? E.fuego : 0 };
     Object.keys(base).forEach(function (k) { G[k].gain.setTargetAtTime(m[k] * base[k] * (G.solo ? (G.solo[k] || 0) : 1), t, 0.8); });
   }
 
@@ -212,6 +249,14 @@
     soplo(c, G.fx, t, dur, 'lowpass', 260, 180, 0.7, 0.2, 0.1);
     tono(c, G.fx, 'sine', cae ? 95 : 120, cae ? 38 : 55, t + dur - 0.04, cae ? 0.35 : 0.22, cae ? 0.5 : 0.32);
     soplo(c, G.fx, t + dur - 0.04, 0.09, 'bandpass', 700, 400, 0.9, cae ? 0.25 : 0.15);
+  }
+  // la reja: eslabones de cadena (tintineos metálicos al azar), el retumbe y el golpe de hierro al final
+  function reja(c, G, t, dur, cae) {
+    var n = Math.round(dur * (cae ? 26 : 18));
+    for (var k = 0; k < n; k++) { var tk = t + (k / n) * dur + Math.random() * 0.02, f = 2300 + Math.random() * 1800; tono(c, G.fx, 'triangle', f, f * 0.93, tk, 0.05, 0.045); }
+    soplo(c, G.fx, t, dur, 'lowpass', 220, 150, 0.7, 0.18, 0.1);
+    tono(c, G.fx, 'sine', cae ? 105 : 140, cae ? 36 : 60, t + dur - 0.02, cae ? 0.45 : 0.25, cae ? 0.6 : 0.3);
+    tono(c, G.fxVerb, 'triangle', 620, 540, t + dur - 0.02, 0.5, cae ? 0.12 : 0.06);
   }
   var FX = {
     tic: function (c, G, t) { tono(c, G.fx, 'sine', 2400, 1900, t, 0.035, 0.05); },
@@ -242,6 +287,36 @@
     apaga: function (c, G, t) { zumbar(c, G, t, [[0, 0.15], [0.05, 1], [0.15, 0.3], [0.25, 0.9], [0.40, 0.15], [0.55, 0.6], [0.7, 0]], 0.72); },
     'persiana-sube': function (c, G, t) { persiana(c, G, t, 1.1, 13, 24, false); },
     'persiana-baja': function (c, G, t) { persiana(c, G, t, 1.0, 22, 12, true); },
+    // la mazmorra: las antorchas que se prenden y se apagan, la reja de hierro, las criaturas y los golpes
+    antorcha: function (c, G, t) {
+      [0, 0.35].forEach(function (d, i) { soplo(c, G.fx, t + d, 0.55, 'bandpass', 380, 1900, 0.9, 0.22 - i * 0.05, 0.05); soplo(c, G.fxVerb, t + d + 0.1, 0.4, 'highpass', 2600, null, 0.7, 0.05); });
+      for (var k = 0; k < 7; k++) tono(c, G.fx, 'square', 2600 + Math.random() * 2400, 1400, t + 0.2 + Math.random() * 0.9, 0.02, 0.02);
+    },
+    apagon: function (c, G, t) { soplo(c, G.fx, t, 0.7, 'lowpass', 1600, 160, 0.7, 0.2, 0.02); tono(c, G.fx, 'sine', 110, 45, t + 0.1, 0.5, 0.18); },
+    'reja-sube': function (c, G, t) { reja(c, G, t, 1.1, false); },
+    'reja-baja': function (c, G, t) { reja(c, G, t, 0.9, true); },
+    grunido: function (c, G, t) {
+      var b = filtro(c, 'bandpass', 420, 2.4), g = gan(c, 0), am = osc(c, 'sine', 11), amg = gan(c, 0.35), o = osc(c, 'sawtooth', 78);
+      o.frequency.setValueAtTime(70, t); o.frequency.linearRampToValueAtTime(92, t + 0.35); o.frequency.linearRampToValueAtTime(62, t + 0.9);
+      am.connect(amg); amg.connect(g.gain); o.connect(b); b.connect(g); g.connect(G.fx); g.connect(G.fxVerb);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.12); g.gain.setValueAtTime(0.22, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+      o.start(t); o.stop(t + 1); am.start(t); am.stop(t + 1);
+    },
+    golpe: function (c, G, t) {
+      soplo(c, G.fx, t, 0.09, 'highpass', 2200, null, 0.8, 0.24);
+      tono(c, G.fx, 'triangle', 1850, 1500, t + 0.01, 0.3, 0.08); tono(c, G.fxVerb, 'triangle', 2780, 2300, t + 0.01, 0.4, 0.04);
+      tono(c, G.fx, 'sine', 150, 55, t, 0.18, 0.34);
+    },
+    zarpazo: function (c, G, t) {
+      soplo(c, G.fx, t, 0.28, 'bandpass', 900, 220, 1.1, 0.3, 0.06);
+      tono(c, G.fx, 'sine', 95, 38, t + 0.14, 0.35, 0.55);
+      FX.grunido(c, G, t + 0.05);
+    },
+    cae: function (c, G, t) {
+      soplo(c, G.fx, t, 0.95, 'bandpass', 1400, 140, 1.2, 0.24, 0.04); tono(c, G.fx, 'sine', 85, 32, t + 0.55, 0.6, 0.4);
+      [76, 83, 88].forEach(function (m, i) { campana(c, G.fxVerb, m, t + 0.35 + i * 0.12, 0.06); });
+    },
+    huye: function (c, G, t) { soplo(c, G.fx, t, 0.85, 'bandpass', 820, 260, 1.0, 0.16, 0.1); tono(c, G.fx, 'sawtooth', 70, 50, t, 0.6, 0.03); },
     // el parte del día
     aprobado: function (c, G, t) { bronce(c, G.fxVerb, [62, 69], t, 2.6, 0.095, 1800); bronce(c, G.fx, [62, 69], t, 2.6, 0.04, 1800); FX.bien(c, G, t + 0.6); },
     medio: function (c, G, t) { bronce(c, G.fxVerb, [57, 62], t, 2.2, 0.08, 1300); },

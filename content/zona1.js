@@ -10,9 +10,9 @@ CURSO.addZona({
       title: 'La familia como sistema',
       idea: 'La familia es un sistema con reglas y mandatos que atraviesan tres generaciones.',
       conceptos: [
-        { id: 'c-disfuncion', name: 'Disfunción y paradoja', autor: 'raposo' },
-        { id: 'c-mandato', name: 'El mandato histórico', autor: 'raposo' },
-        { id: 'c-contradiccion', name: 'De la paradoja a la contradicción', autor: 'raposo' }
+        { id: 'c-disfuncion', name: 'Situación paradojal', autor: 'raposo' },
+        { id: 'c-mandato', name: 'Mandato histórico', autor: 'raposo' },
+        { id: 'c-contradiccion', name: 'Convertir en contradicción', autor: 'raposo' }
       ],
       boletin: [
         {
@@ -92,7 +92,7 @@ CURSO.addZona({
           c: 'c-disfuncion',
           p: 12,
           s: [
-            'Desde el enfoque sistémico,',
+            '=Desde el enfoque sistémico,',
             'la familia tiene historia y código propios,',
             'las conductas de sus miembros se determinan mutuamente',
             '*y la secuencia “enferma” es un problema aislado de un solo miembro.'
@@ -116,6 +116,72 @@ CURSO.addZona({
           x: 'El síntoma de un miembro denuncia la situación paradojal de toda la familia.'
         },
         {
+          id: 'fa-r1',
+          ty: 'pregunta',
+          c: 'c-disfuncion',
+          p: 12,
+          k: 'paradoja',
+          q: '¿Cómo se llama la situación de una familia que necesita cambiar sus reglas y, a la vez, mantener su organización?',
+          o: [
+            '*Situación paradojal',
+            'Mandato histórico',
+            'Convertir en contradicción',
+            'Transferencias relacionales dominantes'
+          ],
+          x: 'Si la familia no puede renegociar sus reglas sin perder las que hacen a su identidad, queda en una situación paradojal; el síntoma de un miembro lo denuncia.'
+        },
+        {
+          id: 'fa-r2',
+          ty: 'pregunta',
+          c: 'c-mandato',
+          p: 12,
+          k: 'transferencias',
+          q: '¿Cómo se llaman los modelos relacionales de la familia de origen que reaparecen en cada miembro?',
+          o: ['*Transferencias relacionales dominantes', 'Mandato histórico', 'Situación paradojal', 'Enfoque sistémico'],
+          x: 'Son necesarias porque dan identidad, pero algunas toman fuerza de mandato.'
+        },
+        {
+          id: 'fa-r3',
+          ty: 'pregunta',
+          c: 'c-contradiccion',
+          p: 13,
+          k: 'contradiccion',
+          q: '¿Cómo se llama la tarea terapéutica de poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir?',
+          o: ['*Convertir en contradicción', 'Situación paradojal', 'Mandato histórico', 'Tiempo congelado'],
+          x: 'Convertir la paradoja en contradicción: así la familia puede elegir.'
+        },
+        {
+          id: 'fa-r4',
+          ty: 'pregunta',
+          c: 'c-disfuncion',
+          p: 12,
+          k: 'sistema_abierto',
+          q: '¿Desde qué enfoque la familia es un sistema abierto, con historia y código propios, en el que las conductas de sus miembros se determinan mutuamente?',
+          o: ['*Enfoque sistémico', 'Situación paradojal', 'Transferencias relacionales dominantes', 'Mandato histórico'],
+          x: 'Trabaja con la Teoría General de los Sistemas, la Teoría de la Comunicación y la de las Relaciones Interpersonales.'
+        },
+        {
+          id: 'fa-r5',
+          ty: 'pregunta',
+          c: 'c-contradiccion',
+          p: 13,
+          k: 'tiempo_congelado',
+          q: 'Según Raposo de Mensch, someterse al mandato evita el duelo y da la ilusión de… ¿qué?',
+          o: ['*Tiempo congelado', 'Situación paradojal', 'Convertir en contradicción', 'Enfoque sistémico'],
+          x: 'Someterse al mandato da la ilusión de un tiempo congelado y evita el duelo.'
+        },
+        {
+          id: 'fa-v1',
+          ty: 'afirmacion',
+          c: 'c-contradiccion',
+          p: 13,
+          s: [
+            '=Para Raposo de Mensch, poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir,',
+            'es convertir la paradoja en contradicción.'
+          ],
+          x: 'Es la tarea terapéutica: así la familia puede elegir.'
+        },
+        {
           id: 'rm-2.4',
           ty: 'formulario',
           c: 'c-disfuncion',
@@ -137,10 +203,10 @@ CURSO.addZona({
           c: 'c-mandato',
           p: 12,
           s: [
-            'Las transferencias relacionales dominantes',
-            'son modelos de la familia de origen que reaparecen',
-            '*y siempre enferman, porque quitan identidad;',
-            'algunas toman fuerza de mandato.'
+            '=Las transferencias relacionales dominantes',
+            'son modelos de la familia de origen que reaparecen,',
+            '*les quitan identidad a sus miembros',
+            'y algunas toman fuerza de mandato.'
           ],
           tipo: 'dato',
           fix: 'Son necesarias porque dan identidad; el problema es cuando toman fuerza de mandato.',
@@ -178,8 +244,8 @@ CURSO.addZona({
           id: 'fa-a8',
           ty: 'afirmacion',
           s: [
-            'Según Raposo de Mensch,',
-            'el conflicto de todo adolescente es poder ser un individuo',
+            '=Según Raposo de Mensch, el conflicto de todo adolescente',
+            'es poder ser un individuo',
             'sin dejar de pertenecer a su familia.'
           ],
           c: 'c-contradiccion',
@@ -190,7 +256,7 @@ CURSO.addZona({
           id: 'fa-a10',
           ty: 'afirmacion',
           s: [
-            'Según Raposo de Mensch,',
+            '=Según Raposo de Mensch,',
             'los padres también están atrapados:',
             'siguen siendo hijos obedientes de su propio mandato.'
           ],
@@ -205,13 +271,13 @@ CURSO.addZona({
           p: 12,
           k: 'mandato',
           q: '¿Cómo se llama el imperativo que no puede ser desobedecido y que se piensa en al menos tres generaciones?',
-          o: ['*Mandato', 'Situación paradojal', 'Reproducción social', 'Transferencia'],
+          o: ['*Mandato histórico', 'Situación paradojal', 'Reproducción social', 'Transferencia'],
           x: 'Raposo de Mensch: el mandato es «un imperativo que no puede ser desobedecido»; en las familias rígidas, desobedecer es quedar excluido.'
         },
         {
           id: 'fa-a1',
           ty: 'afirmacion',
-          s: ['Según Raposo de Mensch,', 'la familia es un sistema abierto,', 'con historia y código propios.'],
+          s: ['=La familia', 'es un sistema abierto,', 'con historia y código propios,', 'según Raposo de Mensch.'],
           c: 'c-disfuncion',
           p: 12,
           x: 'Enfoque sistémico: la familia es un sistema abierto, con historia y código propios, y las conductas de sus miembros se determinan mutuamente.'
@@ -219,7 +285,11 @@ CURSO.addZona({
         {
           id: 'fa-a3',
           ty: 'afirmacion',
-          s: ['Según Raposo de Mensch,', 'el mandato se piensa', '*en una sola generación.'],
+          s: [
+            '=Según Raposo de Mensch, el mandato histórico',
+            'es un imperativo que no puede ser desobedecido',
+            '*y se piensa en una sola generación.'
+          ],
           tipo: 'dato',
           c: 'c-mandato',
           p: 12,
@@ -244,11 +314,12 @@ CURSO.addZona({
           id: 'fa-c3',
           ty: 'caso',
           titulo: 'Pablo',
-          text: 'Se fuga y roba. Hace las cosas «por su cuenta», como su padre, y le da a su madre ocasión de sacrificarse, como las mujeres de su familia.',
+          text: 'Se fuga y roba: dice que hace las cosas «por su cuenta». Pero así repite a su padre, y le da a su madre la ocasión de sacrificarse, como hicieron las mujeres de su familia.',
           puerta: 'c-mandato',
-          puertas: ['c-mandato', 'c-contradiccion', 'c-disfuncion'],
+          puertas: ['c-mandato', 'c-disfuncion', 'c-contradiccion'],
           p: 12,
-          x: 'En su rebeldía obedece: repite el mandato familiar.'
+          x: 'En su rebeldía obedece: repite el mandato familiar.',
+          q: '¿Qué concepto explica que, al rebelarse, obedezca?'
         },
         {
           id: 'fa-p1',
@@ -257,6 +328,7 @@ CURSO.addZona({
           p: 12,
           a: {
             titulo: 'Ficha de autora',
+            fijo: true,
             campos: [['Autora', 'Raposo de Mensch'], ['Enfoque', 'Sistémico'], ['Concepto', 'Mandato histórico']]
           },
           b: {
@@ -273,14 +345,14 @@ CURSO.addZona({
           id: 'fa-a7',
           ty: 'afirmacion',
           s: [
-            'Según Raposo de Mensch,',
-            '*el síntoma de un miembro',
-            'demuestra que esa persona es el enfermo de la familia.'
+            '=Según Raposo de Mensch, el síntoma de un miembro',
+            '*demuestra que esa persona es el enfermo de la familia',
+            'y denuncia que la familia no pudo renegociar sus reglas.'
           ],
           tipo: 'dato',
           c: 'c-disfuncion',
           p: 12,
-          fix: 'El síntoma de un miembro denuncia que la familia no pudo renegociar sus reglas.',
+          fix: 'El síntoma no es de una persona aislada: denuncia la situación paradojal de toda la familia.',
           x: 'Desde el enfoque sistémico, el síntoma no es de un individuo aislado: denuncia la situación paradojal de la familia.'
         },
         {
@@ -317,9 +389,8 @@ CURSO.addZona({
           c: 'c-mandato',
           p: 12,
           s: [
-            'Según Raposo de Mensch,',
-            'las transferencias relacionales dominantes son necesarias',
-            'porque dan identidad,',
+            '=Según Raposo de Mensch, las transferencias relacionales dominantes',
+            'son necesarias porque dan identidad,',
             'aunque algunas toman fuerza de mandato.'
           ],
           x: 'Son modelos relacionales de la familia de origen que reaparecen: dan identidad, pero algunas se vuelven mandato.'
@@ -331,9 +402,8 @@ CURSO.addZona({
           p: 12,
           tipo: 'concepto',
           s: [
-            'Según Raposo de Mensch,',
-            '*las transferencias relacionales dominantes',
-            'son un imperativo que no puede ser desobedecido.'
+            '=Para Raposo de Mensch, el imperativo que no puede ser desobedecido',
+            '*es una transferencia relacional dominante.'
           ],
           fix: 'Ese imperativo es el mandato; las transferencias relacionales dominantes son los modelos de la familia de origen que reaparecen.',
           x: 'Las transferencias dan identidad; algunas toman fuerza de mandato.'
@@ -344,8 +414,7 @@ CURSO.addZona({
           c: 'c-contradiccion',
           p: 13,
           s: [
-            'Según Raposo de Mensch,',
-            'someterse al mandato',
+            '=Según Raposo de Mensch, someterse al mandato',
             'da la ilusión de un tiempo congelado',
             'y evita el duelo.'
           ],
@@ -359,8 +428,8 @@ CURSO.addZona({
       idea: 'Para muchas familias la universidad es una vía de reproducción, y el mandato se encubre en la negociación.',
       conceptos: [
         { id: 'c-reproduccion', name: 'Reproducción social', autor: 'mercado' },
-        { id: 'c-genero', name: 'Vocación, homología y género', autor: 'mercado' },
-        { id: 'c-encubierto', name: 'El mandato encubierto', autor: 'mercado' }
+        { id: 'c-genero', name: 'Homología', autor: 'mercado' },
+        { id: 'c-encubierto', name: 'Mandato encubierto', autor: 'mercado' }
       ],
       boletin: [
         {
@@ -446,6 +515,108 @@ CURSO.addZona({
       ],
       encuentros: [
         {
+          id: 'fa-r7',
+          ty: 'pregunta',
+          c: 'c-reproduccion',
+          p: 13,
+          k: 'reproduccion',
+          q: 'Según Mercado, para muchas familias la universidad es una vía de… ¿qué?',
+          o: ['*Reproducción social', 'Mandato encubierto', 'Homología', 'Economía de posibilidades'],
+          x: 'Con Bourdieu, la familia acumula y transmite capitales entre generaciones y es el «sujeto» de las estrategias de reproducción.'
+        },
+        {
+          id: 'fa-r8',
+          ty: 'pregunta',
+          c: 'c-reproduccion',
+          p: 13,
+          k: 'economia_posibilidades',
+          q: '¿Qué muestra el caso de Melina, cuya familia tiene una mueblería donde «cada uno tiene su lugar»?',
+          o: [
+            '*Economía de posibilidades',
+            'Opciones vocacionales virtuales',
+            'Una carrera por otra',
+            'Mandato encubierto'
+          ],
+          x: 'Una negociación clara y explícita que resuelve la elección sin conflicto aparente.'
+        },
+        {
+          id: 'fa-r9',
+          ty: 'pregunta',
+          c: 'c-reproduccion',
+          p: 13,
+          k: 'opciones_virtuales',
+          q: 'Laura quiere abandonar Medicina y un médico amigo del padre la convence de seguir. ¿Qué muestra su caso, según Mercado?',
+          o: [
+            '*Opciones vocacionales virtuales',
+            'Economía de posibilidades',
+            'Una carrera por otra',
+            'Reproducción social'
+          ],
+          x: 'Poco margen para su propio juego.'
+        },
+        {
+          id: 'fa-r10',
+          ty: 'pregunta',
+          c: 'c-reproduccion',
+          p: 13,
+          k: 'carrera_por_otra',
+          q: 'Paula pasa del Traductorado a Técnico en Laboratorio y después a Medicina, sin correrse del mandato universitario. ¿Qué muestra su caso?',
+          o: ['*Una carrera por otra', 'Economía de posibilidades', 'Opciones vocacionales virtuales', 'Homología'],
+          x: 'Le apasiona la danza, pero debe estudiar «una carrera, como corresponde».'
+        },
+        {
+          id: 'fa-r11',
+          ty: 'pregunta',
+          c: 'c-genero',
+          p: 13,
+          k: 'homologia',
+          q: 'Laura y Paula tienen padres médicos y madres en ramas afines, y la familia invierte para garantizar la continuidad en ese campo. ¿Cómo se llama esa correspondencia?',
+          o: ['*Homología', 'Reproducción social', 'Mandato encubierto', 'Culpa de la vocación'],
+          x: 'La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
+        },
+        {
+          id: 'fa-r12',
+          ty: 'pregunta',
+          c: 'c-genero',
+          p: 13,
+          k: 'culpa_vocacion',
+          q: 'Con Ortega, ¿qué viven más las mujeres, más receptivas al mandato y con la compulsión a cumplir?',
+          o: ['*Culpa de la vocación', 'Mandato encubierto', 'Homología', 'Una carrera por otra'],
+          x: '«Quizás cumplir sea el mandato».'
+        },
+        {
+          id: 'fa-r13',
+          ty: 'pregunta',
+          c: 'c-genero',
+          p: 13,
+          k: 'vocacion_bourdieu',
+          q: 'Según Bourdieu, ¿qué es «un largo ajuste entre posiciones y disposiciones» por el que cada campo se asegura agentes con el habitus necesario?',
+          o: ['*Vocación (lectura sociológica)', 'Homología', 'Reproducción social', 'Mandato encubierto'],
+          x: '«Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido».'
+        },
+        {
+          id: 'fa-v2',
+          ty: 'afirmacion',
+          c: 'c-reproduccion',
+          p: 13,
+          s: [
+            '=Según Mercado, en el caso de Melina, cuya familia «muy organizada» negocia la carrera de forma clara y explícita, aparece',
+            'una «economía de posibilidades».'
+          ],
+          x: 'Resuelve la elección sin conflicto aparente.'
+        },
+        {
+          id: 'fa-v3',
+          ty: 'afirmacion',
+          c: 'c-genero',
+          p: 13,
+          s: [
+            '=Según Mercado, que Laura y Paula tengan padres médicos y madres en ramas afines, y que la familia invierta en ese campo,',
+            'muestra una homología.'
+          ],
+          x: 'La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
+        },
+        {
           id: 'mer-3.6',
           ty: 'pregunta',
           c: 'c-genero',
@@ -476,10 +647,10 @@ CURSO.addZona({
           c: 'c-genero',
           p: 13,
           s: [
-            'Con las hijas, la presencia de los padres es más fuerte,',
+            '=Según Mercado,',
+            'con las hijas la presencia de los padres es más fuerte,',
             'las mujeres viven más la “culpa de la vocación”',
-            '*y el control es menor cuanto más encubierto,',
-            'porque “quizás cumplir sea el mandato”.'
+            '*y el control es menor cuanto más encubierto.'
           ],
           tipo: 'dato',
           fix: 'Es al revés: el control es mayor cuanto más encubierto.',
@@ -512,7 +683,11 @@ CURSO.addZona({
         {
           id: 'fa-a9',
           ty: 'afirmacion',
-          s: ['Para Mercado, con Bourdieu,', 'la vocación es un largo ajuste', 'entre posiciones y disposiciones.'],
+          s: [
+            '=Según Bourdieu, la vocación',
+            'es un largo ajuste entre posiciones y disposiciones',
+            'por el que cada campo se asegura agentes con el habitus necesario.'
+          ],
           c: 'c-genero',
           p: 13,
           x: '«Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido.»'
@@ -520,33 +695,41 @@ CURSO.addZona({
         {
           id: 'fa-a2',
           ty: 'afirmacion',
-          s: ['*Según Mercado,', 'el mandato es un imperativo', 'que no puede ser desobedecido.'],
+          s: [
+            '=El mandato histórico,',
+            'un imperativo que no puede ser desobedecido,',
+            'se piensa en al menos tres generaciones,',
+            '*según Mercado.'
+          ],
           tipo: 'firma',
           c: 'c-mandato',
           p: 12,
-          fix: 'Es de Raposo de Mensch: el mandato histórico, pensado en al menos tres generaciones.',
+          fix: 'Es de Raposo de Mensch. Mercado trabaja el mandato encubierto, con Bourdieu.',
           x: 'Mercado trabaja el mandato encubierto, desde Bourdieu; el mandato como imperativo es de Raposo de Mensch.'
         },
         {
           id: 'fa-a4',
           ty: 'afirmacion',
           s: [
-            'Según Mercado,',
-            '*en el mandato histórico',
-            'la negociación oculta el verdadero interés de los padres:',
-            'preservar sus capitales.'
+            '=Según Mercado, cuando la negociación oculta una inversión de los padres para preservar sus capitales,',
+            '*se trata del mandato histórico.'
           ],
           tipo: 'concepto',
           nivel: 2,
           c: 'c-encubierto',
           p: 13,
-          fix: 'Es el mandato encubierto: la negociación oculta una inversión para preservar capitales.',
+          fix: 'Es el mandato encubierto: la inversión se oculta bajo el argumento de «garantizar el futuro de los hijos».',
           x: 'Mandato encubierto: bajo el argumento de «garantizar el futuro de los hijos», la negociación oculta una inversión para preservar capitales.'
         },
         {
           id: 'fa-a5',
           ty: 'afirmacion',
-          s: ['Para Mercado,', 'muchas familias usan la universidad', 'como vía de reproducción social y cultural.'],
+          s: [
+            '=Para muchas familias,',
+            'la universidad es una vía de reproducción social y cultural',
+            'y la familia acumula y transmite capitales entre generaciones,',
+            'según Mercado.'
+          ],
           c: 'c-reproduccion',
           p: 13,
           x: 'Con Bourdieu, la familia acumula y transmite capitales entre generaciones, y la universidad es una vía para reproducirlos.'
@@ -554,7 +737,11 @@ CURSO.addZona({
         {
           id: 'fa-a6',
           ty: 'afirmacion',
-          s: ['Según Mercado,', 'el control de los padres es mayor', '*cuanto más explícito es.'],
+          s: [
+            '=Según Mercado,',
+            'la presencia de los padres es más fuerte con las hijas',
+            '*y su control es mayor cuanto más explícito es.'
+          ],
           tipo: 'dato',
           nivel: 2,
           c: 'c-genero',
@@ -566,21 +753,23 @@ CURSO.addZona({
           id: 'fa-c1',
           ty: 'caso',
           titulo: 'Javier',
-          text: 'Sus dos abuelos fundaron «imperios» en rubros distintos y cada rama de la familia espera que él ocupe su lugar. No puede elegir uno sin traicionar al otro.',
+          text: 'Sus dos abuelos fundaron «imperios» en rubros distintos y cada rama de la familia espera que él ocupe su lugar. En su familia, desobedecer es quedar afuera.',
           puerta: 'c-mandato',
-          puertas: ['c-mandato', 'c-reproduccion', 'c-contradiccion', 'c-genero'],
+          puertas: ['c-mandato', 'c-encubierto', 'c-genero'],
           p: 12,
-          x: 'Es un mandato histórico: imperativos que vienen de generaciones anteriores y que no se pueden desobedecer sin quedar excluido.'
+          x: 'Es un mandato histórico: imperativos que vienen de generaciones anteriores y que no se pueden desobedecer sin quedar excluido.',
+          q: '¿Qué pesa sobre su elección?'
         },
         {
           id: 'fa-c2',
           ty: 'caso',
-          titulo: 'Melina, Ciencias Económicas',
-          text: 'Su familia tiene una mueblería «muy organizada»: «cada uno tiene su lugar ahí, en el negocio». La carrera se negocia de forma clara y explícita.',
+          titulo: 'Melina',
+          text: 'En su familia, dueña de una mueblería «muy organizada», «cada uno tiene su lugar ahí, en el negocio». Elige Ciencias Económicas, y la carrera se negocia de forma clara y explícita.',
           puerta: 'c-reproduccion',
           puertas: ['c-reproduccion', 'c-encubierto', 'c-disfuncion'],
           p: 13,
-          x: 'Mercado: la universidad como vía de reproducción social; la presencia de los padres toma la forma de la negociación. En Melina, una «economía de posibilidades».'
+          x: 'Mercado: la universidad como vía de reproducción social; la presencia de los padres toma la forma de la negociación. En Melina, una «economía de posibilidades».',
+          q: '¿Qué concepto de Mercado se ve en su elección?'
         },
         {
           id: 'fa-p2',
@@ -590,6 +779,7 @@ CURSO.addZona({
           tipo: 'dato',
           a: {
             titulo: 'Ficha de autora',
+            fijo: true,
             campos: [['Autora', 'Mercado'], ['Investigó a', 'Ingresantes universitarios'], ['Marco', 'Bourdieu']]
           },
           b: {
@@ -624,10 +814,8 @@ CURSO.addZona({
           tipo: 'concepto',
           nivel: 2,
           s: [
-            'En el caso de Paula,',
-            'que pasa del Traductorado a Técnico en Laboratorio y después a Medicina,',
-            'Mercado ve',
-            '*una «economía de posibilidades» que resuelve la elección sin conflicto.'
+            '=En el caso de Paula, que pasa del Traductorado a Técnico en Laboratorio y después a Medicina, Mercado ve',
+            '*una «economía de posibilidades».'
           ],
           fix: 'Paula muestra «una carrera por otra»: no logra correrse del mandato universitario. La «economía de posibilidades» es la de Melina.',
           x: 'Tres casos, tres figuras: economía de posibilidades (Melina), opciones vocacionales virtuales (Laura) y una carrera por otra (Paula).'
@@ -638,8 +826,8 @@ CURSO.addZona({
           c: 'c-genero',
           p: 13,
           s: [
-            'Para Mercado,',
-            'en los casos de Laura y Paula la Medicina es un campo de prestigio y poder',
+            '=Según Mercado, en los casos de Laura y Paula',
+            'la Medicina es un campo de prestigio y poder',
             'y la familia invierte para garantizar su continuidad.'
           ],
           x: 'Es la homología: padres médicos, madres en ramas afines y una familia que invierte en ese campo.'
@@ -651,9 +839,9 @@ CURSO.addZona({
       title: 'El tiempo de quien elige',
       idea: 'Se decide antes de estar listo: toda decisión es prematura.',
       conceptos: [
-        { id: 'c-deseo', name: 'El tiempo del deseo', autor: 'ferrari' },
+        { id: 'c-deseo', name: 'Tiempo del deseo', autor: 'ferrari' },
         { id: 'c-paradojat', name: 'Paradoja temporal', autor: 'ferrari' },
-        { id: 'c-prematura', name: 'Toda decisión es prematura', autor: 'ferrari' }
+        { id: 'c-prematura', name: 'Decisión prematura', autor: 'ferrari' }
       ],
       boletin: [
         {
@@ -705,13 +893,13 @@ CURSO.addZona({
           c: 'c-deseo',
           p: 14,
           s: [
-            'La OV no puede ignorar el tiempo del deseo,',
-            '*así que lo aplica sin más, como en un análisis;',
-            'trabaja para producir una decisión',
-            'justo en la adolescencia, el momento menos adecuado.'
+            '=El tiempo del deseo',
+            'es el del inconsciente, que ignora las coordenadas de la conciencia;',
+            'la OV no puede ignorarlo',
+            '*y lo aplica sin más, como en un análisis.'
           ],
           tipo: 'dato',
-          fix: 'Tampoco puede aplicarlo sin más: a diferencia del análisis, trabaja para producir una decisión.',
+          fix: 'Tampoco puede aplicarlo sin más: a diferencia del análisis, la OV trabaja para producir una decisión.',
           x: 'Ni ignorarlo ni aplicarlo sin más.'
         },
         {
@@ -733,14 +921,9 @@ CURSO.addZona({
           ty: 'afirmacion',
           c: 'c-paradojat',
           p: 14,
-          s: [
-            'La salida exogámica',
-            '*llega cuando el joven ya reunió los recursos para decidir bien,',
-            'porque la madurez y la experiencia',
-            'se obtienen después de haber decidido.'
-          ],
+          s: ['=Según Ferrari, la salida exogámica', '*llega cuando el joven ya reunió los recursos para decidir bien.'],
           tipo: 'dato',
-          fix: 'Siempre llega anticipada respecto de los propios recursos.',
+          fix: 'Siempre llega anticipada respecto de los propios recursos: la madurez para decidir bien se obtiene después de haber decidido.',
           x: 'Esperar a “estar en condiciones” es como un viaje en el tiempo.'
         },
         {
@@ -772,8 +955,8 @@ CURSO.addZona({
           id: 'ti-a7',
           ty: 'afirmacion',
           s: [
-            'Para Ferrari,',
-            'las decisiones de los jóvenes son iniciáticas:',
+            '=Según Ferrari, las decisiones de los jóvenes',
+            'son iniciáticas:',
             'cada experiencia construye herramientas nuevas.'
           ],
           c: 'c-paradojat',
@@ -781,10 +964,71 @@ CURSO.addZona({
           x: '«Sólo la propia y personal experiencia hace al hombre sabio» (Freud).'
         },
         {
+          id: 'ti-r1',
+          ty: 'pregunta',
+          c: 'c-deseo',
+          p: 14,
+          k: 'c-deseo',
+          q: 'En psicoanálisis, ¿cómo se llama el tiempo en que el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente?',
+          o: ['*Tiempo del deseo', 'Paradoja temporal', 'Decisión prematura', 'Punto de indecibilidad'],
+          x: 'La OV no puede ignorarlo, pero tampoco aplicarlo sin más.'
+        },
+        {
+          id: 'ti-r2',
+          ty: 'pregunta',
+          c: 'c-prematura',
+          p: 14,
+          k: 'c-prematura',
+          q: 'Ferrari critica la deliberación razonada: si hubiera que esperar las condiciones ideales, el momento «se correría ad infinitum». ¿Qué concluye sobre toda decisión?',
+          o: ['*Decisión prematura', 'Paradoja temporal', 'Tiempo del deseo', 'Decisiones iniciáticas'],
+          x: 'Toda decisión es prematura.'
+        },
+        {
+          id: 'ti-r3',
+          ty: 'pregunta',
+          c: 'c-prematura',
+          p: 14,
+          k: 'indecibilidad',
+          q: 'Para Ferrari, la decisión es el punto que adviene después de que se ha accedido a… ¿qué?',
+          o: ['*Punto de indecibilidad', 'Paradoja temporal', 'Tiempo del deseo', 'Decisión prematura'],
+          x: 'No es una conclusión lógica, sino «un acto que irrumpe y sorprende».'
+        },
+        {
+          id: 'ti-r4',
+          ty: 'pregunta',
+          c: 'c-paradojat',
+          p: 14,
+          k: 'iniciaticas',
+          q: 'Como la madurez para decidir se obtiene después de haber decidido, ¿cómo son las decisiones de los jóvenes, para Ferrari?',
+          o: ['*Decisiones iniciáticas', 'Decisión prematura', 'Paradoja temporal', 'Punto de indecibilidad'],
+          x: '«Sólo la propia y personal experiencia hace al hombre sabio» (Freud).'
+        },
+        {
+          id: 'ti-r5',
+          ty: 'pregunta',
+          c: 'c-paradojat',
+          p: 14,
+          k: 'salida_exogamica',
+          q: 'Según Ferrari, ¿qué es lo que siempre llega anticipada respecto de los propios recursos?',
+          o: ['*Salida exogámica', 'Decisión prematura', 'Punto de indecibilidad', 'Tiempo del deseo'],
+          x: 'La madurez y la experiencia para decidir bien se obtienen después de haber decidido.'
+        },
+        {
+          id: 'ti-v1',
+          ty: 'afirmacion',
+          c: 'c-paradojat',
+          p: 14,
+          s: [
+            '=Para Ferrari, que la madurez y la experiencia para decidir bien se obtengan después de haber decidido',
+            'es una paradoja temporal.'
+          ],
+          x: 'La salida exogámica siempre llega anticipada respecto de los propios recursos.'
+        },
+        {
           id: 'ti-a9',
           ty: 'afirmacion',
           s: [
-            'Para Ferrari,',
+            '=Según Ferrari, a diferencia del análisis,',
             'la OV trabaja para producir una decisión,',
             'aunque la adolescencia sea el momento menos adecuado.'
           ],
@@ -797,9 +1041,9 @@ CURSO.addZona({
           id: 'ti-a1',
           ty: 'afirmacion',
           s: [
-            'Según Ferrari,',
-            'toda decisión es prematura:',
-            'si se esperaran las condiciones ideales, el momento se correría al infinito.'
+            '=Toda decisión es prematura:',
+            'si se esperaran las condiciones ideales, el momento se correría al infinito,',
+            'según Ferrari.'
           ],
           c: 'c-prematura',
           p: 14,
@@ -809,20 +1053,24 @@ CURSO.addZona({
           id: 'ti-a2',
           ty: 'afirmacion',
           s: [
-            '*Según Raposo de Mensch,',
-            'la salida exogámica siempre llega anticipada',
-            'respecto de los propios recursos.'
+            '=La paradoja temporal:',
+            'la salida exogámica siempre llega anticipada respecto de los propios recursos,',
+            '*según Raposo de Mensch.'
           ],
           tipo: 'firma',
           c: 'c-paradojat',
           p: 14,
-          fix: 'Es de Ferrari: la paradoja temporal.',
+          fix: 'Es de Ferrari.',
           x: 'La madurez para decidir bien se obtiene después de haber decidido: por eso las decisiones de los jóvenes son iniciáticas.'
         },
         {
           id: 'ti-a6',
           ty: 'afirmacion',
-          s: ['Según Ferrari,', 'la decisión es', '*la conclusión lógica de una deliberación razonada.'],
+          s: [
+            '=Según Ferrari, la decisión',
+            'adviene después de un punto de indecibilidad',
+            '*y es la conclusión lógica de una deliberación razonada.'
+          ],
           tipo: 'dato',
           nivel: 2,
           c: 'c-prematura',
@@ -834,18 +1082,19 @@ CURSO.addZona({
           id: 'ti-c1',
           ty: 'caso',
           titulo: 'Florencia',
-          text: 'Dice: «Tendría que hacer todas las carreras para poder decidirme». Espera tener todas las condiciones antes de elegir.',
+          text: 'Dice: «Tendría que hacer todas las carreras para poder decidirme». Quiere llegar a la elección como a la conclusión lógica de comparar todas las opciones.',
           puerta: 'c-prematura',
-          puertas: ['c-prematura', 'c-deseo', 'c-paradojat'],
+          puertas: ['c-prematura', 'c-deseo', 'c-disfuncion'],
           p: 14,
-          x: 'Toda decisión es prematura: si hubiera que esperar las condiciones ideales, el momento se correría ad infinitum.'
+          x: 'Toda decisión es prematura: si hubiera que esperar las condiciones ideales, el momento se correría ad infinitum.',
+          q: '¿Qué concepto de Ferrari le responde?'
         },
         {
           id: 'ti-p2',
           ty: 'papeles',
           c: 'c-paradojat',
           p: 14,
-          a: { titulo: 'Ficha', campos: [['Concepto', 'Paradoja temporal'], ['Autora', 'Ferrari']] },
+          a: { titulo: 'Ficha', fijo: true, campos: [['Concepto', 'Paradoja temporal'], ['Autora', 'Ferrari']] },
           b: {
             titulo: 'Definición',
             campos: [
@@ -889,7 +1138,7 @@ CURSO.addZona({
           c: 'c-deseo',
           p: 14,
           s: [
-            'Según Ferrari,',
+            '=Según Ferrari,',
             'suspender toda decisión puede ser contraproducente:',
             'a una joven con una neurosis grave, la orientación le permitió organizarse antes de derivarla a tratamiento.'
           ],
@@ -904,7 +1153,7 @@ CURSO.addZona({
       conceptos: [
         { id: 'c-dislocacion', name: 'Dislocación del tiempo', autor: 'ferrari' },
         { id: 'c-urgencia', name: 'Urgencia de la demanda', autor: 'ferrari' },
-        { id: 'c-garantias', name: 'Garantías o ayuda', autor: 'ferrari' }
+        { id: 'c-garantias', name: 'Pedido de garantías', autor: 'ferrari' }
       ],
       boletin: [
         {
@@ -1009,14 +1258,74 @@ CURSO.addZona({
           c: 'c-urgencia',
           p: 15,
           s: [
-            '“Hay un tiempo necesario para estar perdido”:',
-            'va de que los padres dejan de ser guía',
-            'a que uno encuentra su rumbo,',
+            '=«Hay un tiempo necesario para estar perdido»:',
+            'va de que los padres dejan de ser guía a que uno encuentra su rumbo',
             '*y la OV tiene que acortarlo con respuestas prontas.'
           ],
           tipo: 'dato',
-          fix: 'Es al revés: la urgencia es la que evita ese tiempo de zozobra, y la OV le da lugar.',
+          fix: 'Es la urgencia la que evita ese tiempo de zozobra; la OV le da lugar.',
           x: 'Ese tiempo de zozobra es necesario.'
+        },
+        {
+          id: 'ti-r6',
+          ty: 'pregunta',
+          c: 'c-urgencia',
+          p: 15,
+          k: 'urgencia',
+          q: 'Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer, con «respuestas prontas». ¿Cómo llama Ferrari a esto?',
+          o: ['*Urgencia de la demanda', 'Pedido de ayuda', 'Dislocación del tiempo', 'Tiempo de zozobra'],
+          x: 'No es la pregunta de la desorientación, que abre a explorar, sino una pregunta imperiosa.'
+        },
+        {
+          id: 'ti-r7',
+          ty: 'pregunta',
+          c: 'c-garantias',
+          p: 15,
+          k: 'garantias',
+          q: '¿Cómo se llama el pedido de que el orientador asegure la mejor carrera y el mejor destino, que no tolera la vacilación ni el no saber?',
+          o: ['*Pedido de garantías', 'Pedido de ayuda', 'Urgencia de la demanda', 'Dislocación del tiempo'],
+          x: 'El orientador no puede garantizar la mejor carrera ni el mejor destino, y eso hace evidente lo absurdo del pedido.'
+        },
+        {
+          id: 'ti-r8',
+          ty: 'pregunta',
+          c: 'c-garantias',
+          p: 15,
+          k: 'pedido_ayuda',
+          q: '¿Cómo se llama el pedido que busca construir con otros un destino y conocer más el camino?',
+          o: ['*Pedido de ayuda', 'Pedido de garantías', 'Urgencia de la demanda', 'Tiempo de zozobra'],
+          x: 'Es lo contrario del pedido de garantías, que es urgente e imperativo.'
+        },
+        {
+          id: 'ti-r9',
+          ty: 'pregunta',
+          c: 'c-urgencia',
+          p: 15,
+          k: 'zozobra',
+          q: '«Hay un tiempo necesario para estar perdido»: el que va de que los padres dejan de ser guía a que uno encuentra su rumbo. ¿Qué tiempo es el que evita la urgencia?',
+          o: ['*Tiempo de zozobra', 'Dislocación del tiempo', 'Tiempo del deseo', 'Paradoja temporal'],
+          x: 'La urgencia de la demanda evita el tiempo de zozobra.'
+        },
+        {
+          id: 'ti-r10',
+          ty: 'pregunta',
+          c: 'c-garantias',
+          p: 15,
+          k: 'tiempos_logicos',
+          q: '¿Con qué noción de Lacan piensa Ferrari el momento en que el joven, en el punto de indecibilidad, mira al orientador esperando una palabra?',
+          o: ['*Tiempos lógicos', 'Tiempo de zozobra', 'Dislocación del tiempo', 'Tiempo del deseo'],
+          x: 'Si el orientador se abstiene, cae como garante y el joven queda frente a su acto.'
+        },
+        {
+          id: 'ti-v2',
+          ty: 'afirmacion',
+          c: 'c-garantias',
+          p: 15,
+          s: [
+            '=Para Ferrari, el pedido que busca construir con otros un destino y conocer más el camino',
+            'es un pedido de ayuda.'
+          ],
+          x: 'El pedido de garantías, en cambio, es urgente e imperativo.'
         },
         {
           id: 'fer-5.3',
@@ -1046,9 +1355,9 @@ CURSO.addZona({
           id: 'ti-a8',
           ty: 'afirmacion',
           s: [
-            'Según Ferrari,',
-            'si el orientador se abstiene de dar una palabra,',
-            'cae como garante y el joven queda frente a su acto.'
+            '=Según Ferrari, si el orientador se abstiene de dar una palabra,',
+            'cae como garante',
+            'y el joven queda frente a su acto.'
           ],
           c: 'c-garantias',
           p: 15,
@@ -1068,37 +1377,35 @@ CURSO.addZona({
           id: 'ti-a3',
           ty: 'afirmacion',
           s: [
-            'Para Ferrari,',
-            'tiene más recursos quien',
-            '*intenta eliminar la inadecuación entre su tiempo y el tiempo social.'
+            '=Según Ferrari, ante la inadecuación entre el tiempo subjetivo y el tiempo social,',
+            'prometer que una carrera «está de acuerdo con los tiempos que corren» es un engaño',
+            '*y tiene más recursos quien intenta eliminarla que quien la soporta.'
           ],
           tipo: 'dato',
           c: 'c-dislocacion',
           p: 14,
-          fix: 'Tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla.',
+          fix: 'Es al revés: tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla.',
           x: 'Prometer que una carrera «está de acuerdo con los tiempos que corren» es un engaño que produce más sufrimiento.'
         },
         {
           id: 'ti-a4',
           ty: 'afirmacion',
           s: [
-            'Según Ferrari,',
-            '*el pedido de ayuda',
-            'es urgente e imperativo',
-            'y no tolera la vacilación ni el no saber.'
+            '=Para Ferrari, un pedido urgente e imperativo, que no tolera la vacilación ni el no saber,',
+            '*es un pedido de ayuda.'
           ],
           tipo: 'concepto',
           nivel: 2,
           c: 'c-garantias',
           p: 15,
-          fix: 'Eso es el pedido de garantías; el pedido de ayuda busca construir con otros un destino.',
+          fix: 'Es el pedido de garantías; el pedido de ayuda busca construir con otros un destino y conocer más el camino.',
           x: 'Pedido de garantías: urgente e imperativo. Pedido de ayuda: construir con otros un destino y conocer más el camino.'
         },
         {
           id: 'ti-a5',
           ty: 'afirmacion',
           s: [
-            'Para Ferrari,',
+            '=Según Ferrari,',
             'la OV tiene un límite de tiempo',
             'y debe llegar a una conclusión, aunque sea no decidir todavía.'
           ],
@@ -1129,23 +1436,25 @@ CURSO.addZona({
         {
           id: 'ti-c2',
           ty: 'caso',
-          titulo: 'Federico',
-          text: 'Hace años que dice que «todavía» no encontró la carrera que le apasiona. Mientras tanto, no elige ninguna.',
+          titulo: 'Matías',
+          text: 'Le pide al orientador que le asegure cuál es la mejor carrera para él y que no se va a equivocar. Cuando ve que nadie puede garantizarle eso, descubre que ya venía eligiendo desde sus propias exigencias.',
           puerta: 'c-garantias',
-          puertas: ['c-garantias', 'c-paradojat', 'c-prematura'],
+          puertas: ['c-garantias', 'c-dislocacion', 'c-prematura'],
           p: 15,
-          x: 'El «todavía» sostiene la ilusión del hallazgo del objeto y evita confrontarse con la falta.'
+          x: 'Pedido de garantías: urgente e imperativo, no tolera la vacilación ni el no saber. Al ver que nadie puede garantizarlo, puede cambiar de posición: pedir ayuda para construir su camino.',
+          q: '¿Qué pedido trae al comienzo?'
         },
         {
           id: 'ti-c3',
           ty: 'caso',
           reserva: true,
           titulo: 'Un consultante apurado',
-          text: 'Llega a la primera entrevista pidiendo que le digan ya qué estudiar, con la seguridad de no equivocarse. No quiere «perder tiempo» explorando.',
+          text: 'Llega a la primera entrevista pidiendo que le digan hoy mismo qué estudiar: no quiere «perder tiempo» explorando gustos ni buscando información.',
           puerta: 'c-urgencia',
-          puertas: ['c-urgencia', 'c-deseo', 'c-paradojat'],
+          puertas: ['c-urgencia', 'c-dislocacion', 'c-paradojat'],
           p: 15,
-          x: 'Urgencia de la demanda: una pregunta imperiosa que busca respuestas inmediatas y con garantías.'
+          x: 'Urgencia de la demanda: una pregunta imperiosa que busca respuestas inmediatas y con garantías.',
+          q: '¿Qué concepto describe su demanda?'
         },
         {
           id: 'ti-p1',
@@ -1153,7 +1462,11 @@ CURSO.addZona({
           c: 'c-garantias',
           p: 15,
           tipo: 'concepto',
-          a: { titulo: 'Ficha del pedido', campos: [['Tipo de pedido', 'Pedido de garantías'], ['Autora', 'Ferrari']] },
+          a: {
+            titulo: 'Ficha del pedido',
+            fijo: true,
+            campos: [['Tipo de pedido', 'Pedido de garantías'], ['Autora', 'Ferrari']]
+          },
           b: {
             titulo: 'Rasgos declarados',
             campos: [['Ritmo', 'Urgente e imperativo'], ['Ante el no saber', '*Lo tolera y quiere explorar']]
@@ -1168,10 +1481,10 @@ CURSO.addZona({
       title: 'La vejez y la jubilación',
       idea: 'Jubilarse también es elegir: dos paradigmas de la vejez y la OV como experiencia subjetivante.',
       conceptos: [
-        { id: 'c-envejecimiento', name: 'Cómo entender el envejecimiento', autor: 'puzzi' },
-        { id: 'c-paradigmas', name: 'Dos paradigmas de la vejez', autor: 'puzzi' },
-        { id: 'c-jubilacion', name: 'Jubilación, género y decisión', autor: 'puzzi' },
-        { id: 'c-subjetivante', name: 'La OV como experiencia subjetivante', autor: 'puzzi' }
+        { id: 'c-envejecimiento', name: 'Vejez como construcción social', autor: 'puzzi' },
+        { id: 'c-paradigmas', name: 'Paradigmas de la vejez', autor: 'puzzi' },
+        { id: 'c-jubilacion', name: 'Variables de la jubilación', autor: 'puzzi' },
+        { id: 'c-subjetivante', name: 'Experiencia subjetivante', autor: 'puzzi' }
       ],
       boletin: [
         {
@@ -1274,14 +1587,14 @@ CURSO.addZona({
           c: 'c-paradigmas',
           p: 16,
           s: [
-            'El paradigma tradicional',
-            've la vejez como carencia',
-            'y trata a la población como objeto de asistencia,',
-            '*porque la exclusión es un destino natural de la edad.'
+            '=El paradigma tradicional',
+            've la vejez como carencia,',
+            'trata a la población como objeto de asistencia',
+            '*y promueve la integración entre generaciones.'
           ],
           tipo: 'dato',
-          fix: 'La exclusión es producto de decisiones políticas: por eso se habla de población vulnerabilizada.',
-          x: 'La exclusión no es un destino.'
+          fix: 'Supone segregación generacional: es el paradigma de la vejez como carencia.',
+          x: 'Paradigma tradicional: falta de autonomía, ausencia de roles sociales, objeto de asistencia y segregación generacional.'
         },
         {
           id: 'puz-3.2',
@@ -1306,9 +1619,9 @@ CURSO.addZona({
           id: 'ed-a7',
           ty: 'afirmacion',
           s: [
-            'Según Puzzi,',
-            'la vejez se construye socialmente:',
-            'la edad cronológica es un dato biológico socialmente manipulable.'
+            '=La vejez',
+            'se construye socialmente,',
+            'y la edad cronológica es un dato biológico socialmente manipulado y manipulable.'
           ],
           c: 'c-envejecimiento',
           p: 15,
@@ -1317,7 +1630,11 @@ CURSO.addZona({
         {
           id: 'ed-a8',
           ty: 'afirmacion',
-          s: ['Para la cátedra,', 'jubilarse parece ser más difícil', 'para los hombres que para las mujeres.'],
+          s: [
+            '=Entre las variables que destaca la cátedra,',
+            'el género pesa:',
+            'jubilarse parece ser más difícil para los hombres que para las mujeres.'
+          ],
           c: 'c-jubilacion',
           p: 16,
           x: 'Tres variables: la educación superior, el género y jubilarse por decisión propia o por imposición.'
@@ -1325,7 +1642,7 @@ CURSO.addZona({
         {
           id: 'ed-a1',
           ty: 'afirmacion',
-          s: ['Según Puzzi,', 'la orientación acompaña toda la vida,', 'y la jubilación es un momento de elección.'],
+          s: ['=Según Puzzi, la jubilación', 'es un momento de elección', 'que exige reorganizar el proyecto de vida.'],
           c: 'c-envejecimiento',
           p: 15,
           x: 'La jubilación exige reorganizar el proyecto de vida.'
@@ -1333,26 +1650,29 @@ CURSO.addZona({
         {
           id: 'ed-a3',
           ty: 'afirmacion',
-          s: ['Ana María Fernández propone hablar de', '*población vulnerable', 'y no de población vulnerabilizada.'],
+          s: [
+            '=Ana María Fernández',
+            'propone hablar de población vulnerabilizada y no vulnerable,',
+            '*porque la exclusión es un destino de la edad.'
+          ],
           tipo: 'dato',
           c: 'c-paradigmas',
           p: 16,
-          fix: 'Es al revés: población vulnerabilizada y no vulnerable; la exclusión es producto de decisiones políticas.',
+          fix: 'La exclusión es producto de decisiones políticas, no un destino.',
           x: 'La exclusión no es un destino: es producto de decisiones políticas.'
         },
         {
           id: 'ed-a5',
           ty: 'afirmacion',
           s: [
-            'Para Puzzi,',
-            '*el envejecimiento activo',
-            've la vejez como carencia: falta de autonomía y ausencia de roles sociales.'
+            '=Para Puzzi, ver la vejez como carencia, con falta de autonomía y ausencia de roles sociales,',
+            '*es el paradigma del envejecimiento activo.'
           ],
           tipo: 'concepto',
           nivel: 2,
           c: 'c-paradigmas',
           p: 16,
-          fix: 'Eso es el paradigma tradicional; el envejecimiento activo (OMS) optimiza las oportunidades de bienestar durante toda la vida.',
+          fix: 'Es el paradigma tradicional; el envejecimiento activo (OMS) optimiza las oportunidades de bienestar durante toda la vida.',
           x: 'Dos paradigmas: la vejez como carencia y el envejecimiento activo.'
         },
         {
@@ -1370,22 +1690,85 @@ CURSO.addZona({
           id: 'ed-c1',
           ty: 'caso',
           titulo: 'Norma, 66 años',
-          text: 'Se jubiló «por decreto». Tiene miedo de «no hacer nada» y su familia ya le pidió que cuide a los nietos todos los días.',
+          text: 'La jubilaron «por decreto». Tiene miedo de «no hacer nada», y su familia ya le pidió que cuide a los nietos todos los días.',
           puerta: 'c-jubilacion',
-          puertas: ['c-jubilacion', 'c-paradigmas', 'c-envejecimiento', 'c-subjetivante'],
+          puertas: ['c-jubilacion', 'c-paradigmas', 'c-envejecimiento'],
           p: 16,
-          x: 'Puzzi: la jubilación «por decreto», el miedo a «no hacer nada» y el «permiso para» disponer del propio tiempo frente al pedido de cuidar a los nietos.'
+          x: 'Puzzi: la jubilación «por decreto», el miedo a «no hacer nada» y el «permiso para» disponer del propio tiempo frente al pedido de cuidar a los nietos.',
+          q: '¿Con qué concepto se lee su situación?'
+        },
+        {
+          id: 'ed-r1',
+          ty: 'pregunta',
+          c: 'c-envejecimiento',
+          p: 15,
+          k: 'poblacion_envejecida',
+          q: '¿Cómo se llama una población en la que las personas de 65 años o más superan el 7 %?',
+          o: ['*Población envejecida', 'Población vulnerabilizada', 'Envejecimiento activo', 'Paradigma tradicional'],
+          x: 'Argentina es uno de los países más envejecidos de la región.'
+        },
+        {
+          id: 'ed-r2',
+          ty: 'pregunta',
+          c: 'c-paradigmas',
+          p: 16,
+          k: 'envejecimiento_activo',
+          q: '¿Cómo llama la OMS al proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida?',
+          o: ['*Envejecimiento activo', 'Paradigma tradicional', 'Experiencia subjetivante', 'Población envejecida'],
+          x: 'Es el paradigma nuevo, frente a la vejez como carencia.'
+        },
+        {
+          id: 'ed-r3',
+          ty: 'pregunta',
+          c: 'c-paradigmas',
+          p: 16,
+          k: 'paradigma_tradicional',
+          q: '¿Qué paradigma ve la vejez como carencia: falta de autonomía, ausencia de roles sociales y segregación generacional?',
+          o: ['*Paradigma tradicional', 'Envejecimiento activo', 'Población vulnerabilizada', 'Experiencia subjetivante'],
+          x: 'Trata a la población como objeto de asistencia.'
+        },
+        {
+          id: 'ed-r4',
+          ty: 'pregunta',
+          c: 'c-subjetivante',
+          p: 16,
+          k: 'subjetivante',
+          q: 'Puzzi concluye que no hay dispositivos de orientación para quienes se jubilan. ¿Qué propone, con Rascovan?',
+          o: ['*Experiencia subjetivante', 'Envejecimiento activo', 'Paradigma tradicional', 'Población vulnerabilizada'],
+          x: 'La OV como experiencia subjetivante: un espacio para preguntarse.'
+        },
+        {
+          id: 'ed-r5',
+          ty: 'pregunta',
+          c: 'c-subjetivante',
+          p: 16,
+          k: 'parentesis',
+          q: 'Frente al discurso hegemónico, ¿cómo describe Puzzi a la OV como experiencia subjetivante?',
+          o: ['*Paréntesis de singularización', 'Envejecimiento activo', 'Población envejecida', 'Paradigma tradicional'],
+          x: 'Se informa sobre actividades, pero falta un espacio para preguntarse.'
+        },
+        {
+          id: 'ed-v1',
+          ty: 'afirmacion',
+          c: 'c-paradigmas',
+          p: 16,
+          s: [
+            '=Según la OMS, optimizar las oportunidades de bienestar físico, social y mental durante toda la vida',
+            'es el envejecimiento activo.'
+          ],
+          x: 'Es el paradigma nuevo, frente a la vejez como carencia.'
         },
         {
           id: 'ed-c3',
           ty: 'caso',
           reserva: true,
-          titulo: 'Una campaña',
-          text: 'Un afiche municipal dice: «Para envejecer bien alcanza con querer: si querés, podés».',
+          titulo: 'Un centro de jubilados',
+          text: 'Ofrece una larga lista de talleres para anotarse, pero ningún espacio para que cada persona se pregunte qué quiere hacer con su tiempo.',
           puerta: 'c-subjetivante',
-          puertas: ['c-subjetivante', 'c-paradigmas', 'c-envejecimiento'],
+          puertas: ['c-subjetivante', 'c-envejecimiento', 'c-jubilacion'],
           p: 16,
-          x: 'Puzzi advierte que el «si quiero, puedo» es una trampa: carga toda la responsabilidad en la persona mayor e invisibiliza las políticas públicas.'
+          x: 'Puzzi: se informa sobre actividades, pero no hay un espacio para preguntarse. Propone la OV como experiencia subjetivante, un «paréntesis de singularización».',
+          q: '¿Qué propone Puzzi para lo que falta?'
         },
         {
           id: 'ed-n1',
@@ -1393,7 +1776,7 @@ CURSO.addZona({
           c: 'c-paradigmas',
           p: 16,
           tipo: 'concepto',
-          a: { titulo: 'Ficha', campos: [['Paradigma', 'Tradicional'], ['Mira la vejez como', 'Carencia']] },
+          a: { titulo: 'Ficha', fijo: true, campos: [['Paradigma', 'Tradicional'], ['Mira la vejez como', 'Carencia']] },
           b: {
             titulo: 'Rasgos declarados',
             campos: [['Autonomía', 'Falta de autonomía'], ['La población', '*Protagonista del envejecimiento activo']]
@@ -1408,8 +1791,8 @@ CURSO.addZona({
       title: 'Orientar en la vejez',
       idea: 'El programa de Ciano: un modelo clínico, su encuadre y sus encuentros.',
       conceptos: [
-        { id: 'c-orientabilidad', name: 'Orientabilidad y encuadre', autor: 'ciano' },
-        { id: 'c-encuentros', name: 'Los encuentros del programa', autor: 'ciano' }
+        { id: 'c-orientabilidad', name: 'Encuadre de Ciano', autor: 'ciano' },
+        { id: 'c-encuentros', name: 'Los diez encuentros', autor: 'ciano' }
       ],
       boletin: [
         {
@@ -1528,11 +1911,52 @@ CURSO.addZona({
           x: 'Para ver cómo avanzan los proyectos, no antes de tres meses.'
         },
         {
+          id: 'ed-r7',
+          ty: 'pregunta',
+          c: 'c-orientabilidad',
+          p: 16,
+          k: 'modelo_gavilan',
+          q: '¿Qué modelo de Mirta Gavilán, que piensa la orientación como un proceso continuo a lo largo de la vida, articula Ciano con el envejecimiento activo?',
+          o: ['*Modelo teórico operativo', 'Información orientada', 'Orientabilidad', 'Técnicas adaptadas'],
+          x: 'Es una propuesta de modalidad clínica: lo central es «quién elige y cómo elige».'
+        },
+        {
+          id: 'ed-r8',
+          ty: 'pregunta',
+          c: 'c-encuentros',
+          p: 17,
+          k: 'informacion_orientada',
+          q: 'En los encuentros 7.º y 8.º se esboza el proyecto y se revisa la información con una técnica de Gavilán. ¿Cuál?',
+          o: ['*Información orientada', 'Modelo teórico operativo', 'Técnicas adaptadas', 'Orientabilidad'],
+          x: 'Del proyecto ideal al posible, con el esquema del proyecto y el collage.'
+        },
+        {
+          id: 'ed-r9',
+          ty: 'pregunta',
+          c: 'c-orientabilidad',
+          p: 16,
+          k: 'tecnicas_adaptadas',
+          q: 'Las técnicas del programa fueron creadas para adolescentes, y «Mi valija de viaje» puede pasar a «paseo». ¿Cómo se llaman en el encuadre de Ciano?',
+          o: ['*Técnicas adaptadas', 'Información orientada', 'Modelo teórico operativo', 'Orientabilidad'],
+          x: '«Viaje» puede evocar la muerte.'
+        },
+        {
+          id: 'ed-v2',
+          ty: 'afirmacion',
+          c: 'c-orientabilidad',
+          p: 16,
+          s: [
+            '=Según Ciano, el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo',
+            'es la orientabilidad.'
+          ],
+          x: 'Gavilán y Souto: en los adultos mayores el objeto es el proyecto; en los adolescentes, la carrera.'
+        },
+        {
           id: 'ed-a9',
           ty: 'afirmacion',
           s: [
-            'Según Ciano,',
-            'lo fundamental es que el sujeto pueda decidir dónde incluirse,',
+            '=Según Ciano, lo fundamental del programa',
+            'es que el sujeto pueda decidir dónde incluirse',
             'y no solo ocupar un tiempo libre.'
           ],
           reserva: true,
@@ -1554,20 +1978,25 @@ CURSO.addZona({
           id: 'ed-a2',
           ty: 'afirmacion',
           s: [
-            '*Según Ciano,',
-            'no hay dispositivos de orientación para jubilados:',
-            'se informa sobre actividades, pero no hay un espacio para preguntarse.'
+            '=Según Puzzi, al revisar el marco legal y las políticas,',
+            'se ve que se informa sobre actividades',
+            '*y que ya hay espacios de orientación para preguntarse.'
           ],
-          tipo: 'firma',
+          tipo: 'dato',
           c: 'c-subjetivante',
           p: 16,
-          fix: 'Es la conclusión de Puzzi al revisar el marco legal y las políticas.',
+          fix: 'No hay dispositivos de orientación: se informa sobre actividades, pero no hay un espacio para preguntarse.',
           x: 'Puzzi propone la OV como experiencia subjetivante, un «paréntesis de singularización».'
         },
         {
           id: 'ed-a4',
           ty: 'afirmacion',
-          s: ['En el encuadre de Ciano,', 'los grupos son de hasta 9 personas', '*de 40 años o más.'],
+          s: [
+            '=El encuadre del programa de Ciano',
+            'reúne grupos de hasta 9 personas',
+            '*de 40 años o más',
+            'en encuentros semanales de hora y media.'
+          ],
           tipo: 'dato',
           c: 'c-orientabilidad',
           p: 16,
@@ -1578,9 +2007,9 @@ CURSO.addZona({
           id: 'ed-a6',
           ty: 'afirmacion',
           s: [
-            'Según Ciano,',
-            'en los adultos mayores el objeto de la orientación es el proyecto;',
-            'en los adolescentes, la carrera.'
+            '=Según Ciano, en la orientabilidad,',
+            'en los adultos mayores el objeto es el proyecto',
+            'y en los adolescentes, la carrera.'
           ],
           c: 'c-orientabilidad',
           p: 16,
@@ -1602,9 +2031,10 @@ CURSO.addZona({
           titulo: 'Un taller para mayores',
           text: 'Una coordinadora quiere usar «Mi valija de viaje» tal como se usa con adolescentes, en un grupo de personas de 70 años.',
           puerta: 'c-orientabilidad',
-          puertas: ['c-orientabilidad', 'c-subjetivante', 'c-paradigmas'],
+          puertas: ['c-orientabilidad', 'c-subjetivante', 'c-envejecimiento'],
           p: 16,
-          x: 'Ciano: las técnicas fueron creadas para adolescentes y hay que adaptarlas; «viaje» puede evocar la muerte, y puede pasar a «paseo».'
+          x: 'Ciano: las técnicas fueron creadas para adolescentes y hay que adaptarlas; «viaje» puede evocar la muerte, y puede pasar a «paseo».',
+          q: '¿Qué concepto le advierte que tiene que adaptarla?'
         },
         {
           id: 'ed-p1',
@@ -1614,6 +2044,7 @@ CURSO.addZona({
           tipo: 'dato',
           a: {
             titulo: 'Encuadre del programa',
+            fijo: true,
             campos: [['Autora', 'Ciano'], ['Destinatarios', 'Personas de 60 años o más'], ['Grupo', 'Hasta 9 personas']]
           },
           b: {
@@ -1628,7 +2059,7 @@ CURSO.addZona({
           ty: 'papeles',
           c: 'c-orientabilidad',
           p: 16,
-          a: { titulo: 'Ficha', campos: [['Concepto', 'Orientabilidad'], ['Autoras', 'Gavilán y Souto']] },
+          a: { titulo: 'Ficha', fijo: true, campos: [['Concepto', 'Orientabilidad'], ['Autoras', 'Gavilán y Souto']] },
           b: {
             titulo: 'Definición',
             campos: [['Qué es', 'El grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo']]
@@ -1641,7 +2072,12 @@ CURSO.addZona({
           c: 'c-orientabilidad',
           p: 16,
           tipo: 'dato',
-          s: ['En el encuadre de Ciano,', 'el programa tiene', '*entre 3 y 4 encuentros mensuales', 'de hora y media.'],
+          s: [
+            '=El programa de Ciano',
+            'es para personas de 60 años o más',
+            '*y tiene entre 3 y 4 encuentros mensuales',
+            'de hora y media.'
+          ],
           fix: 'Son entre 8 y 10 encuentros semanales de hora y media.',
           x: 'Encuadre: personas de 60 años o más, grupos de hasta 9 y entre 8 y 10 encuentros semanales de hora y media.'
         },
@@ -1664,7 +2100,7 @@ CURSO.addZona({
           ty: 'afirmacion',
           c: 'c-orientabilidad',
           p: 16,
-          s: ['Según Ciano,', 'la propuesta es de modalidad clínica:', 'lo central es «quién elige y cómo elige».'],
+          s: ['=La propuesta de Ciano', 'es de modalidad clínica:', 'lo central es «quién elige y cómo elige».'],
           x: 'Articula el modelo de Gavilán con el envejecimiento activo, desde una modalidad clínica.'
         }
       ]
@@ -1690,19 +2126,19 @@ CURSO.addZona({
       d: 'Modelos relacionales de la familia de origen que reaparecen. Son necesarios porque dan identidad, pero algunos toman fuerza de mandato.'
     },
     mandato: {
-      w: 'Mandato',
+      w: 'Mandato histórico',
       a: 'Raposo de Mensch',
       p: 12,
       d: '“Un imperativo que no puede ser desobedecido”. Se piensa en al menos tres generaciones. En las familias rígidas, desobedecer es quedar excluido.'
     },
     contradiccion: {
-      w: 'De la paradoja a la contradicción',
+      w: 'Convertir en contradicción',
       a: 'Raposo de Mensch',
       p: 13,
       d: 'La tarea terapéutica: poner la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir.'
     },
     reproduccion: {
-      w: 'Reproducción social y cultural',
+      w: 'Reproducción social',
       a: 'Mercado',
       p: 13,
       d: 'Para muchas familias la universidad es una vía de reproducción: la familia acumula y transmite capitales entre generaciones.'
@@ -1738,7 +2174,7 @@ CURSO.addZona({
       d: '“El imperativo de tener la certeza”: llegar a la OV esperando que alguien diga qué hacer. Busca respuestas inmediatas y con garantías, y evita el tiempo de zozobra.'
     },
     garantias: {
-      w: 'Pedido de garantías y pedido de ayuda',
+      w: 'Pedido de garantías',
       a: 'Ferrari',
       p: 15,
       d: 'El pedido de garantías es urgente e imperativo y no tolera la vacilación ni el no saber; el pedido de ayuda busca construir con otros un destino y conocer más el camino.'
@@ -1756,7 +2192,7 @@ CURSO.addZona({
       d: '“El proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida”. Es el paradigma nuevo, frente al que ve la vejez como carencia.'
     },
     subjetivante: {
-      w: 'OV como experiencia subjetivante',
+      w: 'Experiencia subjetivante',
       a: 'Puzzi',
       p: 16,
       d: 'Un “paréntesis de singularización” frente al discurso hegemónico: un espacio para preguntarse, no solo para informarse sobre actividades.'
@@ -1766,6 +2202,114 @@ CURSO.addZona({
       a: 'Ciano',
       p: 16,
       d: 'El grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo.'
+    },
+    tiempo_congelado: {
+      w: 'Tiempo congelado',
+      a: 'Raposo de Mensch',
+      p: 13,
+      d: 'La ilusión que da someterse al mandato: el tiempo no pasa, y así se evita el duelo.'
+    },
+    economia_posibilidades: {
+      w: 'Economía de posibilidades',
+      a: 'Mercado',
+      p: 13,
+      d: 'Lo que muestra el caso de Melina: una familia «muy organizada», donde «cada uno tiene su lugar», resuelve la elección sin conflicto aparente, con una negociación clara y explícita.'
+    },
+    opciones_virtuales: {
+      w: 'Opciones vocacionales virtuales',
+      a: 'Mercado',
+      p: 13,
+      d: 'Lo que muestra el caso de Laura: quiere ser médica, pero queda poco margen para su propio juego (un médico amigo del padre la convence de no abandonar).'
+    },
+    carrera_por_otra: {
+      w: 'Una carrera por otra',
+      a: 'Mercado',
+      p: 13,
+      d: 'Lo que muestra el caso de Paula: pasa del Traductorado a Técnico en Laboratorio y después a Medicina, sin lograr correrse del mandato universitario.'
+    },
+    homologia: {
+      w: 'Homología',
+      a: 'Mercado, con Bourdieu',
+      p: 13,
+      d: 'Laura y Paula tienen padres médicos y madres en ramas afines: la Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad.'
+    },
+    culpa_vocacion: {
+      w: 'Culpa de la vocación',
+      a: 'Mercado, con Ortega',
+      p: 13,
+      d: 'Lo que viven más las mujeres, más receptivas al mandato: la compulsión a cumplir («quizás cumplir sea el mandato»).'
+    },
+    iniciaticas: {
+      w: 'Decisiones iniciáticas',
+      a: 'Ferrari',
+      p: 14,
+      d: 'Así son las decisiones de los jóvenes: como la madurez para decidir se obtiene después de haber decidido, cada experiencia construye herramientas nuevas.'
+    },
+    indecibilidad: {
+      w: 'Punto de indecibilidad',
+      a: 'Ferrari',
+      p: 14,
+      d: 'La decisión es el punto que adviene después de que se ha accedido a un punto de indecibilidad: no es una conclusión lógica, sino «un acto que irrumpe y sorprende».'
+    },
+    salida_exogamica: {
+      w: 'Salida exogámica',
+      a: 'Ferrari',
+      p: 14,
+      d: 'La salida del joven hacia afuera de la familia: siempre llega anticipada respecto de sus propios recursos.'
+    },
+    pedido_ayuda: {
+      w: 'Pedido de ayuda',
+      a: 'Ferrari',
+      p: 15,
+      d: 'Busca construir con otros un destino y conocer más el camino; es lo contrario del pedido de garantías.'
+    },
+    zozobra: {
+      w: 'Tiempo de zozobra',
+      a: 'Ferrari',
+      p: 15,
+      d: '«Hay un tiempo necesario para estar perdido»: va de que los padres dejan de ser guía a que uno encuentra su rumbo. La urgencia de la demanda lo evita.'
+    },
+    tiempos_logicos: {
+      w: 'Tiempos lógicos',
+      a: 'Ferrari, con Lacan',
+      p: 15,
+      d: 'Con ellos piensa Ferrari el momento de concluir: en el punto de indecibilidad el joven mira al orientador esperando una palabra; si este se abstiene, cae como garante.'
+    },
+    poblacion_envejecida: {
+      w: 'Población envejecida',
+      a: 'Puzzi',
+      p: 15,
+      d: 'Aquella en la que las personas de 65 años o más superan el 7 %. Argentina es uno de los países más envejecidos de la región.'
+    },
+    paradigma_tradicional: {
+      w: 'Paradigma tradicional',
+      a: 'Puzzi',
+      p: 16,
+      d: 'Ve la vejez como carencia: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional.'
+    },
+    parentesis: {
+      w: 'Paréntesis de singularización',
+      a: 'Puzzi, con Rascovan',
+      p: 16,
+      d: 'Lo que es la OV como experiencia subjetivante frente al discurso hegemónico: un espacio para preguntarse.'
+    },
+    modelo_gavilan: {
+      w: 'Modelo teórico operativo',
+      a: 'Gavilán',
+      p: 16,
+      d: 'El modelo de Mirta Gavilán: la orientación como proceso continuo a lo largo de la vida. Ciano lo articula con el envejecimiento activo.'
+    },
+    informacion_orientada: {
+      w: 'Información orientada',
+      a: 'Gavilán',
+      p: 17,
+      d: 'La técnica con la que se revisa la información en los encuentros 7.º y 8.º del programa de Ciano.'
+    },
+    tecnicas_adaptadas: {
+      w: 'Técnicas adaptadas',
+      a: 'Ciano',
+      p: 16,
+      d: 'Las técnicas fueron creadas para adolescentes y hay que ajustarlas: «Mi valija de viaje» puede pasar a «paseo», porque «viaje» puede evocar la muerte.'
     }
   }
 });

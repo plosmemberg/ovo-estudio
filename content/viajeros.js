@@ -26,7 +26,8 @@ CURSO.viajeros = {
     "img/viajeros/casos/01.webp",
     "img/viajeros/casos/02.webp",
     "img/viajeros/casos/03.webp"
-  ]
+  ],
+  "criaturas": []
 };
 CURSO.viajerosPixel = false;
 CURSO.fondoPixel = false;
