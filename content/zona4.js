@@ -1,4 +1,4 @@
-/* Unidad 4 de OVO. Generado por armar-zonas.js desde temas/u4-*.js: no editar a mano. */
+/* Generado por herr/ajustar.js desde la versión 3.0.0: no editar a mano. */
 CURSO.addZona({
  "id": "z4",
  "temas": [
@@ -454,21 +454,6 @@ CURSO.addZona({
      "x": "En la entrevista operativa, en el «aquí, ahora, conmigo»."
     },
     {
-     "id": "en-q2",
-     "ty": "pregunta",
-     "c": "c-entrevista",
-     "p": 22,
-     "k": "investigacion_conjunta",
-     "q": "¿Cómo define Bohoslavsky a la entrevista, la técnica privilegiada?",
-     "o": [
-      "*Investigación conjunta",
-      "Evaluación psicológica",
-      "Oferta de un test",
-      "Elaboración asociativa"
-     ],
-     "x": "Una «investigación conjunta»."
-    },
-    {
      "id": "en-q3",
      "ty": "pregunta",
      "c": "c-contratotrabajo",
@@ -482,21 +467,6 @@ CURSO.addZona({
       "Ensueño dirigido"
      ],
      "x": "Un contrato de trabajo."
-    },
-    {
-     "id": "en-q4",
-     "ty": "pregunta",
-     "c": "c-contratotrabajo",
-     "p": 22,
-     "k": "emergentes",
-     "q": "Después del contrato, ¿según qué se eligen las actividades?",
-     "o": [
-      "*Emergentes",
-      "Baremos",
-      "Re-textos",
-      "Disparadores"
-     ],
-     "x": "Según los emergentes."
     },
     {
      "id": "en-q5",
@@ -514,21 +484,6 @@ CURSO.addZona({
      "x": "El consultante y el oráculo."
     },
     {
-     "id": "en-q6",
-     "ty": "pregunta",
-     "c": "c-oraculo",
-     "p": 22,
-     "k": "alienarse",
-     "q": "Si no emerge su deseo, ¿qué puede hacer el sujeto, siguiendo el mandato familiar?",
-     "o": [
-      "*Alienarse en el deseo del Otro",
-      "Proyectar",
-      "Ubicarse en el Ideal del Yo",
-      "Invitar a la palabra"
-     ],
-     "x": "«Alienarse en el deseo del Otro»."
-    },
-    {
      "id": "en-q7",
      "ty": "pregunta",
      "c": "c-intpsico",
@@ -542,21 +497,6 @@ CURSO.addZona({
       "Entrevista operativa"
      ],
      "x": "La intervención psicológica."
-    },
-    {
-     "id": "en-q8",
-     "ty": "pregunta",
-     "c": "c-intpsico",
-     "p": 22,
-     "k": "enigma",
-     "q": "¿Qué busca descifrar la intervención psicológica, en el marco de una relación transferencial?",
-     "o": [
-      "*El enigma de cada sujeto",
-      "El mejor hombre en el lugar correcto",
-      "La otra escena",
-      "Lo manifiesto"
-     ],
-     "x": "«El enigma de cada sujeto»."
     },
     {
      "id": "en-q9",
@@ -574,36 +514,6 @@ CURSO.addZona({
      "x": "El uno por uno, la singularidad."
     },
     {
-     "id": "en-q10",
-     "ty": "pregunta",
-     "c": "c-unoporuno",
-     "p": 22,
-     "k": "mejor_hombre",
-     "q": "¿Qué buscaba la orientación profesional clásica (Baumgarten y Tramer)?",
-     "o": [
-      "*El mejor hombre en el lugar correcto",
-      "El enigma de cada sujeto",
-      "El uno por uno",
-      "Una invitación a la palabra"
-     ],
-     "x": "«El mejor hombre en el lugar correcto»."
-    },
-    {
-     "id": "en-q11",
-     "ty": "pregunta",
-     "c": "c-unoporuno",
-     "p": 23,
-     "k": "no_evaluacion",
-     "q": "Las técnicas son un recurso dentro de una estrategia de OV. ¿Qué no son?",
-     "o": [
-      "*Evaluación psicológica",
-      "Investigación conjunta",
-      "Invitación a la palabra",
-      "Contrato de trabajo"
-     ],
-     "x": "No son un proceso de evaluación psicológica."
-    },
-    {
      "id": "en-q12",
      "ty": "pregunta",
      "c": "c-proyov",
@@ -617,36 +527,6 @@ CURSO.addZona({
       "Recursos informativos"
      ],
      "x": "Las proyectivas específicas de OV."
-    },
-    {
-     "id": "en-q13",
-     "ty": "pregunta",
-     "c": "c-proyov",
-     "p": 23,
-     "k": "explorador",
-     "q": "¿Qué técnica de Bohoslavsky es un viaje imaginario?",
-     "o": [
-      "*El Explorador",
-      "El Cartero",
-      "Visión de Futuro",
-      "Realidad Ocupacional (R.O.)"
-     ],
-     "x": "El Explorador."
-    },
-    {
-     "id": "en-q14",
-     "ty": "pregunta",
-     "c": "c-proyov",
-     "p": 23,
-     "k": "vision_futuro",
-     "q": "¿Qué técnica de Gelvan de Veinsten es un dibujo?",
-     "o": [
-      "*Visión de Futuro",
-      "El Explorador",
-      "El Cartero",
-      "Realidad Ocupacional (R.O.)"
-     ],
-     "x": "Visión de Futuro."
     },
     {
      "id": "en-q15",
@@ -664,26 +544,10 @@ CURSO.addZona({
      "x": "La Realidad Ocupacional o R.O."
     },
     {
-     "id": "en-q16",
-     "ty": "pregunta",
-     "c": "c-proyov",
-     "p": 23,
-     "k": "cartero",
-     "q": "¿Qué técnica proyectiva específica de OV es de Jozami?",
-     "o": [
-      "*El Cartero",
-      "El Explorador",
-      "Visión de Futuro",
-      "Realidad Ocupacional (R.O.)"
-     ],
-     "x": "El Cartero."
-    },
-    {
      "id": "en-q17",
      "ty": "pregunta",
      "c": "c-proyectar",
      "p": 23,
-     "k": "c-proyectar",
      "q": "¿Qué es «lanzar hacia adelante, depositar en el otro, exteriorizar la realidad interna»?",
      "o": [
       "*Proyectar",
@@ -709,36 +573,6 @@ CURSO.addZona({
      "x": "«La otra escena»."
     },
     {
-     "id": "en-q19",
-     "ty": "pregunta",
-     "c": "c-otraescena",
-     "p": 23,
-     "k": "manifiesto",
-     "q": "¿Cómo se llama lo que se ve y permite escuchar la otra escena: los dibujos, las cartas, los viajes?",
-     "o": [
-      "*Lo manifiesto",
-      "La otra escena",
-      "Yo Ideal",
-      "Emergentes"
-     ],
-     "x": "Lo manifiesto."
-    },
-    {
-     "id": "en-q20",
-     "ty": "pregunta",
-     "c": "c-otraescena",
-     "p": 23,
-     "k": "consigna",
-     "q": "¿Qué es una demanda del orientador y puede producir angustia o bloqueo («yo no sé dibujar»)?",
-     "o": [
-      "*La consigna",
-      "La transferencia",
-      "Lo manifiesto",
-      "El contrato de trabajo"
-     ],
-     "x": "La consigna."
-    },
-    {
      "id": "en-q21",
      "ty": "pregunta",
      "c": "c-retextos",
@@ -754,26 +588,10 @@ CURSO.addZona({
      "x": "Re-textos."
     },
     {
-     "id": "en-q22",
-     "ty": "pregunta",
-     "c": "c-retextos",
-     "p": 23,
-     "k": "otro_epoca",
-     "q": "Además de la familia, los docentes y los pares, ¿los dichos de quién invita a interrogar el orientador?",
-     "o": [
-      "*Otro de la época",
-      "Sujeto Supuesto Saber",
-      "Yo Ideal",
-      "Ideal del Yo"
-     ],
-     "x": "El «Otro de la época»."
-    },
-    {
      "id": "en-q23",
      "ty": "pregunta",
      "c": "c-sss",
      "p": 23,
-     "k": "c-sss",
      "q": "¿En qué lugar no debe quedar el orientador cuando le piden «dígame qué hacer»?",
      "o": [
       "*Sujeto Supuesto Saber",
@@ -814,26 +632,10 @@ CURSO.addZona({
      "x": "Del lado del Ideal del Yo."
     },
     {
-     "id": "en-q26",
-     "ty": "pregunta",
-     "c": "c-idealyo",
-     "p": 23,
-     "k": "yo_ideal",
-     "q": "¿En los soportes idealizantes de qué se entrampa una escucha que se queda en lo manifiesto?",
-     "o": [
-      "*Yo Ideal",
-      "Ideal del Yo",
-      "Otro de la época",
-      "Sujeto Supuesto Saber"
-     ],
-     "x": "Del Yo Ideal, que son mortíferos."
-    },
-    {
      "id": "en-q27",
      "ty": "pregunta",
      "c": "c-disparadores",
      "p": 23,
-     "k": "c-disparadores",
      "q": "¿Cómo se llaman los chistes, historietas, collages o juegos que «pro-vocan» y ponen a hablar al sujeto?",
      "o": [
       "*Disparadores",
@@ -848,7 +650,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-invitacion",
      "p": 23,
-     "k": "c-invitacion",
      "q": "La OV «no se trata de la oferta de un test sino de una…»",
      "o": [
       "*Invitación a la palabra",
@@ -857,21 +658,6 @@ CURSO.addZona({
       "Entrevista operativa"
      ],
      "x": "Una invitación a la palabra."
-    },
-    {
-     "id": "en-q29",
-     "ty": "pregunta",
-     "c": "c-invitacion",
-     "p": 23,
-     "k": "ocasion",
-     "q": "¿Qué es cada encuentro, según Cerrizuela?",
-     "o": [
-      "*Una ocasión",
-      "Una consigna",
-      "Una evaluación",
-      "Un contrato"
-     ],
-     "x": "«Una ocasión»."
     },
     {
      "id": "en-o1",
@@ -1141,7 +927,7 @@ CURSO.addZona({
      ],
      "k": [
       "c-contratotrabajo",
-      "emergentes"
+      null
      ],
      "x": "Müller."
     },
@@ -1170,9 +956,9 @@ CURSO.addZona({
       ]
      ],
      "k": [
-      "explorador",
+      null,
       "ro",
-      "vision_futuro"
+      null
      ],
      "x": "El Explorador, la R.O. y Visión de Futuro."
     },
@@ -1392,22 +1178,6 @@ CURSO.addZona({
      "x": "Invitación a la palabra: la OV no es la oferta de un test."
     },
     {
-     "id": "en-r2",
-     "ty": "pregunta",
-     "c": "c-proyectar",
-     "p": 23,
-     "k": "primera_idea",
-     "reserva": true,
-     "q": "En una técnica proyectiva, ¿cuál es la respuesta correcta?",
-     "o": [
-      "*La primera idea que viene a la mente",
-      "La que coincide con el baremo",
-      "La que elige el orientador",
-      "La más pensada"
-     ],
-     "x": "«La primera idea que viene a la mente es la correcta»."
-    },
-    {
      "id": "en-r3",
      "ty": "afirmacion",
      "c": "c-entrevista",
@@ -1419,6 +1189,336 @@ CURSO.addZona({
       "las técnicas y la información son auxiliares."
      ],
      "x": "Sirven si abren la palabra y estorban si se usan para evitar el encuentro."
+    },
+    {
+     "id": "u4-entrevista-n1",
+     "ty": "pregunta",
+     "c": "c-entrevista",
+     "p": 22,
+     "k": "c-entrevista",
+     "q": "El centro de la OV sistemática: una … en el «aquí, ahora, conmigo» (López Bonelli), que se focaliza en elaborar un proyecto o descubrir sus obstáculos (Müller). ¿De qué concepto se trata?",
+     "o": [
+      "*Entrevista operativa",
+      "Contrato de trabajo",
+      "El consultante y el oráculo",
+      "Intervención psicológica"
+     ],
+     "x": "Entrevista operativa: El centro de la OV sistemática: una entrevista en el «aquí, ahora, conmigo» (López Bonelli), que se focaliza en elaborar un proyecto o descubrir sus obstáculos (Müller)."
+    },
+    {
+     "id": "u4-entrevista-n2",
+     "ty": "pregunta",
+     "c": "c-entrevista",
+     "p": 22,
+     "k": "c-entrevista",
+     "q": "Ejemplo: Los tests no son el centro: se planifican caso por caso. ¿Qué concepto lo explica?",
+     "o": [
+      "*Entrevista operativa",
+      "Contrato de trabajo",
+      "El consultante y el oráculo",
+      "Intervención psicológica"
+     ],
+     "x": "Entrevista operativa: El centro de la OV sistemática: una entrevista en el «aquí, ahora, conmigo» (López Bonelli), que se focaliza en elaborar un proyecto o descubrir sus obstáculos (Müller)."
+    },
+    {
+     "id": "u4-entrevista-n3",
+     "ty": "pregunta",
+     "c": "c-contratotrabajo",
+     "p": 22,
+     "k": "c-contratotrabajo",
+     "q": "Lo que se hace en los primeros dos o tres encuentros, junto con escuchar y definir el encuadre; después se eligen las actividades según los emergentes. ¿De qué concepto se trata?",
+     "o": [
+      "*Contrato de trabajo",
+      "Entrevista operativa",
+      "El consultante y el oráculo",
+      "Intervención psicológica"
+     ],
+     "x": "Contrato de trabajo: Lo que se hace en los primeros dos o tres encuentros, junto con escuchar y definir el encuadre; después se eligen las actividades según los emergentes."
+    },
+    {
+     "id": "u4-entrevista-n4",
+     "ty": "pregunta",
+     "c": "c-oraculo",
+     "p": 22,
+     "k": "c-oraculo",
+     "q": "El adolescente llega como a un … que develará el enigma. Ahí tambalean las identificaciones: el deseo puede emerger en busca de su objeto o el sujeto puede «alienarse en el deseo del Otro», siguiendo el mandato familiar. ¿De qué concepto se trata?",
+     "o": [
+      "*El consultante y el oráculo",
+      "Entrevista operativa",
+      "Contrato de trabajo",
+      "Intervención psicológica"
+     ],
+     "x": "El consultante y el oráculo: El adolescente llega como a un oráculo que develará el enigma. Ahí tambalean las identificaciones: el deseo puede emerger en busca de su objeto o el sujeto puede «alienarse en el deseo del Otro», siguiendo el mandato familiar."
+    },
+    {
+     "id": "u4-entrevista-n5",
+     "ty": "pregunta",
+     "c": "c-oraculo",
+     "p": 22,
+     "k": "c-oraculo",
+     "q": "Ejemplo: «Quiero encontrar mi vocación» o «¿qué carrera me hará feliz?». ¿Qué concepto lo explica?",
+     "o": [
+      "*El consultante y el oráculo",
+      "Entrevista operativa",
+      "Contrato de trabajo",
+      "Intervención psicológica"
+     ],
+     "x": "El consultante y el oráculo: El adolescente llega como a un oráculo que develará el enigma. Ahí tambalean las identificaciones: el deseo puede emerger en busca de su objeto o el sujeto puede «alienarse en el deseo del Otro», siguiendo el mandato familiar."
+    },
+    {
+     "id": "u4-entrevista-n6",
+     "ty": "pregunta",
+     "c": "c-intpsico",
+     "p": 22,
+     "k": "c-intpsico",
+     "q": "Explora las identificaciones, elabora los conflictos que traban la decisión y analiza cómo el sujeto ve la realidad social: busca «descifrar, en el marco de una relación transferencial, el enigma de cada sujeto». ¿De qué concepto se trata?",
+     "o": [
+      "*Intervención psicológica",
+      "Entrevista operativa",
+      "Contrato de trabajo",
+      "El consultante y el oráculo"
+     ],
+     "x": "Intervención psicológica: Explora las identificaciones, elabora los conflictos que traban la decisión y analiza cómo el sujeto ve la realidad social: busca «descifrar, en el marco de una relación transferencial, el enigma de cada sujeto»."
+    },
+    {
+     "id": "u4-entrevista-n7",
+     "ty": "pregunta",
+     "c": "c-unoporuno",
+     "p": 23,
+     "k": "c-unoporuno",
+     "q": "El componente ético de las técnicas: «evitar el ideal de universalidad dejando fuera el uno por uno, la singularidad». Las técnicas son un recurso dentro de una estrategia de OV, no un proceso de evaluación psicológica. ¿De qué concepto se trata?",
+     "o": [
+      "*El uno por uno",
+      "Entrevista operativa",
+      "Contrato de trabajo",
+      "El consultante y el oráculo"
+     ],
+     "x": "El uno por uno: El componente ético de las técnicas: «evitar el ideal de universalidad dejando fuera el uno por uno, la singularidad». Las técnicas son un recurso dentro de una estrategia de OV, no un proceso de evaluación psicológica."
+    },
+    {
+     "id": "u4-entrevista-n8",
+     "ty": "pregunta",
+     "c": "c-unoporuno",
+     "p": 23,
+     "k": "c-unoporuno",
+     "q": "Ejemplo: No se fijan de antemano la cantidad de entrevistas ni de técnicas; hay procesos sin ninguna técnica. ¿Qué concepto lo explica?",
+     "o": [
+      "*El uno por uno",
+      "Entrevista operativa",
+      "Contrato de trabajo",
+      "El consultante y el oráculo"
+     ],
+     "x": "El uno por uno: El componente ético de las técnicas: «evitar el ideal de universalidad dejando fuera el uno por uno, la singularidad». Las técnicas son un recurso dentro de una estrategia de OV, no un proceso de evaluación psicológica."
+    },
+    {
+     "id": "u4-entrevista-n9",
+     "ty": "pregunta",
+     "c": "c-proyov",
+     "p": 23,
+     "k": "c-proyov",
+     "q": "El Explorador y la R.O. (Bohoslavsky), Visión de Futuro (Gelvan de Veinsten), El Cartero (Jozami) y Ciudad Imaginaria. Tienen fundamento psicoanalítico y están estandarizadas en consigna, procedimiento, pautas de interpretación y material. ¿De qué concepto se trata?",
+     "o": [
+      "*Proyectivas específicas de OV",
+      "Proyectar",
+      "La otra escena",
+      "Entrevista operativa"
+     ],
+     "x": "Proyectivas específicas de OV: El Explorador y la R.O. (Bohoslavsky), Visión de Futuro (Gelvan de Veinsten), El Cartero (Jozami) y Ciudad Imaginaria. Tienen fundamento psicoanalítico y están estandarizadas en consigna, procedimiento, pautas de interpretación y material."
+    },
+    {
+     "id": "u4-entrevista-n10",
+     "ty": "pregunta",
+     "c": "c-proyov",
+     "p": 23,
+     "k": "c-proyov",
+     "q": "Ejemplo: El Explorador es un viaje imaginario; la R.O. trabaja con tarjetas; Visión de Futuro es un dibujo. ¿Qué concepto lo explica?",
+     "o": [
+      "*Proyectivas específicas de OV",
+      "Proyectar",
+      "La otra escena",
+      "Entrevista operativa"
+     ],
+     "x": "Proyectivas específicas de OV: El Explorador y la R.O. (Bohoslavsky), Visión de Futuro (Gelvan de Veinsten), El Cartero (Jozami) y Ciudad Imaginaria. Tienen fundamento psicoanalítico y están estandarizadas en consigna, procedimiento, pautas de interpretación y material."
+    },
+    {
+     "id": "u4-entrevista-n11",
+     "ty": "pregunta",
+     "c": "c-proyectar",
+     "p": 23,
+     "k": "c-proyectar",
+     "q": "No es el mecanismo de defensa, sino «lanzar hacia adelante, depositar en el otro, exteriorizar la realidad interna». ¿De qué concepto se trata?",
+     "o": [
+      "*Proyectar",
+      "Proyectivas específicas de OV",
+      "La otra escena",
+      "Entrevista operativa"
+     ],
+     "x": "Proyectar: No es el mecanismo de defensa, sino «lanzar hacia adelante, depositar en el otro, exteriorizar la realidad interna»."
+    },
+    {
+     "id": "u4-entrevista-n12",
+     "ty": "pregunta",
+     "c": "c-otraescena",
+     "p": 23,
+     "k": "c-otraescena",
+     "q": "Lo que lo manifiesto (dibujos, cartas, viajes) permite escuchar: miedos, fantasías, ideales y conflictos. ¿De qué concepto se trata?",
+     "o": [
+      "*La otra escena",
+      "Proyectivas específicas de OV",
+      "Proyectar",
+      "Entrevista operativa"
+     ],
+     "x": "La otra escena: Lo que lo manifiesto (dibujos, cartas, viajes) permite escuchar: miedos, fantasías, ideales y conflictos."
+    },
+    {
+     "id": "u4-entrevista-n13",
+     "ty": "pregunta",
+     "c": "c-otraescena",
+     "p": 23,
+     "k": "c-otraescena",
+     "q": "Ejemplo: En el dibujo de su futuro, una chica se dibuja sola y lejos: ahí se escucha un miedo. ¿Qué concepto lo explica?",
+     "o": [
+      "*La otra escena",
+      "Proyectivas específicas de OV",
+      "Proyectar",
+      "Entrevista operativa"
+     ],
+     "x": "La otra escena: Lo que lo manifiesto (dibujos, cartas, viajes) permite escuchar: miedos, fantasías, ideales y conflictos."
+    },
+    {
+     "id": "u4-entrevista-n14",
+     "ty": "pregunta",
+     "c": "c-retextos",
+     "p": 23,
+     "k": "c-retextos",
+     "q": "Lo que el sujeto produce en las técnicas: con ellos construye su propio … (Jozami). El orientador le devuelve su propio saber. ¿De qué concepto se trata?",
+     "o": [
+      "*Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo",
+      "Disparadores"
+     ],
+     "x": "Re-textos: Lo que el sujeto produce en las técnicas: con ellos construye su propio texto (Jozami). El orientador le devuelve su propio saber."
+    },
+    {
+     "id": "u4-entrevista-n15",
+     "ty": "pregunta",
+     "c": "c-retextos",
+     "p": 23,
+     "k": "c-retextos",
+     "q": "Ejemplo: El relato del viaje, la carta o el dibujo son material para que el sujeto hable de sí. ¿Qué concepto lo explica?",
+     "o": [
+      "*Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo",
+      "Disparadores"
+     ],
+     "x": "Re-textos: Lo que el sujeto produce en las técnicas: con ellos construye su propio texto (Jozami). El orientador le devuelve su propio saber."
+    },
+    {
+     "id": "u4-entrevista-n16",
+     "ty": "pregunta",
+     "c": "c-sss",
+     "p": 23,
+     "k": "c-sss",
+     "q": "El lugar en el que el orientador no debe quedar. El motor del proceso es la transferencia, y el consultante pide «dígame qué hacer» o «vengo por los tests». ¿De qué concepto se trata?",
+     "o": [
+      "*Sujeto Supuesto Saber",
+      "Re-textos",
+      "Ideal del Yo",
+      "Disparadores"
+     ],
+     "x": "Sujeto Supuesto Saber: El lugar en el que el orientador no debe quedar. El motor del proceso es la transferencia, y el consultante pide «dígame qué hacer» o «vengo por los tests»."
+    },
+    {
+     "id": "u4-entrevista-n17",
+     "ty": "pregunta",
+     "c": "c-sss",
+     "p": 23,
+     "k": "c-sss",
+     "q": "Ejemplo: Contestar «a vos te conviene Derecho» es quedar en ese lugar. ¿Qué concepto lo explica?",
+     "o": [
+      "*Sujeto Supuesto Saber",
+      "Re-textos",
+      "Ideal del Yo",
+      "Disparadores"
+     ],
+     "x": "Sujeto Supuesto Saber: El lugar en el que el orientador no debe quedar. El motor del proceso es la transferencia, y el consultante pide «dígame qué hacer» o «vengo por los tests»."
+    },
+    {
+     "id": "u4-entrevista-n18",
+     "ty": "pregunta",
+     "c": "c-idealyo",
+     "p": 23,
+     "k": "c-idealyo",
+     "q": "El lado en el que tiene que ubicarse el orientador (con Gerez Ambertín): escuchar, renunciar al poder, aceptar las propias limitaciones. ¿De qué concepto se trata?",
+     "o": [
+      "*Ideal del Yo",
+      "Re-textos",
+      "Sujeto Supuesto Saber",
+      "Disparadores"
+     ],
+     "x": "Ideal del Yo: El lado en el que tiene que ubicarse el orientador (con Gerez Ambertín): escuchar, renunciar al poder, aceptar las propias limitaciones."
+    },
+    {
+     "id": "u4-entrevista-n19",
+     "ty": "pregunta",
+     "c": "c-disparadores",
+     "p": 23,
+     "k": "c-disparadores",
+     "q": "Chistes, historietas, collages o juegos (Jozami): un material que «pro-voca» y pone a hablar al sujeto, sin consigna ni pautas estandarizadas. ¿De qué concepto se trata?",
+     "o": [
+      "*Disparadores",
+      "Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo"
+     ],
+     "x": "Disparadores: Chistes, historietas, collages o juegos (Jozami): un material que «pro-voca» y pone a hablar al sujeto, sin consigna ni pautas estandarizadas."
+    },
+    {
+     "id": "u4-entrevista-n20",
+     "ty": "pregunta",
+     "c": "c-disparadores",
+     "p": 23,
+     "k": "c-disparadores",
+     "q": "Ejemplo: Las propias técnicas proyectivas pueden usarse así. ¿Qué concepto lo explica?",
+     "o": [
+      "*Disparadores",
+      "Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo"
+     ],
+     "x": "Disparadores: Chistes, historietas, collages o juegos (Jozami): un material que «pro-voca» y pone a hablar al sujeto, sin consigna ni pautas estandarizadas."
+    },
+    {
+     "id": "u4-entrevista-n21",
+     "ty": "pregunta",
+     "c": "c-invitacion",
+     "p": 23,
+     "k": "c-invitacion",
+     "q": "La OV «no se trata de la oferta de un test sino de una … a la … »: no promete el nombre de una carrera, sino que propicia que el sujeto se pregunte por lo que le hace enigma. ¿De qué concepto se trata?",
+     "o": [
+      "*Invitación a la palabra",
+      "Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo"
+     ],
+     "x": "Invitación a la palabra: La OV «no se trata de la oferta de un test sino de una invitación a la palabra»: no promete el nombre de una carrera, sino que propicia que el sujeto se pregunte por lo que le hace enigma."
+    },
+    {
+     "id": "u4-entrevista-n22",
+     "ty": "pregunta",
+     "c": "c-invitacion",
+     "p": 23,
+     "k": "c-invitacion",
+     "q": "Ejemplo: «¿Qué desea el Otro de mí?». Cada encuentro es «una ocasión». ¿Qué concepto lo explica?",
+     "o": [
+      "*Invitación a la palabra",
+      "Re-textos",
+      "Sujeto Supuesto Saber",
+      "Ideal del Yo"
+     ],
+     "x": "Invitación a la palabra: La OV «no se trata de la oferta de un test sino de una invitación a la palabra»: no promete el nombre de una carrera, sino que propicia que el sujeto se pregunte por lo que le hace enigma."
     }
    ]
   },
@@ -1795,36 +1895,6 @@ CURSO.addZona({
      "x": "Talismanes, corazas y fetiches."
     },
     {
-     "id": "te-q2",
-     "ty": "pregunta",
-     "c": "c-talismanes",
-     "p": 24,
-     "k": "escudos",
-     "q": "¿En qué se vuelven las técnicas si el orientador las usa para calmar su ansiedad, y obturan el diálogo?",
-     "o": [
-      "*Escudos o corazas",
-      "Fetiches",
-      "Baremos",
-      "Emergentes"
-     ],
-     "x": "«Escudos o corazas»."
-    },
-    {
-     "id": "te-q3",
-     "ty": "pregunta",
-     "c": "c-talismanes",
-     "p": 24,
-     "k": "al_servicio",
-     "q": "«Las técnicas han de situarse…» ¿al servicio de quién?",
-     "o": [
-      "*Al servicio del ser humano",
-      "Al servicio del orientador",
-      "Al servicio del baremo",
-      "Al servicio de la familia"
-     ],
-     "x": "Al servicio del ser humano, y no el ser humano al servicio de las técnicas."
-    },
-    {
      "id": "te-q4",
      "ty": "pregunta",
      "c": "c-transicional",
@@ -1855,21 +1925,6 @@ CURSO.addZona({
      "x": "Su «caja de resonancia»."
     },
     {
-     "id": "te-q6",
-     "ty": "pregunta",
-     "c": "c-resonancia",
-     "p": 24,
-     "k": "supervision",
-     "q": "Como él mismo es su herramienta, el orientador necesita formación, trabajo personal y…",
-     "o": [
-      "*Supervisión",
-      "Baremos",
-      "Talismanes",
-      "Emergentes"
-     ],
-     "x": "Supervisión."
-    },
-    {
      "id": "te-q7",
      "ty": "pregunta",
      "c": "c-auxiliares",
@@ -1885,26 +1940,10 @@ CURSO.addZona({
      "x": "Recursos auxiliares."
     },
     {
-     "id": "te-q8",
-     "ty": "pregunta",
-     "c": "c-auxiliares",
-     "p": 24,
-     "k": "persecutoria",
-     "q": "¿Qué genera un encuadre solo verbal en quien no vino a analizarse?",
-     "o": [
-      "*Ansiedad persecutoria",
-      "Acto fallido",
-      "Darse cuenta",
-      "Acting out"
-     ],
-     "x": "Ansiedad persecutoria."
-    },
-    {
      "id": "te-q9",
      "ty": "pregunta",
      "c": "c-psicodrama",
      "p": 24,
-     "k": "c-psicodrama",
      "q": "¿Qué familia de técnicas usa la acción dramática como un «como si» simbólico?",
      "o": [
       "*Técnicas psicodramáticas",
@@ -1934,7 +1973,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-gestalt",
      "p": 24,
-     "k": "c-gestalt",
      "q": "¿Qué familia de técnicas se apoya en el «darse cuenta» en el aquí y ahora?",
      "o": [
       "*Técnicas gestálticas",
@@ -1964,7 +2002,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-informaticas",
      "p": 24,
-     "k": "c-informaticas",
      "q": "¿Qué familia de técnicas informa, pero «no resuelve el problema de la elección»?",
      "o": [
       "*Técnicas informáticas",
@@ -2108,111 +2145,6 @@ CURSO.addZona({
       "Técnicas multimediales"
      ],
      "x": "A las psicométricas."
-    },
-    {
-     "id": "te-q23",
-     "ty": "pregunta",
-     "c": "c-gestalt",
-     "p": 24,
-     "k": "darse_cuenta",
-     "q": "¿Cuál es el fundamento de las técnicas gestálticas, en el aquí y ahora?",
-     "o": [
-      "*Darse cuenta",
-      "Como si",
-      "Acto fallido",
-      "Baremos"
-     ],
-     "x": "El «darse cuenta»."
-    },
-    {
-     "id": "te-q24",
-     "ty": "pregunta",
-     "c": "c-psicodrama",
-     "p": 24,
-     "k": "como_si",
-     "q": "En las psicodramáticas, la acción dramática no es acting out. ¿Qué es?",
-     "o": [
-      "*Como si",
-      "Darse cuenta",
-      "Acto fallido",
-      "Soliloquio"
-     ],
-     "x": "Un «como si» simbólico."
-    },
-    {
-     "id": "te-q25",
-     "ty": "pregunta",
-     "c": "c-ensueno",
-     "p": 24,
-     "k": "desoille",
-     "q": "¿De qué autor es el ensueño dirigido?",
-     "o": [
-      "*Desoille",
-      "Winnicott",
-      "Jozami",
-      "Bohoslavsky"
-     ],
-     "x": "Desoille."
-    },
-    {
-     "id": "te-q26",
-     "ty": "pregunta",
-     "c": "c-psicometricas",
-     "p": 25,
-     "k": "acto_fallido",
-     "q": "En una lectura clínica de las psicométricas, ¿como qué se lee el «error»?",
-     "o": [
-      "*Acto fallido",
-      "Darse cuenta",
-      "Baremos",
-      "Como si"
-     ],
-     "x": "Como acto fallido."
-    },
-    {
-     "id": "te-q27",
-     "ty": "pregunta",
-     "c": "c-psicometricas",
-     "p": 25,
-     "k": "baremos",
-     "q": "¿Qué suele ser de otras latitudes y épocas, en las técnicas psicométricas?",
-     "o": [
-      "*Baremos",
-      "Emergentes",
-      "Fetiches",
-      "Re-textos"
-     ],
-     "x": "Los baremos."
-    },
-    {
-     "id": "te-q28",
-     "ty": "pregunta",
-     "c": "c-proyectivas",
-     "p": 24,
-     "k": "laminas",
-     "q": "¿Qué proyectivas con láminas son solo para especialistas?",
-     "o": [
-      "*Rorschach, TAT y Phillipson",
-      "DAT, Kuder y MMPI",
-      "Las cajas y la semilla",
-      "Guías y avisos clasificados"
-     ],
-     "x": "Rorschach, TAT y Phillipson."
-    },
-    {
-     "id": "te-q29",
-     "ty": "pregunta",
-     "c": "c-informativos",
-     "p": 24,
-     "k": "nunca_objetivo",
-     "q": "Hay que conocer las opciones, pero ¿cómo es ese conocimiento, según Müller?",
-     "o": [
-      "*Nunca es totalmente objetivo",
-      "Siempre es suficiente",
-      "Resuelve la elección",
-      "Solo es para especialistas"
-     ],
-     "x": "«Nunca es totalmente objetivo»."
     },
     {
      "id": "te-o1",
@@ -2506,11 +2438,6 @@ CURSO.addZona({
        "Fetiches"
       ]
      ],
-     "k": [
-      "como_si",
-      "darse_cuenta",
-      "baremos"
-     ],
      "x": "Como si, darse cuenta y baremos."
     },
     {
@@ -2733,22 +2660,6 @@ CURSO.addZona({
      "x": "Recursos auxiliares: un encuadre solo verbal genera ansiedad persecutoria en quien no vino a analizarse."
     },
     {
-     "id": "te-r2",
-     "ty": "pregunta",
-     "c": "c-multimedia",
-     "p": 24,
-     "k": "mi_curriculum",
-     "reserva": true,
-     "q": "¿Qué técnica multimedial consiste en imaginar a futuro la propia trayectoria?",
-     "o": [
-      "*Mi currículum",
-      "El Cartero",
-      "El Explorador",
-      "Visión de Futuro"
-     ],
-     "x": "«Mi currículum» imaginado a futuro."
-    },
-    {
      "id": "te-r3",
      "ty": "afirmacion",
      "c": "c-resonancia",
@@ -2760,6 +2671,366 @@ CURSO.addZona({
       "y nos re-orientamos."
      ],
      "x": "La persona del orientador es su caja de resonancia."
+    },
+    {
+     "id": "u4-tecnicas-n1",
+     "ty": "pregunta",
+     "c": "c-talismanes",
+     "p": 24,
+     "k": "c-talismanes",
+     "q": "En lo que se vuelven las técnicas cuando se usan mal: … que resolverían mágicamente la problemática; «escudos o … » que obturan el diálogo, si el orientador las usa para calmar su ansiedad, o «… » del verdadero conocimiento. ¿De qué concepto se trata?",
+     "o": [
+      "*Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Caja de resonancia",
+      "Recursos auxiliares"
+     ],
+     "x": "Talismanes, corazas y fetiches: En lo que se vuelven las técnicas cuando se usan mal: talismanes que resolverían mágicamente la problemática; «escudos o corazas» que obturan el diálogo, si el orientador las usa para calmar su ansiedad, o «fetiches» del verdadero conocimiento."
+    },
+    {
+     "id": "u4-tecnicas-n2",
+     "ty": "pregunta",
+     "c": "c-talismanes",
+     "p": 24,
+     "k": "c-talismanes",
+     "q": "Ejemplo: «Las técnicas han de situarse al servicio del ser humano y no el ser humano al servicio de las técnicas.» ¿Qué concepto lo explica?",
+     "o": [
+      "*Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Caja de resonancia",
+      "Recursos auxiliares"
+     ],
+     "x": "Talismanes, corazas y fetiches: En lo que se vuelven las técnicas cuando se usan mal: talismanes que resolverían mágicamente la problemática; «escudos o corazas» que obturan el diálogo, si el orientador las usa para calmar su ansiedad, o «fetiches» del verdadero conocimiento."
+    },
+    {
+     "id": "u4-tecnicas-n3",
+     "ty": "pregunta",
+     "c": "c-transicional",
+     "p": 24,
+     "k": "c-transicional",
+     "q": "Con Winnicott: las propuestas ocupan un lugar intermedio entre orientado y orientador. No importa la técnica sino el uso que se hace de ella, tolerando la paradoja y la ambigüedad. ¿De qué concepto se trata?",
+     "o": [
+      "*Espacio transicional",
+      "Talismanes, corazas y fetiches",
+      "Caja de resonancia",
+      "Recursos auxiliares"
+     ],
+     "x": "Espacio transicional: Con Winnicott: las propuestas ocupan un lugar intermedio entre orientado y orientador. No importa la técnica sino el uso que se hace de ella, tolerando la paradoja y la ambigüedad."
+    },
+    {
+     "id": "u4-tecnicas-n4",
+     "ty": "pregunta",
+     "c": "c-transicional",
+     "p": 24,
+     "k": "c-transicional",
+     "q": "Ejemplo: El mismo collage puede abrir una conversación o taparla: depende de cómo se use. ¿Qué concepto lo explica?",
+     "o": [
+      "*Espacio transicional",
+      "Talismanes, corazas y fetiches",
+      "Caja de resonancia",
+      "Recursos auxiliares"
+     ],
+     "x": "Espacio transicional: Con Winnicott: las propuestas ocupan un lugar intermedio entre orientado y orientador. No importa la técnica sino el uso que se hace de ella, tolerando la paradoja y la ambigüedad."
+    },
+    {
+     "id": "u4-tecnicas-n5",
+     "ty": "pregunta",
+     "c": "c-resonancia",
+     "p": 24,
+     "k": "c-resonancia",
+     "q": "La persona del orientador es su principal herramienta: por eso necesita formación, supervisión y trabajo personal. ¿De qué concepto se trata?",
+     "o": [
+      "*Caja de resonancia",
+      "Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Recursos auxiliares"
+     ],
+     "x": "Caja de resonancia: La persona del orientador es su principal herramienta: por eso necesita formación, supervisión y trabajo personal."
+    },
+    {
+     "id": "u4-tecnicas-n6",
+     "ty": "pregunta",
+     "c": "c-resonancia",
+     "p": 24,
+     "k": "c-resonancia",
+     "q": "Ejemplo: «Con cada orientado, nos des-orientamos y nos re-orientamos.» ¿Qué concepto lo explica?",
+     "o": [
+      "*Caja de resonancia",
+      "Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Recursos auxiliares"
+     ],
+     "x": "Caja de resonancia: La persona del orientador es su principal herramienta: por eso necesita formación, supervisión y trabajo personal."
+    },
+    {
+     "id": "u4-tecnicas-n7",
+     "ty": "pregunta",
+     "c": "c-auxiliares",
+     "p": 24,
+     "k": "c-auxiliares",
+     "q": "Por qué usar técnicas: un encuadre solo verbal, al modo psicoanalítico, hace casi imposible una OV breve y genera ansiedad persecutoria en quien no vino a analizarse. En una consulta breve y focalizada, los … facilitan. ¿De qué concepto se trata?",
+     "o": [
+      "*Recursos auxiliares",
+      "Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Caja de resonancia"
+     ],
+     "x": "Recursos auxiliares: Por qué usar técnicas: un encuadre solo verbal, al modo psicoanalítico, hace casi imposible una OV breve y genera ansiedad persecutoria en quien no vino a analizarse. En una consulta breve y focalizada, los recursos facilitan."
+    },
+    {
+     "id": "u4-tecnicas-n8",
+     "ty": "pregunta",
+     "c": "c-auxiliares",
+     "p": 24,
+     "k": "c-auxiliares",
+     "q": "Ejemplo: Proponer una actividad a un adolescente que se queda callado frente a un orientador que solo espera que hable. ¿Qué concepto lo explica?",
+     "o": [
+      "*Recursos auxiliares",
+      "Talismanes, corazas y fetiches",
+      "Espacio transicional",
+      "Caja de resonancia"
+     ],
+     "x": "Recursos auxiliares: Por qué usar técnicas: un encuadre solo verbal, al modo psicoanalítico, hace casi imposible una OV breve y genera ansiedad persecutoria en quien no vino a analizarse. En una consulta breve y focalizada, los recursos facilitan."
+    },
+    {
+     "id": "u4-tecnicas-n9",
+     "ty": "pregunta",
+     "c": "c-psicodrama",
+     "p": 24,
+     "k": "c-psicodrama",
+     "q": "Fundamento: el psicoanálisis y la acción dramática como «como si» simbólico (no acting out). ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas",
+      "Técnicas multimediales"
+     ],
+     "x": "Técnicas psicodramáticas: Fundamento: el psicoanálisis y la acción dramática como «como si» simbólico (no acting out)."
+    },
+    {
+     "id": "u4-tecnicas-n10",
+     "ty": "pregunta",
+     "c": "c-psicodrama",
+     "p": 24,
+     "k": "c-psicodrama",
+     "q": "Ejemplo: Escenas cotidianas, del futuro, temidas o del pasado; cambio de roles; soliloquio; dramatizar la indecisión; role playing de búsqueda de empleo. ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas",
+      "Técnicas multimediales"
+     ],
+     "x": "Técnicas psicodramáticas: Fundamento: el psicoanálisis y la acción dramática como «como si» simbólico (no acting out)."
+    },
+    {
+     "id": "u4-tecnicas-n11",
+     "ty": "pregunta",
+     "c": "c-ensueno",
+     "p": 24,
+     "k": "c-ensueno",
+     "q": "De Desoille: imágenes simbólico-dramáticas que se elaboran asociativamente, como un sueño. ¿De qué concepto se trata?",
+     "o": [
+      "*Ensueño dirigido",
+      "Técnicas psicodramáticas",
+      "Técnicas gestálticas",
+      "Técnicas multimediales"
+     ],
+     "x": "Ensueño dirigido: De Desoille: imágenes simbólico-dramáticas que se elaboran asociativamente, como un sueño."
+    },
+    {
+     "id": "u4-tecnicas-n12",
+     "ty": "pregunta",
+     "c": "c-ensueno",
+     "p": 24,
+     "k": "c-ensueno",
+     "q": "Ejemplo: Bajar una escalera, el castillo, la montaña, el bosque, el espejo, la llave, el laberinto. ¿Qué concepto lo explica?",
+     "o": [
+      "*Ensueño dirigido",
+      "Técnicas psicodramáticas",
+      "Técnicas gestálticas",
+      "Técnicas multimediales"
+     ],
+     "x": "Ensueño dirigido: De Desoille: imágenes simbólico-dramáticas que se elaboran asociativamente, como un sueño."
+    },
+    {
+     "id": "u4-tecnicas-n13",
+     "ty": "pregunta",
+     "c": "c-gestalt",
+     "p": 24,
+     "k": "c-gestalt",
+     "q": "Fundamento: el «darse cuenta» en el aquí y ahora: qué hacés, qué sentís, qué querés, qué evitás. ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas gestálticas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas multimediales"
+     ],
+     "x": "Técnicas gestálticas: Fundamento: el «darse cuenta» en el aquí y ahora: qué hacés, qué sentís, qué querés, qué evitás."
+    },
+    {
+     "id": "u4-tecnicas-n14",
+     "ty": "pregunta",
+     "c": "c-gestalt",
+     "p": 24,
+     "k": "c-gestalt",
+     "q": "Ejemplo: El lazarillo y el ciego, las cajas, la semilla, collages, historietas, autorretrato, proyecto de vida. ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas gestálticas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas multimediales"
+     ],
+     "x": "Técnicas gestálticas: Fundamento: el «darse cuenta» en el aquí y ahora: qué hacés, qué sentís, qué querés, qué evitás."
+    },
+    {
+     "id": "u4-tecnicas-n15",
+     "ty": "pregunta",
+     "c": "c-multimedia",
+     "p": 24,
+     "k": "c-multimedia",
+     "q": "Fundamento: el uso crítico de la imagen y el sonido. ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas multimediales",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas multimediales: Fundamento: el uso crítico de la imagen y el sonido."
+    },
+    {
+     "id": "u4-tecnicas-n16",
+     "ty": "pregunta",
+     "c": "c-multimedia",
+     "p": 24,
+     "k": "c-multimedia",
+     "q": "Ejemplo: Películas para debatir, producción de videos, «Mi currículum» imaginado a futuro. ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas multimediales",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas multimediales: Fundamento: el uso crítico de la imagen y el sonido."
+    },
+    {
+     "id": "u4-tecnicas-n17",
+     "ty": "pregunta",
+     "c": "c-informaticas",
+     "p": 24,
+     "k": "c-informaticas",
+     "q": "Informan, pero «no resuelven el problema de la elección». ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas informáticas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas informáticas: Informan, pero «no resuelven el problema de la elección»."
+    },
+    {
+     "id": "u4-tecnicas-n18",
+     "ty": "pregunta",
+     "c": "c-informaticas",
+     "p": 24,
+     "k": "c-informaticas",
+     "q": "Ejemplo: Programas computarizados. Riesgos: sobrevalorarlos, reemplazar al orientador, aislar. ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas informáticas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas informáticas: Informan, pero «no resuelven el problema de la elección»."
+    },
+    {
+     "id": "u4-tecnicas-n19",
+     "ty": "pregunta",
+     "c": "c-informativos",
+     "p": 24,
+     "k": "c-informativos",
+     "q": "Hay que conocer las opciones, pero ese conocimiento «nunca es totalmente objetivo». ¿De qué concepto se trata?",
+     "o": [
+      "*Recursos informativos",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Recursos informativos: Hay que conocer las opciones, pero ese conocimiento «nunca es totalmente objetivo»."
+    },
+    {
+     "id": "u4-tecnicas-n20",
+     "ty": "pregunta",
+     "c": "c-informativos",
+     "p": 24,
+     "k": "c-informativos",
+     "q": "Ejemplo: Guías, visitas, entrevistas a profesionales, R.O. adaptada, avisos clasificados, collage «las carreras y yo». ¿Qué concepto lo explica?",
+     "o": [
+      "*Recursos informativos",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Recursos informativos: Hay que conocer las opciones, pero ese conocimiento «nunca es totalmente objetivo»."
+    },
+    {
+     "id": "u4-tecnicas-n21",
+     "ty": "pregunta",
+     "c": "c-proyectivas",
+     "p": 24,
+     "k": "c-proyectivas",
+     "q": "Estímulos poco estructurados con consignas estandarizadas; solo profesionales habilitados, con supervisión. Movilizan fantasías en los dos lados; son útiles en conflictos serios y en reorientaciones después de elecciones fallidas. ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas proyectivas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas proyectivas: Estímulos poco estructurados con consignas estandarizadas; solo profesionales habilitados, con supervisión. Movilizan fantasías en los dos lados; son útiles en conflictos serios y en reorientaciones después de elecciones fallidas."
+    },
+    {
+     "id": "u4-tecnicas-n22",
+     "ty": "pregunta",
+     "c": "c-proyectivas",
+     "p": 24,
+     "k": "c-proyectivas",
+     "q": "Ejemplo: Gráfico-verbales (Pareja educativa, Visión del futuro, Figura Humana); verbales (frases incompletas, desiderativo, autobiografía vocacional); con láminas (Rorschach, TAT, Phillipson: solo especialistas). ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas proyectivas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas proyectivas: Estímulos poco estructurados con consignas estandarizadas; solo profesionales habilitados, con supervisión. Movilizan fantasías en los dos lados; son útiles en conflictos serios y en reorientaciones después de elecciones fallidas."
+    },
+    {
+     "id": "u4-tecnicas-n23",
+     "ty": "pregunta",
+     "c": "c-psicometricas",
+     "p": 25,
+     "k": "c-psicometricas",
+     "q": "Comparan respuestas con baremos; se leen clínicamente, y el «error», como acto fallido. No hay que demonizarlas ni idealizarlas. ¿De qué concepto se trata?",
+     "o": [
+      "*Técnicas psicométricas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas psicométricas: Comparan respuestas con baremos; se leen clínicamente, y el «error», como acto fallido. No hay que demonizarlas ni idealizarlas."
+    },
+    {
+     "id": "u4-tecnicas-n24",
+     "ty": "pregunta",
+     "c": "c-psicometricas",
+     "p": 25,
+     "k": "c-psicometricas",
+     "q": "Ejemplo: DAT (aptitudes), Wechsler (inteligencia), Kuder (preferencias), MMPI (personalidad). ¿Qué concepto lo explica?",
+     "o": [
+      "*Técnicas psicométricas",
+      "Técnicas psicodramáticas",
+      "Ensueño dirigido",
+      "Técnicas gestálticas"
+     ],
+     "x": "Técnicas psicométricas: Comparan respuestas con baremos; se leen clínicamente, y el «error», como acto fallido. No hay que demonizarlas ni idealizarlas."
     }
    ]
   },
@@ -2968,41 +3239,10 @@ CURSO.addZona({
    ],
    "encuentros": [
     {
-     "id": "rx-q1",
-     "ty": "pregunta",
-     "c": "c-romateriales",
-     "p": 25,
-     "k": "mazo",
-     "q": "¿Cuál es el material de la R.O.?",
-     "o": [
-      "*Mazo de tarjetas",
-      "Guía actualizada",
-      "Láminas",
-      "Baremos"
-     ],
-     "x": "Un mazo de tarjetas, cada una con el nombre de una carrera."
-    },
-    {
-     "id": "rx-q2",
-     "ty": "pregunta",
-     "c": "c-romateriales",
-     "p": 25,
-     "k": "guia_actualizada",
-     "q": "¿De dónde se sacan los nombres de las carreras de la zona para armar las tarjetas?",
-     "o": [
-      "*Guía actualizada",
-      "Mazo de tarjetas",
-      "Baremos",
-      "Avisos clasificados"
-     ],
-     "x": "De una guía actualizada."
-    },
-    {
      "id": "rx-q3",
      "ty": "pregunta",
      "c": "c-romateriales",
      "p": 25,
-     "k": "c-romateriales",
      "q": "¿Qué parte de la R.O., en el mapa, incluye el mazo y su adaptación a la población?",
      "o": [
       "*Materiales de la R.O.",
@@ -3026,156 +3266,6 @@ CURSO.addZona({
       "R.O. en grupo"
      ],
      "x": "La consigna en seis etapas."
-    },
-    {
-     "id": "rx-q5",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_agrupar",
-     "q": "Etapa 1 de la R.O.: ¿qué se le pide primero al orientado?",
-     "o": [
-      "*Agrupar las tarjetas",
-      "Ponerle un nombre a cada conjunto",
-      "Describir a las personas",
-      "Elegir las que más le gustan"
-     ],
-     "x": "Agrupar las tarjetas en conjuntos que tengan relación entre sí."
-    },
-    {
-     "id": "rx-q6",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_nombrar",
-     "q": "Etapa 2 de la R.O.: después de agrupar las tarjetas, ¿qué hace con cada conjunto?",
-     "o": [
-      "*Ponerle un nombre a cada conjunto",
-      "Agrupar las tarjetas",
-      "Seleccionar para informarse más",
-      "Describir a las personas"
-     ],
-     "x": "Le pone un nombre."
-    },
-    {
-     "id": "rx-q7",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_describir",
-     "q": "Etapa 3 de la R.O.: ¿qué hace con quienes se dedican a esas ocupaciones?",
-     "o": [
-      "*Describir a las personas",
-      "Cómo viven y qué valoran",
-      "Agrupar las tarjetas",
-      "Elegir las que más le gustan"
-     ],
-     "x": "Describe a las personas que se dedican a esas ocupaciones."
-    },
-    {
-     "id": "rx-q8",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_comoviven",
-     "q": "Etapa 4 de la R.O.: después de describir a las personas, ¿qué dice de ellas?",
-     "o": [
-      "*Cómo viven y qué valoran",
-      "Describir a las personas",
-      "Seleccionar para informarse más",
-      "Ponerle un nombre a cada conjunto"
-     ],
-     "x": "Cómo viven y qué valoran."
-    },
-    {
-     "id": "rx-q9",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_seleccionar",
-     "q": "Etapa 5 de la R.O.: ¿para qué selecciona algunas tarjetas?",
-     "o": [
-      "*Seleccionar para informarse más",
-      "Elegir las que más le gustan",
-      "Agrupar las tarjetas",
-      "Cómo viven y qué valoran"
-     ],
-     "x": "Selecciona las que elegiría para informarse más."
-    },
-    {
-     "id": "rx-q10",
-     "ty": "pregunta",
-     "c": "c-roconsigna",
-     "p": 25,
-     "k": "ro_elegir",
-     "q": "Etapa 6 de la R.O.: después de definir las más afines, ¿qué hace?",
-     "o": [
-      "*Elegir las que más le gustan",
-      "Seleccionar para informarse más",
-      "Describir a las personas",
-      "Agrupar las tarjetas"
-     ],
-     "x": "Elige las que más le gustan."
-    },
-    {
-     "id": "rx-q11",
-     "ty": "pregunta",
-     "c": "c-rogrupo",
-     "p": 25,
-     "k": "dos_encuentros",
-     "q": "¿Cuánto tiempo lleva la R.O., como mínimo?",
-     "o": [
-      "*Dos encuentros",
-      "Cinco integrantes",
-      "Una hora",
-      "Seis encuentros"
-     ],
-     "x": "Al menos dos encuentros."
-    },
-    {
-     "id": "rx-q12",
-     "ty": "pregunta",
-     "c": "c-rogrupo",
-     "p": 25,
-     "k": "cinco_integrantes",
-     "q": "En grupo, ¿cada cuántos integrantes como máximo hace falta un mazo?",
-     "o": [
-      "*Cinco integrantes",
-      "Dos encuentros",
-      "Diez integrantes",
-      "Seis etapas"
-     ],
-     "x": "Un mazo cada cinco integrantes como máximo."
-    },
-    {
-     "id": "rx-q13",
-     "ty": "pregunta",
-     "c": "c-roescucha",
-     "p": 25,
-     "k": "imagenes_ocupacionales",
-     "q": "En cómo agrupa y nombra, además de prejuicios y del «Otro de la época», ¿qué se escucha?",
-     "o": [
-      "*Imágenes ocupacionales",
-      "Estereotipos",
-      "Baremos",
-      "Emergentes"
-     ],
-     "x": "Imágenes ocupacionales."
-    },
-    {
-     "id": "rx-q14",
-     "ty": "pregunta",
-     "c": "c-roescucha",
-     "p": 25,
-     "k": "estereotipos",
-     "q": "En cómo describe a quienes ejercen, además de identificaciones, ¿qué se escucha?",
-     "o": [
-      "*Estereotipos",
-      "Imágenes ocupacionales",
-      "Emergentes",
-      "Fetiches"
-     ],
-     "x": "Identificaciones y estereotipos."
     },
     {
      "id": "rx-q15",
@@ -3206,66 +3296,6 @@ CURSO.addZona({
       "Técnicas gestálticas"
      ],
      "x": "Entre los recursos informativos; Cerrizuela, entre las proyectivas."
-    },
-    {
-     "id": "rx-q17",
-     "ty": "pregunta",
-     "c": "c-ensuenopasos",
-     "p": 25,
-     "k": "paso_preparacion",
-     "q": "Paso 1 del ensueño dirigido: el orientador elige una imagen inicial según los emergentes. ¿Cómo se llama?",
-     "o": [
-      "*Preparación",
-      "Propuesta",
-      "Finalización",
-      "Elaboración asociativa"
-     ],
-     "x": "Preparación."
-    },
-    {
-     "id": "rx-q18",
-     "ty": "pregunta",
-     "c": "c-ensuenopasos",
-     "p": 25,
-     "k": "paso_propuesta",
-     "q": "Paso 2 del ensueño dirigido: el consultante visualiza la imagen y relata en voz alta. ¿Cómo se llama?",
-     "o": [
-      "*Propuesta",
-      "Preparación",
-      "Finalización",
-      "Elaboración asociativa"
-     ],
-     "x": "Propuesta."
-    },
-    {
-     "id": "rx-q19",
-     "ty": "pregunta",
-     "c": "c-ensuenopasos",
-     "p": 25,
-     "k": "paso_finalizacion",
-     "q": "Paso 3 del ensueño dirigido: se lo invita a volver despacio al aquí y ahora. ¿Cómo se llama?",
-     "o": [
-      "*Finalización",
-      "Preparación",
-      "Propuesta",
-      "Elaboración asociativa"
-     ],
-     "x": "Finalización."
-    },
-    {
-     "id": "rx-q20",
-     "ty": "pregunta",
-     "c": "c-ensuenopasos",
-     "p": 26,
-     "k": "paso_elaboracion",
-     "q": "Paso 4 del ensueño dirigido: se le pregunta con qué relaciona cada imagen. ¿Cómo se llama?",
-     "o": [
-      "*Elaboración asociativa",
-      "Preparación",
-      "Propuesta",
-      "Finalización"
-     ],
-     "x": "Elaboración asociativa."
     },
     {
      "id": "rx-o1",
@@ -3445,11 +3475,6 @@ CURSO.addZona({
        "Agrupar las tarjetas"
       ]
      ],
-     "k": [
-      "ro_agrupar",
-      "ro_nombrar",
-      "ro_describir"
-     ],
      "x": "Agrupar, nombrar y describir."
     },
     {
@@ -3475,11 +3500,6 @@ CURSO.addZona({
        "Seleccionar para informarse más",
        "Agrupar las tarjetas"
       ]
-     ],
-     "k": [
-      "ro_comoviven",
-      "ro_seleccionar",
-      "ro_elegir"
      ],
      "x": "Cómo viven y qué valoran, seleccionar y elegir."
     },
@@ -3512,12 +3532,6 @@ CURSO.addZona({
        "Propuesta"
       ]
      ],
-     "k": [
-      "paso_preparacion",
-      "paso_propuesta",
-      "paso_finalizacion",
-      "paso_elaboracion"
-     ],
      "x": "Preparación, propuesta, finalización y elaboración asociativa."
     },
     {
@@ -3538,10 +3552,6 @@ CURSO.addZona({
        "Diez integrantes",
        "Dos integrantes"
       ]
-     ],
-     "k": [
-      "dos_encuentros",
-      "cinco_integrantes"
      ],
      "x": "Dos encuentros y cinco integrantes."
     },
@@ -3744,6 +3754,141 @@ CURSO.addZona({
       "requiere buena formación clínica."
      ],
      "x": "Desoille."
+    },
+    {
+     "id": "u4-ro-n1",
+     "ty": "pregunta",
+     "c": "c-roconsigna",
+     "p": 25,
+     "k": "c-roconsigna",
+     "q": "Se le pide al orientado que: 1) agrupe las tarjetas en conjuntos que tengan relación entre sí; 2) le ponga un nombre a cada conjunto; 3) describa a las personas que se dedican a esas ocupaciones; 4) diga cómo viven y qué valoran; 5) seleccione las que elegiría para informarse más; 6) defina las más afines a sus preferencias y elija las que más le gustan. ¿De qué concepto se trata?",
+     "o": [
+      "*Consigna en seis etapas",
+      "Materiales de la R.O.",
+      "R.O. en grupo",
+      "Qué se escucha en la R.O."
+     ],
+     "x": "Consigna en seis etapas: Se le pide al orientado que: 1) agrupe las tarjetas en conjuntos que tengan relación entre sí; 2) le ponga un nombre a cada conjunto; 3) describa a las personas que se dedican a esas ocupaciones; 4) diga cómo viven y qué valoran; 5) seleccione las que elegiría para informarse más; 6) defina las más afines a sus preferencias y elija las que más le gustan."
+    },
+    {
+     "id": "u4-ro-n2",
+     "ty": "pregunta",
+     "c": "c-roconsigna",
+     "p": 25,
+     "k": "c-roconsigna",
+     "q": "Ejemplo: Después se conversa: qué sabe de esas opciones, qué le gustaría saber, cómo conseguir esa información y cómo se vería estudiando o trabajando en eso. ¿Qué concepto lo explica?",
+     "o": [
+      "*Consigna en seis etapas",
+      "Materiales de la R.O.",
+      "R.O. en grupo",
+      "Qué se escucha en la R.O."
+     ],
+     "x": "Consigna en seis etapas: Se le pide al orientado que: 1) agrupe las tarjetas en conjuntos que tengan relación entre sí; 2) le ponga un nombre a cada conjunto; 3) describa a las personas que se dedican a esas ocupaciones; 4) diga cómo viven y qué valoran; 5) seleccione las que elegiría para informarse más; 6) defina las más afines a sus preferencias y elija las que más le gustan."
+    },
+    {
+     "id": "u4-ro-n3",
+     "ty": "pregunta",
+     "c": "c-rogrupo",
+     "p": 25,
+     "k": "c-rogrupo",
+     "q": "La R.O. lleva al menos dos encuentros. En …, un mazo cada cinco integrantes como máximo; las etapas 5 y 6 son individuales, se anotan y después se comparten. ¿De qué concepto se trata?",
+     "o": [
+      "*R.O. en grupo",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "Qué se escucha en la R.O."
+     ],
+     "x": "R.O. en grupo: La R.O. lleva al menos dos encuentros. En grupo, un mazo cada cinco integrantes como máximo; las etapas 5 y 6 son individuales, se anotan y después se comparten."
+    },
+    {
+     "id": "u4-ro-n4",
+     "ty": "pregunta",
+     "c": "c-rogrupo",
+     "p": 25,
+     "k": "c-rogrupo",
+     "q": "Ejemplo: En un curso de 20 alumnos hacen falta, por lo menos, cuatro mazos. ¿Qué concepto lo explica?",
+     "o": [
+      "*R.O. en grupo",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "Qué se escucha en la R.O."
+     ],
+     "x": "R.O. en grupo: La R.O. lleva al menos dos encuentros. En grupo, un mazo cada cinco integrantes como máximo; las etapas 5 y 6 son individuales, se anotan y después se comparten."
+    },
+    {
+     "id": "u4-ro-n5",
+     "ty": "pregunta",
+     "c": "c-roescucha",
+     "p": 25,
+     "k": "c-roescucha",
+     "q": "Cómo agrupa y nombra (imágenes ocupacionales, prejuicios, el «Otro de la época»); cómo describe a quienes ejercen (identificaciones y estereotipos); lo que deja afuera (el duelo), y lo que no sabe (la información que falta buscar, que nunca es del todo objetiva). ¿De qué concepto se trata?",
+     "o": [
+      "*Qué se escucha en la R.O.",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "R.O. en grupo"
+     ],
+     "x": "Qué se escucha en la R.O.: Cómo agrupa y nombra (imágenes ocupacionales, prejuicios, el «Otro de la época»); cómo describe a quienes ejercen (identificaciones y estereotipos); lo que deja afuera (el duelo), y lo que no sabe (la información que falta buscar, que nunca es del todo objetiva)."
+    },
+    {
+     "id": "u4-ro-n6",
+     "ty": "pregunta",
+     "c": "c-rodoble",
+     "p": 27,
+     "k": "c-rodoble",
+     "q": "Müller ubica a la R.O. entre los recursos … y Cerrizuela, entre las …: trabaja a la vez lo que el joven sabe y lo que proyecta. ¿De qué concepto se trata?",
+     "o": [
+      "*R.O. informativa y proyectiva",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "R.O. en grupo"
+     ],
+     "x": "R.O. informativa y proyectiva: Müller ubica a la R.O. entre los recursos informativos y Cerrizuela, entre las proyectivas: trabaja a la vez lo que el joven sabe y lo que proyecta."
+    },
+    {
+     "id": "u4-ro-n7",
+     "ty": "pregunta",
+     "c": "c-rodoble",
+     "p": 27,
+     "k": "c-rodoble",
+     "q": "Ejemplo: Al describir «cómo viven los abogados», el joven muestra qué información tiene y también qué imagina. ¿Qué concepto lo explica?",
+     "o": [
+      "*R.O. informativa y proyectiva",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "R.O. en grupo"
+     ],
+     "x": "R.O. informativa y proyectiva: Müller ubica a la R.O. entre los recursos informativos y Cerrizuela, entre las proyectivas: trabaja a la vez lo que el joven sabe y lo que proyecta."
+    },
+    {
+     "id": "u4-ro-n8",
+     "ty": "pregunta",
+     "c": "c-ensuenopasos",
+     "p": 25,
+     "k": "c-ensuenopasos",
+     "q": "Cuatro … (Desoille): preparación (el orientador elige una imagen inicial según los emergentes); propuesta (el consultante, relajado y con los ojos cerrados, visualiza la imagen y relata el … en voz alta mientras el orientador anota); finalización (se lo invita a volver despacio al aquí y ahora), y elaboración asociativa (se le pregunta con qué relaciona cada imagen; no hay una interpretación estándar). ¿De qué concepto se trata?",
+     "o": [
+      "*Pasos del ensueño dirigido",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "R.O. en grupo"
+     ],
+     "x": "Pasos del ensueño dirigido: Cuatro pasos (Desoille): preparación (el orientador elige una imagen inicial según los emergentes); propuesta (el consultante, relajado y con los ojos cerrados, visualiza la imagen y relata el ensueño en voz alta mientras el orientador anota); finalización (se lo invita a volver despacio al aquí y ahora), y elaboración asociativa (se le pregunta con qué relaciona cada imagen; no hay una interpretación estándar)."
+    },
+    {
+     "id": "u4-ro-n9",
+     "ty": "pregunta",
+     "c": "c-ensuenopasos",
+     "p": 25,
+     "k": "c-ensuenopasos",
+     "q": "Ejemplo: Requiere buena formación clínica. ¿Qué concepto lo explica?",
+     "o": [
+      "*Pasos del ensueño dirigido",
+      "Materiales de la R.O.",
+      "Consigna en seis etapas",
+      "R.O. en grupo"
+     ],
+     "x": "Pasos del ensueño dirigido: Cuatro pasos (Desoille): preparación (el orientador elige una imagen inicial según los emergentes); propuesta (el consultante, relajado y con los ojos cerrados, visualiza la imagen y relata el ensueño en voz alta mientras el orientador anota); finalización (se lo invita a volver despacio al aquí y ahora), y elaboración asociativa (se le pregunta con qué relaciona cada imagen; no hay una interpretación estándar)."
     }
    ]
   },
@@ -4090,21 +4235,6 @@ CURSO.addZona({
      "x": "El doble objetivo de la información."
     },
     {
-     "id": "if-q2",
-     "ty": "pregunta",
-     "c": "c-dobleobjetivo",
-     "p": 26,
-     "k": "parcial_confusa",
-     "q": "¿Cómo es la información que el adolescente ya tiene, según Bohoslavsky?",
-     "o": [
-      "*Parcial, confusa y prejuiciosa",
-      "Completa y objetiva",
-      "Dosificada",
-      "Asimétrica"
-     ],
-     "x": "Parcial, confusa y prejuiciosa."
-    },
-    {
      "id": "if-q3",
      "ty": "pregunta",
      "c": "c-distorsionadas",
@@ -4118,51 +4248,6 @@ CURSO.addZona({
       "Re-textos"
      ],
      "x": "Las imágenes distorsionadas del mundo adulto."
-    },
-    {
-     "id": "if-q4",
-     "ty": "pregunta",
-     "c": "c-distorsionadas",
-     "p": 26,
-     "k": "intrapersonales",
-     "q": "¿Qué factores de distorsión son la edad y la personalidad?",
-     "o": [
-      "*Factores intrapersonales",
-      "Factores interpersonales",
-      "Factores culturales",
-      "Emergentes"
-     ],
-     "x": "Intrapersonales."
-    },
-    {
-     "id": "if-q5",
-     "ty": "pregunta",
-     "c": "c-distorsionadas",
-     "p": 26,
-     "k": "interpersonales",
-     "q": "¿Qué factores de distorsión son las identificaciones con otros significativos?",
-     "o": [
-      "*Factores interpersonales",
-      "Factores intrapersonales",
-      "Factores culturales",
-      "Estereotipos"
-     ],
-     "x": "Interpersonales."
-    },
-    {
-     "id": "if-q6",
-     "ty": "pregunta",
-     "c": "c-distorsionadas",
-     "p": 26,
-     "k": "culturales",
-     "q": "¿Qué factores de distorsión son el prestigio, el poder y los ingresos de cada profesión?",
-     "o": [
-      "*Factores culturales",
-      "Factores intrapersonales",
-      "Factores interpersonales",
-      "Baremos"
-     ],
-     "x": "Culturales."
     },
     {
      "id": "if-q7",
@@ -4180,26 +4265,10 @@ CURSO.addZona({
      "x": "Informar es tarea clínica."
     },
     {
-     "id": "if-q8",
-     "ty": "pregunta",
-     "c": "c-tareaclinica",
-     "p": 26,
-     "k": "manantial",
-     "q": "Una defensa frente a la información es ubicar al psicólogo ¿como qué?",
-     "o": [
-      "*Manantial de sabiduría",
-      "Caja de resonancia",
-      "Sujeto Supuesto Saber",
-      "Recurso mágico o distanciador"
-     ],
-     "x": "Como un «manantial de sabiduría»."
-    },
-    {
      "id": "if-q9",
      "ty": "pregunta",
      "c": "c-dosificada",
      "p": 26,
-     "k": "c-dosificada",
      "q": "¿Cómo se llama, en el mapa, la respuesta a «qué, cómo, a quién, cuánto y cuándo informar»?",
      "o": [
       "*Información dosificada",
@@ -4208,21 +4277,6 @@ CURSO.addZona({
       "Doble objetivo de la información"
      ],
      "x": "Información dosificada."
-    },
-    {
-     "id": "if-q10",
-     "ty": "pregunta",
-     "c": "c-dosificada",
-     "p": 26,
-     "k": "contacto_directo",
-     "q": "Además de dosificada y con participación activa, ¿qué pide Bohoslavsky con facultades y lugares de trabajo?",
-     "o": [
-      "*Contacto directo",
-      "Diagnóstico diferencial",
-      "Supervisión",
-      "Elaboración asociativa"
-     ],
-     "x": "Contacto directo."
     },
     {
      "id": "if-q11",
@@ -4238,21 +4292,6 @@ CURSO.addZona({
       "Investigación conjunta"
      ],
      "x": "En coinvestigación."
-    },
-    {
-     "id": "if-q12",
-     "ty": "pregunta",
-     "c": "c-coinvestigacion",
-     "p": 26,
-     "k": "familias_fiesta",
-     "q": "En la R.O. de Bohoslavsky, ¿en qué agrupa el joven las tarjetas, tratadas como personas?",
-     "o": [
-      "*Familias",
-      "Baremos",
-      "Perfiles profesiográficos",
-      "Estereotipos"
-     ],
-     "x": "En «familias», que invita o no a una fiesta."
     },
     {
      "id": "if-q13",
@@ -4319,7 +4358,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-roltecnicas",
      "p": 27,
-     "k": "c-transicional",
      "q": "«Importa el uso, no la técnica»: ¿con qué concepto de Müller se dice eso?",
      "o": [
       "*Espacio transicional",
@@ -4343,21 +4381,6 @@ CURSO.addZona({
       "Lo manifiesto"
      ],
      "x": "«El uno por uno»."
-    },
-    {
-     "id": "if-q19",
-     "ty": "pregunta",
-     "c": "c-roltecnicas",
-     "p": 27,
-     "k": "recurso_magico",
-     "q": "Entre los riesgos, ¿como qué puede usarse el test, según Bohoslavsky?",
-     "o": [
-      "*Recurso mágico o distanciador",
-      "Manantial de sabiduría",
-      "Espacio transicional",
-      "Caja de resonancia"
-     ],
-     "x": "Como recurso mágico o distanciador."
     },
     {
      "id": "if-q20",
@@ -4388,36 +4411,6 @@ CURSO.addZona({
       "Información dosificada"
      ],
      "x": "El nivel de la información."
-    },
-    {
-     "id": "if-q22",
-     "ty": "pregunta",
-     "c": "c-inforientada",
-     "p": 26,
-     "k": "conocer_oferta",
-     "q": "Para Rascovan, una de las dos acciones para elegir es conocerse. ¿Cuál es la otra?",
-     "o": [
-      "*Conocer la oferta",
-      "Reconstruirse",
-      "Contacto directo",
-      "Participación activa"
-     ],
-     "x": "Conocer la oferta."
-    },
-    {
-     "id": "if-q23",
-     "ty": "pregunta",
-     "c": "c-inforientada",
-     "p": 26,
-     "k": "curioso",
-     "q": "¿Cómo debe ser el orientador frente a la información, según Ferrari?",
-     "o": [
-      "*Curioso e informado",
-      "Manantial de sabiduría",
-      "Parcial, confusa y prejuiciosa",
-      "Recurso mágico o distanciador"
-     ],
-     "x": "Curioso e informado: cada información nueva desmitifica otra."
     },
     {
      "id": "if-o1",
@@ -4625,11 +4618,6 @@ CURSO.addZona({
        "Factores interpersonales"
       ]
      ],
-     "k": [
-      "intrapersonales",
-      "interpersonales",
-      "culturales"
-     ],
      "x": "Intrapersonales, interpersonales y culturales."
     },
     {
@@ -4657,8 +4645,8 @@ CURSO.addZona({
       ]
      ],
      "k": [
-      "participacion_activa",
-      "contacto_directo",
+      null,
+      null,
       "c-coinvestigacion"
      ],
      "x": "Participación activa, contacto directo y coinvestigación."
@@ -4907,6 +4895,201 @@ CURSO.addZona({
       "rara vez conocen más de 10 carreras."
      ],
      "x": "El orientador corrige imágenes profesionales distorsionadas."
+    },
+    {
+     "id": "u4-informacion-n1",
+     "ty": "pregunta",
+     "c": "c-dobleobjetivo",
+     "p": 26,
+     "k": "c-dobleobjetivo",
+     "q": "Transmitir datos y, a la vez, corregir las imágenes distorsionadas del mundo adulto. El adolescente sí tiene …, solo que parcial, confusa y prejuiciosa. ¿De qué concepto se trata?",
+     "o": [
+      "*Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Informar es tarea clínica",
+      "Información dosificada"
+     ],
+     "x": "Doble objetivo de la información: Transmitir datos y, a la vez, corregir las imágenes distorsionadas del mundo adulto. El adolescente sí tiene información, solo que parcial, confusa y prejuiciosa."
+    },
+    {
+     "id": "u4-informacion-n2",
+     "ty": "pregunta",
+     "c": "c-distorsionadas",
+     "p": 26,
+     "k": "c-distorsionadas",
+     "q": "Las … del mundo adulto que trae el adolescente. Vienen de factores intrapersonales (edad, personalidad), interpersonales (identificaciones con otros significativos) y culturales (el prestigio, el poder y los ingresos con que la sociedad valora cada profesión). ¿De qué concepto se trata?",
+     "o": [
+      "*Imágenes distorsionadas",
+      "Doble objetivo de la información",
+      "Informar es tarea clínica",
+      "Información dosificada"
+     ],
+     "x": "Imágenes distorsionadas: Las imágenes del mundo adulto que trae el adolescente. Vienen de factores intrapersonales (edad, personalidad), interpersonales (identificaciones con otros significativos) y culturales (el prestigio, el poder y los ingresos con que la sociedad valora cada profesión)."
+    },
+    {
+     "id": "u4-informacion-n3",
+     "ty": "pregunta",
+     "c": "c-tareaclinica",
+     "p": 26,
+     "k": "c-tareaclinica",
+     "q": "Es falso pensar la orientación como una suma de entrevistas de esclarecimiento (lo «interno») y de … (lo «externo»). La … despierta ansiedades y defensas. ¿De qué concepto se trata?",
+     "o": [
+      "*Informar es tarea clínica",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Información dosificada"
+     ],
+     "x": "Informar es tarea clínica: Es falso pensar la orientación como una suma de entrevistas de esclarecimiento (lo «interno») y de información (lo «externo»). La información despierta ansiedades y defensas."
+    },
+    {
+     "id": "u4-informacion-n4",
+     "ty": "pregunta",
+     "c": "c-tareaclinica",
+     "p": 26,
+     "k": "c-tareaclinica",
+     "q": "Ejemplo: Aferrarse a los viejos prejuicios o ubicar al psicólogo como un «manantial de sabiduría». ¿Qué concepto lo explica?",
+     "o": [
+      "*Informar es tarea clínica",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Información dosificada"
+     ],
+     "x": "Informar es tarea clínica: Es falso pensar la orientación como una suma de entrevistas de esclarecimiento (lo «interno») y de información (lo «externo»). La información despierta ansiedades y defensas."
+    },
+    {
+     "id": "u4-informacion-n5",
+     "ty": "pregunta",
+     "c": "c-dosificada",
+     "p": 26,
+     "k": "c-dosificada",
+     "q": "Hay que pensar qué, cómo, a quién, cuánto y cuándo informar: de forma …, con participación activa del joven y contacto directo con facultades y lugares de trabajo. ¿De qué concepto se trata?",
+     "o": [
+      "*Información dosificada",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Informar es tarea clínica"
+     ],
+     "x": "Información dosificada: Hay que pensar qué, cómo, a quién, cuánto y cuándo informar: de forma dosificada, con participación activa del joven y contacto directo con facultades y lugares de trabajo."
+    },
+    {
+     "id": "u4-informacion-n6",
+     "ty": "pregunta",
+     "c": "c-dosificada",
+     "p": 26,
+     "k": "c-dosificada",
+     "q": "Ejemplo: En lugar de entregar la guía completa, ir de a poco y proponer una visita a una facultad. ¿Qué concepto lo explica?",
+     "o": [
+      "*Información dosificada",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Informar es tarea clínica"
+     ],
+     "x": "Información dosificada: Hay que pensar qué, cómo, a quién, cuánto y cuándo informar: de forma dosificada, con participación activa del joven y contacto directo con facultades y lugares de trabajo."
+    },
+    {
+     "id": "u4-informacion-n7",
+     "ty": "pregunta",
+     "c": "c-coinvestigacion",
+     "p": 26,
+     "k": "c-coinvestigacion",
+     "q": "En lo que se vuelve la información cuando deja de ser asimétrica. Ejemplo: la técnica R.O., creada en el DOV de la UBA, en la versión de Bohoslavsky. ¿De qué concepto se trata?",
+     "o": [
+      "*Coinvestigación",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Informar es tarea clínica"
+     ],
+     "x": "Coinvestigación: En lo que se vuelve la información cuando deja de ser asimétrica. Ejemplo: la técnica R.O., creada en el DOV de la UBA, en la versión de Bohoslavsky."
+    },
+    {
+     "id": "u4-informacion-n8",
+     "ty": "pregunta",
+     "c": "c-coinvestigacion",
+     "p": 26,
+     "k": "c-coinvestigacion",
+     "q": "Ejemplo: Las tarjetas de carreras se tratan como personas que el joven agrupa en «familias» e invita o no a una fiesta. ¿Qué concepto lo explica?",
+     "o": [
+      "*Coinvestigación",
+      "Doble objetivo de la información",
+      "Imágenes distorsionadas",
+      "Informar es tarea clínica"
+     ],
+     "x": "Coinvestigación: En lo que se vuelve la información cuando deja de ser asimétrica. Ejemplo: la técnica R.O., creada en el DOV de la UBA, en la versión de Bohoslavsky."
+    },
+    {
+     "id": "u4-informacion-n9",
+     "ty": "pregunta",
+     "c": "c-inforientada",
+     "p": 26,
+     "k": "c-inforientada",
+     "q": "Con Gavilán: la … que acompaña la búsqueda en lugar de entregar datos. ¿De qué concepto se trata?",
+     "o": [
+      "*Información orientada",
+      "Huida detrás del fichero",
+      "Rol de las técnicas",
+      "Doble objetivo de la información"
+     ],
+     "x": "Información orientada: Con Gavilán: la información que acompaña la búsqueda en lugar de entregar datos."
+    },
+    {
+     "id": "u4-informacion-n10",
+     "ty": "pregunta",
+     "c": "c-inforientada",
+     "p": 26,
+     "k": "c-inforientada",
+     "q": "Ejemplo: Ayudar a buscar y a leer un plan de estudios, en vez de repartir un folleto. ¿Qué concepto lo explica?",
+     "o": [
+      "*Información orientada",
+      "Huida detrás del fichero",
+      "Rol de las técnicas",
+      "Doble objetivo de la información"
+     ],
+     "x": "Información orientada: Con Gavilán: la información que acompaña la búsqueda en lugar de entregar datos."
+    },
+    {
+     "id": "u4-informacion-n11",
+     "ty": "pregunta",
+     "c": "c-fichero",
+     "p": 26,
+     "k": "c-fichero",
+     "q": "La información puede volverse defensiva: es la … que describen Brea y Sturm (en el texto sobre la identidad del orientador). ¿De qué concepto se trata?",
+     "o": [
+      "*Huida detrás del fichero",
+      "Información orientada",
+      "Rol de las técnicas",
+      "Doble objetivo de la información"
+     ],
+     "x": "Huida detrás del fichero: La información puede volverse defensiva: es la huida que describen Brea y Sturm (en el texto sobre la identidad del orientador)."
+    },
+    {
+     "id": "u4-informacion-n12",
+     "ty": "pregunta",
+     "c": "c-fichero",
+     "p": 26,
+     "k": "c-fichero",
+     "q": "Ejemplo: Un orientador que, cuando aparece la angustia, se pone a dar datos de carreras. ¿Qué concepto lo explica?",
+     "o": [
+      "*Huida detrás del fichero",
+      "Información orientada",
+      "Rol de las técnicas",
+      "Doble objetivo de la información"
+     ],
+     "x": "Huida detrás del fichero: La información puede volverse defensiva: es la huida que describen Brea y Sturm (en el texto sobre la identidad del orientador)."
+    },
+    {
+     "id": "u4-informacion-n13",
+     "ty": "pregunta",
+     "c": "c-roltecnicas",
+     "p": 27,
+     "k": "c-roltecnicas",
+     "q": "En la modalidad clínica son recursos auxiliares al servicio del encuentro; el eje es la entrevista y la escucha (en la actuarial, el test era el centro y daba el resultado). Complementan la entrevista, ayudan a que el sujeto hable, se eligen caso por caso y tienen riesgos y una dimensión ética. ¿De qué concepto se trata?",
+     "o": [
+      "*Rol de las técnicas",
+      "Información orientada",
+      "Huida detrás del fichero",
+      "Doble objetivo de la información"
+     ],
+     "x": "Rol de las técnicas: En la modalidad clínica son recursos auxiliares al servicio del encuentro; el eje es la entrevista y la escucha (en la actuarial, el test era el centro y daba el resultado). Complementan la entrevista, ayudan a que el sujeto hable, se eligen caso por caso y tienen riesgos y una dimensión ética."
     }
    ]
   }

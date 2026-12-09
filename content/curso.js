@@ -2,7 +2,7 @@
    «OVO · Resumen para el examen» (27 páginas). El mapa está en ../mapa.md y los temas se escriben en ../temas/
    (un archivo por tema); ../armar-zonas.js arma los content/zonaN.js. */
 var CURSO = window.CURSO = {
-  version: '3.0.0',
+  version: '3.2.0',
   app: {
     id: 'ovo-estudio',
     nombre: 'OVO',
@@ -28,6 +28,9 @@ var CURSO = window.CURSO = {
     muller: { name: 'Marina Müller', short: 'Müller' },
     guichard: { name: 'Jean Guichard', short: 'Guichard' }
   },
+  /* Reglas del 9/12/2026: en la ronda de un tema, solo preguntas de ese tema (deAntes: 0); 10 preguntas y 2 vidas;
+     cierres de 15 con 3; y todo destrabado desde el arranque (abierto). `cierre` y `abierto` son del motor local. */
+  reglas: { deAntes: 0, slots: 10, rondaMax: 10, errores: 2, cierre: 15, abierto: true },
   zonas: [
     { id: 'z1', num: 1, file: 'content/zona1.js', title: '¿Por qué la OVO es una práctica propia del psicólogo y el psicopedagogo?', idea: 'Porque elegir es un problema subjetivo y social a la vez.' },
     { id: 'z2', num: 2, file: 'content/zona2.js', title: '¿Cómo eligen los orientados?', idea: 'Nadie elige solo ni en el vacío: pesan la familia, el tiempo y la edad.' },

@@ -7,7 +7,7 @@ Estudiás con el mapa conceptual siempre a la vista. Cada unidad tiene su color:
 ## Cómo se usa
 
 - **Cada tema empieza con la lectura**: se lee de a una página y, al pie de cada una, hay una pregunta sobre lo que acabás de leer. Si acertás, el concepto queda fijado en el mapa; si no, la pregunta vuelve al final de la lectura. Estas preguntas no cuentan.
-- **Después viene la ronda**: de 12 a 20 preguntas, según el tema, y al menos la mitad se responde escribiendo. Hay cinco tipos: dos desde el principio y uno más por cada tema que aprobás.
+- **Después viene la ronda**: de 10 a 20 preguntas, según el tema, y al menos la mitad se responde escribiendo. Hay cinco tipos: dos desde el principio y uno más por cada tema que aprobás.
   - **Preguntas:** elegís o escribís la respuesta.
   - **Afirmaciones:** si es correcta, elegís «Verdadero»; si algo está mal, tocás esa parte (lo subrayado es lo que se puede marcar) y elegís «Falso».
   - **Textos con huecos:** completás los huecos.
@@ -15,9 +15,10 @@ Estudiás con el mapa conceptual siempre a la vista. Cada unidad tiene su color:
   - **Dos fichas:** la primera es la de referencia; si un campo de la segunda la contradice, lo marcás y elegís «Falso».
 - **La dificultad sube dentro de cada ronda**: primero lo de temas anteriores y los errores más finos, después textos con huecos, casos y fichas, y al final preguntas que se responden escribiendo y eligiendo del glosario. En las integradoras y en los repasos se escribe siempre.
 - **Los temas largos se leen por tramos**, cada uno con sus preguntas; la ronda viene una sola vez, al terminar de leer el tema, y tiene de 12 a 20 preguntas según el tema.
-- **Con 3 errores, la ronda se repite** (en las más largas, con uno o dos más). Si terminás con menos, aprobás el tema y se abre el siguiente.
+- **Con 2 errores, la ronda se repite** (en las más largas, con uno o dos más). Si terminás con menos, aprobás el tema y se abre el siguiente.
 - **Se repasa por niveles**: cada tema aprobado, cada unidad y, al final, toda la materia tienen su ronda para repetirla cuando quieras.
 - **El apunte** guarda todo lo que leíste. Durante la ronda se puede abrir una sola vez.
+- **El mapa mudo**: cuando aprobás un tema podés armar su mapa de memoria. Aparece vacío, escribís los conceptos que recordás y cada uno cae en su lugar; si te trabás, tocá un lugar vacío y te da su definición como pista. Con todos los temas de una unidad aprobados se arma el mapa de sus temas y, al final, el de toda la materia. No es obligatorio: queda guardada tu mejor marca.
 - **El mapa** muestra cada concepto apagado, leído, fijado (acertaste su pregunta al leer) o dominado (lo acertaste en una ronda). Tocá un tema para acercarte y un concepto ya
   leído para ver su ficha: definición, ejemplo y con qué se confunde. Mientras escribís una respuesta, el mapa esconde los nombres de ese tema.
 - **Lo que fallás vuelve** en los temas siguientes.

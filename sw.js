@@ -1,5 +1,5 @@
 /* Service worker: primero la red (así ves siempre la última versión) y, sin conexión, la copia guardada. */
-var CACHE = 'ovo-estudio-3.0.0';
+var CACHE = 'ovo-estudio-3.2.0';
 var CORE = [
   "./",
   "./index.html",

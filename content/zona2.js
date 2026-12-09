@@ -1,4 +1,4 @@
-/* Unidad 2 de OVO. Generado por armar-zonas.js desde temas/u2-*.js: no editar a mano. */
+/* Generado por herr/ajustar.js desde la versión 3.0.0: no editar a mano. */
 CURSO.addZona({
  "id": "z2",
  "temas": [
@@ -367,21 +367,6 @@ CURSO.addZona({
      "x": "El enfoque sistémico."
     },
     {
-     "id": "fa-q2",
-     "ty": "pregunta",
-     "c": "c-sistemico",
-     "p": 12,
-     "k": "sistema_abierto",
-     "q": "Para el enfoque sistémico, ¿qué es la familia: un… con historia y código propios?",
-     "o": [
-      "*Sistema abierto",
-      "Campo de disputas",
-      "Tiempo congelado",
-      "Mandato histórico"
-     ],
-     "x": "Un sistema abierto, con historia y código propios."
-    },
-    {
      "id": "fa-q3",
      "ty": "pregunta",
      "c": "c-paradojal",
@@ -397,41 +382,10 @@ CURSO.addZona({
      "x": "Situación paradojal."
     },
     {
-     "id": "fa-q4",
-     "ty": "pregunta",
-     "c": "c-paradojal",
-     "p": 12,
-     "k": "diferenciacion",
-     "q": "Una familia crece cuando sus miembros pueden hacer algo. ¿Cómo se llama eso?",
-     "o": [
-      "*Diferenciación",
-      "Reproducción social",
-      "Negociación",
-      "Homología"
-     ],
-     "x": "Diferenciarse."
-    },
-    {
-     "id": "fa-q5",
-     "ty": "pregunta",
-     "c": "c-paradojal",
-     "p": 12,
-     "k": "sintoma",
-     "q": "¿Qué denuncia la situación paradojal de la familia?",
-     "o": [
-      "*Síntoma de un miembro",
-      "Mandato encubierto",
-      "Capitales",
-      "Habitus"
-     ],
-     "x": "El síntoma de un miembro lo denuncia."
-    },
-    {
      "id": "fa-q6",
      "ty": "pregunta",
      "c": "c-mandato",
      "p": 12,
-     "k": "c-mandato",
      "q": "¿Cómo llama Raposo de Mensch al «imperativo que no puede ser desobedecido»?",
      "o": [
       "*Mandato histórico",
@@ -440,21 +394,6 @@ CURSO.addZona({
       "Situación paradojal"
      ],
      "x": "Mandato histórico."
-    },
-    {
-     "id": "fa-q7",
-     "ty": "pregunta",
-     "c": "c-mandato",
-     "p": 12,
-     "k": "tres_generaciones",
-     "q": "¿En cuántas generaciones, al menos, se piensa el mandato histórico?",
-     "o": [
-      "*Tres generaciones",
-      "Una generación",
-      "Dos generaciones",
-      "Cinco generaciones"
-     ],
-     "x": "En al menos tres generaciones."
     },
     {
      "id": "fa-q8",
@@ -487,21 +426,6 @@ CURSO.addZona({
      "x": "Convertir la paradoja en contradicción, para que la familia pueda elegir."
     },
     {
-     "id": "fa-q10",
-     "ty": "pregunta",
-     "c": "c-contradiccion",
-     "p": 13,
-     "k": "tiempo_congelado",
-     "q": "¿Qué ilusión da someterse al mandato, que evita el duelo?",
-     "o": [
-      "*Tiempo congelado",
-      "Tiempo del deseo",
-      "Moratoria social",
-      "Vector futuro"
-     ],
-     "x": "La ilusión de un tiempo congelado."
-    },
-    {
      "id": "fa-q11",
      "ty": "pregunta",
      "c": "c-reproduccion",
@@ -517,56 +441,10 @@ CURSO.addZona({
      "x": "De reproducción social y cultural."
     },
     {
-     "id": "fa-q12",
-     "ty": "pregunta",
-     "c": "c-reproduccion",
-     "p": 13,
-     "k": "capitales",
-     "q": "Con Bourdieu, ¿qué acumula y transmite la familia entre generaciones?",
-     "o": [
-      "*Capitales",
-      "Síntomas",
-      "Transferencias relacionales",
-      "Veredictos"
-     ],
-     "x": "Capitales."
-    },
-    {
-     "id": "fa-q13",
-     "ty": "pregunta",
-     "c": "c-reproduccion",
-     "p": 13,
-     "k": "negociacion",
-     "q": "¿Qué forma socialmente aceptable toma la presencia de los padres que sostienen económicamente la carrera?",
-     "o": [
-      "*Negociación",
-      "Mandato histórico",
-      "Homología",
-      "Indeterminación"
-     ],
-     "x": "La negociación (Lasch)."
-    },
-    {
-     "id": "fa-q14",
-     "ty": "pregunta",
-     "c": "c-reproduccion",
-     "p": 13,
-     "k": "economia_posibilidades",
-     "q": "¿Qué muestra el caso de Melina, que resuelve la elección sin conflicto aparente?",
-     "o": [
-      "*Economía de posibilidades",
-      "Opciones vocacionales virtuales",
-      "Una carrera por otra",
-      "Culpa de la vocación"
-     ],
-     "x": "Una «economía de posibilidades»."
-    },
-    {
      "id": "fa-q15",
      "ty": "pregunta",
      "c": "c-bourdieu",
      "p": 13,
-     "k": "c-bourdieu",
      "q": "¿De quién es la idea de vocación como «un largo ajuste entre posiciones y disposiciones»? Buscala en el mapa.",
      "o": [
       "*Vocación según Bourdieu",
@@ -607,26 +485,10 @@ CURSO.addZona({
      "x": "Homología."
     },
     {
-     "id": "fa-q18",
-     "ty": "pregunta",
-     "c": "c-genero",
-     "p": 13,
-     "k": "culpa_vocacion",
-     "q": "¿Qué viven más las mujeres, junto con la compulsión a cumplir (Ortega)?",
-     "o": [
-      "*Culpa de la vocación",
-      "Furor sanandi",
-      "Tiempo congelado",
-      "Economía de posibilidades"
-     ],
-     "x": "La «culpa de la vocación»."
-    },
-    {
      "id": "fa-q19",
      "ty": "pregunta",
      "c": "c-genero",
      "p": 13,
-     "k": "c-genero",
      "q": "¿Bajo qué concepto del mapa entra la frase «quizás cumplir sea el mandato»?",
      "o": [
       "*Mandato y género",
@@ -641,7 +503,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-encubierto",
      "p": 13,
-     "k": "c-encubierto",
      "q": "¿Cómo se llama el mandato que la negociación oculta, bajo el argumento de «garantizar el futuro de los hijos»?",
      "o": [
       "*Mandato encubierto",
@@ -650,51 +511,6 @@ CURSO.addZona({
       "Situación paradojal"
      ],
      "x": "Mandato encubierto."
-    },
-    {
-     "id": "fa-q21",
-     "ty": "pregunta",
-     "c": "c-encubierto",
-     "p": 14,
-     "k": "estrategias_reproduccion",
-     "q": "¿Cómo llama Bourdieu a lo que hacen las familias, sobre todo en lo educativo, para preservar sus capitales?",
-     "o": [
-      "*Estrategias de reproducción",
-      "Estrategias de ligadura",
-      "Transferencias relacionales",
-      "Cortes simbólicos"
-     ],
-     "x": "Estrategias de reproducción."
-    },
-    {
-     "id": "fa-q22",
-     "ty": "pregunta",
-     "c": "c-encubierto",
-     "p": 14,
-     "k": "padres_divididos",
-     "q": "Los padres no son ni posibilidad plena ni límite absoluto. ¿Cómo los llama Mercado?",
-     "o": [
-      "*Padres divididos",
-      "Padres debilitados",
-      "Agentes de intermediación",
-      "Sujeto de la reproducción"
-     ],
-     "x": "Están «divididos»."
-    },
-    {
-     "id": "fa-q23",
-     "ty": "pregunta",
-     "c": "c-encubierto",
-     "p": 14,
-     "k": "indeterminacion",
-     "q": "¿Qué rasgo de la elección de los jóvenes, según Mercado, favorece el control de los padres?",
-     "o": [
-      "*Indeterminación",
-      "Diferenciación",
-      "Homología",
-      "Negociación"
-     ],
-     "x": "El amplio margen de indeterminación con que eligen."
     },
     {
      "id": "fa-o1",
@@ -921,10 +737,6 @@ CURSO.addZona({
        "Negociación"
       ]
      ],
-     "k": [
-      "paradoja",
-      "contradiccion"
-     ],
      "x": "Convertir la paradoja en contradicción."
     },
     {
@@ -950,11 +762,6 @@ CURSO.addZona({
        "Opciones vocacionales virtuales",
        "Economía de posibilidades"
       ]
-     ],
-     "k": [
-      "economia_posibilidades",
-      "opciones_virtuales",
-      "carrera_por_otra"
      ],
      "x": "Economía de posibilidades, opciones vocacionales virtuales y una carrera por otra."
     },
@@ -1128,6 +935,291 @@ CURSO.addZona({
       "y viven más la «culpa de la vocación»."
      ],
      "x": "«Quizás cumplir sea el mandato»."
+    },
+    {
+     "id": "u2-familia-n1",
+     "ty": "pregunta",
+     "c": "c-sistemico",
+     "p": 12,
+     "k": "c-sistemico",
+     "q": "La familia es un sistema abierto, con historia y código propios: las conductas de sus miembros se determinan mutuamente y la organización se sostiene en reglas de relación y sistemas de creencias con anclaje histórico. ¿De qué concepto se trata?",
+     "o": [
+      "*Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico",
+      "Transferencias relacionales"
+     ],
+     "x": "Enfoque sistémico: La familia es un sistema abierto, con historia y código propios: las conductas de sus miembros se determinan mutuamente y la organización se sostiene en reglas de relación y sistemas de creencias con anclaje histórico."
+    },
+    {
+     "id": "u2-familia-n2",
+     "ty": "pregunta",
+     "c": "c-sistemico",
+     "p": 12,
+     "k": "c-sistemico",
+     "q": "Ejemplo: La secuencia «enferma» es parte de una cadena de conductas interrelacionadas. ¿Qué concepto lo explica?",
+     "o": [
+      "*Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico",
+      "Transferencias relacionales"
+     ],
+     "x": "Enfoque sistémico: La familia es un sistema abierto, con historia y código propios: las conductas de sus miembros se determinan mutuamente y la organización se sostiene en reglas de relación y sistemas de creencias con anclaje histórico."
+    },
+    {
+     "id": "u2-familia-n3",
+     "ty": "pregunta",
+     "c": "c-paradojal",
+     "p": 12,
+     "k": "c-paradojal",
+     "q": "Cuando entra o sale un miembro, la familia debe renegociar sus reglas sin perder las que hacen a su identidad. Si no puede, queda en una …: necesita cambiar y, a la vez, mantener su organización. El síntoma de un miembro lo denuncia. ¿De qué concepto se trata?",
+     "o": [
+      "*Situación paradojal",
+      "Enfoque sistémico",
+      "Mandato histórico",
+      "Transferencias relacionales"
+     ],
+     "x": "Situación paradojal: Cuando entra o sale un miembro, la familia debe renegociar sus reglas sin perder las que hacen a su identidad. Si no puede, queda en una situación paradojal: necesita cambiar y, a la vez, mantener su organización. El síntoma de un miembro lo denuncia."
+    },
+    {
+     "id": "u2-familia-n4",
+     "ty": "pregunta",
+     "c": "c-paradojal",
+     "p": 12,
+     "k": "c-paradojal",
+     "q": "Ejemplo: El hijo que fue mediador del conflicto de sus padres y, al crecer, no puede salir al mundo sin que todos vivan la amenaza de una catástrofe. ¿Qué concepto lo explica?",
+     "o": [
+      "*Situación paradojal",
+      "Enfoque sistémico",
+      "Mandato histórico",
+      "Transferencias relacionales"
+     ],
+     "x": "Situación paradojal: Cuando entra o sale un miembro, la familia debe renegociar sus reglas sin perder las que hacen a su identidad. Si no puede, queda en una situación paradojal: necesita cambiar y, a la vez, mantener su organización. El síntoma de un miembro lo denuncia."
+    },
+    {
+     "id": "u2-familia-n5",
+     "ty": "pregunta",
+     "c": "c-mandato",
+     "p": 12,
+     "k": "c-mandato",
+     "q": "«Un imperativo que no puede ser desobedecido», que se piensa en al menos tres generaciones. En las familias rígidas, desobedecer es quedar excluido: «el enfermo, el loco, el incompetente». ¿De qué concepto se trata?",
+     "o": [
+      "*Mandato histórico",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Transferencias relacionales"
+     ],
+     "x": "Mandato histórico: «Un imperativo que no puede ser desobedecido», que se piensa en al menos tres generaciones. En las familias rígidas, desobedecer es quedar excluido: «el enfermo, el loco, el incompetente»."
+    },
+    {
+     "id": "u2-familia-n6",
+     "ty": "pregunta",
+     "c": "c-mandato",
+     "p": 12,
+     "k": "c-mandato",
+     "q": "Ejemplo: Javier (18 años): sus dos abuelos fundaron «imperios» en rubros distintos y cada rama espera que ocupe su lugar. No puede elegir uno sin traicionar al otro. ¿Qué concepto lo explica?",
+     "o": [
+      "*Mandato histórico",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Transferencias relacionales"
+     ],
+     "x": "Mandato histórico: «Un imperativo que no puede ser desobedecido», que se piensa en al menos tres generaciones. En las familias rígidas, desobedecer es quedar excluido: «el enfermo, el loco, el incompetente»."
+    },
+    {
+     "id": "u2-familia-n7",
+     "ty": "pregunta",
+     "c": "c-transferencias",
+     "p": 12,
+     "k": "c-transferencias",
+     "q": "Con Loketek: los modelos … de la familia de origen que cada miembro trae y que reaparecen. Son necesarias porque dan identidad, pero algunas toman fuerza de mandato. ¿De qué concepto se trata?",
+     "o": [
+      "*Transferencias relacionales",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico"
+     ],
+     "x": "Transferencias relacionales: Con Loketek: los modelos relacionales de la familia de origen que cada miembro trae y que reaparecen. Son necesarias porque dan identidad, pero algunas toman fuerza de mandato."
+    },
+    {
+     "id": "u2-familia-n8",
+     "ty": "pregunta",
+     "c": "c-transferencias",
+     "p": 12,
+     "k": "c-transferencias",
+     "q": "Ejemplo: Pablo (15 años): hace las cosas «por su cuenta», como su padre, y le da a la madre ocasión de sacrificarse, como las mujeres de su familia. ¿Qué concepto lo explica?",
+     "o": [
+      "*Transferencias relacionales",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico"
+     ],
+     "x": "Transferencias relacionales: Con Loketek: los modelos relacionales de la familia de origen que cada miembro trae y que reaparecen. Son necesarias porque dan identidad, pero algunas toman fuerza de mandato."
+    },
+    {
+     "id": "u2-familia-n9",
+     "ty": "pregunta",
+     "c": "c-contradiccion",
+     "p": 13,
+     "k": "c-contradiccion",
+     "q": "La tarea terapéutica: convertir la … en …, poniendo la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir. ¿De qué concepto se trata?",
+     "o": [
+      "*Paradoja en contradicción",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico"
+     ],
+     "x": "Paradoja en contradicción: La tarea terapéutica: convertir la paradoja en contradicción, poniendo la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir."
+    },
+    {
+     "id": "u2-familia-n10",
+     "ty": "pregunta",
+     "c": "c-contradiccion",
+     "p": 13,
+     "k": "c-contradiccion",
+     "q": "Ejemplo: Los padres también están atrapados: siguen siendo hijos obedientes de su propio mandato. ¿Qué concepto lo explica?",
+     "o": [
+      "*Paradoja en contradicción",
+      "Enfoque sistémico",
+      "Situación paradojal",
+      "Mandato histórico"
+     ],
+     "x": "Paradoja en contradicción: La tarea terapéutica: convertir la paradoja en contradicción, poniendo la orden histórica y la actual al mismo nivel, de modo explícito, para que la familia pueda elegir."
+    },
+    {
+     "id": "u2-familia-n11",
+     "ty": "pregunta",
+     "c": "c-reproduccion",
+     "p": 13,
+     "k": "c-reproduccion",
+     "q": "La tesis de Mercado: para muchas familias la universidad es una vía de … y cultural. Con Bourdieu, la familia acumula y transmite capitales entre generaciones y es el «sujeto» de las estrategias de …. ¿De qué concepto se trata?",
+     "o": [
+      "*Reproducción social",
+      "Vocación según Bourdieu",
+      "Homología",
+      "Mandato y género"
+     ],
+     "x": "Reproducción social: La tesis de Mercado: para muchas familias la universidad es una vía de reproducción social y cultural. Con Bourdieu, la familia acumula y transmite capitales entre generaciones y es el «sujeto» de las estrategias de reproducción."
+    },
+    {
+     "id": "u2-familia-n12",
+     "ty": "pregunta",
+     "c": "c-reproduccion",
+     "p": 13,
+     "k": "c-reproduccion",
+     "q": "Ejemplo: Melina: familia con una mueblería, «cada uno tiene su lugar ahí, en el negocio». Una «economía de posibilidades» que resuelve la elección sin conflicto aparente. ¿Qué concepto lo explica?",
+     "o": [
+      "*Reproducción social",
+      "Vocación según Bourdieu",
+      "Homología",
+      "Mandato y género"
+     ],
+     "x": "Reproducción social: La tesis de Mercado: para muchas familias la universidad es una vía de reproducción social y cultural. Con Bourdieu, la familia acumula y transmite capitales entre generaciones y es el «sujeto» de las estrategias de reproducción."
+    },
+    {
+     "id": "u2-familia-n13",
+     "ty": "pregunta",
+     "c": "c-bourdieu",
+     "p": 13,
+     "k": "c-bourdieu",
+     "q": "Un largo ajuste entre posiciones y disposiciones por el que cada campo se asegura agentes con el habitus necesario. ¿De qué concepto se trata?",
+     "o": [
+      "*Vocación según Bourdieu",
+      "Reproducción social",
+      "Homología",
+      "Mandato y género"
+     ],
+     "x": "Vocación según Bourdieu: Un largo ajuste entre posiciones y disposiciones por el que cada campo se asegura agentes con el habitus necesario."
+    },
+    {
+     "id": "u2-familia-n14",
+     "ty": "pregunta",
+     "c": "c-bourdieu",
+     "p": 13,
+     "k": "c-bourdieu",
+     "q": "Ejemplo: «Uno se hace a eso por lo que es hecho, elige eso por lo que es elegido». ¿Qué concepto lo explica?",
+     "o": [
+      "*Vocación según Bourdieu",
+      "Reproducción social",
+      "Homología",
+      "Mandato y género"
+     ],
+     "x": "Vocación según Bourdieu: Un largo ajuste entre posiciones y disposiciones por el que cada campo se asegura agentes con el habitus necesario."
+    },
+    {
+     "id": "u2-familia-n15",
+     "ty": "pregunta",
+     "c": "c-homologia",
+     "p": 13,
+     "k": "c-homologia",
+     "q": "La coincidencia entre la carrera de los hijos y la posición de los padres. La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad. ¿De qué concepto se trata?",
+     "o": [
+      "*Homología",
+      "Reproducción social",
+      "Vocación según Bourdieu",
+      "Mandato y género"
+     ],
+     "x": "Homología: La coincidencia entre la carrera de los hijos y la posición de los padres. La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad."
+    },
+    {
+     "id": "u2-familia-n16",
+     "ty": "pregunta",
+     "c": "c-homologia",
+     "p": 13,
+     "k": "c-homologia",
+     "q": "Ejemplo: Laura y Paula tienen padres médicos y madres en ramas afines, y las dos terminan en Medicina. ¿Qué concepto lo explica?",
+     "o": [
+      "*Homología",
+      "Reproducción social",
+      "Vocación según Bourdieu",
+      "Mandato y género"
+     ],
+     "x": "Homología: La coincidencia entre la carrera de los hijos y la posición de los padres. La Medicina es un campo de prestigio y poder, y la familia invierte para garantizar su continuidad."
+    },
+    {
+     "id": "u2-familia-n17",
+     "ty": "pregunta",
+     "c": "c-genero",
+     "p": 13,
+     "k": "c-genero",
+     "q": "Las mujeres son más receptivas al … y viven más la «culpa de la vocación» y la compulsión a cumplir (Ortega): «quizás cumplir sea el … ». La presencia de los padres es más fuerte con las hijas. ¿De qué concepto se trata?",
+     "o": [
+      "*Mandato y género",
+      "Reproducción social",
+      "Vocación según Bourdieu",
+      "Homología"
+     ],
+     "x": "Mandato y género: Las mujeres son más receptivas al mandato y viven más la «culpa de la vocación» y la compulsión a cumplir (Ortega): «quizás cumplir sea el mandato». La presencia de los padres es más fuerte con las hijas."
+    },
+    {
+     "id": "u2-familia-n18",
+     "ty": "pregunta",
+     "c": "c-genero",
+     "p": 13,
+     "k": "c-genero",
+     "q": "Ejemplo: Laura y Paula son hijas mayores con hermanos menores. ¿Qué concepto lo explica?",
+     "o": [
+      "*Mandato y género",
+      "Reproducción social",
+      "Vocación según Bourdieu",
+      "Homología"
+     ],
+     "x": "Mandato y género: Las mujeres son más receptivas al mandato y viven más la «culpa de la vocación» y la compulsión a cumplir (Ortega): «quizás cumplir sea el mandato». La presencia de los padres es más fuerte con las hijas."
+    },
+    {
+     "id": "u2-familia-n19",
+     "ty": "pregunta",
+     "c": "c-encubierto",
+     "p": 13,
+     "k": "c-encubierto",
+     "q": "La negociación oculta el verdadero interés de los padres, una inversión para preservar capitales, bajo el argumento de «garantizar el futuro de los hijos». El control es mayor cuanto más …. ¿De qué concepto se trata?",
+     "o": [
+      "*Mandato encubierto",
+      "Reproducción social",
+      "Vocación según Bourdieu",
+      "Homología"
+     ],
+     "x": "Mandato encubierto: La negociación oculta el verdadero interés de los padres, una inversión para preservar capitales, bajo el argumento de «garantizar el futuro de los hijos». El control es mayor cuanto más encubierto."
     }
    ]
   },
@@ -1467,26 +1559,10 @@ CURSO.addZona({
      "x": "El tiempo del deseo."
     },
     {
-     "id": "ti-q2",
-     "ty": "pregunta",
-     "c": "c-tdeseo",
-     "p": 14,
-     "k": "retroactivo",
-     "q": "¿Qué le pasa al pasado en el tiempo del deseo?",
-     "o": [
-      "*Resignificación retroactiva",
-      "Tabla rasa",
-      "Deliberación razonada",
-      "Salida exogámica"
-     ],
-     "x": "Se resignifica retroactivamente."
-    },
-    {
      "id": "ti-q3",
      "ty": "pregunta",
      "c": "c-ptemporal",
      "p": 14,
-     "k": "c-ptemporal",
      "q": "¿Cómo llama Ferrari a que la madurez para decidir bien se obtenga después de haber decidido?",
      "o": [
       "*Paradoja temporal",
@@ -1495,21 +1571,6 @@ CURSO.addZona({
       "Decisión prematura"
      ],
      "x": "Paradoja temporal."
-    },
-    {
-     "id": "ti-q4",
-     "ty": "pregunta",
-     "c": "c-ptemporal",
-     "p": 14,
-     "k": "exogamica",
-     "q": "¿Qué salida llega siempre anticipada respecto de los propios recursos?",
-     "o": [
-      "*Salida exogámica",
-      "Toma de decisión",
-      "Moratoria social",
-      "Tabla rasa"
-     ],
-     "x": "La salida exogámica."
     },
     {
      "id": "ti-q5",
@@ -1531,7 +1592,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-prematura",
      "p": 14,
-     "k": "c-prematura",
      "q": "Como el momento ideal «se correría ad infinitum», ¿cómo es toda decisión?",
      "o": [
       "*Decisión prematura",
@@ -1540,21 +1600,6 @@ CURSO.addZona({
       "Pedido de garantías"
      ],
      "x": "Toda decisión es prematura."
-    },
-    {
-     "id": "ti-q7",
-     "ty": "pregunta",
-     "c": "c-prematura",
-     "p": 14,
-     "k": "deliberacion",
-     "q": "¿Qué idea aristotélica critica Ferrari?",
-     "o": [
-      "*Deliberación razonada",
-      "Hipótesis proyectiva",
-      "Tiempos lógicos",
-      "Principio de placer"
-     ],
-     "x": "La deliberación razonada."
     },
     {
      "id": "ti-q8",
@@ -1572,51 +1617,6 @@ CURSO.addZona({
      "x": "A un punto de indecibilidad."
     },
     {
-     "id": "ti-q9",
-     "ty": "pregunta",
-     "c": "c-indecibilidad",
-     "p": 14,
-     "k": "acto_irrumpe",
-     "q": "La decisión no es una conclusión lógica. ¿Qué es?",
-     "o": [
-      "*Acto que irrumpe y sorprende",
-      "Deliberación razonada",
-      "Tiempo necesario para estar perdido",
-      "Resignificación retroactiva"
-     ],
-     "x": "«Un acto que irrumpe y sorprende»."
-    },
-    {
-     "id": "ti-q10",
-     "ty": "pregunta",
-     "c": "c-indecibilidad",
-     "p": 15,
-     "k": "garante",
-     "q": "Si el orientador se abstiene de dar la palabra que el joven espera, ¿como qué cae?",
-     "o": [
-      "*Garante",
-      "Escucha activa",
-      "Especialista en el vínculo",
-      "Tabla rasa"
-     ],
-     "x": "Cae como garante, y el joven queda frente a su acto."
-    },
-    {
-     "id": "ti-q11",
-     "ty": "pregunta",
-     "c": "c-indecibilidad",
-     "p": 15,
-     "k": "tiempos_logicos",
-     "q": "¿Con qué noción de Lacan piensa Ferrari el momento en que el orientador se abstiene?",
-     "o": [
-      "*Tiempos lógicos",
-      "Tiempo del deseo",
-      "Deliberación razonada",
-      "Ideal del Yo"
-     ],
-     "x": "Con los tiempos lógicos."
-    },
-    {
      "id": "ti-q12",
      "ty": "pregunta",
      "c": "c-dislocacion",
@@ -1632,41 +1632,10 @@ CURSO.addZona({
      "x": "Dislocación del tiempo."
     },
     {
-     "id": "ti-q13",
-     "ty": "pregunta",
-     "c": "c-dislocacion",
-     "p": 14,
-     "k": "tiempo_otro",
-     "q": "¿Con qué tiempo (social, tecnológico, político) nunca coincide el tiempo subjetivo?",
-     "o": [
-      "*Tiempo del Otro",
-      "Tiempo del deseo",
-      "Tiempos lógicos",
-      "Tiempo congelado"
-     ],
-     "x": "Con el tiempo del Otro."
-    },
-    {
-     "id": "ti-q14",
-     "ty": "pregunta",
-     "c": "c-dislocacion",
-     "p": 14,
-     "k": "tabla_rasa",
-     "q": "El consultante llega con un momento vital y experiencias previas. ¿Qué no hay, entonces?",
-     "o": [
-      "*Tabla rasa",
-      "Garante",
-      "Moratoria",
-      "Salida exogámica"
-     ],
-     "x": "No hay «tabla rasa»."
-    },
-    {
      "id": "ti-q15",
      "ty": "pregunta",
      "c": "c-todavia",
      "p": 15,
-     "k": "c-todavia",
      "q": "¿Cómo se llama la excusa de Federico, que espera encontrar «lo que le gusta» para empezar a vivir?",
      "o": [
       "*Coartada del «todavía»",
@@ -1675,21 +1644,6 @@ CURSO.addZona({
       "Decisión prematura"
      ],
      "x": "La coartada del «todavía»."
-    },
-    {
-     "id": "ti-q16",
-     "ty": "pregunta",
-     "c": "c-todavia",
-     "p": 15,
-     "k": "hallazgo",
-     "q": "¿Qué ilusión sostiene el «todavía»?",
-     "o": [
-      "*Ilusión del hallazgo del objeto",
-      "Imperativo de tener la certeza",
-      "Tiempo congelado",
-      "Ideales de independencia"
-     ],
-     "x": "La ilusión del hallazgo del objeto: evita confrontarse con la falta."
     },
     {
      "id": "ti-q17",
@@ -1705,51 +1659,6 @@ CURSO.addZona({
       "Dislocación del tiempo"
      ],
      "x": "Urgencia de la demanda."
-    },
-    {
-     "id": "ti-q18",
-     "ty": "pregunta",
-     "c": "c-urgencia",
-     "p": 15,
-     "k": "certeza",
-     "q": "¿Con qué imperativo llegan muchos a la OV?",
-     "o": [
-      "*Imperativo de tener la certeza",
-      "Ilusión del hallazgo del objeto",
-      "Furor sanandi",
-      "Culpa de la vocación"
-     ],
-     "x": "«El imperativo de tener la certeza»."
-    },
-    {
-     "id": "ti-q19",
-     "ty": "pregunta",
-     "c": "c-urgencia",
-     "p": 15,
-     "k": "perdido",
-     "q": "¿Qué tiempo, que la urgencia intenta evitar, es necesario entre que los padres dejan de ser guía y uno encuentra su rumbo?",
-     "o": [
-      "*Tiempo necesario para estar perdido",
-      "Tiempo del Otro",
-      "Tiempo congelado",
-      "Tiempos lógicos"
-     ],
-     "x": "«Hay un tiempo necesario para estar perdido»."
-    },
-    {
-     "id": "ti-q20",
-     "ty": "pregunta",
-     "c": "c-urgencia",
-     "p": 15,
-     "k": "desorientacion",
-     "q": "¿Qué pregunta, distinta de la urgente, abre a explorar gustos e información?",
-     "o": [
-      "*Pregunta de la desorientación",
-      "Pedido de garantías",
-      "La pregunta de la familia",
-      "Imperativo de tener la certeza"
-     ],
-     "x": "La pregunta de la desorientación."
     },
     {
      "id": "ti-q21",
@@ -1780,36 +1689,6 @@ CURSO.addZona({
       "Decisiones iniciáticas"
      ],
      "x": "El pedido de ayuda."
-    },
-    {
-     "id": "ti-q23",
-     "ty": "pregunta",
-     "c": "c-ayuda",
-     "p": 15,
-     "k": "escucha_activa",
-     "q": "Para Ferrari, el orientador no es alguien que solo pregunta. ¿Qué es?",
-     "o": [
-      "*Escucha activa",
-      "Garante",
-      "Tabla rasa",
-      "Agente de intermediación simbólica"
-     ],
-     "x": "Una escucha activa, curiosa e informada sobre el mundo de las ocupaciones."
-    },
-    {
-     "id": "ti-q24",
-     "ty": "pregunta",
-     "c": "c-ayuda",
-     "p": 15,
-     "k": "ideales_independencia",
-     "q": "¿Qué ideales, en su faz superyoica, inmovilizan y generan sentimiento de fracaso?",
-     "o": [
-      "*Ideales de independencia",
-      "Imperativo de tener la certeza",
-      "Tiempos lógicos",
-      "Estrategias de reproducción"
-     ],
-     "x": "Los ideales de independencia."
     },
     {
      "id": "ti-o1",
@@ -2061,7 +1940,7 @@ CURSO.addZona({
      ],
      "k": [
       "c-indecibilidad",
-      "acto_irrumpe"
+      null
      ],
      "x": "Punto de indecibilidad; un acto que irrumpe y sorprende."
     },
@@ -2083,10 +1962,6 @@ CURSO.addZona({
        "Garante",
        "Moratoria"
       ]
-     ],
-     "k": [
-      "tiempo_otro",
-      "tabla_rasa"
      ],
      "x": "Tiempo del Otro; no hay tabla rasa."
     },
@@ -2233,6 +2108,276 @@ CURSO.addZona({
      ],
      "fix": "Es la paradoja temporal de Ferrari; la situación paradojal es la de la familia que necesita cambiar y, a la vez, mantenerse.",
      "x": "Paradoja temporal."
+    },
+    {
+     "id": "u2-tiempo-n1",
+     "ty": "pregunta",
+     "c": "c-tdeseo",
+     "p": 14,
+     "k": "c-tdeseo",
+     "q": "En psicoanálisis el … es el … del …: el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente. La OV no puede ignorarlo, pero tampoco aplicarlo sin más. ¿De qué concepto se trata?",
+     "o": [
+      "*Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisiones iniciáticas",
+      "Decisión prematura"
+     ],
+     "x": "Tiempo del deseo: En psicoanálisis el tiempo es el tiempo del deseo: el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente. La OV no puede ignorarlo, pero tampoco aplicarlo sin más."
+    },
+    {
+     "id": "u2-tiempo-n2",
+     "ty": "pregunta",
+     "c": "c-tdeseo",
+     "p": 14,
+     "k": "c-tdeseo",
+     "q": "Ejemplo: Freud pedía no tomar decisiones importantes durante el análisis; la OV, en cambio, trabaja para producir una decisión, y justo en la adolescencia. ¿Qué concepto lo explica?",
+     "o": [
+      "*Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisiones iniciáticas",
+      "Decisión prematura"
+     ],
+     "x": "Tiempo del deseo: En psicoanálisis el tiempo es el tiempo del deseo: el inconsciente ignora las coordenadas de la conciencia y el pasado se resignifica retroactivamente. La OV no puede ignorarlo, pero tampoco aplicarlo sin más."
+    },
+    {
+     "id": "u2-tiempo-n3",
+     "ty": "pregunta",
+     "c": "c-ptemporal",
+     "p": 14,
+     "k": "c-ptemporal",
+     "q": "La madurez y la experiencia para decidir bien se obtienen después de haber decidido. Esperar a «estar en condiciones» es una …, como un viaje en el tiempo. ¿De qué concepto se trata?",
+     "o": [
+      "*Paradoja temporal",
+      "Tiempo del deseo",
+      "Decisiones iniciáticas",
+      "Decisión prematura"
+     ],
+     "x": "Paradoja temporal: La madurez y la experiencia para decidir bien se obtienen después de haber decidido. Esperar a «estar en condiciones» es una paradoja, como un viaje en el tiempo."
+    },
+    {
+     "id": "u2-tiempo-n4",
+     "ty": "pregunta",
+     "c": "c-ptemporal",
+     "p": 14,
+     "k": "c-ptemporal",
+     "q": "Ejemplo: La salida exogámica siempre llega anticipada respecto de los propios recursos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Paradoja temporal",
+      "Tiempo del deseo",
+      "Decisiones iniciáticas",
+      "Decisión prematura"
+     ],
+     "x": "Paradoja temporal: La madurez y la experiencia para decidir bien se obtienen después de haber decidido. Esperar a «estar en condiciones» es una paradoja, como un viaje en el tiempo."
+    },
+    {
+     "id": "u2-tiempo-n5",
+     "ty": "pregunta",
+     "c": "c-iniciaticas",
+     "p": 14,
+     "k": "c-iniciaticas",
+     "q": "Las … de los jóvenes son …: cada experiencia construye herramientas nuevas. ¿De qué concepto se trata?",
+     "o": [
+      "*Decisiones iniciáticas",
+      "Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisión prematura"
+     ],
+     "x": "Decisiones iniciáticas: Las decisiones de los jóvenes son iniciáticas: cada experiencia construye herramientas nuevas."
+    },
+    {
+     "id": "u2-tiempo-n6",
+     "ty": "pregunta",
+     "c": "c-iniciaticas",
+     "p": 14,
+     "k": "c-iniciaticas",
+     "q": "Ejemplo: «Sólo la propia y personal experiencia hace al hombre sabio» (Freud). ¿Qué concepto lo explica?",
+     "o": [
+      "*Decisiones iniciáticas",
+      "Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisión prematura"
+     ],
+     "x": "Decisiones iniciáticas: Las decisiones de los jóvenes son iniciáticas: cada experiencia construye herramientas nuevas."
+    },
+    {
+     "id": "u2-tiempo-n7",
+     "ty": "pregunta",
+     "c": "c-prematura",
+     "p": 14,
+     "k": "c-prematura",
+     "q": "Toda … es …: si hubiera que esperar las condiciones ideales, el momento «se correría ad infinitum». Ferrari critica la idea aristotélica de la deliberación razonada. ¿De qué concepto se trata?",
+     "o": [
+      "*Decisión prematura",
+      "Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisiones iniciáticas"
+     ],
+     "x": "Decisión prematura: Toda decisión es prematura: si hubiera que esperar las condiciones ideales, el momento «se correría ad infinitum». Ferrari critica la idea aristotélica de la deliberación razonada."
+    },
+    {
+     "id": "u2-tiempo-n8",
+     "ty": "pregunta",
+     "c": "c-prematura",
+     "p": 14,
+     "k": "c-prematura",
+     "q": "Ejemplo: Florencia: «tendría que hacer todas las carreras para poder decidirme». ¿Qué concepto lo explica?",
+     "o": [
+      "*Decisión prematura",
+      "Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisiones iniciáticas"
+     ],
+     "x": "Decisión prematura: Toda decisión es prematura: si hubiera que esperar las condiciones ideales, el momento «se correría ad infinitum». Ferrari critica la idea aristotélica de la deliberación razonada."
+    },
+    {
+     "id": "u2-tiempo-n9",
+     "ty": "pregunta",
+     "c": "c-indecibilidad",
+     "p": 14,
+     "k": "c-indecibilidad",
+     "q": "«La decisión es el … que adviene después de que se ha accedido a un … de … »: no es una conclusión lógica, sino «un acto que irrumpe y sorprende». ¿De qué concepto se trata?",
+     "o": [
+      "*Punto de indecibilidad",
+      "Tiempo del deseo",
+      "Paradoja temporal",
+      "Decisiones iniciáticas"
+     ],
+     "x": "Punto de indecibilidad: «La decisión es el punto que adviene después de que se ha accedido a un punto de indecibilidad»: no es una conclusión lógica, sino «un acto que irrumpe y sorprende»."
+    },
+    {
+     "id": "u2-tiempo-n10",
+     "ty": "pregunta",
+     "c": "c-dislocacion",
+     "p": 14,
+     "k": "c-dislocacion",
+     "q": "Siempre hay una inadecuación entre el … subjetivo y el … del Otro (social, tecnológico, político). Tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla. ¿De qué concepto se trata?",
+     "o": [
+      "*Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Urgencia de la demanda",
+      "Pedido de garantías"
+     ],
+     "x": "Dislocación del tiempo: Siempre hay una inadecuación entre el tiempo subjetivo y el tiempo del Otro (social, tecnológico, político). Tiene más recursos quien soporta esa inadecuación que quien intenta eliminarla."
+    },
+    {
+     "id": "u2-tiempo-n11",
+     "ty": "pregunta",
+     "c": "c-todavia",
+     "p": 15,
+     "k": "c-todavia",
+     "q": "El «… » sostiene la ilusión del hallazgo del objeto y evita confrontarse con la falta. ¿De qué concepto se trata?",
+     "o": [
+      "*Coartada del «todavía»",
+      "Dislocación del tiempo",
+      "Urgencia de la demanda",
+      "Pedido de garantías"
+     ],
+     "x": "Coartada del «todavía»: El «todavía» sostiene la ilusión del hallazgo del objeto y evita confrontarse con la falta."
+    },
+    {
+     "id": "u2-tiempo-n12",
+     "ty": "pregunta",
+     "c": "c-todavia",
+     "p": 15,
+     "k": "c-todavia",
+     "q": "Ejemplo: Federico espera encontrar «lo que le gusta» para empezar a vivir. ¿Qué concepto lo explica?",
+     "o": [
+      "*Coartada del «todavía»",
+      "Dislocación del tiempo",
+      "Urgencia de la demanda",
+      "Pedido de garantías"
+     ],
+     "x": "Coartada del «todavía»: El «todavía» sostiene la ilusión del hallazgo del objeto y evita confrontarse con la falta."
+    },
+    {
+     "id": "u2-tiempo-n13",
+     "ty": "pregunta",
+     "c": "c-urgencia",
+     "p": 15,
+     "k": "c-urgencia",
+     "q": "Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer: «el imperativo de tener la certeza». Es una pregunta imperiosa, que busca respuestas inmediatas, y evita el tiempo de zozobra. ¿De qué concepto se trata?",
+     "o": [
+      "*Urgencia de la demanda",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Pedido de garantías"
+     ],
+     "x": "Urgencia de la demanda: Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer: «el imperativo de tener la certeza». Es una pregunta imperiosa, que busca respuestas inmediatas, y evita el tiempo de zozobra."
+    },
+    {
+     "id": "u2-tiempo-n14",
+     "ty": "pregunta",
+     "c": "c-urgencia",
+     "p": 15,
+     "k": "c-urgencia",
+     "q": "Ejemplo: «Hay un tiempo necesario para estar perdido», entre que los padres dejan de ser guía y uno encuentra su rumbo. ¿Qué concepto lo explica?",
+     "o": [
+      "*Urgencia de la demanda",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Pedido de garantías"
+     ],
+     "x": "Urgencia de la demanda: Muchos llegan a la OV como al lugar donde alguien les va a decir qué hacer: «el imperativo de tener la certeza». Es una pregunta imperiosa, que busca respuestas inmediatas, y evita el tiempo de zozobra."
+    },
+    {
+     "id": "u2-tiempo-n15",
+     "ty": "pregunta",
+     "c": "c-garantias",
+     "p": 15,
+     "k": "c-garantias",
+     "q": "Urgente e imperativo; no tolera la vacilación ni el no saber. El orientador no puede … la mejor carrera ni el mejor destino, y eso hace evidente lo absurdo del …. ¿De qué concepto se trata?",
+     "o": [
+      "*Pedido de garantías",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Urgencia de la demanda"
+     ],
+     "x": "Pedido de garantías: Urgente e imperativo; no tolera la vacilación ni el no saber. El orientador no puede garantizar la mejor carrera ni el mejor destino, y eso hace evidente lo absurdo del pedido."
+    },
+    {
+     "id": "u2-tiempo-n16",
+     "ty": "pregunta",
+     "c": "c-garantias",
+     "p": 15,
+     "k": "c-garantias",
+     "q": "Ejemplo: Matías necesita saber cuál es «la mejor universidad»; al recorrer los límites de su pregunta, descubre que ya eligió desde sus exigencias y prejuicios. ¿Qué concepto lo explica?",
+     "o": [
+      "*Pedido de garantías",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Urgencia de la demanda"
+     ],
+     "x": "Pedido de garantías: Urgente e imperativo; no tolera la vacilación ni el no saber. El orientador no puede garantizar la mejor carrera ni el mejor destino, y eso hace evidente lo absurdo del pedido."
+    },
+    {
+     "id": "u2-tiempo-n17",
+     "ty": "pregunta",
+     "c": "c-ayuda",
+     "p": 15,
+     "k": "c-ayuda",
+     "q": "Busca construir con otros un destino y conocer más el camino. ¿De qué concepto se trata?",
+     "o": [
+      "*Pedido de ayuda",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Urgencia de la demanda"
+     ],
+     "x": "Pedido de ayuda: Busca construir con otros un destino y conocer más el camino."
+    },
+    {
+     "id": "u2-tiempo-n18",
+     "ty": "pregunta",
+     "c": "c-ayuda",
+     "p": 15,
+     "k": "c-ayuda",
+     "q": "Ejemplo: Que hoy más padres acompañen a sus hijos no es pedir garantías: responde a un mundo con más certezas de pesar. ¿Qué concepto lo explica?",
+     "o": [
+      "*Pedido de ayuda",
+      "Dislocación del tiempo",
+      "Coartada del «todavía»",
+      "Urgencia de la demanda"
+     ],
+     "x": "Pedido de ayuda: Busca construir con otros un destino y conocer más el camino."
     }
    ]
   },
@@ -2667,7 +2812,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-vejezsocial",
      "p": 15,
-     "k": "c-vejezsocial",
      "q": "¿Cómo se llama, en el mapa, la idea de que la edad es «un dato biológico socialmente manipulado y manipulable»?",
      "o": [
       "*Vejez como construcción social",
@@ -2676,36 +2820,6 @@ CURSO.addZona({
       "Experiencia subjetivante"
      ],
      "x": "La vejez se construye socialmente (Juri)."
-    },
-    {
-     "id": "ed-q2",
-     "ty": "pregunta",
-     "c": "c-vejezsocial",
-     "p": 15,
-     "k": "edad_cronologica",
-     "q": "¿Qué es, para Juri, «un dato biológico socialmente manipulado y manipulable»?",
-     "o": [
-      "*Edad cronológica",
-      "Orientabilidad",
-      "Población vulnerabilizada",
-      "Jubilación por decreto"
-     ],
-     "x": "La edad cronológica."
-    },
-    {
-     "id": "ed-q3",
-     "ty": "pregunta",
-     "c": "c-vejezsocial",
-     "p": 15,
-     "k": "env_poblacional",
-     "q": "¿Qué tipo de envejecimiento se mide por el porcentaje de personas de 65 años o más (más del 7 %)?",
-     "o": [
-      "*Envejecimiento poblacional",
-      "Envejecimiento activo",
-      "Envejecimiento subjetivo",
-      "Envejecimiento social"
-     ],
-     "x": "El poblacional: Argentina es uno de los países más envejecidos de la región."
     },
     {
      "id": "ed-q4",
@@ -2721,21 +2835,6 @@ CURSO.addZona({
       "Experiencia subjetivante"
      ],
      "x": "La vejez como carencia."
-    },
-    {
-     "id": "ed-q5",
-     "ty": "pregunta",
-     "c": "c-carencia",
-     "p": 16,
-     "k": "vulnerabilizada",
-     "q": "¿Cómo propone Ana María Fernández llamar a esta población, en lugar de «vulnerable»?",
-     "o": [
-      "*Población vulnerabilizada",
-      "Población envejecida",
-      "Tercera generación de desempleados",
-      "Objeto de asistencia"
-     ],
-     "x": "Vulnerabilizada: la exclusión es producto de decisiones políticas."
     },
     {
      "id": "ed-q6",
@@ -2768,36 +2867,6 @@ CURSO.addZona({
      "x": "Las tres variables que destaca la cátedra."
     },
     {
-     "id": "ed-q8",
-     "ty": "pregunta",
-     "c": "c-jubilacion",
-     "p": 16,
-     "k": "por_decreto",
-     "q": "¿Cómo se llama, en el taller de Puzzi, la jubilación que llega por imposición?",
-     "o": [
-      "*Jubilación por decreto",
-      "Permiso para",
-      "Si quiero, puedo",
-      "Envejecimiento activo"
-     ],
-     "x": "La jubilación «por decreto»."
-    },
-    {
-     "id": "ed-q9",
-     "ty": "pregunta",
-     "c": "c-jubilacion",
-     "p": 16,
-     "k": "permiso_para",
-     "q": "Frente al pedido de cuidar a los nietos, ¿qué necesitan darse los jubilados para disponer de su propio tiempo?",
-     "o": [
-      "*Permiso para",
-      "Si quiero, puedo",
-      "Jubilación por decreto",
-      "Orientabilidad"
-     ],
-     "x": "El «permiso para» disponer del propio tiempo."
-    },
-    {
      "id": "ed-q10",
      "ty": "pregunta",
      "c": "c-subjetivante",
@@ -2813,41 +2882,10 @@ CURSO.addZona({
      "x": "Como experiencia subjetivante."
     },
     {
-     "id": "ed-q11",
-     "ty": "pregunta",
-     "c": "c-subjetivante",
-     "p": 16,
-     "k": "singularizacion",
-     "q": "¿Qué es la OV frente al discurso hegemónico, en palabras de Puzzi: un «… de singularización»?",
-     "o": [
-      "*Paréntesis de singularización",
-      "Permiso para",
-      "Proyectos a corto plazo",
-      "Prediagnóstico de orientabilidad"
-     ],
-     "x": "Un «paréntesis de singularización»."
-    },
-    {
-     "id": "ed-q12",
-     "ty": "pregunta",
-     "c": "c-subjetivante",
-     "p": 16,
-     "k": "si_quiero",
-     "q": "¿Qué consigna es una trampa, porque carga toda la responsabilidad en la persona mayor?",
-     "o": [
-      "*Si quiero, puedo",
-      "Permiso para",
-      "Quién elige y cómo elige",
-      "Mi envejecer"
-     ],
-     "x": "El «si quiero, puedo»: invisibiliza las políticas públicas."
-    },
-    {
      "id": "ed-q13",
      "ty": "pregunta",
      "c": "c-ciano",
      "p": 16,
-     "k": "c-ciano",
      "q": "¿Cómo se llama, en el mapa, el conjunto de reglas del programa: 60 años o más, hasta 9 personas, 8 a 10 encuentros de hora y media?",
      "o": [
       "*Encuadre de Ciano",
@@ -2856,36 +2894,6 @@ CURSO.addZona({
       "Técnicas adaptadas"
      ],
      "x": "El encuadre de Ciano."
-    },
-    {
-     "id": "ed-q14",
-     "ty": "pregunta",
-     "c": "c-ciano",
-     "p": 16,
-     "k": "modelo_operativo",
-     "q": "¿Qué modelo de Mirta Gavilán articula Ciano con el envejecimiento activo?",
-     "o": [
-      "*Modelo teórico operativo",
-      "Modalidad actuarial",
-      "Paradigma crítico",
-      "Enfoque sistémico"
-     ],
-     "x": "El modelo teórico operativo en orientación: la orientación como proceso continuo a lo largo de la vida."
-    },
-    {
-     "id": "ed-q15",
-     "ty": "pregunta",
-     "c": "c-ciano",
-     "p": 16,
-     "k": "observador",
-     "q": "¿Qué figura acompaña al coordinador en los encuentros del programa de Ciano?",
-     "o": [
-      "*Observador participante",
-      "Agente de intermediación simbólica",
-      "Garante",
-      "Especialista en el vínculo"
-     ],
-     "x": "Un observador participante."
     },
     {
      "id": "ed-q16",
@@ -2903,21 +2911,6 @@ CURSO.addZona({
      "x": "Orientabilidad (Gavilán y Souto)."
     },
     {
-     "id": "ed-q17",
-     "ty": "pregunta",
-     "c": "c-orientabilidad",
-     "p": 17,
-     "k": "prediagnostico",
-     "q": "¿Qué se hace en las entrevistas preliminares, además de trabajar la demanda y las expectativas?",
-     "o": [
-      "*Prediagnóstico de orientabilidad",
-      "Duelo del grupo",
-      "Observador participante",
-      "Proyectos a corto plazo"
-     ],
-     "x": "Un prediagnóstico de orientabilidad."
-    },
-    {
      "id": "ed-q18",
      "ty": "pregunta",
      "c": "c-proyecto",
@@ -2933,26 +2926,10 @@ CURSO.addZona({
      "x": "El proyecto; en los adolescentes, la carrera."
     },
     {
-     "id": "ed-q19",
-     "ty": "pregunta",
-     "c": "c-proyecto",
-     "p": 16,
-     "k": "corto_plazo",
-     "q": "En la vejez el proyecto cambia de sentido: tiempos más acotados, prioridad del presente y…",
-     "o": [
-      "*Proyectos a corto plazo",
-      "Jubilación por decreto",
-      "Permiso para",
-      "Tiempo congelado"
-     ],
-     "x": "Proyectos a corto plazo."
-    },
-    {
      "id": "ed-q20",
      "ty": "pregunta",
      "c": "c-adaptadas",
      "p": 16,
-     "k": "c-adaptadas",
      "q": "¿Cómo se llaman las técnicas creadas para adolescentes que Ciano ajusta para adultos mayores?",
      "o": [
       "*Técnicas adaptadas",
@@ -2963,26 +2940,10 @@ CURSO.addZona({
      "x": "Técnicas adaptadas."
     },
     {
-     "id": "ed-q21",
-     "ty": "pregunta",
-     "c": "c-adaptadas",
-     "p": 16,
-     "k": "valija",
-     "q": "¿Qué técnica de Müller puede pasar a llamarse «paseo», porque «viaje» puede evocar la muerte?",
-     "o": [
-      "*Mi valija de viaje",
-      "Mi envejecer",
-      "Telaraña",
-      "Ciudad Imaginaria"
-     ],
-     "x": "«Mi valija de viaje»."
-    },
-    {
      "id": "ed-q22",
      "ty": "pregunta",
      "c": "c-encuentros",
      "p": 17,
-     "k": "c-encuentros",
      "q": "¿Cómo se llama, en el mapa, el recorrido del programa de Ciano, de las preliminares al seguimiento?",
      "o": [
       "*Los diez encuentros",
@@ -2991,36 +2952,6 @@ CURSO.addZona({
       "Técnicas adaptadas"
      ],
      "x": "Los diez encuentros."
-    },
-    {
-     "id": "ed-q23",
-     "ty": "pregunta",
-     "c": "c-encuentros",
-     "p": 17,
-     "k": "mi_envejecer",
-     "q": "¿Qué técnica de Zarebski se usa en el 2.º y 3.º encuentro?",
-     "o": [
-      "*Mi envejecer",
-      "Mi valija de viaje",
-      "Telaraña",
-      "El Cartero"
-     ],
-     "x": "«Mi envejecer» (Zarebski)."
-    },
-    {
-     "id": "ed-q24",
-     "ty": "pregunta",
-     "c": "c-encuentros",
-     "p": 17,
-     "k": "duelo_grupo",
-     "q": "¿Qué se trabaja de forma anticipada en el 9.º y 10.º encuentro?",
-     "o": [
-      "*Duelo del grupo",
-      "Prediagnóstico de orientabilidad",
-      "Jubilación por decreto",
-      "Observador participante"
-     ],
-     "x": "El duelo del grupo."
     },
     {
      "id": "ed-o1",
@@ -3273,7 +3204,7 @@ CURSO.addZona({
      ],
      "k": [
       "c-proyecto",
-      "objeto_carrera"
+      null
      ],
      "x": "Proyecto y carrera."
     },
@@ -3298,7 +3229,7 @@ CURSO.addZona({
      ],
      "k": [
       "c-orientabilidad",
-      "modelo_operativo"
+      null
      ],
      "x": "Orientabilidad y modelo teórico operativo."
     },
@@ -3447,6 +3378,171 @@ CURSO.addZona({
       "y en los adolescentes, la carrera."
      ],
      "x": "Objeto proyecto y objeto carrera."
+    },
+    {
+     "id": "u2-edad-n1",
+     "ty": "pregunta",
+     "c": "c-vejezsocial",
+     "p": 15,
+     "k": "c-vejezsocial",
+     "q": "El envejecimiento se entiende en tres planos: poblacional, subjetivo y …. En el …, la … se construye …: la edad cronológica es «un dato biológico … manipulado y manipulable» (Juri). ¿De qué concepto se trata?",
+     "o": [
+      "*Vejez como construcción social",
+      "Vejez como carencia",
+      "Envejecimiento activo",
+      "Variables de la jubilación"
+     ],
+     "x": "Vejez como construcción social: El envejecimiento se entiende en tres planos: poblacional, subjetivo y social. En el social, la vejez se construye socialmente: la edad cronológica es «un dato biológico socialmente manipulado y manipulable» (Juri)."
+    },
+    {
+     "id": "u2-edad-n2",
+     "ty": "pregunta",
+     "c": "c-vejezsocial",
+     "p": 15,
+     "k": "c-vejezsocial",
+     "q": "Ejemplo: Una población está envejecida cuando las personas de 65 años o más superan el 7 %; Argentina es uno de los países más envejecidos de la región. ¿Qué concepto lo explica?",
+     "o": [
+      "*Vejez como construcción social",
+      "Vejez como carencia",
+      "Envejecimiento activo",
+      "Variables de la jubilación"
+     ],
+     "x": "Vejez como construcción social: El envejecimiento se entiende en tres planos: poblacional, subjetivo y social. En el social, la vejez se construye socialmente: la edad cronológica es «un dato biológico socialmente manipulado y manipulable» (Juri)."
+    },
+    {
+     "id": "u2-edad-n3",
+     "ty": "pregunta",
+     "c": "c-carencia",
+     "p": 16,
+     "k": "c-carencia",
+     "q": "El paradigma tradicional: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional. ¿De qué concepto se trata?",
+     "o": [
+      "*Vejez como carencia",
+      "Vejez como construcción social",
+      "Envejecimiento activo",
+      "Variables de la jubilación"
+     ],
+     "x": "Vejez como carencia: El paradigma tradicional: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional."
+    },
+    {
+     "id": "u2-edad-n4",
+     "ty": "pregunta",
+     "c": "c-carencia",
+     "p": 16,
+     "k": "c-carencia",
+     "q": "Ejemplo: Ana María Fernández propone hablar de población vulnerabilizada y no vulnerable: la exclusión es producto de decisiones políticas, no un destino. ¿Qué concepto lo explica?",
+     "o": [
+      "*Vejez como carencia",
+      "Vejez como construcción social",
+      "Envejecimiento activo",
+      "Variables de la jubilación"
+     ],
+     "x": "Vejez como carencia: El paradigma tradicional: falta de autonomía, ausencia de roles sociales, una población tratada como objeto de asistencia y segregación generacional."
+    },
+    {
+     "id": "u2-edad-n5",
+     "ty": "pregunta",
+     "c": "c-activo",
+     "p": 16,
+     "k": "c-activo",
+     "q": "El paradigma nuevo, de la OMS: «el proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida». ¿De qué concepto se trata?",
+     "o": [
+      "*Envejecimiento activo",
+      "Vejez como construcción social",
+      "Vejez como carencia",
+      "Variables de la jubilación"
+     ],
+     "x": "Envejecimiento activo: El paradigma nuevo, de la OMS: «el proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida»."
+    },
+    {
+     "id": "u2-edad-n6",
+     "ty": "pregunta",
+     "c": "c-activo",
+     "p": 16,
+     "k": "c-activo",
+     "q": "Ejemplo: Ciano lo articula con el modelo de Gavilán en su programa de orientación. ¿Qué concepto lo explica?",
+     "o": [
+      "*Envejecimiento activo",
+      "Vejez como construcción social",
+      "Vejez como carencia",
+      "Variables de la jubilación"
+     ],
+     "x": "Envejecimiento activo: El paradigma nuevo, de la OMS: «el proceso por el cual se optimizan las oportunidades de bienestar físico, social y mental durante toda la vida»."
+    },
+    {
+     "id": "u2-edad-n7",
+     "ty": "pregunta",
+     "c": "c-jubilacion",
+     "p": 16,
+     "k": "c-jubilacion",
+     "q": "Tres … que destaca la cátedra: la educación superior (quienes la tienen se adaptan mejor y elaboran más proyectos), el género y jubilarse por decisión propia o por imposición. ¿De qué concepto se trata?",
+     "o": [
+      "*Variables de la jubilación",
+      "Vejez como construcción social",
+      "Vejez como carencia",
+      "Envejecimiento activo"
+     ],
+     "x": "Variables de la jubilación: Tres variables que destaca la cátedra: la educación superior (quienes la tienen se adaptan mejor y elaboran más proyectos), el género y jubilarse por decisión propia o por imposición."
+    },
+    {
+     "id": "u2-edad-n8",
+     "ty": "pregunta",
+     "c": "c-subjetivante",
+     "p": 16,
+     "k": "c-subjetivante",
+     "q": "La propuesta de Puzzi (con Rascovan): la OV como un «paréntesis de singularización» frente al discurso hegemónico, porque no hay dispositivos de orientación: se informa sobre actividades, pero no hay un espacio para preguntarse. ¿De qué concepto se trata?",
+     "o": [
+      "*Experiencia subjetivante",
+      "Vejez como construcción social",
+      "Vejez como carencia",
+      "Envejecimiento activo"
+     ],
+     "x": "Experiencia subjetivante: La propuesta de Puzzi (con Rascovan): la OV como un «paréntesis de singularización» frente al discurso hegemónico, porque no hay dispositivos de orientación: se informa sobre actividades, pero no hay un espacio para preguntarse."
+    },
+    {
+     "id": "u2-edad-n9",
+     "ty": "pregunta",
+     "c": "c-subjetivante",
+     "p": 16,
+     "k": "c-subjetivante",
+     "q": "Ejemplo: El «si quiero, puedo» es una trampa: carga toda la responsabilidad en la persona mayor e invisibiliza las políticas públicas. ¿Qué concepto lo explica?",
+     "o": [
+      "*Experiencia subjetivante",
+      "Vejez como construcción social",
+      "Vejez como carencia",
+      "Envejecimiento activo"
+     ],
+     "x": "Experiencia subjetivante: La propuesta de Puzzi (con Rascovan): la OV como un «paréntesis de singularización» frente al discurso hegemónico, porque no hay dispositivos de orientación: se informa sobre actividades, pero no hay un espacio para preguntarse."
+    },
+    {
+     "id": "u2-edad-n10",
+     "ty": "pregunta",
+     "c": "c-orientabilidad",
+     "p": 16,
+     "k": "c-orientabilidad",
+     "q": "Con Gavilán y Souto: el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo. ¿De qué concepto se trata?",
+     "o": [
+      "*Orientabilidad",
+      "Encuadre de Ciano",
+      "Objeto proyecto",
+      "Técnicas adaptadas"
+     ],
+     "x": "Orientabilidad: Con Gavilán y Souto: el grado de compromiso personal ante la posibilidad de elaborar un proyecto nuevo."
+    },
+    {
+     "id": "u2-edad-n11",
+     "ty": "pregunta",
+     "c": "c-proyecto",
+     "p": 16,
+     "k": "c-proyecto",
+     "q": "En los adultos mayores el … de la orientación es el …; en los adolescentes, la carrera. ¿De qué concepto se trata?",
+     "o": [
+      "*Objeto proyecto",
+      "Encuadre de Ciano",
+      "Orientabilidad",
+      "Técnicas adaptadas"
+     ],
+     "x": "Objeto proyecto: En los adultos mayores el objeto de la orientación es el proyecto; en los adolescentes, la carrera."
     }
    ]
   }

@@ -16,16 +16,23 @@
   // el formato: 'estudio' (la base: el mapa conceptual a la vista y la lectura con preguntas, sin escena ni lore),
   // 'aduana' o 'mazmorra' (el mismo contenido, con una escena encima)
   var ES = T.genero === 'estudio';
-  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1, escribirDesde: 4, golpes: 3 }, CURSO.reglas || {},
-    // en Estudio la barra son los errores que quedan: tres, y al tercero se repite la ronda (reglas.errores)
-    ES ? { max: (CURSO.reglas || {}).errores || 3, arranque: (CURSO.reglas || {}).errores || 3, linea: 1, sube: 0, baja: 1 } : {});
-  // en Estudio, la ronda de cierre crece con el tema: dos preguntas por concepto, entre `slots` (12) y `rondaMax` (20);
+  var R = assign({ slots: 12, inicio: 9, max: 20, arranque: 10, linea: 15, sube: 1, baja: 2, deAntes: 3, glosarioDesde: 1, escribirDesde: 4, golpes: 3 },
+    // en Estudio la ronda de un tema es corta y solo de ese tema: 10 preguntas, nada de temas anteriores
+    ES ? { slots: 10, deAntes: 0 } : {}, CURSO.reglas || {},
+    // y la barra son los errores que quedan: dos «vidas», y al segundo error se repite la ronda (reglas.errores)
+    ES ? { max: (CURSO.reglas || {}).errores || 2, arranque: (CURSO.reglas || {}).errores || 2, linea: 1, sube: 0, baja: 1 } : {});
+  // en Estudio, la ronda de un tema va de `slots` a `rondaMax` preguntas (por defecto, 10 y 10: todas iguales; con un
+  // `rondaMax` mayor crece con el tema, dos por concepto); las de la unidad y la materia son de `cierre` (15);
   // y el error que la corta crece con ella (el tercero de 12, el cuarto de 16, el quinto de 20). Las de la unidad y la materia, las más largas.
-  R.ronda = R.slots; R.errores = R.max; R.rondaMax = Math.max(R.slots, (CURSO.reglas || {}).rondaMax || 20);
+  // reglas.abierto (Estudio): todo destrabado desde el arranque (temas, integradoras, repaso final y los cinco tipos de pregunta)
+  var ABIERTO = ES && !!(CURSO.reglas || {}).abierto;
+  R.ronda = R.slots; R.errores = R.max; R.rondaMax = Math.max(R.slots, (CURSO.reglas || {}).rondaMax || (ES ? R.slots : 20));
+  var CIERRE = ES ? ((CURSO.reglas || {}).cierre || 15) : 0;
   function medirRonda(modo, tid) {
     if (!ES) return;
     var nc = modo === 'tema' && I.tema[tid] ? I.tema[tid].conceptos.length : 99;
-    R.slots = Math.max(R.ronda, Math.min(R.rondaMax, 2 * nc));
+    // reglas.cierre: largo de las rondas de cierre (la de la unidad y la de la materia), aparte del de los temas
+    R.slots = modo !== 'tema' && CIERRE ? CIERRE : Math.max(R.ronda, Math.min(R.rondaMax, 2 * nc));
     R.max = R.arranque = Math.max(1, Math.round(R.errores * R.slots / R.ronda));
   }
   var TIPOS = ['pregunta', 'afirmacion', 'formulario', 'caso', 'papeles'];
@@ -46,10 +53,10 @@
     : { zona: 'f', jornada: 'f', confianza: 'f', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'm', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
   var PL = assign(MZ ? { jornada: 'incursiones', integradora: 'cámaras del guardián', permiso: 'llaves', repasoFinal: 'descensos finales' } : {}, L.plurales || {});
   if (ES) {   // sin lore: las cosas se llaman por su nombre
-    N = assign({ zona: 'Unidad', jornada: 'Tema', confianza: 'Margen', integradora: 'Integradora', permiso: 'Pase', manual: 'Apunte', boletin: 'Lectura',
-      puerta: 'Opción', aprobar: 'Verdadero', rechazar: 'Falso', glosario: 'Glosario', repasoFinal: 'Repaso final', ventanilla: 'ronda' }, L.nombres || {});
-    G = assign({ zona: 'f', jornada: 'm', confianza: 'm', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'f', puerta: 'f', ventanilla: 'f', repasoFinal: 'm' }, L.generos || {});
-    PL = assign({ integradora: 'integradoras', permiso: 'pases', repasoFinal: 'repasos finales' }, L.plurales || {});
+    N = assign({ zona: 'Unidad', jornada: 'Tema', confianza: 'Margen', integradora: 'Unidad entera', permiso: 'Pase', manual: 'Apunte', boletin: 'Lectura',
+      puerta: 'Opción', aprobar: 'Verdadero', rechazar: 'Falso', glosario: 'Glosario', repasoFinal: 'Materia entera', ventanilla: 'ronda' }, L.nombres || {});
+    G = assign({ zona: 'f', jornada: 'm', confianza: 'm', integradora: 'f', permiso: 'm', manual: 'm', boletin: 'f', puerta: 'f', ventanilla: 'f', repasoFinal: 'f' }, L.generos || {});
+    PL = assign({ integradora: 'unidades enteras', permiso: 'pases', repasoFinal: 'materias enteras' }, L.plurales || {});
   }
   var PUESTO = L.puesto || (ES ? (APP.materia || APP.nombre || 'Estudio') : MZ ? 'La mazmorra' : 'La aduana');
   // «de la Estación…», «del Paso…»: el nombre del puesto en medio de una oración
@@ -208,17 +215,25 @@
     });
     I.candidatos.forEach(function (x) { I.cand[x.id] = x; });
     I.candidatos.sort(function (a, b) { return a.w.localeCompare(b.w, 'es'); });
+    // el mapa mudo también acepta nombres de temas (en el mapa de la unidad se escriben los temas)
+    I.candidatosM = I.candidatos.slice(); I.candM = {};
+    I.temas.forEach(function (t) {
+      var b = sinArticulo(t.title), igual = I.candidatosM.filter(function (x) { return x.b === b; })[0];
+      if (igual) igual.ids.push('t:' + t.id); else I.candidatosM.push({ id: 't:' + t.id, ids: ['t:' + t.id], w: t.title, n: norm(t.title), b: b });
+    });
+    I.candidatosM.forEach(function (x) { I.candM[x.id] = x; });
+    I.candidatosM.sort(function (a, b) { return a.w.localeCompare(b.w, 'es'); });
   }
 
   /* ───────────── estado guardado ───────────── */
   var S;
   // salas: en la mazmorra, cada concepto visto (v) y vencido (d); con eso se revela el plano del piso
   // mapa: cada concepto leído (l), fijado al leer (f), dominado en una ronda (d) y flojo si lo último fue un error (x)
-  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, salas: {}, mapa: {}, final: 0 }; }
+  function nuevo() { return { v: 1, prologo: 0, temas: {}, zonas: {}, items: {}, vig: {}, tipos: {}, guias: {}, memos: {}, salas: {}, mapa: {}, mudo: {}, final: 0 }; }
   function cargar() {
     try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
     if (!S || S.v !== 1) S = nuevo();
-    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos', 'salas', 'mapa'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+    ['temas', 'zonas', 'items', 'vig', 'tipos', 'guias', 'memos', 'salas', 'mapa', 'mudo'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin lugar: sigue en memoria */ } }
 
@@ -227,30 +242,30 @@
   // parte en dos, por ejemplo), lo ganado no se pierde; la zona sigue hecha y sus temas quedan abiertos para repasar
   function temaHecho(t) { return temaAprobado(t) || permiso(I.zona[t.zona]); }
   function aprobadas() { return I.temas.filter(temaHecho).length; }
-  function tiposDesbloqueados() { return TIPOS.slice(0, Math.min(TIPOS.length, 2 + aprobadas())); }
-  function tiposPresentados() { return TIPOS.filter(function (ty, i) { return i < 2 || S.tipos[ty]; }); }
+  function tiposDesbloqueados() { if (ABIERTO) return TIPOS.slice(); return TIPOS.slice(0, Math.min(TIPOS.length, 2 + aprobadas())); }
+  function tiposPresentados() { return TIPOS.filter(function (ty, i) { return ABIERTO || i < 2 || S.tipos[ty]; }); }
   // una zona se abre con el permiso de la anterior; y sigue abierta si ya tiene progreso (por si se agregan zonas antes)
-  function zonaAbierta(z) { if (!z.ok) return false; if (z.i === 0) return true; var prev = I.zonas[z.i - 1]; return !!(S.zonas[prev.id] && S.zonas[prev.id].permiso) || zonaConProgreso(z); }
+  function zonaAbierta(z) { if (!z.ok) return false; if (ABIERTO || z.i === 0) return true; var prev = I.zonas[z.i - 1]; return !!(S.zonas[prev.id] && S.zonas[prev.id].permiso) || (ES && prev.temas.length > 0 && prev.temas.every(temaAprobado)) || zonaConProgreso(z); }
   function zonaConProgreso(z) { return !!(S.zonas[z.id] && S.zonas[z.id].permiso) || z.temas.some(function (t) { return !!(S.temas[t.id] && S.temas[t.id].ok); }); }
   function temaAprobado(t) { return !!(S.temas[t.id] && S.temas[t.id].ok); }
-  function temaAbierto(t) { var z = I.zona[t.zona]; if (!zonaAbierta(z)) return false; return permiso(z) || t.n === 0 || temaAprobado(z.temas[t.n - 1]); }
-  function integradoraAbierta(z) { return zonaAbierta(z) && z.temas.length > 0 && z.temas.every(temaHecho); }
+  function temaAbierto(t) { var z = I.zona[t.zona]; if (!zonaAbierta(z)) return false; return ABIERTO || permiso(z) || t.n === 0 || temaAprobado(z.temas[t.n - 1]); }
+  function integradoraAbierta(z) { return zonaAbierta(z) && z.temas.length > 0 && (ABIERTO || z.temas.every(temaHecho)); }
   function permiso(z) { return !!(S.zonas[z.id] && S.zonas[z.id].permiso); }
-  function finalAbierto() { var zs = I.zonas.filter(function (z) { return z.ok; }); return zs.length > 0 && zs.every(permiso); }
+  function finalAbierto() { var zs = I.zonas.filter(function (z) { return z.ok; }); return zs.length > 0 && (ABIERTO || zs.every(function (z) { return permiso(z) || (ES && z.temas.length > 0 && z.temas.every(temaAprobado)); })); }
   function siguientePaso() {
     for (var i = 0; i < I.zonas.length; i++) {
       var z = I.zonas[i];
       if (!zonaAbierta(z)) break;
       if (permiso(z)) continue;   // zona hecha: lo que sigue está más adelante
       for (var k = 0; k < z.temas.length; k++) if (!temaAprobado(z.temas[k])) return { tipo: 'tema', tema: z.temas[k], zona: z };
-      return { tipo: 'integradora', zona: z };
+      if (!ES) return { tipo: 'integradora', zona: z };   // en Estudio, la unidad entera no es un paso obligado
     }
     if (finalAbierto()) return { tipo: 'final' };
     return null;
   }
   function etiquetaPaso(p) {
     if (!p) return 'Elegí una zona';
-    if (p.tipo === 'tema') return N.jornada + ' ' + (p.tema.n + 1) + ' · ' + p.tema.title;
+    if (p.tipo === 'tema') return N.jornada + ' ' + (p.tema.n + 1) + (ES && !temaConNombre(p.tema) ? '' : ' · ' + p.tema.title);
     if (p.tipo === 'integradora') return N.integradora + ' · ' + N.zona + ' ' + roman(p.zona.num);
     return N.repasoFinal;
   }
@@ -282,9 +297,9 @@
     formulario: function () { return 'Desde ahora aparecen textos con huecos. Tocá cada hueco y elegí (o escribí) lo que corresponde.'; },
     caso: function () { return 'Desde ahora aparecen casos: una situación concreta. Elegí el concepto que la explica.'; },
     papeles: function () { return 'Desde ahora aparecen dos fichas: una de referencia y otra que tiene que coincidir con ella. Si un campo de la segunda la contradice, tocalo y elegí ' + N.rechazar.toUpperCase() + '.'; },
-    integradora: function (z) { return 'Aprobaste ' + todos('jornada') + ' ' + del('zona') + ' ' + roman(z.num) + '. Te toca ' + lo('integradora') + ': mezcla todos sus temas y se hace sin ' + min1(N.manual) + '.'; },
-    permiso: function (z) { var sg = I.zonas[z.i + 1]; return 'Aprobaste ' + lo('integradora') + ' ' + del('zona') + ' ' + roman(z.num) + '.' + (sg && sg.ok ? ' Se abre ' + lo('zona') + ' ' + roman(sg.num) + '.' : ''); },
-    final: function () { return 'Completaste ' + todos('zona') + '. Se abre ' + lo('repasoFinal') + ': preguntas de cualquier ' + min1(N.zona) + ', con lo que más fallaste primero.'; },
+    integradora: function (z) { var sg = I.zonas[z.i + 1]; return 'Cerraste ' + todos('jornada') + ' ' + del('zona') + ' ' + roman(z.num) + ': queda desbloqueada. Ya podés estudiarla entera' + (sg && sg.ok ? ', y se abre ' + lo('zona') + ' ' + roman(sg.num) + '.' : '.'); },
+    permiso: function (z) { return 'Aprobaste ' + lo('zona') + ' ' + roman(z.num) + ' entera, con preguntas de todos sus temas.'; },
+    final: function () { return 'Desbloqueaste ' + todos('zona') + '. Ya podés estudiar la materia entera: preguntas de cualquier ' + min1(N.zona) + ', con lo que más fallaste primero.'; },
     degradacion: function () { return 'Llegaste a ' + R.max + ' errores, así que se repite. Podés releer ' + lo('boletin') + ' o ir directo a ' + lo('ventanilla') + '.'; }
   };
   function memoTexto(k, arg) { var t = (L.memos || {})[k]; if (typeof t === 'function') return t(arg); if (typeof t === 'string') return t; return MEMO[k](arg); }
@@ -303,10 +318,10 @@
   var V = { pantalla: 'inicio', zona: null, tema: null, pag: 0, prologo: 0 };
   var app, layer;
   function render() {
-    var f = { inicio: pInicio, zona: pZona, prologo: pPrologo, boletin: pBoletin, turno: pTurno, parte: pParte }[V.pantalla] || pInicio;
+    var f = { inicio: pInicio, zona: pZona, prologo: pPrologo, boletin: pBoletin, turno: pTurno, parte: pParte, mudo: pMudo }[V.pantalla] || pInicio;
     var html = f(), viejo = app.querySelector('.scene');
     if (ES) {
-      var kE = V.pantalla === 'turno' && J ? 'turno:' + J.i : V.pantalla === 'boletin' ? 'boletin:' + V.tema + ':' + V.pag : null;
+      var kE = V.pantalla === 'turno' && J ? 'turno:' + J.i : V.pantalla === 'boletin' ? 'boletin:' + V.tema + ':' + V.pag : V.pantalla === 'mudo' && V.mudo ? 'mudo:' + V.mudo.nivel + ':' + V.mudo.id + ':' + (V.mudo.fin ? 1 : 0) : null;
       if (kE && kE === V.renderK && app.classList.contains('p-' + V.pantalla)) {
         var tE = document.createElement('div'); tE.innerHTML = html;
         var oM = app.querySelector(':scope > main'), nM = tE.querySelector(':scope > main');
@@ -345,7 +360,7 @@
     }
     app.innerHTML = html;
     app.className = 'p-' + V.pantalla + (app.querySelector(':scope > aside.costado') ? ' con-costado' : '');
-    if (window.SONIDO) SONIDO.escena({ turno: 'turno', boletin: 'lectura', parte: 'parte' }[V.pantalla] || 'menu');
+    if (window.SONIDO) SONIDO.escena({ turno: 'turno', boletin: 'lectura', parte: 'parte', mudo: 'lectura' }[V.pantalla] || 'menu');
     if (V.pantalla === 'turno') afterTurno();
     var sc = app.querySelector('main.scroll, main .scroll'); if (sc && V.scrollTop) { sc.scrollTop = 0; V.scrollTop = false; }
     var co = listaPlanilla(app.querySelector(':scope > aside.costado')); if (co && V.pantalla === 'turno') co.scrollTop = co.scrollHeight;
@@ -382,6 +397,7 @@
   function ir(p, opts) {
     var prev = V.pantalla;
     assign(V, opts || {}); V.pantalla = p; V.scrollTop = true;
+    if (p === 'inicio') V.temaSel = null;
     if (prev !== p) { try { history.pushState({ p: p }, ''); } catch (e) { /* sin historial */ } }
     render();
     window.scrollTo(0, 0);
@@ -585,7 +601,7 @@
      Cada concepto está apagado, leído (pasó su página), fijado (se acertó su pregunta al leer) o dominado (se
      acertó en una ronda); y «flojo» si lo último fue un error. S.mapa[cid] = { l, f, d, x }. */
   var MAPA = {}, mapaPrev = null, mapaVB = null;
-  function mapaChico() { var l = app && app.querySelector('.lado.cielo'); return l && l.clientWidth ? l.clientWidth < 560 || l.clientHeight < 430 : window.innerWidth < 760; }
+  function mapaChico() { return false; }
   function estadoCon(cid) { var e = S.mapa[cid]; return !e ? 'apagada' : e.d ? 'dominada' : e.f ? 'fijada' : e.l ? 'leida' : 'apagada'; }
   function marcarCon(cid, k) {
     if (!cid || !I.concepto[cid]) return;
@@ -614,85 +630,85 @@
   // la FORMA es el nivel (la pregunta de la unidad en una caja grande, los temas en cajas con su nombre adentro, los
   // conceptos en píldoras) y el RELLENO es el avance (vacío sin leer, borde leído, tinte fijado, pleno dominado).
   // No hay adornos: lo que no significa nada compite por la atención.
-  function cajaTema(t, o, x, y, w, grande) {
-    var fr = t.frase ? partir(t.frase, grande ? 34 : 26, 2) : [], tl = partir(t.title, grande ? 26 : 19, grande ? 2 : 3), F = grande ? 20 : 18, lh = grande ? 24 : 22;
-    var h = 14 + (fr.length ? fr.length * 15 + 5 : 2) + tl.length * lh + 6, est = estadoTema(t), vis = temaVisitado(t), aq = o.temaAqui === t.id;
-    var curso = est !== 'aprobado' && !!(S.temas[t.id] && (S.temas[t.id].leido || S.temas[t.id].tr || S.temas[t.id].intentos));
-    return { h: h, est: est, vis: vis, aq: aq, dibujar: function (by) {
-      return '<g class="nt ' + est + (aq ? ' aqui' : '') + (curso ? ' curso' : '') + (grande ? ' foco' : '') + '"' + (grande ? ' data-act="mapa-todo"' : vis ? ' data-act="mapa-tema" data-t="' + esc(t.id) + '"' : '') + '><title>' + esc(grande ? 'Ver ' + (G.zona === 'm' ? 'todo ' : 'toda ') + lo('zona') : N.jornada + ' ' + (t.n + 1) + ' · ' + t.title) + '</title>' +
-        (aq && !grande ? '<rect class="pulso" x="' + (x - 5) + '" y="' + r1(by - 5) + '" width="' + (w + 10) + '" height="' + r1(h + 10) + '" rx="14"/>' : '') +
-        '<rect class="caja" x="' + x + '" y="' + r1(by) + '" width="' + w + '" height="' + r1(h) + '" rx="10"/>' +
-        (fr.length ? lineasSVG(fr, x + w / 2, by + 24, 13.5, 'frase' + (vis ? ' on' : ''), 'middle', 15) : '') +
-        lineasSVG(tl, x + w / 2, by + 14 + (fr.length ? fr.length * 15 + 5 : 2) + lh - 6, F, 'nomt', 'middle', lh) +
-        (est === 'aprobado' ? '<text class="ok" style="text-anchor:end" font-size="15" x="' + (x + w - 12) + '" y="' + r1(by + 22) + '">✓</text>' : '') + '</g>';
-    } };
-  }
-  // toda la unidad: la pregunta, el tronco y los temas (niveles 1 y 2), uno a cada lado y en el orden del apunte
-  function mapaUnidad(z, o) {
-    var W = 504, cx = W / 2, ql = partir(z.title, 38, 3), BW = 214, GAP = 30, uy = 6, uw = 440, uh = 34 + ql.length * 23 + 10;
-    var nodos = '<g class="nu' + (permiso(z) ? ' hecha' : '') + '"><rect class="caja" x="' + (cx - uw / 2) + '" y="' + uy + '" width="' + uw + '" height="' + uh + '" rx="12"/>' +
-      '<text class="mu" style="text-anchor:middle" font-size="12" x="' + cx + '" y="' + (uy + 22) + '">' + esc((N.zona + ' ' + roman(z.num)).toUpperCase()) + (permiso(z) ? ' ✓' : '') + '</text>' + lineasSVG(ql, cx, uy + 47, 18.5, 'mq', 'middle', 23) + '</g>';
-    var cur = { '-1': uy + uh + 30, '1': uy + uh + 30 }, prev = 0, ramas = '', bolas = '';
-    z.temas.forEach(function (t, i) {
-      var sd = i % 2 ? 1 : -1, bx = sd > 0 ? cx + GAP : cx - GAP - BW, c = cajaTema(t, o, bx, 0, BW, false), yc = Math.max(cur[sd] + c.h / 2, prev + 38);
-      cur[sd] = yc + c.h / 2 + 14; prev = yc;
-      ramas += '<line class="en' + (c.vis ? ' on' : '') + '" x1="' + cx + '" y1="' + r1(yc) + '" x2="' + (sd > 0 ? bx : bx + BW) + '" y2="' + r1(yc) + '"/>';
-      bolas += '<g class="nn ' + c.est + (c.vis ? ' on' : '') + '"><circle cx="' + cx + '" cy="' + r1(yc) + '" r="11.5"/><text style="text-anchor:middle" x="' + cx + '" y="' + r1(yc + 4.5) + '" font-size="12.5">' + (t.n + 1) + '</text></g>';
-      nodos += c.dibujar(yc - c.h / 2);
-    });
-    var en = '<line class="tronco" x1="' + cx + '" y1="' + (uy + uh) + '" x2="' + cx + '" y2="' + r1(prev) + '"/>' + ramas;
-    return { vb: [0, 0, W, Math.max(cur['-1'], cur['1']) - 6], en: en, nodos: nodos + bolas, foco: null };
-  }
-  // un tema de cerca: su caja arriba y, debajo, sus conceptos (nivel 3) en píldoras, una columna por tramo
-  function mapaTema(z, t, o) {
-    var cols = t.tramos.map(function (tr) { return { tr: tr, title: tr.title, cs: tr.conceptos }; }), multi = t.tramos.length > 1;
-    // en pantallas chicas se dibuja solo el tramo donde se está (y un tramo largo, en una sola columna): así se lee
-    if (o.solo && multi && o.tramoAqui != null) cols = cols.filter(function (c) { return c.tr.n === o.tramoAqui; });
-    if (cols.length === 1 && cols[0].cs.length > 6 && !o.solo) { var mit = Math.ceil(cols[0].cs.length / 2); cols = [{ tr: cols[0].tr, title: '', cs: cols[0].cs.slice(0, mit) }, { tr: cols[0].tr, title: '', cs: cols[0].cs.slice(mit) }]; }
-    var nC = cols.length, colW = nC >= 3 ? 236 : nC === 2 ? 290 : 400, W = Math.max(o.solo ? 380 : 540, nC * colW + 40), cx = W / 2, m0 = (W - nC * colW) / 2, PW = colW - 22;
-    var cab = cajaTema(t, { temaAqui: null }, cx - 160, 0, 320, true), by = 22, yB = by + cab.h, yH = yB + (multi ? 46 : 30), F = 16, wrap = nC >= 3 ? 19 : nC === 2 ? 25 : 36;
-    var leido = !!(S.temas[t.id] && S.temas[t.id].leido), pos = {}, H = 0, foco = null;
-    var en = '<line class="tronco" x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + by + '"/>', nodos = cab.dibujar(by) +
-      '<g class="nn on ' + cab.est + '"><circle cx="' + cx + '" cy="' + by + '" r="11.5"/><text style="text-anchor:middle" x="' + cx + '" y="' + (by + 4.5) + '" font-size="12.5">' + (t.n + 1) + '</text></g>';
-    cols.forEach(function (col, j) {
-      var x0 = m0 + j * colW + 11, xm = x0 + 22, y = yH, g = '', lejos = o.tramoAqui != null && col.tr.n !== o.tramoAqui;
-      en += '<path class="en on" d="M' + cx + ' ' + r1(yB) + ' V' + r1(yB + 14) + ' H' + xm + ' V' + r1(yH - (multi ? 16 : 6)) + '"/>';
-      if (multi) {
-        var hl = partir(col.title || '', wrap + 3, 2);
-        g += '<text class="mtr" style="text-anchor:start" font-size="11" x="' + x0 + '" y="' + (y - 2) + '">' + esc('TRAMO ' + (col.tr.n + 1) + (nC < t.tramos.length ? ' DE ' + t.tramos.length : '')) + '</text>' + lineasSVG(hl, x0, y + 15, 14.5, 'ttr', 'start', 17);
-        y += 15 + hl.length * 17;
+  // El mapa es el menú y baja de arriba hacia abajo: cada unidad en su caja; debajo de la unidad abierta, sus temas
+  // (bloqueados y sin nombre hasta que se entra); debajo del tema abierto, sus conceptos. Dos niveles se recorren
+  // (unidad y tema); los conceptos son las hojas, que se encienden al leer. El dibujo tiene el ancho de la pantalla
+  // y se desplaza solo hasta donde estás: es igual en el celular y en la compu, solo más grande.
+  function unidadCerrada(z) { return z.temas.length > 0 && z.temas.every(temaAprobado); }
+  function temaConNombre(t) { var st = S.temas[t.id]; return ABIERTO || temaAprobado(t) || !!(st && (st.visto || st.leido || st.tr || st.intentos)); }
+  function verTema(t) { if (!t || !temaAbierto(t)) return; var st = S.temas[t.id] || (S.temas[t.id] = { intentos: 0 }); if (!st.visto) { st.visto = Date.now(); guardar(); } }
+  function candado(x, y) { return '<g class="cand" transform="translate(' + r1(x) + ' ' + r1(y) + ')"><rect x="-5.5" y="-1" width="11" height="8.5" rx="1.5"/><path d="M-3.2 -1v-2.6a3.2 3.2 0 0 1 6.4 0v2.6"/></g>'; }
+  function mapaArbol(z, o) {
+    var W = 400, y = 6, out = '', mu = o.mudo || null, sinTit = !!(mu && mu.nivel === 'tema');
+    I.zonas.forEach(function (u) {
+      if (!u.ok) return;
+      var sel = !o.raiz && !!z && u.id === z.id, ab = zonaAbierta(u), hecha = unidadCerrada(u), g = '', en = '';
+      var ql = !ab || sinTit ? [] : partir(u.title, 38, sel || o.raiz ? 4 : 1), uh = 30 + (ql.length ? ql.length * 21 + 6 : 0), uy = y;
+      g += '<g class="nu' + (hecha ? ' hecha' : '') + (ab ? '' : ' cerrada') + (sel ? ' sel' : '') + '"' + (o.nav ? ' data-act="mapa-zona" data-z="' + esc(u.id) + '"' : '') + (sel && !o.tema ? ' data-foco="0"' : '') + '><title>' + esc(N.zona + ' ' + roman(u.num) + (ab ? '' : ': bloqueada')) + '</title>' +
+        '<rect class="caja" x="8" y="' + r1(uy) + '" width="' + (W - 16) + '" height="' + r1(uh) + '" rx="12"/>' +
+        '<text class="mu" style="text-anchor:start" font-size="12" x="22" y="' + r1(uy + 20) + '">' + esc((N.zona + ' ' + roman(u.num)).toUpperCase()) + '</text>' +
+        (hecha ? '<text class="ok" style="text-anchor:end" font-size="15" x="' + (W - 22) + '" y="' + r1(uy + 21) + '">✓</text>' : ab ? '' : candado(W - 28, uy + 13)) +
+        (ql.length ? lineasSVG(ql, 22, uy + 42, 17, 'mq', 'start', 21) : '') + '</g>';
+      y += uh + 8;
+      if (sel) {
+        var tx = 44, tw = W - tx - 8, cx = 24, y0 = y - 8, ult = y;
+        u.temas.forEach(function (t) {
+          var est = estadoTema(t), nom = temaConNombre(t), aq = o.temaAqui === t.id, open = o.tema === t.id;
+          var mt = mu && mu.nivel !== 'tema', pu = mt ? mu.puestos[t.id] : null;
+          if (mt) { nom = !!pu; est = pu === 'solo' ? 'aprobado' : 'abierto'; aq = mu.pista === t.id; }
+          if (sinTit && !open) nom = false;
+          var real = partir(t.title, 34, 3), tl = nom ? real : ['· · ·'], fr = nom && t.frase && !mt ? partir(t.frase, 46, 1) : [];
+          var th = 12 + (fr.length ? 17 : 0) + (mt ? real.length : tl.length) * 21 + 8, ty = y, yc = ty + th / 2;
+          var curso = !mt && est === 'abierto' && !!(S.temas[t.id] && (S.temas[t.id].leido || S.temas[t.id].tr || S.temas[t.id].intentos));
+          en += '<line class="en' + (est !== 'cerrado' ? ' on' : '') + '" x1="' + cx + '" y1="' + r1(yc) + '" x2="' + tx + '" y2="' + r1(yc) + '"/>';
+          g += '<g class="nt ' + est + (aq ? ' aqui' : '') + (open ? ' foco' : '') + (curso ? ' curso' : '') + (nom ? '' : ' sinnom') + (mt && !pu ? ' mvacia' : '') + (mt && pu === 'rev' ? ' mrev' : '') + (mt && mu.nuevo === t.id ? ' enciende' : '') + '"' +
+            (mt ? (!pu && !mu.fin ? ' data-act="mudo-pista" data-k="' + esc(t.id) + '"' : '') : o.nav ? ' data-act="mapa-tema" data-t="' + esc(t.id) + '"' : '') + (open || (aq && !o.invita) ? ' data-foco="1"' : '') + '>' +
+            '<title>' + esc(mt && !pu ? 'Lugar vacío: tocalo para ver una pista' : N.jornada + ' ' + (t.n + 1) + (nom ? ': ' + t.title : est === 'cerrado' ? ': bloqueado' : '')) + '</title>' +
+            (aq ? '<rect class="pulso" x="' + (tx - 4) + '" y="' + r1(ty - 4) + '" width="' + (tw + 8) + '" height="' + r1(th + 8) + '" rx="13"/>' : '') +
+            '<rect class="caja" x="' + tx + '" y="' + r1(ty) + '" width="' + tw + '" height="' + r1(th) + '" rx="10"/>' +
+            (fr.length ? lineasSVG(fr, tx + 14, ty + 21, 12.5, 'frase on', 'start', 15) : '') +
+            lineasSVG(tl, tx + 14, ty + 12 + (fr.length ? 17 : 0) + 15, 16.5, 'nomt' + (nom ? '' : ' hueco'), 'start', 21) +
+            (mt ? '' : est === 'aprobado' ? '<text class="ok" style="text-anchor:end" font-size="15" x="' + (tx + tw - 12) + '" y="' + r1(ty + 22) + '">✓</text>' : est === 'cerrado' ? candado(tx + tw - 18, yc - 3) : '') + '</g>' +
+            '<g class="nn ' + est + (est !== 'cerrado' ? ' on' : '') + '"><circle cx="' + cx + '" cy="' + r1(yc) + '" r="11"/><text style="text-anchor:middle" x="' + cx + '" y="' + r1(yc + 4.5) + '" font-size="12.5">' + (t.n + 1) + '</text></g>';
+          ult = yc; y += th + 8;
+          if (!open) return;
+          // los conceptos del tema abierto: las hojas. No se entra a ellos: se encienden al leer y abren su ficha
+          var px = 80, pw = W - px - 8, c2 = 60, yA = y - 8, ultC = y, leido = !!(S.temas[t.id] && S.temas[t.id].leido);
+          t.tramos.forEach(function (tr, j) {
+            if (j) y += 8;
+            tr.conceptos.forEach(function (id) {
+              var c = I.concepto[id], e = estadoCon(id), st = S.mapa[id] || {}, ve = (e !== 'apagada' || leido) && !o.ocultar, p2 = mu ? mu.puestos[id] : null;
+              // en el mapa mudo no cuentan los estados: cada lugar está vacío, o puesto de memoria, con pista o mostrado
+              if (mu) { e = p2 === 'solo' ? 'dominada' : p2 === 'pista' ? 'fijada' : p2 === 'rev' ? 'leida mrev' : 'apagada mvacia'; st = {}; ve = !!p2; }
+              // el lugar del nombre se mide siempre con el nombre real: así nada se mueve cuando aparece
+              var rl = partir(c.name, 34, 2), ls = ve ? rl : ['· · ·'], ph = Math.max(30, rl.length * 19 + 12), cy = y + ph / 2;
+              en += '<line class="en' + (e.indexOf('apagada') < 0 ? ' on' : '') + '" x1="' + c2 + '" y1="' + r1(cy) + '" x2="' + px + '" y2="' + r1(cy) + '"/>';
+              g += '<g class="nc ' + e + (st.x ? ' floja' : '') + (o.aqui === id ? ' aqui' : '') + (o.cambios && o.cambios[id] ? ' enciende' : '') + '"' +
+                (mu ? (!p2 && !mu.fin ? ' data-act="mudo-pista" data-k="' + esc(id) + '"' : '') : e !== 'apagada' && !o.sinFichas ? ' data-act="ficha" data-c="' + esc(id) + '"' : '') + (o.aqui === id ? ' data-foco="2"' : '') + '>' +
+                (ve ? '<title>' + esc(c.name) + '</title>' : mu ? '<title>Lugar vacío: tocalo para ver una pista</title>' : '') +
+                (o.aqui === id ? '<rect class="pulso" x="' + (px - 4) + '" y="' + r1(y - 4) + '" width="' + (pw + 8) + '" height="' + r1(ph + 8) + '" rx="' + r1(Math.min(19, ph / 2 + 4)) + '"/>' : '') +
+                '<rect class="pil" x="' + px + '" y="' + r1(y) + '" width="' + pw + '" height="' + r1(ph) + '" rx="' + r1(Math.min(15, ph / 2)) + '"/>' +
+                lineasSVG(ls, px + 14, cy - (ls.length - 1) * 9.5 + 5.5, 15.5, 'nom' + (ve ? '' : ' oculto'), 'start', 19) +
+                (e === 'dominada' ? '<text class="ok" style="text-anchor:end" font-size="14" x="' + (px + pw - 11) + '" y="' + r1(cy + 5) + '">✓</text>' : '') + '</g>';
+              ultC = cy; y += ph + 6;
+            });
+          });
+          en += '<line class="tronco fino" x1="' + c2 + '" y1="' + r1(yA) + '" x2="' + c2 + '" y2="' + r1(ultC) + '"/>';
+          y += 6;
+        });
+        en = '<line class="tronco" x1="' + cx + '" y1="' + r1(y0) + '" x2="' + cx + '" y2="' + r1(ult) + '"/>' + en;
+        y += 6;
       }
-      col.cs.forEach(function (id) {
-        var c = I.concepto[id], e = estadoCon(id), st = S.mapa[id] || {}, ve = (e !== 'apagada' || leido) && !o.ocultar;
-        // el lugar del nombre se mide siempre con el nombre real: así nada se mueve cuando aparece
-        var real = partir(c.name, wrap, 3), ls = ve ? real : ['· · ·'], ph = Math.max(30, real.length * 19 + 12), cy = y + ph / 2;
-        g += '<g class="nc ' + e + (st.x ? ' floja' : '') + (o.aqui === id ? ' aqui' : '') + (o.cambios && o.cambios[id] ? ' enciende' : '') + '"' + (e !== 'apagada' && !o.sinFichas ? ' data-act="ficha" data-c="' + esc(id) + '"' : '') + '>' +
-          (ve ? '<title>' + esc(c.name) + '</title>' : '') + (o.aqui === id ? '<rect class="pulso" x="' + (x0 - 4) + '" y="' + r1(y - 4) + '" width="' + (PW + 8) + '" height="' + r1(ph + 8) + '" rx="' + r1(Math.min(19, ph / 2 + 4)) + '"/>' : '') +
-          '<rect class="pil" x="' + x0 + '" y="' + r1(y) + '" width="' + PW + '" height="' + r1(ph) + '" rx="' + r1(Math.min(15, ph / 2)) + '"/>' +
-          lineasSVG(ls, x0 + 14, cy - (ls.length - 1) * 9.5 + 5.5, F, 'nom' + (ve ? '' : ' oculto'), 'start', 19) +
-          (e === 'dominada' ? '<text class="ok" style="text-anchor:end" font-size="14" x="' + (x0 + PW - 11) + '" y="' + r1(cy + 5) + '">✓</text>' : '') + '</g>';
-        pos[id] = { x: x0, y: cy }; y += ph + 8;
-      });
-      nodos += '<g class="col' + (lejos ? ' lejos' : '') + '">' + g + '</g>';
-      if (!o.solo && o.tramoAqui != null && col.tr.n === o.tramoAqui) {
-        var b = [x0 - 12, yH - 26, colW, y - yH + 34];
-        foco = foco ? [Math.min(foco[0], b[0]), Math.min(foco[1], b[1]), Math.max(foco[0] + foco[2], b[0] + b[2]) - Math.min(foco[0], b[0]), Math.max(foco[1] + foco[3], b[1] + b[3]) - Math.min(foco[1], b[1])] : b;
-      }
-      H = Math.max(H, y);
+      out += '<g class="uz zc-' + u.color + '">' + en + g + '</g>';
     });
-    (z.relaciones || []).forEach(function (r) {
-      var a = pos[r[0]], b2 = pos[r[1]]; if (!a || !b2 || a.x !== b2.x) return;
-      var on = estadoCon(r[0]) !== 'apagada' && estadoCon(r[1]) !== 'apagada';
-      en += '<path class="rel' + (on ? ' on' : '') + '" d="M' + a.x + ' ' + r1(a.y) + ' Q' + (a.x - 16) + ' ' + r1((a.y + b2.y) / 2) + ' ' + a.x + ' ' + r1(b2.y) + '"><title>' + esc(r[2] || '') + '</title></path>';
-    });
-    return { vb: [0, 0, W, H + 12], en: en, nodos: nodos, foco: foco };
+    return { vb: [0, 0, W, y], html: out };
   }
-  // o: { tema: el tema abierto (o nada: toda la unidad), temaAqui, tramoAqui: el tramo donde estás, aqui: el concepto
-  // donde estás, ocultar: sin los nombres del tema abierto (mientras se escribe), sinFichas, cambios: los que acaban
-  // de cambiar de estado }
+  // o: { raiz: sin ninguna unidad abierta, nav: el mapa lleva a la unidad o al tema que se toca, tema: el tema abierto
+  // (se ven sus conceptos), temaAqui, aqui: el concepto donde estás, ocultar: sin los nombres del tema abierto
+  // (mientras se escribe), sinFichas, cambios: los que acaban de cambiar de estado }
   function mapaSVG(z, o) {
-    var t = o.tema && I.tema[o.tema] && I.tema[o.tema].zona === z.id ? I.tema[o.tema] : null, m = t ? mapaTema(z, t, o) : mapaUnidad(z, o);
-    return '<svg class="mapa ' + (t ? 'cerca' : 'todo') + '" data-k="' + esc(t ? t.id + (o.solo && o.tramoAqui != null ? ':' + o.tramoAqui : '') : z.id) + '"' + (m.foco ? ' data-foco="' + m.foco.map(r1).join(' ') + '"' : '') + ' viewBox="' + m.vb.map(r1).join(' ') + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa conceptual ' + esc(del('zona')) + ' ' + roman(z.num) + '">' + m.en + m.nodos + '</svg>';
+    var m = mapaArbol(z, o);
+    return '<div class="mscroll"><svg class="mapa" data-k="' + esc((o.raiz ? 'raiz' : z.id) + ':' + (o.tema || '') + ':' + (o.mudo ? 'm' : '')) + '" viewBox="0 0 ' + m.vb[2] + ' ' + r1(m.vb[3]) + '" role="img" aria-label="Mapa conceptual">' + m.html + '</svg></div>';
   }
   // el mapa de la pantalla: qué unidad, qué tema abierto y dónde estás. Ocupa el lugar de la escena.
   function mapaHTML() {
@@ -711,14 +727,20 @@
         o.ocultar = !res && (!!c.modoG || (c.huecos || []).some(function (hu) { return hu.g; }));
         o.sinFichas = !res || J.modo === 'integradora';
       } else tema = J.modo === 'tema' ? J.tema : null;
-    } else if (p === 'zona') z = I.zona[V.zona];
+    } else if (p === 'mudo' && V.mudo) {
+      var mu = V.mudo;
+      if (mu.nivel === 'tema') { z = I.zona[I.tema[mu.id].zona]; tema = mu.id; o.temaAqui = tema; o.tramoAqui = I.tema[mu.id].tramos.length > 1 && mapaChico() ? mu.tab : null; }
+      else z = mu.nivel === 'zona' ? I.zona[mu.id] : I.zonas[mu.tab] || I.zonas[0];
+      o.mudo = mu; o.sinFichas = true; o.aqui = mu.pista;
+    } else if (p === 'zona') { z = I.zona[V.zona]; var ts = V.temaSel && I.tema[V.temaSel]; if (z && ts && ts.zona === z.id) { o.temaAqui = ts.id; if (temaAbierto(ts)) tema = ts.id; } o.nav = true; }
+    else if (p === 'inicio') { o.nav = true; o.raiz = true; }
     if (!z) { var sp = siguientePaso(); z = (sp && (sp.zona || (sp.tema && I.zona[sp.tema.zona]))) || I.zonas.filter(function (x) { return x.ok && zonaAbierta(x); }).pop() || I.zonas[0]; }
     if (!z || !z.ok) return '<div class="lado cielo"></div>';
-    if (!o.temaAqui) { var sp2 = siguientePaso(); if (sp2 && sp2.tipo === 'tema' && sp2.tema.zona === z.id) o.temaAqui = sp2.tema.id; }
+    if (!o.temaAqui && !o.mudo) { var sp2 = siguientePaso(); if (sp2 && sp2.tipo === 'tema' && sp2.tema.zona === z.id) { o.temaAqui = sp2.tema.id; o.invita = true; } }
     // lo que eligió ver quien estudia (otro tema, o toda la unidad) dura hasta la próxima pregunta o página
     var k = p + ':' + (V.tema || '') + ':' + (J ? J.i : '') + ':' + V.pag + ':' + z.id;
     if (V.mapaK !== k) { V.mapaK = k; V.mapaVer = null; }
-    if (V.mapaVer === 'todo') tema = null; else if (V.mapaVer && I.tema[V.mapaVer] && I.tema[V.mapaVer].zona === z.id) tema = V.mapaVer;
+    if (o.mudo) V.mapaVer = null;
     V.mapaAb = tema;
     // lo que cambió de estado desde el dibujo anterior brilla una vez (y suena, si quedó fijado o dominado)
     var ahora = {}, cambios = {}, suena = false;
@@ -728,49 +750,42 @@
       if (mapaPrev && mapaPrev.z === z.id && mapaPrev.e[id] !== undefined && mapaPrev.e[id] !== e + fl && !fl) { cambios[id] = 1; if (e === 'fijada' || e === 'dominada') suena = true; }
     });
     mapaPrev = { z: z.id, e: ahora }; o.cambios = cambios; o.tema = tema; o.solo = mapaChico();
+    if (o.mudo) { o.cambios = {}; if (o.mudo.nuevo) o.cambios[o.mudo.nuevo] = 1; suena = false; }
     if (suena) sfx('estrella', null, 0.12);
-    var t = tema ? I.tema[tema] : null, dom = z.conceptos.filter(function (id) { return estadoCon(id) === 'dominada'; }).length;
+    var t = tema ? I.tema[tema] : null, zsM = I.zonas.filter(function (x) { return x.ok; });
+    var cta = o.raiz ? zsM.filter(unidadCerrada).length + ' de ' + zsM.length + ' unidades' : t ? t.conceptos.filter(function (id) { return estadoCon(id) === 'dominada'; }).length + ' de ' + t.conceptos.length + ' dominados' : z.temas.filter(temaAprobado).length + ' de ' + z.temas.length + ' temas';
     var cap = t ? '<b>' + esc(N.jornada) + ' ' + (t.n + 1) + '</b> ' + esc(t.title) : '<b>' + esc(N.zona) + ' ' + roman(z.num) + '</b> ' + esc(z.title);
-    return '<div class="lado cielo zc-' + z.color + '"><div class="mcap"><p>' + cap + '</p>' +
-      (t ? '<button class="mtodo" data-act="mapa-todo">' + icon('map', 'mini') + (G.zona === 'm' ? ' Todo ' : ' Toda ') + esc(lo('zona')) + '</button>' : '<span class="mcta">' + dom + ' de ' + z.conceptos.length + ' dominados</span>') + '</div>' +
+    if (o.mudo) {
+      var mq = o.mudo, mh = mq.claves.filter(function (k) { return mq.puestos[k]; }).length, svgM = mapaSVG(z, o);
+      mq.nuevo = null;
+      return '<div class="lado cielo mudo zc-' + z.color + '"><div class="mcap"><p>' + cap + '</p><span class="mcta">' + mh + ' de ' + mq.claves.length + ' en su lugar</span></div>' + svgM +
+        '<p class="mley"><span class="l vacia"><i></i>vacío</span><span class="l dominada"><i></i>de memoria</span><span class="l fijada"><i></i>con pista</span><span class="l floja"><i></i>no salió</span></p></div>';
+    }
+    if (o.raiz) cap = '<b>Mapa</b> ' + esc(APP.materia || APP.nombre || '');
+    return '<div class="lado cielo zc-' + z.color + '"><div class="mcap"><p>' + cap + '</p><span class="mcta">' + cta + '</span></div>' +
       mapaSVG(z, o) +
       '<p class="mley"><span class="l apagada"><i></i>sin leer</span><span class="l leida"><i></i>leído</span><span class="l fijada"><i></i>fijado</span><span class="l dominada"><i></i>dominado</span></p></div>';
   }
-  // el encuadre: la vista toma la forma del lugar que tiene. En pantallas chicas, un tema abierto se acerca al tramo
-  // donde estás (data-foco); en las grandes se ve el tema entero.
-  function mapaEncuadre(svg, v) {
-    var W = svg.clientWidth, H = svg.clientHeight, f = svg.getAttribute('data-foco');
-    if (!W || !H) return v;
-    if (f && (W < 560 || H < 430)) {
-      var b = f.split(' ').map(Number), esc0 = Math.min(W / b[2], H / b[3]);
-      if (esc0 > 1) {   // sobra lugar: se ve también lo de alrededor (hacia arriba, el nombre del tema)
-        var bw = Math.min(v[2], W), bh = Math.min(v[3], H);
-        b = [Math.max(v[0], Math.min(v[0] + v[2] - bw, b[0] + b[2] / 2 - bw / 2)), Math.max(v[1], Math.min(v[1] + v[3] - bh, b[1] + b[3] - bh)), bw, bh];
-      }
-      v = b;
-    }
-    var x = v[0], y = v[1], w = v[2], h = v[3], ar = W / H;
-    if (w / h > ar) { var nh = w / ar; y -= (nh - h) / 2; h = nh; } else { var nw = h * ar; x -= (nw - w) / 2; w = nw; }
-    return [x, y, w, h].map(function (n) { return Math.round(n * 10) / 10; });
-  }
-  // dentro de un mismo tema la vista se desplaza de un tramo a otro; al cambiar de vista (de la unidad a un tema), aparece
+  // el mapa se desplaza solo hasta donde estás: el concepto de la página, el tema abierto o la unidad elegida. Lo que
+  // se desplazó a mano se respeta hasta que cambia el lugar donde estás.
+  var mapaTop = 0, mapaK = null;
   function mapaAnimar() {
-    var svg = app.querySelector('svg.mapa');
-    if (!svg) { mapaVB = null; return; }
-    var k = svg.getAttribute('data-k'), a = mapaEncuadre(svg, svg.getAttribute('viewBox').split(' ').map(Number)), de = mapaVB && mapaVB.k === k ? mapaVB.v : null;
-    svg.setAttribute('viewBox', a.join(' '));
-    if (mapaVB && mapaVB.k !== k && !sinMovimiento()) svg.classList.add('entra');
-    mapaVB = { k: k, v: a };
-    if (!de || de.join() === a.join() || sinMovimiento() || !window.requestAnimationFrame) return;
-    var t0 = 0;
-    svg.setAttribute('viewBox', de.join(' '));
-    requestAnimationFrame(function paso(ts) {
-      if (!svg.isConnected) return;
-      if (!t0) t0 = ts;
-      var u = Math.min(1, (ts - t0) / 520), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-      svg.setAttribute('viewBox', de.map(function (v, i) { return Math.round((v + (a[i] - v) * e) * 10) / 10; }).join(' '));
-      if (u < 1) requestAnimationFrame(paso);
-    });
+    var sc = app.querySelector('.lado.cielo .mscroll'), svg = sc && sc.querySelector('svg.mapa');
+    if (!svg) { mapaK = null; return; }
+    var f = null;
+    [].forEach.call(svg.querySelectorAll('[data-foco]'), function (n) { if (!f || +n.getAttribute('data-foco') >= +f.getAttribute('data-foco')) f = n; });
+    var caja = f && (f.querySelector('rect.caja, rect.pil') || f), k = svg.getAttribute('data-k') + ':' + (f ? f.getAttribute('data-foco') + ':' + (caja.getAttribute('y') || '') : ''), mismo = mapaK === k, dest = 0;
+    sc.scrollTop = mapaTop;
+    sc.addEventListener('scroll', function () { mapaTop = sc.scrollTop; }, { passive: true });
+    if (mismo) return;
+    var vista = mapaK && mapaK.split(':').slice(0, 3).join(':') === svg.getAttribute('data-k');
+    mapaK = k;
+    if (caja && caja.getBBox) {
+      var vb = svg.getAttribute('viewBox').split(' ').map(Number), esc0 = svg.clientWidth / vb[2], b = caja.getBBox(), top = b.y * esc0, alto = b.height * esc0;
+      dest = f.getAttribute('data-foco') === '2' ? top - (sc.clientHeight - alto) / 2 : top - 10;
+    }
+    dest = Math.max(0, Math.min(dest, sc.scrollHeight - sc.clientHeight));
+    if (vista && !sinMovimiento() && sc.scrollTo) sc.scrollTo({ top: dest, behavior: 'smooth' }); else { sc.scrollTop = dest; mapaTop = dest; }
   }
   // la ficha de un concepto: definición, ejemplo, con qué se confunde y con qué se relaciona. El mapa es la colección.
   function glosDe(cid) {
@@ -794,6 +809,135 @@
       (rels ? '<h5>Se relaciona con</h5><ul>' + rels + '</ul>' : '') +
       '<p class="fe ' + e + (st.x ? ' floja' : '') + '"><i></i>' + nombre + (st.x ? ' · lo último fue un error' : st.d > 1 ? ' · ' + st.d + ' aciertos en rondas' : '') + '</p>' +
       '<div class="acciones"><button class="btn" data-act="ficha-leer" data-t="' + esc(t.id) + '">' + icon('book') + ' Ver en ' + esc(lo('manual')) + '</button><button class="btn pri" data-act="capa-cerrar">Cerrar</button></div></div>');
+  }
+
+  /* ───────────── formato Estudio: el mapa mudo ─────────────
+     El mapa aparece sin nombres y se arma de memoria: se escribe un nombre, se elige de la lista y cae en su lugar.
+     Tocar un lugar vacío da su definición como pista. Tres niveles, como las rondas: un tema (sus conceptos), una
+     unidad (sus temas) y la materia (los temas de todas las unidades). No cambia los estados del mapa ni es
+     obligatorio: guarda cuántos salieron de memoria (S.mudo['tema:id'] = { n, m: el mejor, u: el último, v: veces }). */
+  var NO_TAPAR = ['para', 'como', 'segun', 'entre', 'sobre', 'antes', 'desde', 'contra', 'hacia', 'cada', 'todo', 'toda', 'todos', 'este', 'esta', 'solo', 'pero', 'ante'];
+  function mudoClaves(nivel, id) {
+    if (nivel === 'tema') return I.tema[id].conceptos.map(function (c) { return c.id; });
+    if (nivel === 'zona') return I.zona[id].temas.map(function (t) { return t.id; });
+    return I.temas.filter(function (t) { return I.zona[t.zona].ok; }).map(function (t) { return t.id; });
+  }
+  function mudoAbierto(nivel, id) {
+    if (!ES) return false;
+    if (nivel === 'tema') return !!I.tema[id] && temaHecho(I.tema[id]) && I.tema[id].conceptos.length > 0;
+    if (nivel === 'zona') return !!I.zona[id] && I.zona[id].ok && I.zona[id].temas.length > 0 && I.zona[id].temas.every(temaHecho);
+    return finalAbierto();
+  }
+  function mudoMejor(nivel, id) { return (S.mudo || {})[nivel + ':' + (id || '')] || null; }
+  function mudoEtiqueta(nivel, id) { var r = mudoMejor(nivel, id); return r ? r.m + ' de ' + r.n + ' de memoria' : 'armalo de memoria'; }
+  function mudoAbrir(nivel, id) {
+    id = id || '';
+    if (!mudoAbierto(nivel, id)) return;
+    V.mudo = { nivel: nivel, id: id, claves: mudoClaves(nivel, id), puestos: {}, vistas: {}, pista: null, txt: '', msg: null, fin: false, fallos: 0, nuevo: null, tab: 0 };
+    if (nivel === 'tema') { V.tema = id; V.zona = I.tema[id].zona; } else if (nivel === 'zona') { V.zona = id; V.tema = null; } else { V.zona = null; V.tema = null; V.mudo.tab = (I.zonas.filter(function (z) { return z.ok; })[0] || { i: 0 }).i; }
+    J = null;
+    ir('mudo');
+    if (conCostado()) mudoFoco();
+  }
+  function mudoNombre(k) { return V.mudo.nivel === 'tema' ? I.concepto[k].name : I.tema[k].title; }
+  // la pista de un lugar: su definición (o la idea del tema), sin las palabras de su nombre
+  function enmascarar(txt, nom) {
+    var rs = norm(nom).split(' ').filter(function (w) { return w.length >= 4 && NO_TAPAR.indexOf(w) < 0; }).map(function (w) { return w.slice(0, Math.max(4, w.length - 2)); });
+    if (!rs.length) return String(txt || '');
+    return String(txt || '').replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g, function (w) { var n = norm(w); return rs.some(function (r) { return n.indexOf(r) === 0; }) ? '▁▁▁' : w; });
+  }
+  function mudoPistaTxt(k) {
+    var m = V.mudo, txt;
+    if (m.nivel === 'tema') { var c = I.concepto[k], g = glosDe(k) || {}; txt = c.d || g.d || 'Este concepto no tiene definición cargada.'; }
+    else txt = I.tema[k].idea || 'Este tema no tiene una idea cargada.';
+    return enmascarar(txt, mudoNombre(k));
+  }
+  // en pantallas chicas se ve un tramo por vez; en el mapa de la materia, una unidad por vez
+  function mudoTabs() {
+    var m = V.mudo;
+    if (m.nivel === 'tema') { var t = I.tema[m.id]; return t.tramos.length > 1 && mapaChico() ? t.tramos.map(function (tr, i) { return { k: i, w: 'Tramo ' + (i + 1), ks: tr.conceptos }; }) : []; }
+    if (m.nivel === 'final') return I.zonas.filter(function (z) { return z.ok; }).map(function (z) { return { k: z.i, w: N.zona + ' ' + roman(z.num), ks: z.temas.map(function (t) { return t.id; }) }; });
+    return [];
+  }
+  function mudoIrA(k) { var m = V.mudo; if (m.nivel === 'tema') m.tab = I.concepto[k].tramo || 0; else if (m.nivel === 'final') m.tab = I.zona[I.tema[k].zona].i; }
+  function mudoPoner(k, como) {
+    var m = V.mudo;
+    m.puestos[k] = como; m.nuevo = k; if (m.pista === k) m.pista = null;
+    m.msg = como === 'rev' ? null : { cls: 'bien', t: '«' + mudoNombre(k) + '» · ' + (como === 'pista' ? 'con pista' : 'de memoria') };
+    mudoIrA(k);
+    if (como !== 'rev') sfx('estrella', null, 0.05);
+    if (m.claves.every(function (c) { return m.puestos[c]; })) mudoTerminar();
+  }
+  function mudoPorQueNo(x, propias) {
+    var m = V.mudo, w = '«' + x.w + '»', esTema = x.ids.some(function (s) { return s.indexOf('t:') === 0; }), esCon = x.ids.some(function (s) { return s.indexOf('c:') === 0; });
+    if (m.nivel === 'tema') {
+      if (propias.length) return w + ' es un concepto de otro tema: ' + I.tema[I.concepto[propias[0]].tema].title + '.';
+      if (esTema) return w + ' es un tema, no un concepto. Acá van los conceptos de este tema.';
+      return w + ' está en ' + lo('manual') + ', pero no es uno de los conceptos del mapa.';
+    }
+    if (propias.length) return w + ' es un tema de otra ' + min1(N.zona) + '.';
+    if (esCon) return w + ' es un concepto, no un tema. Acá van los temas' + (m.nivel === 'zona' ? ' ' + del('zona') : '') + '.';
+    return w + ' está en ' + lo('manual') + ', pero no es un tema.';
+  }
+  function mudoElegir(candId) {
+    var m = V.mudo, x = I.candM[candId]; if (!m || m.fin || !x) return;
+    var pref = m.nivel === 'tema' ? 'c:' : 't:', propias = x.ids.filter(function (s) { return s.indexOf(pref) === 0; }).map(function (s) { return s.slice(2); });
+    var k = propias.filter(function (s) { return m.claves.indexOf(s) >= 0; })[0];
+    m.txt = '';
+    if (k && m.puestos[k]) { m.msg = { cls: 'ya', t: '«' + x.w + '» ya está en el mapa.' }; mudoIrA(k); sfx('tic'); }
+    else if (k) mudoPoner(k, m.vistas[k] ? 'pista' : 'solo');
+    else { m.fallos++; m.msg = { cls: 'mal', t: mudoPorQueNo(x, propias) }; sfx('mal'); }
+    render(); mudoFoco();
+  }
+  function mudoPedirPista(k) {
+    var m = V.mudo; if (!m || m.fin || m.puestos[k] || m.claves.indexOf(k) < 0) return;
+    m.pista = m.pista === k ? null : k; m.msg = null;
+    if (m.pista) { m.vistas[k] = 1; mudoIrA(k); }
+    sfx('pagina'); render();
+    var mp = app.querySelector('.mpista'); if (mp && mp.scrollIntoView) mp.scrollIntoView({ block: 'nearest' });
+  }
+  function mudoMostrar(k) { var m = V.mudo; if (!m || m.fin || m.puestos[k] || m.claves.indexOf(k) < 0) return; mudoPoner(k, 'rev'); sfx('tic'); render(); }
+  function mudoRendir() { var m = V.mudo; if (!m || m.fin) return; m.claves.forEach(function (k) { if (!m.puestos[k]) m.puestos[k] = 'rev'; }); m.pista = null; m.msg = null; mudoTerminar(); render(); }
+  function mudoTerminar() {
+    var m = V.mudo, n = m.claves.length, solo = m.claves.filter(function (k) { return m.puestos[k] === 'solo'; }).length;
+    S.mudo = S.mudo || {};
+    var key = m.nivel + ':' + m.id, r = S.mudo[key] || { m: 0, v: 0 };
+    m.fin = true; m.pista = null; m.solo = solo; m.antes = r.v ? r.m : null;
+    S.mudo[key] = { n: n, m: Math.max(r.m || 0, solo), u: solo, v: (r.v || 0) + 1, t: Date.now() };
+    guardar();
+    sfx(solo === n ? 'aprobado' : 'pagina', null, 0.35);
+  }
+  function mudoFoco() { var el = app.querySelector('[data-in="mudo"]'); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }
+  function mudoSug(txt) {
+    var q = norm(txt), sug = q.length >= 2 ? I.candidatosM.map(function (x) { var r = x.n.indexOf(q) === 0 ? 0 : (' ' + x.n).indexOf(' ' + q) >= 0 ? 1 : -1; return [r, x]; }).filter(function (p) { return p[0] >= 0; }).sort(function (a, b) { return a[0] - b[0] || a[1].w.length - b[1].w.length; }).map(function (p) { return p[1]; }).slice(0, 6) : [];
+    if (q.length >= 2 && !sug.length) return '<p class="ayuda">No hay nada que empiece así en ' + esc(lo('manual')) + '.</p>';
+    return sug.map(function (x) { return '<button class="op" data-act="mudo-sug" data-id="' + esc(x.id) + '">' + esc(x.w) + '</button>'; }).join('');
+  }
+  function pMudo() {
+    var m = V.mudo, tema = m.nivel === 'tema' ? I.tema[m.id] : null, z = m.nivel === 'zona' ? I.zona[m.id] : tema ? I.zona[tema.zona] : null;
+    var n = m.claves.length, cuenta = function (c) { return m.claves.filter(function (k) { return m.puestos[k] === c; }); }, hechos = m.claves.filter(function (k) { return m.puestos[k]; }).length;
+    var donde = tema ? N.jornada + ' ' + (tema.n + 1) + ' · ' + tema.title : z ? N.zona + ' ' + roman(z.num) + ' · ' + z.title : 'Toda la materia';
+    var que = m.nivel === 'tema' ? 'un concepto de este tema' : m.nivel === 'zona' ? 'un tema de esta ' + min1(N.zona) : 'un tema de cualquier ' + min1(N.zona);
+    var tabs = mudoTabs(), tabsH = tabs.length ? '<div class="mtabs">' + tabs.map(function (tb) { var f = tb.ks.filter(function (k) { return !m.puestos[k]; }).length; return '<button class="' + (tb.k === m.tab ? 'on' : '') + '" data-act="mudo-tab" data-k="' + tb.k + '">' + esc(tb.w) + (f ? ' <small>faltan ' + f + '</small>' : ' <small>' + icon('check', 'mini') + '</small>') + '</button>'; }).join('') + '</div>' : '';
+    var top = '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>Mapa mudo · ' + esc(tema ? N.jornada + ' ' + (tema.n + 1) : z ? N.zona + ' ' + roman(z.num) : 'la materia') + '</p><h1>' + esc(tema ? tema.title : z ? z.title : APP.materia || APP.nombre || 'Toda la materia') + '</h1></div></header>';
+    if (!m.fin) {
+      var pista = m.pista ? '<div class="mpista"><span class="ck2">Pista del lugar marcado</span><p>' + fmt(mudoPistaTxt(m.pista)) + '</p><button class="btn" data-act="mudo-mostrar" data-k="' + esc(m.pista) + '">No me sale: mostrarlo</button></div>'
+        : '<p class="mayuda">¿Te trabaste? Tocá un lugar vacío del mapa y te doy su ' + (m.nivel === 'tema' ? 'definición' : 'idea') + ' como pista.</p>';
+      return top + lado({}) + '<main class="scroll mudo-p"><section class="mudo elegir"><p class="mcons"><span>Armá el mapa de memoria.</span><b>' + hechos + ' de ' + n + '</b></p>' + (m.msg ? '<p class="mmsg ' + m.msg.cls + '">' + esc(m.msg.t) + '</p>' : '') + tabsH +
+        '<div class="glin"><label>Escribí ' + esc(que) + ' y elegilo de la lista:</label><input type="text" data-in="mudo" value="' + esc(m.txt || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Las primeras letras…"><div class="sug">' + mudoSug(m.txt) + '</div></div>' +
+        pista + '</section></main>' +
+        '<footer class="acciones"><span></span><button class="btn" data-act="mudo-rendir">Terminar y ver los que faltan</button></footer>';
+    }
+    var solo = cuenta('solo').length, conP = cuenta('pista'), rev = cuenta('rev');
+    var sub = solo === n ? 'Armaste todo el mapa de memoria.' : 'De memoria: ' + solo + ' de ' + n + '.' + (conP.length ? ' Con pista: ' + conP.length + '.' : '') + (rev.length ? ' No ' + (rev.length === 1 ? 'salió' : 'salieron') + ': ' + rev.length + '.' : '');
+    if (m.antes !== null && solo > m.antes) sub += ' Tu mejor marca era ' + m.antes + '.';
+    var lista = function (ks, h) { return ks.length ? '<div class="bloque"><h4>' + h + '</h4><ul class="fallados">' + ks.map(function (k) { var d = m.nivel === 'tema' ? I.concepto[k].d || (glosDe(k) || {}).d || '' : I.tema[k].idea || ''; return '<li><b>' + esc(mudoNombre(k)) + '</b>' + (d ? '<span>' + fmt(d) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>' : ''; };
+    var p = siguientePaso(), completo = solo === n;
+    var botones = (completo && p ? '<button class="btn pri" data-act="continuar">Seguir: ' + esc(etiquetaPaso(p)) + '</button><button class="btn" data-act="mudo-otra">Armarlo otra vez</button>' : '<button class="btn pri" data-act="mudo-otra">Armarlo otra vez</button>' + (p ? '<button class="btn" data-act="continuar">Seguir: ' + esc(etiquetaPaso(p)) + '</button>' : '')) +
+      '<button class="btn" data-act="mudo-salir">' + (V.zona ? 'Volver ' + esc(al('zona')) : 'Volver al inicio') + '</button>';
+    return top + lado({}) + '<main class="scroll parte mudo-p"><div class="res ' + (completo ? 'bien' : 'medio') + '"><p>' + esc(sub) + '</p><p class="mdonde">' + esc(donde) + '</p></div>' +
+      '<div class="cifras"><div><b>' + solo + '</b><span>de memoria</span></div><div><b>' + conP.length + '</b><span>con pista</span></div><div><b>' + rev.length + '</b><span>no salieron</span></div><div><b>' + m.fallos + '</b><span>de otro lugar</span></div></div>' +
+      lista(rev, 'No salieron') + lista(conP, 'Salieron con pista') + '</main><footer class="acciones col">' + botones + '</footer>';
   }
 
   /* ───────────── formato Estudio: leer con preguntas ─────────────
@@ -873,8 +1017,8 @@
     chs.forEach(function (ch) { if (ch.c && I.concepto[ch.c] && !(S.mapa[ch.c] || {}).l) { marcarCon(ch.c, 'l'); cambio = true; } });
     if (cambio) guardar();
     Lc.aqui = (pend[0] || chs[chs.length - 1] || {}).c || null;
-    var cuerpo = !pg ? '<p>Este tema no tiene lectura.</p>' : '<div class="sec"><span>' + esc(pg.sec.title || '') + '</span>' + (pg.sec.p ? '<small>pág. ' + esc(pg.sec.p) + '</small>' : '') + '</div>' + (pg.repaso ? '<p class="rep">Esto lo fallaste mientras leías. Probá de nuevo antes de ' + (pg.ultimo ? 'pasar a ' + esc(lo('ventanilla')) : 'seguir con el tramo que viene') + '.</p>' : tarjeta(pg.card));
-    if (pg && nT > 1) cuerpo = '<div class="tramo"><b>Tramo ' + (trI + 1) + ' de ' + nT + '</b>' + (t.tramos[trI].title ? '<span>' + esc(t.tramos[trI].title) + '</span>' : '') + '</div>' + cuerpo;
+    var cuerpo = !pg ? '<p>Este tema no tiene lectura.</p>' : '<div class="sec"><span>' + esc(pg.sec.title || '') + '</span>' + (pg.sec.p ? '<small>pág. ' + esc(pg.sec.p) + '</small>' : '') + '</div>' + (pg.repaso ? '<p class="rep">Esto lo fallaste mientras leías. Probá de nuevo antes de ' + (pg.ultimo ? 'pasar a ' + esc(lo('ventanilla')) : 'seguir') + '.</p>' : tarjeta(pg.card));
+    if (pg && nT > 1) cuerpo = '<div class="tramo"><b>Parte ' + (trI + 1) + ' de ' + nT + '</b>' + (t.tramos[trI].title ? '<span>' + esc(t.tramos[trI].title) + '</span>' : '') + '</div>' + cuerpo;
     // las preguntas de la página, de a una: las respondidas quedan a la vista
     var preguntas = chs.filter(function (ch) { return Lc.resp[ch.id]; }).concat(pend.slice(0, 1)).map(checkHTML).join('');
     var libre = !pend.length;
@@ -898,7 +1042,52 @@
   }
 
   /* ── inicio ── */
+  /* ── Estudio: el mapa es el menú. Abajo va el cartel de lo que se tocó: la materia, una unidad o un tema ── */
+  function cartelHTML(k, h, p, nota) { return '<div class="cartel"><p class="ck">' + esc(k) + '</p><h2>' + esc(h) + '</h2>' + (p ? '<p>' + esc(p) + '</p>' : '') + (nota ? '<p class="cn">' + esc(nota) + '</p>' : '') + '</div>'; }
+  function pInicioES() {
+    var p = siguientePaso(), zs = I.zonas.filter(function (z) { return z.ok; }), hechas = zs.filter(unidadCerrada).length, sigue = p && p.tipo === 'tema', bot = '';
+    if (sigue) bot += '<button class="btn pri big" data-act="continuar">Seguir: ' + esc(etiquetaPaso(p)) + '</button>';
+    if (finalAbierto()) bot += '<button class="btn' + (sigue ? '' : ' pri big') + '" data-act="final">' + icon('search') + ' Estudiar la materia entera</button>';
+    if (mudoAbierto('final', '')) bot += '<button class="btn" data-act="mudo" data-n="final" data-id="">' + icon('map') + ' Armar el mapa de la materia · ' + esc(mudoEtiqueta('final', '')) + '</button>';
+    return '<header id="top" class="home"><div class="tt"><h1>' + esc(APP.nombre || 'Estudio') + '</h1><p>' + esc(PUESTO) + '</p></div>' + botonSonido() + '<button class="ib" data-act="ajustes" aria-label="Ajustes">' + icon('sliders') + '</button></header>' +
+      lado({}) + '<main class="scroll menu">' + cartelHTML('Materia · ' + hechas + ' de ' + zs.length + ' unidades', APP.materia || APP.nombre || 'Estudio', 'El mapa de arriba es el menú. Tocá una unidad para ver de qué va y abrir sus temas.',
+        ABIERTO ? 'Está todo desbloqueado: entrá a lo que quieras repasar.' : 'Se avanza en orden: de a una unidad y de a un tema. Lo que desbloqueás queda para repasar cuando quieras.') +
+      '<div class="acc">' + bot + '</div><nav class="pie"><button class="btn" data-act="manual">' + icon('book') + ' ' + esc(N.manual) + '</button><button class="btn" data-act="comojugar">' + icon('q') + ' Cómo se usa</button></nav></main>';
+  }
+  function pZonaES() {
+    var z = I.zona[V.zona], t = V.temaSel && I.tema[V.temaSel] && I.tema[V.temaSel].zona === z.id ? I.tema[V.temaSel] : null;
+    var ab = zonaAbierta(z), uni = N.zona + ' ' + roman(z.num), k, h, p = '', nota = '', bot = '';
+    var bMudo = function (n, id, txt) { return mudoAbierto(n, id) ? '<button class="btn" data-act="mudo" data-n="' + n + '" data-id="' + esc(id) + '">' + icon('map') + ' ' + txt + ' · ' + esc(mudoEtiqueta(n, id)) + '</button>' : ''; };
+    if (!t) {
+      var hechos = z.temas.filter(temaAprobado).length, cer = unidadCerrada(z), sg = ab ? z.temas.filter(function (x) { return !temaAprobado(x) && temaAbierto(x); })[0] : null, prox = I.zonas[z.i + 1];
+      k = uni + ' · ' + (!ab ? 'bloqueada' : cer ? 'desbloqueada' : hechos + ' de ' + z.temas.length + ' temas');
+      h = ab ? z.title : uni; p = ab ? z.idea : '';
+      if (!ab) nota = 'Se abre cuando cierres todos los temas de ' + lo('zona') + ' anterior.';
+      else if (!cer && !ABIERTO) nota = 'Los temas se abren de a uno, en orden. Entrá al que está resaltado en el mapa.';
+      else nota = 'Estudiar ' + lo('zona') + ' entera: ' + CIERRE + ' preguntas de todos sus temas, sin ' + min1(N.manual) + '.';
+      if (sg) bot += '<button class="btn pri big" data-act="mapa-tema" data-t="' + esc(sg.id) + '">' + (temaConNombre(sg) ? 'Seguir: ' : 'Entrar al ') + min1(N.jornada) + ' ' + (sg.n + 1) + '</button>';
+      if (integradoraAbierta(z)) bot += '<button class="btn' + (sg ? '' : ' pri big') + '" data-act="integradora" data-z="' + esc(z.id) + '">' + icon('search') + ' Estudiar ' + esc(lo('zona')) + ' entera</button>';
+      bot += bMudo('zona', z.id, 'Armar el mapa ' + esc(del('zona')));
+      if (cer && prox && prox.ok) bot += '<button class="btn" data-act="mapa-zona" data-z="' + esc(prox.id) + '">Ir a ' + esc(lo('zona')) + ' ' + roman(prox.num) + '</button>';
+    } else {
+      var tab = temaAbierto(t), ok = temaAprobado(t), st = S.temas[t.id] || {}, nom = temaConNombre(t), tn = N.jornada + ' ' + (t.n + 1), sgt = z.temas[t.n + 1];
+      k = tn + (nom && t.frase ? ' · ' + t.frase : '') + (ok ? ' · desbloqueado' : tab ? '' : ' · bloqueado');
+      h = nom ? t.title : tn; p = nom ? t.idea : '';
+      if (!tab) nota = 'Se abre cuando cierres ' + lo('jornada') + ' anterior.';
+      else {
+        medirRonda('tema', t.id);
+        nota = t.conceptos.length + ' conceptos · se lee con preguntas sobre la marcha · cierre: ' + R.slots + ' preguntas, ' + R.max + ' vidas';
+        var leer = '<button class="btn' + (ok || st.leido ? '' : ' pri big') + '" data-act="tema" data-t="' + esc(t.id) + '">' + icon('book') + ' ' + (ok || st.leido ? 'Releer el tema' : st.tr > 0 ? 'Seguir leyendo' : 'Empezar a leer') + '</button>';
+        var ronda = '<button class="btn' + (ok ? '' : ' pri big') + '" data-act="tema-ronda" data-t="' + esc(t.id) + '">' + (ok ? 'Repetir las preguntas de cierre' : 'Ir a las preguntas de cierre') + '</button>';
+        if (ok) bot += (sgt && !temaAprobado(sgt) ? '<button class="btn pri big" data-act="mapa-tema" data-t="' + esc(sgt.id) + '">Seguir: ' + min1(N.jornada) + ' ' + (sgt.n + 1) + '</button>' : !sgt ? '<button class="btn pri big" data-act="mapa-zona" data-z="' + esc(z.id) + '">Ver ' + esc(lo('zona')) + '</button>' : '') + leer + ronda + bMudo('tema', t.id, 'Armar el mapa de memoria');
+        else bot += st.leido ? ronda + leer : leer;
+      }
+    }
+    return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(t ? uni : APP.nombre || '') + '</p><h1>' + esc(t ? N.jornada + ' ' + (t.n + 1) : uni) + '</h1></div><button class="ib" data-act="manual" aria-label="' + esc(N.manual) + '">' + icon('book') + '</button></header>' +
+      lado({}) + '<main class="scroll menu zc-' + z.color + '">' + cartelHTML(k, h, p, nota) + '<div class="acc">' + bot + '</div></main>';
+  }
   function pInicio() {
+    if (ES) return pInicioES();
     var p = siguientePaso();
     var zonas = I.zonas.map(function (z) {
       var ab = zonaAbierta(z), pe = permiso(z), hechas = z.temas.filter(temaAprobado).length;
@@ -907,6 +1096,7 @@
         '<span class="zn">' + esc(N.zona) + ' ' + roman(z.num) + '</span><b>' + esc(z.title) + '</b>' + (z.idea ? '<span class="zi">' + esc(z.idea) + '</span>' : '') + '<span class="zs">' + st + '</span></button>';
     }).join('');
     var fin = finalAbierto() ? '<button class="zcard final" data-act="final"><span class="zn">' + esc(N.repasoFinal) + '</span><b>' + esc((ES ? 'Preguntas' : may1(ROL.pasan.nombre)) + ' de ' + todos('zona')) + '</b><span class="zi">Lo que más fallaste viene primero.</span></button>' : '';
+    if (mudoAbierto('final', '')) fin += '<button class="zcard final" data-act="mudo" data-n="final" data-id=""><span class="zn">Mapa mudo de la materia</span><b>Los temas de ' + esc(todos('zona')) + '</b><span class="zi">' + esc(may1(mudoEtiqueta('final', ''))) + '.</span></button>';
     return '<header id="top" class="home"><div class="tt"><h1>' + esc(APP.nombre || 'Aduana') + '</h1><p>' + esc(PUESTO) + '</p></div>' + botonSonido() + '<button class="ib" data-act="ajustes" aria-label="Ajustes">' + icon('sliders') + '</button></header>' +
       lado({ cartel: PUESTO }) + '<main class="scroll">' + escena({ cls: 'small', cartel: PUESTO, fila: true }) +
       '<div class="seguir"><button class="btn pri big" data-act="continuar">' + (p ? 'Seguir: ' + esc(etiquetaPaso(p)) : 'Elegí una zona') + '</button></div>' +
@@ -916,19 +1106,22 @@
 
   /* ── zona ── */
   function pZona() {
+    if (ES) return pZonaES();
     var z = I.zona[V.zona];
     var js = z.temas.map(function (t) {
       var ab = temaAbierto(t), ok = temaAprobado(t), st = S.temas[t.id] || {};
       var mas = !ES ? '' : ok ? ' · tocá para repasar' : ab && t.tramos.length > 1 ? ' · ' + t.tramos.length + ' tramos' + (st.tr && !st.leido ? ' (vas por el ' + (st.tr + 1) + ')' : '') : '';
       return '<button class="jcard' + (ok ? ' hecha' : ab ? '' : ' cerrada') + '" data-act="tema" data-t="' + t.id + '"' + (ab || ok ? '' : ' disabled') + '>' +
         '<span class="jn">' + esc(N.jornada) + ' ' + (t.n + 1) + '</span><b>' + esc(t.title) + '</b>' + (t.idea ? '<span class="ji">' + esc(t.idea) + '</span>' : '') +
-        '<span class="js">' + (ok ? icon('check', 'mini') + ' ' + may1(VB.part) + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? VB.sin + ' · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' ' + VB.imp + ' ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + mas + '</span></button>';
+        '<span class="js">' + (ok ? icon('check', 'mini') + ' ' + may1(VB.part) + ao('jornada') + (st.intentos > 1 ? ' · ' + st.intentos + ' intentos' : '') : ab ? (st.intentos ? VB.sin + ' · ' + st.intentos + (st.intentos > 1 ? ' intentos' : ' intento') : 'Disponible') : icon('lock', 'mini') + ' ' + VB.imp + ' ' + (G.jornada === 'm' ? 'el anterior' : 'la anterior')) + mas + '</span></button>' +
+        (mudoAbierto('tema', t.id) ? '<button class="jmudo" data-act="mudo" data-n="tema" data-id="' + t.id + '">' + icon('map', 'mini') + ' <b>Mapa mudo</b> · ' + esc(mudoEtiqueta('tema', t.id)) + '</button>' : '');
     }).join('');
     var ia = integradoraAbierta(z), pe = permiso(z), zs = S.zonas[z.id] || {};
     var integ = '<button class="jcard integ' + (pe ? ' hecha' : ia ? '' : ' cerrada') + '" data-act="integradora" data-z="' + z.id + '"' + (ia ? '' : ' disabled') + '>' +
       '<span class="jn">' + esc(N.integradora) + '</span><b>' + esc('Todos los temas ' + del('zona') + ', sin ' + min1(N.manual)) + '</b>' +
       '<span class="js">' + (pe ? icon('check', 'mini') + ' ' + esc(N.permiso) + (MZ ? ' ganad' : ' otorgad') + ao('permiso') : ia ? (zs.intentos ? VB.sin + ' · ' + zs.intentos + (zs.intentos > 1 ? ' intentos' : ' intento') : 'Disponible: da ' + lo('permiso')) : icon('lock', 'mini') + ' ' + VB.imp + ' ' + todos('jornada')) + '</span></button>';
     var rep = ia ? '<button class="btn" data-act="repaso-zona" data-z="' + z.id + '">' + icon('search') + ' Repasar ' + esc(lo('zona')) + ' complet' + ao('zona') + '</button>' : '';
+    if (mudoAbierto('zona', z.id)) rep += '<button class="btn" data-act="mudo" data-n="zona" data-id="' + z.id + '">' + icon('map') + ' Mapa mudo ' + esc(del('zona')) + ' · ' + esc(mudoEtiqueta('zona', z.id)) + '</button>';
     // en la mazmorra, el plano del piso arriba de las incursiones: el mapa conceptual de la unidad, lo recorrido a la vista
     var plano = MZ ? '<button class="plano-card" data-act="plano" data-z="' + z.id + '">' + planoSVG(z, null) + '<span>' + icon('map', 'mini') + ' Plano ' + esc(del('zona')) + ' · tocalo para verlo grande</span></button>' : '';
     return '<header id="top"><button class="ib" data-act="volver" aria-label="Volver">' + icon('back') + '</button><div class="tt"><p>' + esc(N.zona) + ' ' + roman(z.num) + '</p><h1>' + esc(z.title) + '</h1></div></header>' +
@@ -992,11 +1185,12 @@
   /* ── prólogo y cómo se juega ── */
   function paginasPrologo() {
     if (ES) return [
-      { h: APP.materia || APP.nombre || 'Estudio', t: 'Vas a estudiar con el mapa conceptual siempre a la vista. Cada ' + min1(N.zona) + ' tiene su color: arriba, la pregunta que responde; de ella salen sus temas, cada uno con la frase que lo une a la pregunta. Los conceptos de un tema aparecen cuando entrás a ese tema.' },
-      { h: 'Leer y responder', t: 'Cada ' + min1(N.jornada) + ' se lee de a una página. Al pie de cada página hay una pregunta sobre lo que acabás de leer: si acertás, el concepto queda fijado en el mapa. Los temas largos se leen por tramos, y lo que falles vuelve al final de cada tramo. Estas preguntas no cuentan.' },
-      { h: may1(lo('ventanilla')), t: 'Cuando terminás de leer el tema viene ' + lo('ventanilla') + ': de ' + R.ronda + ' a ' + R.rondaMax + ' preguntas según el tema, primero de aplicar y, por lo menos la mitad, de escribir la respuesta. Con ' + R.errores + ' errores se repite (en las más largas, con ' + Math.round(R.errores * R.rondaMax / R.ronda) + '). Al terminar ' + lo('zona') + ' hay una de tod' + ao('zona') + ' ' + lo('zona') + ', y al final, una de toda la materia. ' + may1(lo('manual')) + ' se puede abrir una sola vez por ' + min1(N.ventanilla) + '.' },
-      { h: 'El mapa', t: 'Cada concepto se va llenando de color a medida que lo leés, lo fijás y lo dominás. Tocá un tema para ver sus conceptos, y un concepto ya leído para ver su ficha: definición, ejemplo y con qué se confunde. Cada nivel que destrabás (un tema, ' + lo('zona') + ', la materia) queda para repasarlo cuando quieras.' },
-      { h: 'Cómo se avanza', t: 'Con ' + todos('jornada') + ' de una ' + min1(N.zona) + ' aprobados te toca ' + lo('integradora') + ', sin ' + min1(N.manual) + '. Si la aprobás, se abre ' + sig('zona') + ' ' + min1(N.zona) + '. Al final, ' + lo('repasoFinal') + '.' }
+      { h: APP.materia || APP.nombre || 'Estudio', t: 'El mapa de arriba es el menú y está siempre a la vista. Baja de arriba hacia abajo: cada ' + min1(N.zona) + ', con su color; debajo, sus temas; y debajo del tema que abrís, sus conceptos. Lo que toque (leer o responder) aparece abajo.' },
+      { h: 'Cómo se avanza', t: 'Tocá una ' + min1(N.zona) + ': te cuenta de qué va y se abren sus temas, bloqueados y sin nombre. Entrá al primero: aparece su nombre y lo general. Se avanza en orden, de a una ' + min1(N.zona) + ' y de a un tema.' },
+      { h: 'Leer y responder', t: 'Cada tema se lee de a una página. Al pie de cada página hay una pregunta sobre lo que acabás de leer: si acertás, el concepto queda fijado en el mapa; lo que falles vuelve un poco más adelante. Estas preguntas no cuentan.' },
+      { h: 'El cierre del tema', t: 'Al terminar de leer vienen las preguntas de cierre: ' + R.ronda + ', solo de ese tema, y por lo menos la mitad se responden escribiendo. Tenés ' + R.errores + ' vidas: si las perdés, se repite. Si aprobás, el tema queda desbloqueado y se abre el siguiente. ' + may1(lo('manual')) + ' se puede abrir una sola vez por ronda.' },
+      { h: 'Lo desbloqueado', t: 'Un tema desbloqueado queda para releer y repasar cuando quieras. Con todos los temas de una ' + min1(N.zona) + ' queda desbloqueada ' + lo('zona') + ': se abre la siguiente y podés estudiarla entera (' + CIERRE + ' preguntas de todos sus temas, sin ' + min1(N.manual) + '). Con todas, la materia entera.' },
+      { h: 'El mapa de memoria', t: 'Con un tema desbloqueado podés armar su mapa de memoria: aparece vacío, escribís los conceptos que recordás y cada uno cae en su lugar. Si te trabás, tocá un lugar vacío y te da su definición como pista. Tocando un concepto ya leído se abre su ficha.' }
     ];
     if (MZ) {
       var loreM = (L.prologo || ['Bajaste a ' + min1(PUESTO) + '. Cada criatura que te cruza es un concepto de ' + (APP.materia || 'la materia') + ': lo que se sabe, lo que se confunde y lo que alguien quiere colar.']).map(function (t) { return { t: t }; });
@@ -1549,6 +1743,7 @@
         st.ok = Date.now();
         var z = I.zona[I.tema[J.tema].zona];
         if (integradoraAbierta(z) && !memoVisto('integradora:' + z.id)) memos.push(['integradora', z]);
+        if (ES && finalAbierto() && !memoVisto('final')) memos.push(['final']);
       }
       J.desbloqueo = aprobadas() > antes && antes + 2 < TIPOS.length ? TIPOS[antes + 2] : null;
     } else if (J.modo === 'integradora') {
@@ -1585,7 +1780,8 @@
       var er = mal === 1 ? '1 error' : mal + ' errores', sg = J.zona && I.zona[J.zona] ? I.zonas[I.zona[J.zona].i + 1] : null;
       if (J.fin === 'degradado') { titulo = R.max + ' errores'; sub = 'Llegaste a ' + R.max + ' errores antes de terminar. Se repite ' + cual + '.'; }
       else if (repaso) sub = 'Terminaste con ' + er + '.';
-      else if (J.aprobada) sub = J.modo === 'integradora' ? 'Terminaste con ' + er + '.' + (sg && sg.ok ? ' Se abre ' + lo('zona') + ' ' + roman(sg.num) + '.' : '') : 'Terminaste ' + lo('ventanilla') + ' con ' + er + '.';
+      else if (J.aprobada) sub = J.modo === 'integradora' ? 'Terminaste con ' + er + '.' : 'Terminaste con ' + er + '.' + (I.zona[J.zona] && I.zona[J.zona].temas[I.tema[J.tema].n + 1] ? ' Se abre ' + lo('jornada') + ' siguiente.' : '') + (I.zona[J.zona] && unidadCerrada(I.zona[J.zona]) ? ' Con esto queda desbloqueada ' + lo('zona') + ' ' + roman(I.zona[J.zona].num) + '.' : '');
+      if (J.aprobada && J.modo === 'tema') titulo = N.jornada + ' desbloquead' + ao('jornada');
     }
     var atrap = {}, pasados = {};
     hechos.forEach(function (h) { if (h.falsa && h.tipo) { if (h.ok) atrap[h.tipo] = (atrap[h.tipo] || 0) + 1; else if (h.accion === 'aprobar') pasados[h.tipo] = (pasados[h.tipo] || 0) + 1; } });
@@ -1604,12 +1800,14 @@
       var ts = Object.keys(porTema).sort(function (a, b) { return porTema[b] - porTema[a]; });
       if (ts.length) flojos = '<div class="bloque"><h4>Temas que flojearon</h4><ul>' + ts.map(function (t) { return '<li><b>' + esc(I.tema[t].title) + '</b> · ' + porTema[t] + (porTema[t] > 1 ? ' errores' : ' error') + '</li>'; }).join('') + '</ul></div>';
     }
-    var fl = fallados.length ? '<div class="bloque"><h4>Lo que fallaste (vuelve en ' + (G.jornada === 'm' ? 'los próximos ' : 'las próximas ') + plural('jornada') + ')</h4><ul class="fallados">' + fallados.map(function (id) { var it = I.item[id]; return '<li><b>' + resumenHTML(it) + '</b>' + (it.fix ? '<span class="fix">' + fmt(it.fix) + '</span>' : '') + (it.x ? '<span>' + fmt(it.x) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>' : '';
+    var fl = fallados.length ? '<div class="bloque"><h4>Lo que fallaste' + (ES ? '' : ' (vuelve en ' + (G.jornada === 'm' ? 'los próximos ' : 'las próximas ') + plural('jornada') + ')') + '</h4><ul class="fallados">' + fallados.map(function (id) { var it = I.item[id]; return '<li><b>' + resumenHTML(it) + '</b>' + (it.fix ? '<span class="fix">' + fmt(it.fix) + '</span>' : '') + (it.x ? '<span>' + fmt(it.x) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>' : '';
     var botones = '';
     var p = siguientePaso();
     if ((J.modo === 'tema' || J.modo === 'integradora') && !J.aprobada) botones += '<button class="btn pri" data-act="repetir">' + (J.modo === 'tema' ? 'Repetir ' + lo('jornada') : 'Reintentar') + '</button>';
     else if (p) botones += '<button class="btn pri" data-act="continuar">Seguir: ' + esc(etiquetaPaso(p)) + '</button>';
     else if (repaso) botones += '<button class="btn pri" data-act="repetir">Otro repaso</button>';
+    if (ES && J.aprobada && J.modo === 'tema' && mudoAbierto('tema', J.tema)) botones += '<button class="btn" data-act="mudo" data-n="tema" data-id="' + esc(J.tema) + '">' + icon('map') + ' Armar el mapa de memoria</button>';
+    if (ES && J.aprobada && J.modo === 'integradora' && mudoAbierto('zona', J.zona)) botones += '<button class="btn" data-act="mudo" data-n="zona" data-id="' + esc(J.zona) + '">' + icon('map') + ' Armar el mapa ' + esc(del('zona')) + ' de memoria</button>';
     botones += '<button class="btn" data-act="a-zona">' + (J.zona || J.tema ? 'Volver ' + esc(al('zona')) : 'Volver al inicio') + '</button>';
     var nuevoTipo = J.desbloqueo ? '<p class="nuevo">' + icon('letter', 'mini') + ' Desde ' + esc(prox('jornada')) + (ES ? ' aparece un tipo nuevo de pregunta.' : ' llega un tipo nuevo de encuentro.') + '</p>' : '';
     var unicas = function (l) { return l.filter(function (c, k) { return l.indexOf(c) === k; }).length; };
@@ -1715,6 +1913,7 @@
     var t = I.tema[tid];
     V.tema = tid; V.zona = t.zona; V.pag = 0; V.pagMax = 0;
     if (ES) {
+      V.temaSel = tid; verTema(t);
       V.lec = lecturaArmar(t);
       // una lectura larga que quedó a medias se retoma en el tramo al que se había llegado
       var st = S.temas[tid];
@@ -1739,6 +1938,7 @@
   function continuar() {
     var p = siguientePaso();
     if (!p) { ir('inicio'); return; }
+    if (p.tipo === 'tema' && ES) { verTema(p.tema); return ir('zona', { zona: p.zona.id, temaSel: p.tema.id }); }   // primero, el cartel del tema
     if (p.tipo === 'tema') return empezarTema(p.tema.id);
     if (p.tipo === 'integradora') return integradora(p.zona.id);
     return repasoFinal();
@@ -1755,10 +1955,16 @@
   function volver() {
     if (layer.className === 'on') { if (V.pantalla === 'turno' && layer.querySelector('.memo')) return; cerrarCapa(); return; }
     if (V.pantalla === 'turno') {
-      confirmar(TX.salir, 'Salir', TX.quedarse, function () { var z = J.zona; J = null; if (z) ir('zona', { zona: z }); else ir('inicio'); });
+      confirmar(TX.salir, 'Salir', TX.quedarse, function () { var z = J.zona, tj = J.modo === 'tema' ? J.tema : null; J = null; if (z) ir('zona', { zona: z, temaSel: tj }); else ir('inicio'); });
       return;
     }
-    if (V.pantalla === 'boletin' || V.pantalla === 'parte') { if (V.zona) ir('zona'); else ir('inicio'); return; }
+    if (V.pantalla === 'mudo') {
+      var sal = function () { if (V.zona) ir('zona', { temaSel: V.mudo && V.mudo.nivel === 'tema' ? V.mudo.id : null }); else ir('inicio'); };
+      if (V.mudo && !V.mudo.fin && Object.keys(V.mudo.puestos).length) confirmar('¿Salir del mapa mudo? Lo que armaste hasta acá no se guarda.', 'Salir', 'Seguir armando', sal); else sal();
+      return;
+    }
+    if (V.pantalla === 'boletin' || V.pantalla === 'parte') { if (V.zona) ir('zona', { temaSel: V.tema || null }); else ir('inicio'); return; }
+    if (V.pantalla === 'zona' && ES && V.temaSel && I.tema[V.temaSel] && I.tema[V.temaSel].zona === V.zona) { V.temaSel = null; render(); return; }
     if (V.pantalla === 'zona' || V.pantalla === 'prologo') { ir('inicio'); return; }
   }
   function exportar() {
@@ -1787,13 +1993,15 @@
       case 'son-musica': SONIDO.musica(!SONIDO.estado().musica); b.parentNode.innerHTML = botonesSonido(); break;
       case 'son-efectos': SONIDO.efectos(!SONIDO.estado().efectos); b.parentNode.innerHTML = botonesSonido(); break;
       case 'continuar': cerrarCapa(); continuar(); break;
-      case 'zona': ir('zona', { zona: b.getAttribute('data-z') }); break;
+      case 'zona': ir('zona', { zona: b.getAttribute('data-z'), temaSel: null }); break;
+      case 'mapa-zona': sfx('tic'); cerrarCapa(); ir('zona', { zona: b.getAttribute('data-z'), temaSel: null }); break;
+      case 'tema-ronda': V.tema = b.getAttribute('data-t'); V.zona = I.tema[V.tema].zona; V.temaSel = V.tema; abrirVentanilla(); break;
       case 'tema': empezarTema(b.getAttribute('data-t')); break;
       case 'integradora': integradora(b.getAttribute('data-z')); break;
       case 'repaso-zona': repasoZona(b.getAttribute('data-z')); break;
       case 'final': repasoFinal(); break;
       case 'volver': volver(); break;
-      case 'a-zona': if (J && J.zona) ir('zona', { zona: J.zona }); else ir('inicio'); break;
+      case 'a-zona': if (J && J.zona) ir('zona', { zona: J.zona, temaSel: J.modo === 'tema' ? J.tema : null }); else ir('inicio'); break;
       case 'repetir': repetir(); break;
       case 'comojugar': ir('prologo', { prologo: 0 }); break;
       case 'pro-sig': V.prologo++; render(); break;
@@ -1810,9 +2018,18 @@
       case 'chk-vf': lecResponder(b.getAttribute('data-id'), +b.getAttribute('data-v')); break;
       case 'chk-op': lecResponder(b.getAttribute('data-id'), +b.getAttribute('data-k')); break;
       // el mapa: un tema acerca la vista (o la aleja, si ya estaba abierto); el centro muestra toda la unidad
-      case 'mapa-tema': var mt = I.tema[b.getAttribute('data-t')]; if (mt && temaVisitado(mt)) { sfx('tic'); V.mapaVer = V.mapaAb === mt.id ? 'todo' : mt.id; render(); } break;
+      case 'mapa-tema': var mt = I.tema[b.getAttribute('data-t')]; if (mt) { sfx('tic'); verTema(mt); ir('zona', { zona: mt.zona, temaSel: mt.id }); } break;
       case 'mapa-todo': sfx('tic'); V.mapaVer = V.mapaAb ? 'todo' : null; render(); break;
       case 'ficha': sfx('pagina'); abrirFicha(b.getAttribute('data-c')); break;
+      // el mapa mudo
+      case 'mudo': cerrarCapa(); mudoAbrir(b.getAttribute('data-n'), b.getAttribute('data-id') || ''); break;
+      case 'mudo-sug': mudoElegir(b.getAttribute('data-id')); break;
+      case 'mudo-pista': mudoPedirPista(b.getAttribute('data-k')); break;
+      case 'mudo-mostrar': mudoMostrar(b.getAttribute('data-k')); break;
+      case 'mudo-rendir': confirmar('¿Terminar y ver los que faltan? Cuentan como que no salieron.', 'Terminar', 'Seguir armando', mudoRendir); break;
+      case 'mudo-tab': if (V.mudo) { V.mudo.tab = +b.getAttribute('data-k'); V.mudo.pista = null; sfx('tic'); render(); } break;
+      case 'mudo-otra': if (V.mudo) mudoAbrir(V.mudo.nivel, V.mudo.id); break;
+      case 'mudo-salir': volver(); break;
       case 'ficha-leer': cerrarCapa(); V.manualTab = 'reglamento'; manual(b.getAttribute('data-t')); break;
       case 'planilla': sfx('pagina'); abrirPlanilla(); break;
       case 'manual': abrirManual(V.pantalla === 'turno'); break;
@@ -1864,6 +2081,7 @@
       if (capaOn ? !layer.querySelector('.memo') : V.pantalla !== 'turno') { volver(); hecho(); }
       return;
     }
+    if (campo && k === 'Enter' && t.getAttribute('data-in') === 'mudo') { var s1 = app.querySelector('.mudo .sug [data-act="mudo-sug"]'); if (s1) { s1.click(); hecho(); } return; }
     if (campo) return;
     var raiz = capaOn ? layer : app;
     if (k === 'Enter') {
@@ -1901,6 +2119,9 @@
       if (c.it.ty === 'pregunta') { c.txt = el.value; c.sel = null; } else { var hu = c.huecos[c.activo]; hu.txt = el.value; hu.gsel = null; }
       var box = el.parentNode.querySelector('.sug'); if (box) box.innerHTML = sugerencias(el.value, null);
       var bt = app.querySelector('[data-act="responder"], [data-act="sellar"]'); if (bt) bt.disabled = true;
+    } else if (t === 'mudo' && V.mudo) {
+      V.mudo.txt = el.value;
+      var bx = el.parentNode.querySelector('.sug'); if (bx) bx.innerHTML = mudoSug(el.value);
     } else if (t === 'buscar-glos') {
       V.buscarGlos = el.value;
       var body = layer.querySelector('.mbody'); if (body) { body.innerHTML = glosarioHTML(); var bi = body.querySelector('[data-in="buscar-glos"]'); if (bi) { bi.focus(); bi.setSelectionRange(el.value.length, el.value.length); } }
@@ -2006,6 +2227,9 @@
       }
       return n;
     },
+    mudo: function () { return V.mudo; }, mudoAbrir: mudoAbrir, mudoAbierto: mudoAbierto, mudoPista: mudoPedirPista, mudoMostrar: mudoMostrar, mudoRendir: mudoRendir, mudoMejor: mudoMejor,
+    // escribe y elige el nombre de un lugar (k: concepto o tema); con un nombre de otro lugar, no cae
+    mudoPoner: function (k) { var pref = V.mudo.nivel === 'tema' ? 'c:' : 't:', x = I.candidatosM.filter(function (c) { return c.ids.indexOf(pref + k) >= 0; })[0]; if (x) mudoElegir(x.id); return !!x; },
     lec: function () { return V.lec; }, paginasLectura: function () { var t = I.tema[V.tema]; return t && V.lec ? lecPaginas(t).length : 0; },
     ficha: function (cid) { abrirFicha(cid); }, estudio: ES,
     ir: function (p, o) { ir(p, o); },

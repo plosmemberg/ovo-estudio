@@ -1,4 +1,4 @@
-/* Unidad 3 de OVO. Generado por armar-zonas.js desde temas/u3-*.js: no editar a mano. */
+/* Generado por herr/ajustar.js desde la versión 3.0.0: no editar a mano. */
 CURSO.addZona({
  "id": "z3",
  "temas": [
@@ -382,36 +382,6 @@ CURSO.addZona({
      "x": "Sus propias elecciones y los duelos ligados a ellas."
     },
     {
-     "id": "in-q2",
-     "ty": "pregunta",
-     "c": "c-elecorient",
-     "p": 18,
-     "k": "claridad",
-     "q": "¿Qué convierte al conflicto del orientador en obstáculo o ventaja: «el… con que lo percibe»?",
-     "o": [
-      "*Grado de claridad",
-      "Disociación porosa",
-      "Cuadro de referencias interno",
-      "Reglas de juego"
-     ],
-     "x": "El grado de claridad con que lo percibe."
-    },
-    {
-     "id": "in-q3",
-     "ty": "pregunta",
-     "c": "c-elecorient",
-     "p": 18,
-     "k": "oscuridad",
-     "q": "¿Cómo se sintió Bohoslavsky en el DOV, al trabajar sin un esquema conceptual?",
-     "o": [
-      "*Jugando en la oscuridad",
-      "Con-jugar",
-      "Encierro claustrofóbico",
-      "Culpa por cobrar"
-     ],
-     "x": "«Jugando en la oscuridad» (Ackerman)."
-    },
-    {
      "id": "in-q4",
      "ty": "pregunta",
      "c": "c-abandonadas",
@@ -425,21 +395,6 @@ CURSO.addZona({
       "Reglas latentes"
      ],
      "x": "Las carreras que abandonó."
-    },
-    {
-     "id": "in-q5",
-     "ty": "pregunta",
-     "c": "c-abandonadas",
-     "p": 18,
-     "k": "conjugar",
-     "q": "Si reconoce su fantasía, ¿qué puede hacer el orientador con los roles que el adolescente deposita en él?",
-     "o": [
-      "*Con-jugar",
-      "Reparar",
-      "Disociar",
-      "Ritualizar"
-     ],
-     "x": "«Con-jugar» esos roles y devolvérselos."
     },
     {
      "id": "in-q6",
@@ -472,56 +427,10 @@ CURSO.addZona({
      "x": "Disociación instrumental."
     },
     {
-     "id": "in-q8",
-     "ty": "pregunta",
-     "c": "c-disociacion",
-     "p": 18,
-     "k": "porosa",
-     "q": "Con Bleger, ¿cómo debe ser la disociación, para poder «entrar y salir, conectarse y desconectarse»?",
-     "o": [
-      "*Disociación porosa",
-      "Disociación rígida",
-      "Modalidad microscópica",
-      "Baluarte"
-     ],
-     "x": "Porosa."
-    },
-    {
-     "id": "in-q9",
-     "ty": "pregunta",
-     "c": "c-disociacion",
-     "p": 18,
-     "k": "claustrofobico",
-     "q": "Sin disociación, el entrevistador queda absorbido por el entrevistado. ¿En qué tipo de encierro?",
-     "o": [
-      "*Encierro claustrofóbico",
-      "Disociación porosa",
-      "Modalidad macroscópica",
-      "Salvavidas"
-     ],
-     "x": "Un encierro claustrofóbico; después no puede separarse."
-    },
-    {
-     "id": "in-q10",
-     "ty": "pregunta",
-     "c": "c-disociacion",
-     "p": 18,
-     "k": "cuadro_referencias",
-     "q": "Con Rogers, ¿qué exige asumir la comprensión del otro?",
-     "o": [
-      "*Cuadro de referencias interno",
-      "Reglas latentes",
-      "Meta-Yo",
-      "Objetos internos"
-     ],
-     "x": "El «cuadro de referencias interno del otro»."
-    },
-    {
      "id": "in-q11",
      "ty": "pregunta",
      "c": "c-encuadre",
      "p": 19,
-     "k": "c-encuadre",
      "q": "¿Cómo se llama el «conjunto de reglas de juego», «arbitrario, ficticio, artificial», con que trabaja el orientador?",
      "o": [
       "*Encuadre",
@@ -530,36 +439,6 @@ CURSO.addZona({
       "Baluarte"
      ],
      "x": "El encuadre."
-    },
-    {
-     "id": "in-q12",
-     "ty": "pregunta",
-     "c": "c-encuadre",
-     "p": 19,
-     "k": "salvavidas",
-     "q": "¿Con qué compara Marta Berlín al encuadre, porque mantiene la cabeza fuera de la confusión?",
-     "o": [
-      "*Salvavidas",
-      "Baluarte",
-      "Reglas latentes",
-      "Potencia"
-     ],
-     "x": "Con un salvavidas."
-    },
-    {
-     "id": "in-q13",
-     "ty": "pregunta",
-     "c": "c-encuadre",
-     "p": 19,
-     "k": "reglas_latentes",
-     "q": "Las reglas manifiestas del encuadre, al mantenerse fijas, ¿qué permiten que aparezca?",
-     "o": [
-      "*Reglas latentes",
-      "Reglas de juego",
-      "Objetos internos",
-      "Disponibilidad"
-     ],
-     "x": "Las reglas latentes del entrevistado: su estructura de personalidad."
     },
     {
      "id": "in-q14",
@@ -592,36 +471,6 @@ CURSO.addZona({
      "x": "Del meta-Yo."
     },
     {
-     "id": "in-q16",
-     "ty": "pregunta",
-     "c": "c-metayo",
-     "p": 19,
-     "k": "adiccion",
-     "q": "Con Bleger, ¿en qué puede volverse el encuadre si no se analiza?",
-     "o": [
-      "*Adicción al encuadre",
-      "Compulsión de curar",
-      "Culpa por cobrar",
-      "Disociación porosa"
-     ],
-     "x": "En una adicción."
-    },
-    {
-     "id": "in-q17",
-     "ty": "pregunta",
-     "c": "c-metayo",
-     "p": 18,
-     "k": "no_yo",
-     "q": "Si el encuadre no aloja los aspectos más maduros del psicólogo, ¿en qué se vuelve, clivado de su personalidad?",
-     "o": [
-      "*No-Yo",
-      "Meta-Yo",
-      "Baluarte",
-      "ECRO"
-     ],
-     "x": "En un «no-Yo»."
-    },
-    {
      "id": "in-q18",
      "ty": "pregunta",
      "c": "c-seudoprof",
@@ -652,21 +501,6 @@ CURSO.addZona({
      "x": "Reparación auténtica."
     },
     {
-     "id": "in-q20",
-     "ty": "pregunta",
-     "c": "c-reparacion",
-     "p": 19,
-     "k": "objetos_internos",
-     "q": "¿Qué fantasea haber dañado el orientador, ligado a las carreras que dejó?",
-     "o": [
-      "*Objetos internos",
-      "Reglas latentes",
-      "Meta-Yo",
-      "Cuadro de referencias interno"
-     ],
-     "x": "Los objetos internos ligados a las carreras dejadas."
-    },
-    {
      "id": "in-q21",
      "ty": "pregunta",
      "c": "c-seudorrep",
@@ -680,96 +514,6 @@ CURSO.addZona({
       "Adicción al encuadre"
      ],
      "x": "Seudorreparación."
-    },
-    {
-     "id": "in-q22",
-     "ty": "pregunta",
-     "c": "c-seudorrep",
-     "p": 19,
-     "k": "compulsion_curar",
-     "q": "¿Qué ejemplo de seudorreparación vuelve terapéutica una situación psicoprofiláctica?",
-     "o": [
-      "*Compulsión de curar",
-      "Culpa por cobrar",
-      "Actitud permisiva",
-      "Adicción al encuadre"
-     ],
-     "x": "La compulsión de curar: «si lo ayudo a elegir, lo curo»."
-    },
-    {
-     "id": "in-q23",
-     "ty": "pregunta",
-     "c": "c-idprof",
-     "p": 20,
-     "k": "disponibilidad",
-     "q": "Una identidad segura combina coherencia interna con ambigüedad externa. ¿Cómo se llama eso?",
-     "o": [
-      "*Disponibilidad",
-      "Potencia",
-      "Baluarte",
-      "Disociación porosa"
-     ],
-     "x": "Disponibilidad."
-    },
-    {
-     "id": "in-q24",
-     "ty": "pregunta",
-     "c": "c-idprof",
-     "p": 20,
-     "k": "baluarte",
-     "q": "Si la omnipotencia no se integra, ¿en qué se vuelve la profesión (Baranger)?",
-     "o": [
-      "*Baluarte",
-      "Salvavidas",
-      "ECRO",
-      "Potencia"
-     ],
-     "x": "En un baluarte: el saber se ritualiza."
-    },
-    {
-     "id": "in-q25",
-     "ty": "pregunta",
-     "c": "c-idprof",
-     "p": 20,
-     "k": "potencia",
-     "q": "Completá la meta: «ni impotencia ni omnipotencia, sino…».",
-     "o": [
-      "*Potencia",
-      "Disponibilidad",
-      "Baluarte",
-      "Claridad"
-     ],
-     "x": "Potencia."
-    },
-    {
-     "id": "in-q26",
-     "ty": "pregunta",
-     "c": "c-idprof",
-     "p": 20,
-     "k": "permisiva",
-     "q": "¿Qué actitud del psicólogo, que no es apoyo, le ofrece al adolescente jugar al «Yo quisiera ser»?",
-     "o": [
-      "*Actitud permisiva",
-      "Compulsión de curar",
-      "Modalidad microscópica",
-      "Culpa por cobrar"
-     ],
-     "x": "La actitud permisiva."
-    },
-    {
-     "id": "in-q27",
-     "ty": "pregunta",
-     "c": "c-idprof",
-     "p": 20,
-     "k": "microscopica",
-     "q": "¿Cómo llama Liberman a fallar por distancia excesiva?",
-     "o": [
-      "*Modalidad microscópica",
-      "Modalidad macroscópica",
-      "Disociación porosa",
-      "Encierro claustrofóbico"
-     ],
-     "x": "Modalidad microscópica; por proximidad excesiva, macroscópica."
     },
     {
      "id": "in-o1",
@@ -1042,10 +786,6 @@ CURSO.addZona({
        "Actitud permisiva"
       ]
      ],
-     "k": [
-      "microscopica",
-      "macroscopica"
-     ],
      "x": "Microscópica y macroscópica (Liberman)."
     },
     {
@@ -1195,6 +935,276 @@ CURSO.addZona({
      ],
      "fix": "Esa es la seudoidentidad (López Bonelli); la seudoidentidad profesional es la del orientador con un encuadre no esclarecido.",
      "x": "Seudoidentidad y seudoidentidad profesional."
+    },
+    {
+     "id": "u3-instrumento-n1",
+     "ty": "pregunta",
+     "c": "c-elecorient",
+     "p": 18,
+     "k": "c-elecorient",
+     "q": "Hipótesis 1: la … del adolescente reactualiza en el … sus propias … y los duelos ligados a ellas. Lo que convierte al conflicto en obstáculo o ventaja no es su tipo, «sino el grado de claridad con que lo percibe». ¿De qué concepto se trata?",
+     "o": [
+      "*Las elecciones del orientador",
+      "Carreras abandonadas",
+      "Identificación simbiótica",
+      "Disociación instrumental"
+     ],
+     "x": "Las elecciones del orientador: Hipótesis 1: la elección del adolescente reactualiza en el orientador sus propias elecciones y los duelos ligados a ellas. Lo que convierte al conflicto en obstáculo o ventaja no es su tipo, «sino el grado de claridad con que lo percibe»."
+    },
+    {
+     "id": "u3-instrumento-n2",
+     "ty": "pregunta",
+     "c": "c-elecorient",
+     "p": 18,
+     "k": "c-elecorient",
+     "q": "Ejemplo: Al principio, Bohoslavsky se impuso no atender adolescentes que dudaran entre psicología o teatro, que eran sus propias dudas vocacionales. ¿Qué concepto lo explica?",
+     "o": [
+      "*Las elecciones del orientador",
+      "Carreras abandonadas",
+      "Identificación simbiótica",
+      "Disociación instrumental"
+     ],
+     "x": "Las elecciones del orientador: Hipótesis 1: la elección del adolescente reactualiza en el orientador sus propias elecciones y los duelos ligados a ellas. Lo que convierte al conflicto en obstáculo o ventaja no es su tipo, «sino el grado de claridad con que lo percibe»."
+    },
+    {
+     "id": "u3-instrumento-n3",
+     "ty": "pregunta",
+     "c": "c-abandonadas",
+     "p": 18,
+     "k": "c-abandonadas",
+     "q": "Hipótesis 4: el orientador tiene la fantasía latente de proseguir, a través de los adolescentes, las … que abandonó. Si la reconoce, es instrumental; si no, provoca actuaciones que simbiotizan la relación. ¿De qué concepto se trata?",
+     "o": [
+      "*Carreras abandonadas",
+      "Las elecciones del orientador",
+      "Identificación simbiótica",
+      "Disociación instrumental"
+     ],
+     "x": "Carreras abandonadas: Hipótesis 4: el orientador tiene la fantasía latente de proseguir, a través de los adolescentes, las carreras que abandonó. Si la reconoce, es instrumental; si no, provoca actuaciones que simbiotizan la relación."
+    },
+    {
+     "id": "u3-instrumento-n4",
+     "ty": "pregunta",
+     "c": "c-abandonadas",
+     "p": 18,
+     "k": "c-abandonadas",
+     "q": "Ejemplo: Reconocida, le permite «con-jugar» los roles que el adolescente deposita en él y devolvérselos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Carreras abandonadas",
+      "Las elecciones del orientador",
+      "Identificación simbiótica",
+      "Disociación instrumental"
+     ],
+     "x": "Carreras abandonadas: Hipótesis 4: el orientador tiene la fantasía latente de proseguir, a través de los adolescentes, las carreras que abandonó. Si la reconoce, es instrumental; si no, provoca actuaciones que simbiotizan la relación."
+    },
+    {
+     "id": "u3-instrumento-n5",
+     "ty": "pregunta",
+     "c": "c-simbiotica",
+     "p": 18,
+     "k": "c-simbiotica",
+     "q": "Hipótesis 3: la dificultad de asumir el rol profesional se manifiesta en distintas formas de … con el adolescente. ¿De qué concepto se trata?",
+     "o": [
+      "*Identificación simbiótica",
+      "Las elecciones del orientador",
+      "Carreras abandonadas",
+      "Disociación instrumental"
+     ],
+     "x": "Identificación simbiótica: Hipótesis 3: la dificultad de asumir el rol profesional se manifiesta en distintas formas de identificación simbiótica con el adolescente."
+    },
+    {
+     "id": "u3-instrumento-n6",
+     "ty": "pregunta",
+     "c": "c-simbiotica",
+     "p": 18,
+     "k": "c-simbiotica",
+     "q": "Ejemplo: Son los vínculos patológicos: complot, parasitosis, simbiosis y los demás. ¿Qué concepto lo explica?",
+     "o": [
+      "*Identificación simbiótica",
+      "Las elecciones del orientador",
+      "Carreras abandonadas",
+      "Disociación instrumental"
+     ],
+     "x": "Identificación simbiótica: Hipótesis 3: la dificultad de asumir el rol profesional se manifiesta en distintas formas de identificación simbiótica con el adolescente."
+    },
+    {
+     "id": "u3-instrumento-n7",
+     "ty": "pregunta",
+     "c": "c-disociacion",
+     "p": 18,
+     "k": "c-disociacion",
+     "q": "El psicólogo necesita identificarse con el otro y, a la vez, tomar distancia. Con Bleger, la … debe ser porosa: «el sujeto puede entrar y salir, observar y dejar de observar, conectarse y desconectarse». ¿De qué concepto se trata?",
+     "o": [
+      "*Disociación instrumental",
+      "Las elecciones del orientador",
+      "Carreras abandonadas",
+      "Identificación simbiótica"
+     ],
+     "x": "Disociación instrumental: El psicólogo necesita identificarse con el otro y, a la vez, tomar distancia. Con Bleger, la disociación debe ser porosa: «el sujeto puede entrar y salir, observar y dejar de observar, conectarse y desconectarse»."
+    },
+    {
+     "id": "u3-instrumento-n8",
+     "ty": "pregunta",
+     "c": "c-encuadre",
+     "p": 19,
+     "k": "c-encuadre",
+     "q": "«Un conjunto de reglas de juego», algo «arbitrario, ficticio, artificial»: una táctica. Se mantiene fijo porque las reglas manifiestas permiten que aparezcan las reglas latentes del entrevistado, es decir, su estructura de personalidad. ¿De qué concepto se trata?",
+     "o": [
+      "*Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional",
+      "Reparación auténtica"
+     ],
+     "x": "Encuadre: «Un conjunto de reglas de juego», algo «arbitrario, ficticio, artificial»: una táctica. Se mantiene fijo porque las reglas manifiestas permiten que aparezcan las reglas latentes del entrevistado, es decir, su estructura de personalidad."
+    },
+    {
+     "id": "u3-instrumento-n9",
+     "ty": "pregunta",
+     "c": "c-encuadre",
+     "p": 19,
+     "k": "c-encuadre",
+     "q": "Ejemplo: Para Marta Berlín, un salvavidas que mantiene la cabeza fuera de la confusión. ¿Qué concepto lo explica?",
+     "o": [
+      "*Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional",
+      "Reparación auténtica"
+     ],
+     "x": "Encuadre: «Un conjunto de reglas de juego», algo «arbitrario, ficticio, artificial»: una táctica. Se mantiene fijo porque las reglas manifiestas permiten que aparezcan las reglas latentes del entrevistado, es decir, su estructura de personalidad."
+    },
+    {
+     "id": "u3-instrumento-n10",
+     "ty": "pregunta",
+     "c": "c-metayo",
+     "p": 19,
+     "k": "c-metayo",
+     "q": "Hipótesis 2: el encuadre es depósito del … -Yo del entrevistado y también del psicólogo: puede alojar sus aspectos más maduros o volverse un «no-Yo» clivado de su personalidad. Con Bleger, puede volverse una adicción si no se analiza. ¿De qué concepto se trata?",
+     "o": [
+      "*Meta-Yo",
+      "Encuadre",
+      "Seudoidentidad profesional",
+      "Reparación auténtica"
+     ],
+     "x": "Meta-Yo: Hipótesis 2: el encuadre es depósito del meta-Yo del entrevistado y también del psicólogo: puede alojar sus aspectos más maduros o volverse un «no-Yo» clivado de su personalidad. Con Bleger, puede volverse una adicción si no se analiza."
+    },
+    {
+     "id": "u3-instrumento-n11",
+     "ty": "pregunta",
+     "c": "c-metayo",
+     "p": 19,
+     "k": "c-metayo",
+     "q": "Ejemplo: Un orientador que no puede pensar por qué trabaja con esas reglas y no con otras. ¿Qué concepto lo explica?",
+     "o": [
+      "*Meta-Yo",
+      "Encuadre",
+      "Seudoidentidad profesional",
+      "Reparación auténtica"
+     ],
+     "x": "Meta-Yo: Hipótesis 2: el encuadre es depósito del meta-Yo del entrevistado y también del psicólogo: puede alojar sus aspectos más maduros o volverse un «no-Yo» clivado de su personalidad. Con Bleger, puede volverse una adicción si no se analiza."
+    },
+    {
+     "id": "u3-instrumento-n12",
+     "ty": "pregunta",
+     "c": "c-seudoprof",
+     "p": 19,
+     "k": "c-seudoprof",
+     "q": "Usar un encuadre no esclarecido es reemplazar la identidad por una …. ¿De qué concepto se trata?",
+     "o": [
+      "*Seudoidentidad profesional",
+      "Encuadre",
+      "Meta-Yo",
+      "Reparación auténtica"
+     ],
+     "x": "Seudoidentidad profesional: Usar un encuadre no esclarecido es reemplazar la identidad por una seudoidentidad profesional."
+    },
+    {
+     "id": "u3-instrumento-n13",
+     "ty": "pregunta",
+     "c": "c-seudoprof",
+     "p": 19,
+     "k": "c-seudoprof",
+     "q": "Ejemplo: Hacer entrevistas de 50 minutos sin pensar si sirven en ese campo. ¿Qué concepto lo explica?",
+     "o": [
+      "*Seudoidentidad profesional",
+      "Encuadre",
+      "Meta-Yo",
+      "Reparación auténtica"
+     ],
+     "x": "Seudoidentidad profesional: Usar un encuadre no esclarecido es reemplazar la identidad por una seudoidentidad profesional."
+    },
+    {
+     "id": "u3-instrumento-n14",
+     "ty": "pregunta",
+     "c": "c-reparacion",
+     "p": 19,
+     "k": "c-reparacion",
+     "q": "La … depresiva: supone sublimación y claridad sobre el rol. Con Vera Campo, «la … no es privativa de ninguna especialidad»: cada uno repara en su tarea en la medida en que se halla integrado. ¿De qué concepto se trata?",
+     "o": [
+      "*Reparación auténtica",
+      "Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional"
+     ],
+     "x": "Reparación auténtica: La reparación depresiva: supone sublimación y claridad sobre el rol. Con Vera Campo, «la reparación no es privativa de ninguna especialidad»: cada uno repara en su tarea en la medida en que se halla integrado."
+    },
+    {
+     "id": "u3-instrumento-n15",
+     "ty": "pregunta",
+     "c": "c-reparacion",
+     "p": 19,
+     "k": "c-reparacion",
+     "q": "Ejemplo: El orientador intenta reparar los objetos internos ligados a las carreras que dejó, ayudando al adolescente a elegir. ¿Qué concepto lo explica?",
+     "o": [
+      "*Reparación auténtica",
+      "Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional"
+     ],
+     "x": "Reparación auténtica: La reparación depresiva: supone sublimación y claridad sobre el rol. Con Vera Campo, «la reparación no es privativa de ninguna especialidad»: cada uno repara en su tarea en la medida en que se halla integrado."
+    },
+    {
+     "id": "u3-instrumento-n16",
+     "ty": "pregunta",
+     "c": "c-seudorrep",
+     "p": 19,
+     "k": "c-seudorrep",
+     "q": "La reparación maníaca, compulsiva o melancólica. ¿De qué concepto se trata?",
+     "o": [
+      "*Seudorreparación",
+      "Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional"
+     ],
+     "x": "Seudorreparación: La reparación maníaca, compulsiva o melancólica."
+    },
+    {
+     "id": "u3-instrumento-n17",
+     "ty": "pregunta",
+     "c": "c-seudorrep",
+     "p": 19,
+     "k": "c-seudorrep",
+     "q": "Ejemplo: La compulsión de curar, que vuelve terapéutica una situación psicoprofiláctica: «si lo ayudo a elegir, lo curo». ¿Qué concepto lo explica?",
+     "o": [
+      "*Seudorreparación",
+      "Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional"
+     ],
+     "x": "Seudorreparación: La reparación maníaca, compulsiva o melancólica."
+    },
+    {
+     "id": "u3-instrumento-n18",
+     "ty": "pregunta",
+     "c": "c-idprof",
+     "p": 20,
+     "k": "c-idprof",
+     "q": "Una … segura combina coherencia interna con ambigüedad externa, es decir, disponibilidad. La modalidad clínica solo es operativa si la … del orientador está establecida. La meta: «ni impotencia ni omnipotencia, sino potencia». ¿De qué concepto se trata?",
+     "o": [
+      "*Identidad profesional",
+      "Encuadre",
+      "Meta-Yo",
+      "Seudoidentidad profesional"
+     ],
+     "x": "Identidad profesional: Una identidad segura combina coherencia interna con ambigüedad externa, es decir, disponibilidad. La modalidad clínica solo es operativa si la identidad del orientador está establecida. La meta: «ni impotencia ni omnipotencia, sino potencia»."
     }
    ]
   },
@@ -1425,7 +1435,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-complot",
      "p": 19,
-     "k": "c-complot",
      "q": "¿Cómo se llama el vínculo en el que el psicólogo se une al adolescente para criticar a padres, profesores o la facultad?",
      "o": [
       "*Complot",
@@ -1470,7 +1479,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-followup",
      "p": 19,
-     "k": "c-followup",
      "q": "¿Cómo se llama el vínculo en el que el psicólogo llama al joven para saber cómo le va y no lo deja independizarse?",
      "o": [
       "*Envidia y follow up",
@@ -1500,7 +1508,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-desvalorizador",
      "p": 19,
-     "k": "c-desvalorizador",
      "q": "¿Cómo se llama el orientador que cree que el adolescente «se mueve en círculos»?",
      "o": [
       "*Desvalorizador",
@@ -1515,7 +1522,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-idealizador",
      "p": 19,
-     "k": "c-idealizador",
      "q": "¿Cómo se llama el orientador que dice «es genial, le va a ir excelente»?",
      "o": [
       "*Idealizador",
@@ -1590,7 +1596,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-parasitosis",
      "p": 19,
-     "k": "c-parasitosis",
      "q": "¿En qué vínculo el psicólogo quiere que el proceso «termine perfectamente bien» y por eso no lo cierra?",
      "o": [
       "*Parasitosis",
@@ -1599,51 +1604,6 @@ CURSO.addZona({
       "Escotomas"
      ],
      "x": "Parasitosis."
-    },
-    {
-     "id": "vi-q13",
-     "ty": "pregunta",
-     "c": "c-escotomas",
-     "p": 19,
-     "k": "puntos_ciegos",
-     "q": "¿Qué son los escotomas: «… de su propia historia»?",
-     "o": [
-      "*Puntos ciegos",
-      "Proyectos abandonados",
-      "Objetos internos",
-      "Reglas latentes"
-     ],
-     "x": "Puntos ciegos."
-    },
-    {
-     "id": "vi-q14",
-     "ty": "pregunta",
-     "c": "c-paralizador",
-     "p": 20,
-     "k": "corta_alas",
-     "q": "¿Qué hace el padre castrador con el que Bohoslavsky compara al orientador paralizador?",
-     "o": [
-      "*Cortar las alas",
-      "Criticar a la facultad",
-      "Demorar el final",
-      "Moverse en círculos"
-     ],
-     "x": "«Corta las alas»."
-    },
-    {
-     "id": "vi-q15",
-     "ty": "pregunta",
-     "c": "c-complot",
-     "p": 19,
-     "k": "simbiotica_t",
-     "q": "¿De qué son formas, todos, los ocho vínculos patológicos?",
-     "o": [
-      "*Identificación simbiótica",
-      "Disociación instrumental",
-      "Reparación auténtica",
-      "Seudoidentidad profesional"
-     ],
-     "x": "De identificación simbiótica con el adolescente."
     },
     {
      "id": "vi-q16",
@@ -2019,6 +1979,246 @@ CURSO.addZona({
       "Escotomas"
      ],
      "x": "El desvalorizador: no ve los avances del adolescente."
+    },
+    {
+     "id": "u3-vinculos-n1",
+     "ty": "pregunta",
+     "c": "c-complot",
+     "p": 19,
+     "k": "c-complot",
+     "q": "El psicólogo se une al adolescente para criticar a padres, profesores o la facultad. ¿De qué concepto se trata?",
+     "o": [
+      "*Complot",
+      "Parasitosis",
+      "Simbiosis",
+      "Envidia y follow up"
+     ],
+     "x": "Complot: El psicólogo se une al adolescente para criticar a padres, profesores o la facultad."
+    },
+    {
+     "id": "u3-vinculos-n2",
+     "ty": "pregunta",
+     "c": "c-complot",
+     "p": 19,
+     "k": "c-complot",
+     "q": "Ejemplo: Un orientador que le da la razón al chico en todo lo que dice contra su familia. ¿Qué concepto lo explica?",
+     "o": [
+      "*Complot",
+      "Parasitosis",
+      "Simbiosis",
+      "Envidia y follow up"
+     ],
+     "x": "Complot: El psicólogo se une al adolescente para criticar a padres, profesores o la facultad."
+    },
+    {
+     "id": "u3-vinculos-n3",
+     "ty": "pregunta",
+     "c": "c-parasitosis",
+     "p": 19,
+     "k": "c-parasitosis",
+     "q": "El psicólogo demora innecesariamente el final del proceso para que «termine perfectamente bien». ¿De qué concepto se trata?",
+     "o": [
+      "*Parasitosis",
+      "Complot",
+      "Simbiosis",
+      "Envidia y follow up"
+     ],
+     "x": "Parasitosis: El psicólogo demora innecesariamente el final del proceso para que «termine perfectamente bien»."
+    },
+    {
+     "id": "u3-vinculos-n4",
+     "ty": "pregunta",
+     "c": "c-parasitosis",
+     "p": 19,
+     "k": "c-parasitosis",
+     "q": "Ejemplo: Agrega entrevistas sin necesidad, con la excusa de cerrar mejor. ¿Qué concepto lo explica?",
+     "o": [
+      "*Parasitosis",
+      "Complot",
+      "Simbiosis",
+      "Envidia y follow up"
+     ],
+     "x": "Parasitosis: El psicólogo demora innecesariamente el final del proceso para que «termine perfectamente bien»."
+    },
+    {
+     "id": "u3-vinculos-n5",
+     "ty": "pregunta",
+     "c": "c-simbiosis",
+     "p": 19,
+     "k": "c-simbiosis",
+     "q": "El psicólogo actúa como si se estuviera orientando a sí mismo. ¿De qué concepto se trata?",
+     "o": [
+      "*Simbiosis",
+      "Complot",
+      "Parasitosis",
+      "Envidia y follow up"
+     ],
+     "x": "Simbiosis: El psicólogo actúa como si se estuviera orientando a sí mismo."
+    },
+    {
+     "id": "u3-vinculos-n6",
+     "ty": "pregunta",
+     "c": "c-simbiosis",
+     "p": 19,
+     "k": "c-simbiosis",
+     "q": "Ejemplo: Lleva al adolescente hacia las preguntas que él mismo tiene sobre su carrera. ¿Qué concepto lo explica?",
+     "o": [
+      "*Simbiosis",
+      "Complot",
+      "Parasitosis",
+      "Envidia y follow up"
+     ],
+     "x": "Simbiosis: El psicólogo actúa como si se estuviera orientando a sí mismo."
+    },
+    {
+     "id": "u3-vinculos-n7",
+     "ty": "pregunta",
+     "c": "c-followup",
+     "p": 19,
+     "k": "c-followup",
+     "q": "El psicólogo … la amplitud de elección del joven; lo llama para saber cómo le va y no lo deja independizarse. ¿De qué concepto se trata?",
+     "o": [
+      "*Envidia y follow up",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Envidia y follow up: El psicólogo envidia la amplitud de elección del joven; lo llama para saber cómo le va y no lo deja independizarse."
+    },
+    {
+     "id": "u3-vinculos-n8",
+     "ty": "pregunta",
+     "c": "c-followup",
+     "p": 19,
+     "k": "c-followup",
+     "q": "Ejemplo: Meses después de terminar, lo sigue llamando para ver cómo anda. ¿Qué concepto lo explica?",
+     "o": [
+      "*Envidia y follow up",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Envidia y follow up: El psicólogo envidia la amplitud de elección del joven; lo llama para saber cómo le va y no lo deja independizarse."
+    },
+    {
+     "id": "u3-vinculos-n9",
+     "ty": "pregunta",
+     "c": "c-escotomas",
+     "p": 19,
+     "k": "c-escotomas",
+     "q": "Puntos ciegos de la propia historia del orientador. ¿De qué concepto se trata?",
+     "o": [
+      "*Escotomas",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Escotomas: Puntos ciegos de la propia historia del orientador."
+    },
+    {
+     "id": "u3-vinculos-n10",
+     "ty": "pregunta",
+     "c": "c-escotomas",
+     "p": 19,
+     "k": "c-escotomas",
+     "q": "Ejemplo: Una ex profesora que no concibe que alguien sea feliz en la docencia. ¿Qué concepto lo explica?",
+     "o": [
+      "*Escotomas",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Escotomas: Puntos ciegos de la propia historia del orientador."
+    },
+    {
+     "id": "u3-vinculos-n11",
+     "ty": "pregunta",
+     "c": "c-desvalorizador",
+     "p": 19,
+     "k": "c-desvalorizador",
+     "q": "El psicólogo cree que el adolescente «se mueve en círculos» y no ve sus avances. ¿De qué concepto se trata?",
+     "o": [
+      "*Desvalorizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Desvalorizador: El psicólogo cree que el adolescente «se mueve en círculos» y no ve sus avances."
+    },
+    {
+     "id": "u3-vinculos-n12",
+     "ty": "pregunta",
+     "c": "c-desvalorizador",
+     "p": 19,
+     "k": "c-desvalorizador",
+     "q": "Ejemplo: Siente que el proceso no avanza, aunque el chico ya descartó opciones y se informó. ¿Qué concepto lo explica?",
+     "o": [
+      "*Desvalorizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Desvalorizador: El psicólogo cree que el adolescente «se mueve en círculos» y no ve sus avances."
+    },
+    {
+     "id": "u3-vinculos-n13",
+     "ty": "pregunta",
+     "c": "c-idealizador",
+     "p": 19,
+     "k": "c-idealizador",
+     "q": "«Es genial, le va a ir excelente»: el psicólogo deposita en esa carrera proyectos propios abandonados. ¿De qué concepto se trata?",
+     "o": [
+      "*Idealizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Idealizador: «Es genial, le va a ir excelente»: el psicólogo deposita en esa carrera proyectos propios abandonados."
+    },
+    {
+     "id": "u3-vinculos-n14",
+     "ty": "pregunta",
+     "c": "c-idealizador",
+     "p": 19,
+     "k": "c-idealizador",
+     "q": "Ejemplo: Se entusiasma más que el propio adolescente con la carrera que este nombra. ¿Qué concepto lo explica?",
+     "o": [
+      "*Idealizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Idealizador: «Es genial, le va a ir excelente»: el psicólogo deposita en esa carrera proyectos propios abandonados."
+    },
+    {
+     "id": "u3-vinculos-n15",
+     "ty": "pregunta",
+     "c": "c-paralizador",
+     "p": 20,
+     "k": "c-paralizador",
+     "q": "El psicólogo actúa como un padre castrador que «corta las alas». ¿De qué concepto se trata?",
+     "o": [
+      "*Paralizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Paralizador: El psicólogo actúa como un padre castrador que «corta las alas»."
+    },
+    {
+     "id": "u3-vinculos-n16",
+     "ty": "pregunta",
+     "c": "c-paralizador",
+     "p": 20,
+     "k": "c-paralizador",
+     "q": "Ejemplo: Le pide al adolescente volver a verlo una vez por mes. ¿Qué concepto lo explica?",
+     "o": [
+      "*Paralizador",
+      "Complot",
+      "Parasitosis",
+      "Simbiosis"
+     ],
+     "x": "Paralizador: El psicólogo actúa como un padre castrador que «corta las alas»."
     }
    ]
   },
@@ -2164,7 +2364,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-sensibilidad",
      "p": 20,
-     "k": "c-sensibilidad",
      "q": "¿Cómo se llama, en el mapa, la tesis de Rocha frente a quienes dicen «no me siento preparado»?",
      "o": [
       "*Sensibilidad antes que capacitación",
@@ -2173,36 +2372,6 @@ CURSO.addZona({
       "Deseo del orientador"
      ],
      "x": "No es más importante la capacitación que ser sensibles a la realidad del otro."
-    },
-    {
-     "id": "ro-q2",
-     "ty": "pregunta",
-     "c": "c-sensibilidad",
-     "p": 20,
-     "k": "habilitados",
-     "q": "En lugar de esperar a «estar preparados», ¿de qué se trata, desde una posición ética y de respeto?",
-     "o": [
-      "*Sentirnos habilitados",
-      "Estar ahí",
-      "Contratransferencia",
-      "Furor sanandi"
-     ],
-     "x": "De «sentirnos habilitados»."
-    },
-    {
-     "id": "ro-q3",
-     "ty": "pregunta",
-     "c": "c-sensibilidad",
-     "p": 20,
-     "k": "apora",
-     "q": "¿En la encuesta de qué asociación ningún orientador consideró adecuada su formación para trabajar con discapacidad?",
-     "o": [
-      "*APORA",
-      "JOVUN",
-      "DOV de la UBA",
-      "OMS"
-     ],
-     "x": "APORA."
     },
     {
      "id": "ro-q4",
@@ -2220,21 +2389,6 @@ CURSO.addZona({
      "x": "Una buena posición de escucha."
     },
     {
-     "id": "ro-q5",
-     "ty": "pregunta",
-     "c": "c-escucha",
-     "p": 20,
-     "k": "estar_ahi",
-     "q": "Además de escuchar, ¿qué tiene que hacer el orientador en las escenas grupales, para devolverlas en el momento justo?",
-     "o": [
-      "*Estar ahí",
-      "Sentirnos habilitados",
-      "Cortar las alas",
-      "Con-jugar"
-     ],
-     "x": "«Estar ahí»."
-    },
-    {
      "id": "ro-q6",
      "ty": "pregunta",
      "c": "c-mirar",
@@ -2248,21 +2402,6 @@ CURSO.addZona({
       "Disociación porosa"
      ],
      "x": "Aprender a mirar."
-    },
-    {
-     "id": "ro-q7",
-     "ty": "pregunta",
-     "c": "c-mirar",
-     "p": 20,
-     "k": "lastimera",
-     "q": "¿Qué mirada no deja pensar al sujeto como adulto?",
-     "o": [
-      "*Mirada lastimera",
-      "Mirada científica",
-      "Mirada altanera",
-      "Mirada esquiva"
-     ],
-     "x": "La lastimera."
     },
     {
      "id": "ro-q8",
@@ -2284,7 +2423,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-deseoorient",
      "p": 21,
-     "k": "c-deseoorient",
      "q": "¿Cuál es el motor del trabajo, según Rocha: «somos sensibles a la sensibilidad del otro»?",
      "o": [
       "*Deseo del orientador",
@@ -2308,21 +2446,6 @@ CURSO.addZona({
       "Disociación instrumental"
      ],
      "x": "Contratransferencia."
-    },
-    {
-     "id": "ro-q11",
-     "ty": "pregunta",
-     "c": "c-momentos",
-     "p": 20,
-     "k": "vibrar",
-     "q": "En el segundo momento de la intervención grupal, ¿qué hace el orientador con lo que vive un orientado: sentir y…?",
-     "o": [
-      "*Vibrar",
-      "Devolver",
-      "Observar",
-      "Analizar"
-     ],
-     "x": "Sentir y «vibrar»."
     },
     {
      "id": "ro-o1",
@@ -2451,11 +2574,6 @@ CURSO.addZona({
        "Vibrar"
       ]
      ],
-     "k": [
-      "observar",
-      "vibrar",
-      "devolver"
-     ],
      "x": "Observar, sentir y devolver."
     },
     {
@@ -2476,10 +2594,6 @@ CURSO.addZona({
        "Cortar las alas",
        "Aprender a mirar"
       ]
-     ],
-     "k": [
-      "estar_ahi",
-      "habilitados"
      ],
      "x": "Estar ahí y sentirnos habilitados."
     },
@@ -2614,6 +2728,156 @@ CURSO.addZona({
      ],
      "fix": "Es de Rocha.",
      "x": "Rocha: «Sobre el rol del orientador»."
+    },
+    {
+     "id": "u3-rol-n1",
+     "ty": "pregunta",
+     "c": "c-sensibilidad",
+     "p": 20,
+     "k": "c-sensibilidad",
+     "q": "«No es más importante la … teórico-técnica que la necesidad de ser sensibles a la realidad del otro». Primero hace falta el deseo de estar ahí con ese otro; después, interesarse por saber más. ¿De qué concepto se trata?",
+     "o": [
+      "*Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Sensibilidad antes que capacitación: «No es más importante la capacitación teórico-técnica que la necesidad de ser sensibles a la realidad del otro». Primero hace falta el deseo de estar ahí con ese otro; después, interesarse por saber más."
+    },
+    {
+     "id": "u3-rol-n2",
+     "ty": "pregunta",
+     "c": "c-sensibilidad",
+     "p": 20,
+     "k": "c-sensibilidad",
+     "q": "Ejemplo: Frente a profesionales que dicen «no me siento preparado» o «me dan mucha lástima»: esperar a «estar preparados» demora la inclusión. ¿Qué concepto lo explica?",
+     "o": [
+      "*Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Sensibilidad antes que capacitación: «No es más importante la capacitación teórico-técnica que la necesidad de ser sensibles a la realidad del otro». Primero hace falta el deseo de estar ahí con ese otro; después, interesarse por saber más."
+    },
+    {
+     "id": "u3-rol-n3",
+     "ty": "pregunta",
+     "c": "c-escucha",
+     "p": 20,
+     "k": "c-escucha",
+     "q": "El buen rol es una buena … de … y de «estar ahí» en las escenas grupales, para devolverlas en el momento justo. ¿De qué concepto se trata?",
+     "o": [
+      "*Posición de escucha",
+      "Sensibilidad antes que capacitación",
+      "Aprender a mirar",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Posición de escucha: El buen rol es una buena posición de escucha y de «estar ahí» en las escenas grupales, para devolverlas en el momento justo."
+    },
+    {
+     "id": "u3-rol-n4",
+     "ty": "pregunta",
+     "c": "c-escucha",
+     "p": 20,
+     "k": "c-escucha",
+     "q": "Ejemplo: No se trata de aplicar una técnica, sino de estar disponible para lo que el grupo trae. ¿Qué concepto lo explica?",
+     "o": [
+      "*Posición de escucha",
+      "Sensibilidad antes que capacitación",
+      "Aprender a mirar",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Posición de escucha: El buen rol es una buena posición de escucha y de «estar ahí» en las escenas grupales, para devolverlas en el momento justo."
+    },
+    {
+     "id": "u3-rol-n5",
+     "ty": "pregunta",
+     "c": "c-mirar",
+     "p": 20,
+     "k": "c-mirar",
+     "q": "Con Skliar: hay … científicas que solo analizan, lastimeras que no dejan pensar al sujeto como adulto, altaneras o esquivas. Se busca un equilibrio. ¿De qué concepto se trata?",
+     "o": [
+      "*Aprender a mirar",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Aprender a mirar: Con Skliar: hay miradas científicas que solo analizan, lastimeras que no dejan pensar al sujeto como adulto, altaneras o esquivas. Se busca un equilibrio."
+    },
+    {
+     "id": "u3-rol-n6",
+     "ty": "pregunta",
+     "c": "c-mirar",
+     "p": 20,
+     "k": "c-mirar",
+     "q": "Ejemplo: Ni muy arriba ni muy abajo, ni muy cerca ni muy lejos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Aprender a mirar",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Observar, sentir y devolver"
+     ],
+     "x": "Aprender a mirar: Con Skliar: hay miradas científicas que solo analizan, lastimeras que no dejan pensar al sujeto como adulto, altaneras o esquivas. Se busca un equilibrio."
+    },
+    {
+     "id": "u3-rol-n7",
+     "ty": "pregunta",
+     "c": "c-momentos",
+     "p": 20,
+     "k": "c-momentos",
+     "q": "Los tres momentos de la intervención grupal (a partir de Nasio): … al grupo sin perder las individualidades; … y «vibrar» con lo que vive un orientado; … al grupo lo que se sintió y entendió. ¿De qué concepto se trata?",
+     "o": [
+      "*Observar, sentir y devolver",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar"
+     ],
+     "x": "Observar, sentir y devolver: Los tres momentos de la intervención grupal (a partir de Nasio): observar al grupo sin perder las individualidades; sentir y «vibrar» con lo que vive un orientado; devolver al grupo lo que se sintió y entendió."
+    },
+    {
+     "id": "u3-rol-n8",
+     "ty": "pregunta",
+     "c": "c-momentos",
+     "p": 20,
+     "k": "c-momentos",
+     "q": "Ejemplo: Primero se mira al grupo, después se registra lo que le pasa a uno y, al final, se lo pone en palabras para todos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Observar, sentir y devolver",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar"
+     ],
+     "x": "Observar, sentir y devolver: Los tres momentos de la intervención grupal (a partir de Nasio): observar al grupo sin perder las individualidades; sentir y «vibrar» con lo que vive un orientado; devolver al grupo lo que se sintió y entendió."
+    },
+    {
+     "id": "u3-rol-n9",
+     "ty": "pregunta",
+     "c": "c-deseoorient",
+     "p": 21,
+     "k": "c-deseoorient",
+     "q": "El motor del trabajo: «somos sensibles a la sensibilidad del otro» (Levin). Hay que estar convencido de que estos sujetos pueden subvertir sus posiciones, sin la ilusión de que todo cambiará. ¿De qué concepto se trata?",
+     "o": [
+      "*Deseo del orientador",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar"
+     ],
+     "x": "Deseo del orientador: El motor del trabajo: «somos sensibles a la sensibilidad del otro» (Levin). Hay que estar convencido de que estos sujetos pueden subvertir sus posiciones, sin la ilusión de que todo cambiará."
+    },
+    {
+     "id": "u3-rol-n10",
+     "ty": "pregunta",
+     "c": "c-deseoorient",
+     "p": 21,
+     "k": "c-deseoorient",
+     "q": "Ejemplo: La contratransferencia (Mannoni) puede hacer peligrar el proceso: la poca circulación de la palabra, el aburrimiento y las resistencias familiares generan sentimientos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Deseo del orientador",
+      "Sensibilidad antes que capacitación",
+      "Posición de escucha",
+      "Aprender a mirar"
+     ],
+     "x": "Deseo del orientador: El motor del trabajo: «somos sensibles a la sensibilidad del otro» (Levin). Hay que estar convencido de que estos sujetos pueden subvertir sus posiciones, sin la ilusión de que todo cambiará."
     }
    ]
   },
@@ -2796,7 +3060,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-tareas",
      "p": 21,
-     "k": "c-tareas",
      "q": "¿Cómo se llama, en el mapa, la lista de lo que el orientador debe poder hacer según Rocha?",
      "o": [
       "*Tareas del orientador",
@@ -2805,51 +3068,6 @@ CURSO.addZona({
       "Los seis puntos"
      ],
      "x": "Las tareas del orientador."
-    },
-    {
-     "id": "et-q2",
-     "ty": "pregunta",
-     "c": "c-tareas",
-     "p": 21,
-     "k": "global",
-     "q": "¿De qué forma hay que entender la discapacidad: individual, familiar y social a la vez?",
-     "o": [
-      "*Comprensión global",
-      "Eje rehabilitativo",
-      "Discurso del déficit",
-      "Causalidad orgánica"
-     ],
-     "x": "De forma global."
-    },
-    {
-     "id": "et-q3",
-     "ty": "pregunta",
-     "c": "c-tareas",
-     "p": 21,
-     "k": "sin_sentidos",
-     "q": "¿Qué tiene que poder atravesar el orientador en los talleres?",
-     "o": [
-      "*Sin-sentidos",
-      "Veredictos médicos",
-      "Políticas públicas",
-      "Injusticias sociales"
-     ],
-     "x": "Los «sin-sentidos» que aparecen en los talleres."
-    },
-    {
-     "id": "et-q4",
-     "ty": "pregunta",
-     "c": "c-tareas",
-     "p": 21,
-     "k": "politicas_publicas",
-     "q": "En lo colectivo, además de investigar y luchar por los derechos, ¿en qué tiene que incidir el orientador?",
-     "o": [
-      "*Políticas públicas",
-      "Ideología dominante",
-      "Sin-sentidos",
-      "Tests psicométricos"
-     ],
-     "x": "En las políticas públicas."
     },
     {
      "id": "et-q5",
@@ -2865,36 +3083,6 @@ CURSO.addZona({
       "Tareas del orientador"
      ],
      "x": "La ética de Guichard."
-    },
-    {
-     "id": "et-q6",
-     "ty": "pregunta",
-     "c": "c-guichard",
-     "p": 21,
-     "k": "injusticias",
-     "q": "Para Guichard, la tarea del orientador exige un compromiso a favor de la superación de las…",
-     "o": [
-      "*Injusticias sociales",
-      "Políticas públicas",
-      "Diferencias individuales",
-      "Resistencias de la familia"
-     ],
-     "x": "Las injusticias sociales."
-    },
-    {
-     "id": "et-q7",
-     "ty": "pregunta",
-     "c": "c-guichard",
-     "p": 21,
-     "k": "ideologia_dominante",
-     "q": "¿A qué responden muchas veces las representaciones que los jóvenes tienen de sí mismos?",
-     "o": [
-      "*Ideología dominante",
-      "Injusticias sociales",
-      "Sin-sentidos",
-      "Vocación construida"
-     ],
-     "x": "A la ideología dominante."
     },
     {
      "id": "et-q8",
@@ -2961,7 +3149,6 @@ CURSO.addZona({
      "ty": "pregunta",
      "c": "c-posetica",
      "p": 21,
-     "k": "c-clinica",
      "q": "En la integración, ¿qué modalidad «esclarece, refleja, señala, pero no aconseja»?",
      "o": [
       "*Modalidad clínica",
@@ -3125,10 +3312,6 @@ CURSO.addZona({
        "Familia"
       ]
      ],
-     "k": [
-      "injusticias",
-      "ideologia_dominante"
-     ],
      "x": "Injusticias sociales e ideología dominante."
     },
     {
@@ -3260,6 +3443,90 @@ CURSO.addZona({
       "no se agota cuando el sujeto decide."
      ],
      "x": "En lo colectivo sigue: investigar, incidir en las políticas públicas y luchar por los derechos."
+    },
+    {
+     "id": "u3-etica-n1",
+     "ty": "pregunta",
+     "c": "c-tareas",
+     "p": 21,
+     "k": "c-tareas",
+     "q": "Lo que el … debe poder hacer: ser sensible a la sensibilidad del otro; entender la discapacidad de forma global (individual, familiar y social); conocer las leyes; escuchar una posible estructuración patógena; orientar con la información que haga falta; estar al día, y atravesar los «sin-sentidos» de los talleres. ¿De qué concepto se trata?",
+     "o": [
+      "*Tareas del orientador",
+      "Ética de Guichard",
+      "Posición ética"
+     ],
+     "x": "Tareas del orientador: Lo que el orientador debe poder hacer: ser sensible a la sensibilidad del otro; entender la discapacidad de forma global (individual, familiar y social); conocer las leyes; escuchar una posible estructuración patógena; orientar con la información que haga falta; estar al día, y atravesar los «sin-sentidos» de los talleres."
+    },
+    {
+     "id": "u3-etica-n2",
+     "ty": "pregunta",
+     "c": "c-tareas",
+     "p": 21,
+     "k": "c-tareas",
+     "q": "Ejemplo: En lo colectivo: investigar, incidir en las políticas públicas y participar en la lucha por sus derechos. ¿Qué concepto lo explica?",
+     "o": [
+      "*Tareas del orientador",
+      "Ética de Guichard",
+      "Posición ética"
+     ],
+     "x": "Tareas del orientador: Lo que el orientador debe poder hacer: ser sensible a la sensibilidad del otro; entender la discapacidad de forma global (individual, familiar y social); conocer las leyes; escuchar una posible estructuración patógena; orientar con la información que haga falta; estar al día, y atravesar los «sin-sentidos» de los talleres."
+    },
+    {
+     "id": "u3-etica-n3",
+     "ty": "pregunta",
+     "c": "c-guichard",
+     "p": 21,
+     "k": "c-guichard",
+     "q": "El objetivo del orientador «ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde»: su tarea exige «un compromiso y una actitud a favor de la superación de las injusticias sociales». ¿De qué concepto se trata?",
+     "o": [
+      "*Ética de Guichard",
+      "Tareas del orientador",
+      "Posición ética"
+     ],
+     "x": "Ética de Guichard: El objetivo del orientador «ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde»: su tarea exige «un compromiso y una actitud a favor de la superación de las injusticias sociales»."
+    },
+    {
+     "id": "u3-etica-n4",
+     "ty": "pregunta",
+     "c": "c-guichard",
+     "p": 21,
+     "k": "c-guichard",
+     "q": "Ejemplo: Ayudar a ver que las representaciones que los jóvenes tienen de sí mismos muchas veces responden a la ideología dominante. ¿Qué concepto lo explica?",
+     "o": [
+      "*Ética de Guichard",
+      "Tareas del orientador",
+      "Posición ética"
+     ],
+     "x": "Ética de Guichard: El objetivo del orientador «ya no puede ser indicar al joven la profesión que podrá ejercer unos años más tarde»: su tarea exige «un compromiso y una actitud a favor de la superación de las injusticias sociales»."
+    },
+    {
+     "id": "u3-etica-n5",
+     "ty": "pregunta",
+     "c": "c-posetica",
+     "p": 21,
+     "k": "c-posetica",
+     "q": "El punto donde convergen los autores de la materia: la OV no es neutral y apuesta por el sujeto (Cibeira), des-mistifica la «libre elección» (Rascovan), no da garantías (Ferrari) y no aconseja (Bohoslavsky). ¿De qué concepto se trata?",
+     "o": [
+      "*Posición ética",
+      "Tareas del orientador",
+      "Ética de Guichard"
+     ],
+     "x": "Posición ética: El punto donde convergen los autores de la materia: la OV no es neutral y apuesta por el sujeto (Cibeira), des-mistifica la «libre elección» (Rascovan), no da garantías (Ferrari) y no aconseja (Bohoslavsky)."
+    },
+    {
+     "id": "u3-etica-n6",
+     "ty": "pregunta",
+     "c": "c-posetica",
+     "p": 21,
+     "k": "c-posetica",
+     "q": "Ejemplo: El orientador debe conocer su propia ideología. ¿Qué concepto lo explica?",
+     "o": [
+      "*Posición ética",
+      "Tareas del orientador",
+      "Ética de Guichard"
+     ],
+     "x": "Posición ética: El punto donde convergen los autores de la materia: la OV no es neutral y apuesta por el sujeto (Cibeira), des-mistifica la «libre elección» (Rascovan), no da garantías (Ferrari) y no aconseja (Bohoslavsky)."
     }
    ]
   }
